@@ -1,0 +1,18 @@
+ideas = {
+	country = {
+		zzy_canada_navy = {
+			name = GER_navy_fascist_modifier
+			picture = GER_navy 
+		
+			allowed = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				screening_without_screens = 0.6
+			}
+		}
+	}
+}
