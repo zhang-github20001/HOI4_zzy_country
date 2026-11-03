@@ -1,0 +1,42 @@
+ezo_cjc_common_functions = {
+	ezo_surrend_to_jap_in_gew = {
+
+		icon = generic_independence
+		allowed = {
+			original_tag = EZO
+		}
+		available = {
+			surrender_progress > 0.90
+			has_war_with = JAP
+			or = {
+				not = {
+					is_in_faction_with = CHI
+				}
+				and = {
+					is_in_faction_with = CHI
+					CHI = {
+						has_capitulated = yes
+					}
+				}
+			}
+		}
+		visible = {
+			
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			JAP = {
+				country_event = cjc_mod_JAP.38
+			}
+		}
+	}
+
+}

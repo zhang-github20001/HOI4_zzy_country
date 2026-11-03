@@ -1,0 +1,123 @@
+JAP_historical_plan = {
+	name = "Japan historical plan"
+	desc = "Historical behavior for Japan"
+
+	allowed = {
+		original_tag = JAP
+	}
+	enable = {
+		always = yes
+	}
+	abort = {
+	
+	}
+
+	ai_national_focuses = {
+		JAP_before_the_dawn #黎明到来之前
+		JAP_prepare_the_unavoid_war #准备不可避免之战
+		JAP_unite_other_parties #团结反法西斯力量
+		JAP_exchange_the_exiles_2 #召回流亡者
+		JAP_asian_communist_solidarity_2 #亚洲共产主义阵线
+		JAP_cast_the_die_cjc #投下骰子
+		JAP_red_army_construction #组建红军中央委员会
+		JAP_meet_maozedong #兄弟共和国
+		JAP_stand_with_korean_revolution #联合朝鲜无产阶级
+		JAP_prc_together #共同防御委员会
+		
+		JAP_international_volunteers #国际纵队
+		JAP_international_volunteers2 #国际武装支援
+		JAP_accept_the_pan_left_arms #接纳泛左翼武装
+		JAP_the_revolutional_last_strike #革命的最后一击
+		
+		
+		JAP_everything_is_done #制宪大会
+		JAP_reeducation_campaign2 #阐明思想与现状
+		JAP_the_fate_of_the_imperial_family_2 #皇室的命运
+		
+		JAP_east_asia_liberation #东亚解放
+		JAP_soviet_support #对苏友好
+		JAP_attack_from_north #苏联武装支援
+		
+		JAP_double_side_attaction_2
+		
+		JAP_five_years_plan #社会主义建设
+		JAP_rebuild_after_war #战后重建
+		
+		JAP_nationalize_the_zaibatsus_4
+		JAP_nationalize_the_zaibatsus_2
+		JAP_nationalize_the_zaibatsus_3
+		
+		JAP_new_communist_offices
+		JAP_public_works_2
+		JAP_rebuild_the_civil_service2
+		
+		JAP_army_expansion_law #陆军扩编法案
+		JAP_new_naval_estimates #新编海军预算
+		
+		JAP_people_owned_mines2
+		JAP_people_owned_mines3
+		JAP_people_owned_mines4
+		
+		JAP_tokyo_peoples_university
+		
+		JAP_resources_proj
+		JAP_resources_proj_2
+		JAP_tech_for_PRC
+		JAP_mines_exploitation_committee
+		JAP_tokyo_aluminum_plant
+		JAP_red_flag
+		
+		JAP_agriculture_proj
+		JAP_agriculture_proj2
+		JAP_agriculture_proj3
+		JAP_continue_price_scissors_2
+		JAP_continue_price_scissors
+		JAP_keep_peasant_economy
+		
+		JAP_rounouha_road
+		JAP_kouzaha_road
+		JAP_fukumotoha_road
+		
+		JAP_steel_factory
+		JAP_united_mine_resources
+		JAP_focus_on_carrier
+		JAP_first_air_fleet
+		JAP_rebuild_navy
+		JAP_invite_PRC_to_comintern2
+		JAP_focus_on_pacific
+		JAP_common_railway
+		JAP_socialist_new_japan
+		JAP_resources_trade_with_prc
+		
+		JAP_fighter_modernization
+		JAP_agility_focus
+		JAP_unified_fighter_development
+		JAP_the_zero_3
+		JAP_peoples_airforce
+		
+		JAP_naval_range
+		JAP_industry_input
+		
+		JAP_everything_for_childs
+		JAP_long_lance_torpedoes
+		
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

@@ -1,0 +1,3 @@
+cjc_GUA_foc_Land_Acquisition_Act_modifiers = { #土地收购法案
+	power_balance_weekly = -0.005 
+}

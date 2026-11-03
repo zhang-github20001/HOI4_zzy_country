@@ -1,0 +1,505 @@
+characters={
+	PRC_zhouenlai_general={
+		name=PRC_zhou_enlai
+		portraits={
+			army={
+				large="gfx/leaders/PRC/GFX_portrait_prc_zhou_enlai.dds"
+				small="GFX_idea_PRC_zhou_enlai"
+			}
+		}
+		corps_commander={
+			traits = { PRC_communist infantry_officer trait_mountaineer politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 3
+			visible = { has_country_flag = cjc_prc_recruit_extra_generals_flag }
+			legacy_id=-1
+		}
+	}
+	
+	PRC_suyu_general={
+		name=PRC_su_yu
+		portraits={
+			army={
+				large="gfx/leaders/PRC/GFX_portrait_prc_su_yu.dds"
+				small="GFX_idea_PRC_su_yu"
+			}
+		}
+		corps_commander={
+			traits = { infantry_officer harsh_leader trait_cautious }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 4
+			visible = { has_country_flag = cjc_prc_recruit_extra_generals_flag }
+			legacy_id=-1
+		}
+	}
+	
+	PRC_he_long_cjc={
+		name=PRC_he_long
+		portraits={
+			army={
+				large="gfx/leaders/PRC/GFX_portrait_prc_he_long.dds"
+				#small=""
+			}
+		}
+		corps_commander={
+			traits = { infantry_officer trait_mountaineer armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 4
+			visible = { has_country_flag = cjc_prc_recruit_extra_generals_flag }
+			legacy_id=-1
+		}
+	}
+	
+	PRC_xuxiangqian_general={
+		name=PRC_xu_xiangqian
+		portraits={
+			army={
+				large="gfx/leaders/PRC/GFX_portrait_prc_Xu_Xiangqian.dds"
+				small="GFX_idea_PRC_xu_xiangqian"
+			}
+		}
+		corps_commander={
+			traits = { infantry_officer panzer_leader PRC_communist }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 3
+			visible = { has_country_flag = cjc_prc_recruit_extra_generals_flag }
+			legacy_id=-1
+		}
+	}
+	
+	PRC_linjilu={ #林基路，青年活动家
+		name=PRC_linjilu
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_asia_2"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = PRC_linjilu
+			allowed = {
+				original_tag = PRC
+			}
+			available = {
+				has_government = communism
+			}
+			traits = {
+				cjc_trait_youangs_organizer
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+	
+	PRC_li_da={ #李达，大学教授
+		name=PRC_li_da
+		portraits={
+			army={
+				small="gfx/leaders/PRC/li_da.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = PRC_li_da
+			allowed = {
+				original_tag = PRC
+			}
+			available = {
+				has_government = communism
+			}
+			traits = {
+				cjc_trait_university_professor
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+	
+	PRC_nikersiji={ #尼克尔斯基，共产国际联络员
+		name=PRC_nikersiji
+		portraits={
+			army={
+				small="gfx/leaders/PRC/nikersiji.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = PRC_nikersiji
+			allowed = {
+				original_tag = PRC
+			}
+			available = {
+				has_government = communism
+			}
+			traits = {
+				cjc_trait_comintern_connector
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+	
+	PRC_chen_tanqiu_cjc={ #陈潭秋，组织委员
+		name=PRC_chen_tanqiu
+		portraits={
+			army={
+				small="gfx/leaders/PRC/chen_tanqiu.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = PRC_chen_tanqiu
+			allowed = {
+				original_tag = PRC
+			}
+			available = {
+				has_government = communism
+			}
+			traits = {
+				cjc_trait_committee_of_organize
+			}
+			ai_will_do = {
+				factor = 10
+			}
+		}
+	}
+	
+	PRC_chen_yun_cjc={ #陈云，工会主席
+		name=PRC_chen_yun
+		portraits={
+			army={
+				small="gfx/leaders/PRC/chen_yun.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = PRC_chen_yun
+			allowed = {
+				original_tag = PRC
+			}
+			available = {
+				has_government = communism
+				has_completed_focus = PRC_proclaim_the_peoples_republic
+			}
+			traits = {
+				cjc_trait_chairman_of_trade_union
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+	
+	PRC_der_lu_dingyi={	#陆定一
+		name=PRC_der_lu_dingyi
+		portraits={
+			army={
+				small="gfx/leaders/PRC/idea_der_lu_dingyi.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = PRC_der_lu_dingyi
+			available = {
+			}
+			allowed = {
+				original_tag = PRC
+			}
+			traits = {
+				Der_lu_dingyi_propaganda
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}		
+	}
+
+	PRC_der_zhu_rui={	#朱瑞
+		name=PRC_der_zhu_rui
+		portraits={
+			army={
+				large = "gfx/leaders/PRC/GFX_portrait_der_zhu_rui.dds"
+				small="gfx/leaders/PRC/idea_der_zhu_rui.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = theorist
+			idea_token = PRC_der_zhu_rui
+			available = {
+			}
+			allowed = {
+				original_tag = PRC
+			}
+			traits = {
+				Der_zhu_rui_artillery
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+		scientist = {
+			traits = {
+				scientist_trait_artillery_specialist	#火炮专家
+				scientist_trait_gifted_engineer	#天才工程师
+				#scientist_trait_resourceful	#足智多谋
+			}
+			skills = {
+				specialization_land = 2
+			}
+		}
+	}
+	
+	PRC_qian_xuesen = {	#钱学森
+		name = PRC_qian_xuesen
+		portraits = {
+			army = {
+				large = "gfx/leaders/PRC/GFX_portrait_der_qian_xuesen_scientists.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		scientist = {
+			traits = {
+				scientist_trait_rocketry_specialist	#火箭专家
+				scientist_trait_genius	#天才
+				scientist_trait_brilliant_theorist	#杰出的理论家
+			}
+			skills = {
+				specialization_air = 2
+			}
+			visible = {
+				owner = {
+					has_completed_focus = PRC_proclaim_the_peoples_republic
+				}
+			}
+		}
+	}
+	
+	PRC_shu_xingbei = {	#束星北
+		name = PRC_shu_xingbei
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/GFX_portrait_der_shu_xingbei_scientists.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		scientist = {
+			traits = {
+				scientist_trait_electronics_specialist 	#雷达专家
+				scientist_trait_bright	#聪明
+			}
+			skills = {
+				specialization_air = 2
+			}
+			visible = {
+			
+			}
+		}
+	}
+	
+	PRC_huang_xuhua = {	#黄旭华
+		name = PRC_huang_xuhua
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/GFX_portrait_der_huang_xuhua_scientists.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		scientist = {
+			traits = {
+				scientist_trait_submarine_specialist	#潜艇专家
+				scientist_trait_fast_learner	#速学者
+			}
+			skills = {
+				specialization_naval = 1
+			}
+			visible = {
+			}
+		}
+	}
+	
+	PRC_zhu_yusheng = {	#祝榆生
+		name = PRC_zhu_yusheng
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/PRC/GFX_portrait_der_zhu_yusheng_scientists.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		scientist = {
+			traits = {
+				scientist_trait_armored_specialist	#坦克专家
+				scientist_trait_fast_learner	#速学者
+			}
+			skills = {
+				specialization_land = 1
+			}
+			visible = {
+			}
+		}
+	}
+
+	PRC_der_wang_xuewen={	#王学文
+		name=PRC_der_wang_xuewen
+		portraits={
+			army={
+				small="gfx/leaders/PRC/idea_der_wang_xuewen.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = PRC_der_wang_xuewen
+			available = {
+			}
+			allowed = {
+				original_tag = PRC
+			}
+			traits = {
+				Der_wang_xuewen_ee
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}		
+	}
+
+	PRC_der_mao_zemin={	#毛泽民
+		name=PRC_der_mao_zemin
+		portraits={
+			army={
+				small="gfx/leaders/PRC/idea_der_mao_zemin.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = PRC_der_mao_zemin
+			available = {
+			}
+			allowed = {
+				original_tag = PRC
+			}
+			traits = {
+				Der_mao_zemin_plan
+			}
+			ai_will_do = {
+				factor = 2
+			}
+		}		
+	}
+
+	PRC_der_ma_haide={	#马海德
+		name=PRC_der_ma_haide
+		portraits={
+			army={
+				small="gfx/leaders/PRC/idea_der_ma_haide.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = PRC_der_ma_haide
+			available = {
+			}
+			allowed = {
+				original_tag = PRC
+			}
+			traits = {
+				ICE_progressive_doctor
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}		
+	}
+
+	PRC_der_nie_er={	#聂耳
+		name=PRC_der_nie_er
+		portraits={
+			army={
+				small="gfx/leaders/PRC/idea_der_nie_er.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = PRC_der_nie_er
+			available = {
+				has_completed_focus = PRC_proclaim_the_peoples_republic
+			}
+			allowed = {
+				original_tag = PRC
+			}
+			traits = {
+				Der_nie_er_music
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}		
+	}
+	
+}

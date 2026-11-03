@@ -1,0 +1,32 @@
+ideas = {
+
+	mobilization_laws = {
+		law = yes
+		use_list_view = yes
+
+		Commonwealth_Mobilization_Act_manpower = {
+
+			picture = GFX_idea_Commonwealth_Mobilization_Act_manpower
+			cost = 150
+			removal_cost = -1
+			level = 9
+
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				always = no
+			}
+
+			modifier = {
+				#mobilization_speed = 0.1 #动员速度
+				conscription = 0.1 #适役人口
+				#conscription_factor = 0.15 #适役人口系数
+				non_core_manpower = 0.05 #非核心人力
+				custom_modifier_tooltip = Commonwealth_Mobilization_Act_manpower_tt
+			}
+
+			cancel_if_invalid = no
+		}
+	}
+}

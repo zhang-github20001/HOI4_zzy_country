@@ -1,0 +1,393 @@
+CHI_cjc_functions = {
+	CHI_decision_defend_commies_both = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+			or = {
+				has_war_with = JAP
+				has_war_with = PRC
+			}
+		}
+		visible = {
+			#is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = -1 #180
+		modifier = {
+			army_org_factor = 0.03
+		}
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			
+		}
+	}
+	
+	CHI_decision_annex_sichuan_clique_cjc = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+			or = {
+				has_war_with = JAP
+				has_war_with = PRC
+			}
+			surrender_progress > 0.85
+			SIC = {
+				exists = yes
+				is_in_faction_with = ROOT
+			}
+			date > 1937.3.1
+		}
+		visible = {
+			#is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			annex_country = { target = SIC transfer_troops = yes }
+			set_country_flag = cjc_chi_annxed_sichuan_flag
+		}
+	}
+	
+	CHI_decision_annex_yunan_clique_cjc = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+			or = {
+				has_war_with = JAP
+				has_war_with = PRC
+			}
+			surrender_progress > 0.85
+			YUN = {
+				exists = yes
+				is_in_faction_with = ROOT
+			}
+			date > 1937.3.1
+			has_country_flag = cjc_chi_annxed_sichuan_flag
+		}
+		visible = {
+			#is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			annex_country = { target = YUN transfer_troops = yes }
+		}
+	}
+	
+	CHI_decision_form_anti_communist_front = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+		    not = {
+				has_government = communism
+			}
+			
+			PRC = {
+			    has_war_with = ROOT
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = -1 #180
+
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			create_faction_from_template = asia_anti_communist_union
+			
+			if = {
+			    limit = {
+			        EZO = {
+			            exists = yes
+				        not = {
+				            has_government = communism
+			            }
+			        }
+			    }
+	            add_to_faction = EZO
+			}
+			
+			
+			
+			every_country = {
+				limit = {
+					NOT = { has_government = communism }
+				    has_war_with = PRC
+					is_literally_china = yes
+				}
+				ROOT = {
+				    add_to_faction = PREV
+				}
+			}
+			
+			#if = { #不知道为什么好像会导致日共ai不在渤海放舰队，先研究一下
+			#	limit = {
+			#		SND = {
+			#			exists = yes
+			#			not = { is_in_faction_with = ROOT }
+			#		}
+			#	}
+			#	add_to_faction = SND
+			#}
+		}
+	}
+	
+	CHI_decision_purchase_guns_from_usa = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = CHI
+		}
+		available = {
+		   has_war_with = PRC
+		   surrender_progress > 0.3
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					industrial_complex > 0
+					is_core_of = ROOT
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
+		}
+	}
+	
+	CHI_decision_pressure_warlords = { #向军阀施压
+		cost = 0
+	
+		days_remove = 7
+		
+		icon = generic_independence
+		
+		visible = {
+            is_ai = yes
+		}
+		available = {
+			is_faction_leader = yes
+			has_war_with = PRC
+			NOT = { has_country_flag = CHI_decision_pressure_warlords_flag }
+		}
+		target_trigger = {
+			from = {
+			    exists = yes
+			    NOT = {
+				   is_in_faction_with = CHI
+				}
+				NOT = { has_government = communism }
+				is_literally_china = yes
+			}
+		}
+		complete_effect = {
+		    set_country_flag = { flag = CHI_decision_pressure_warlords_flag value = 1 days = 30 }
+			hidden_effect = {
+			    From = {
+			        country_event = { id = PRC_mod.1101 }
+			    }
+			}
+		}
+		remove_effect = {
+			add_to_faction = FROM
+			FROM = { add_to_war = { targeted_alliance = CHI enemy = PRC hostility_reason = asked_to_join } }
+		}
+		ai_will_do = {
+			factor = 300
+		}
+	}
+}
+
+CHI_occupation_actions = {
+
+	cjc_CHI_breach_the_yellow_river = { 
+		icon = GFX_decision_hol_inundate_water_lines
+		
+		available = {
+			controls_state = 607
+			has_war = yes
+			OR = {
+				NOT = { controls_state = 614 }
+				SND = {
+					NOT = { controls_state = 597 }
+				}
+				SND = {
+					NOT = { controls_state = 1038 }
+				}
+				NOT = { controls_state = 598 }
+				NOT = { controls_state = 606 }
+				NOT = { has_full_control_of_state = 607 }
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 607
+			} 
+		}
+		
+		visible = {
+			controls_state = 607
+			is_literally_china = yes
+			NOT = {
+				has_global_flag = chi_yellow_river_blown
+				original_tag = PRC
+			}
+		}
+		
+		fire_only_once = yes
+		
+		cost = 0 #20
+
+		ai_will_do = {
+			base = 0
+			#Pretty damn important
+			modifier = {
+				add = 50
+				NOT = { has_full_control_of_state = 607 }
+			}
+			modifier = {
+				add = 50
+				NOT = { controls_state = 614 }
+			}
+			modifier = {
+				add = 50
+				NOT = { controls_state = 597 }
+			}
+			modifier = {
+				add = 50
+				NOT = { controls_state = 598 }
+			}
+			modifier = {
+				add = 50
+				NOT = { controls_state = 606 }
+			}
+		}
+		
+		complete_effect = {
+			add_war_support = -0.05
+			every_owned_state = {
+				limit = {
+					OR = {
+						state = 606
+						state = 607
+						state = 598
+						state = 597
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = yellow_river_blown_cjc
+					days = 730 
+				}
+			}
+			hidden_effect = { 
+				news_event = { id = cjc_news.42 } 
+				set_global_flag = chi_yellow_river_blown
+			}
+		}
+	}
+
+
+}
+
+political_actions = {
+
+	cjc_SHX_surrender = {
+		icon = generic_independence
+		allowed = {
+			original_tag = SHX
+		}
+		available = {
+			has_war_with = PRC
+			OR = {
+				621 = {
+			       is_controlled_by = PRC
+			    }
+			    615 = {
+			        is_controlled_by = PRC
+			    }
+                surrender_progress > 0.4
+			}
+			PRC = {
+			    has_completed_focus = PRC_get_the_road_of_suiyuan
+			}
+		}
+		
+		visible = {
+			tag = SHX
+			is_in_faction = no
+		}
+		
+		fire_only_once = yes
+		
+		cost = 0 #20
+
+		ai_will_do = {
+			base = 100
+		}
+		
+		complete_effect = {
+			PRC = { country_event = PRC_mod.9 }
+		}
+	}
+
+
+}

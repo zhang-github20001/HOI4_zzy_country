@@ -1,0 +1,17 @@
+raj_ai_common_functions = {
+	allowed = {
+		original_tag = RAJ
+	}
+	visible = {
+		is_ai = yes
+	}
+}
+
+raj_common_functions_cat = {
+	allowed = {
+		original_tag = RAJ
+	}
+	visible = {
+		has_government = communism
+	}
+}

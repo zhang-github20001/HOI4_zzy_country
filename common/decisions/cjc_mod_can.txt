@@ -1,0 +1,4960 @@
+can_cjc_prepare_for_civilwar_cat = {
+
+	can_cjc_get_buff_in_civilwar = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_has_1_moving_point_tt
+				check_variable = { cjc_can_moving_points > 0 }
+			}
+		}
+		visible = {
+			has_completed_focus = CAN_no_boss_over_our_head
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			base = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = can_cjc_get_buff_in_civilwar_tt
+			set_country_flag = can_cjc_get_buff_in_civilwar_flag
+			custom_effect_tooltip = cjc_can_loss_1_moving_point_tt
+			add_to_variable = {
+				var = cjc_can_moving_points
+				value = -1
+			}
+		}
+	}
+	
+	can_cjc_more_provinces_in_civilwar = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_has_1_moving_point_tt
+				check_variable = { cjc_can_moving_points > 0 }
+			}
+		}
+		visible = {
+			
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			base = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = can_cjc_more_provinces_in_civilwar_tt
+			set_country_flag = can_cjc_more_provinces_in_civilwar_flag
+			custom_effect_tooltip = cjc_can_loss_1_moving_point_tt
+			add_to_variable = {
+				var = cjc_can_moving_points
+				value = -1
+			}
+		}
+	}
+	
+	can_cjc_more_troops_in_civilwar = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_has_1_moving_point_tt
+				check_variable = { cjc_can_moving_points > 0 }
+			}
+		}
+		visible = {
+			
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			base = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = can_cjc_more_troops_in_civilwar_tt
+			set_country_flag = can_cjc_more_troops_in_civilwar_flag
+			custom_effect_tooltip = cjc_can_loss_1_moving_point_tt
+			add_to_variable = {
+				var = cjc_can_moving_points
+				value = -1
+			}
+		}
+	}
+	
+	can_cjc_more_guns_in_civilwar = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_has_1_moving_point_tt
+				check_variable = { cjc_can_moving_points > 0 }
+			}
+		}
+		visible = {
+			
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			base = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = can_cjc_more_guns_in_civilwar_tt
+			set_country_flag = can_cjc_more_guns_in_civilwar_flag
+			custom_effect_tooltip = cjc_can_loss_1_moving_point_tt
+			add_to_variable = {
+				var = cjc_can_moving_points
+				value = -1
+			}
+		}
+	}
+	
+	can_cjc_more_fighters_in_civilwar = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_has_1_moving_point_tt
+				check_variable = { cjc_can_moving_points > 0 }
+			}
+		}
+		visible = {
+			
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			base = 5
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = can_cjc_more_fighters_in_civilwar_tt
+			set_country_flag = can_cjc_more_fighters_in_civilwar_flag
+			custom_effect_tooltip = cjc_can_loss_1_moving_point_tt
+			add_to_variable = {
+				var = cjc_can_moving_points
+				value = -1
+			}
+		}
+	}
+	
+	can_cjc_debuff_to_civilwar_enemy = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_has_1_moving_point_tt
+				check_variable = { cjc_can_moving_points > 0 }
+			}
+		}
+		visible = {
+			
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			base = 5
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = can_cjc_debuff_to_civilwar_enemy_tt
+			set_country_flag = can_cjc_debuff_to_civilwar_enemy_flag
+			custom_effect_tooltip = cjc_can_loss_1_moving_point_tt
+			add_to_variable = {
+				var = cjc_can_moving_points
+				value = -1
+			}
+		}
+	}
+	
+}
+
+can_cjc_common_decisions_cat = {
+	
+	can_cjc_free_education_decision = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = CAN_ensure_social_welfare
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = -1
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			political_power_cost = 0.10
+			research_speed_factor = 0.10
+		}
+		complete_effect = {
+			
+		}
+	}
+	
+	can_cjc_free_hospital_decision = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = CAN_ensure_social_welfare
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = -1
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			consumer_goods_factor = 0.05
+			MONTHLY_POPULATION = 0.30
+			stability_factor = 0.05
+			conscription_factor = 0.05
+			experience_loss_factor = -0.10
+		}
+		complete_effect = {
+			
+		}
+	}
+	
+	can_cjc_free_house_decision = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = CAN_ensure_social_welfare
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = -1
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			consumer_goods_factor = 0.05
+			production_factory_max_efficiency_factor = 0.1
+		}
+		complete_effect = {
+			
+		}
+	}
+	
+	can_cjc_establish_canadian_cuture_worker_committee = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = CAN_real_humanitarianism
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = -1
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			boost_ideology_mission_factor = 0.50
+			propaganda_mission_factor = 0.50
+		}
+		complete_effect = {
+			add_stability = 0.03
+			add_war_support = 0.04
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+		}
+	}
+	
+	can_cjc_anti_usa_cia_operation = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = CAN_national_defence_committee
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = -1
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			operative_slot = 1
+			intelligence_agency_defense = 2.0
+			enemy_operative_detection_chance = 5
+			enemy_operative_capture_chance_factor = 0.15
+		}
+		complete_effect = {
+			
+		}
+	}
+	
+	can_cjc_protect_our_lands = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = -1
+		ai_will_do = {
+			factor = 30
+		}
+		modifier = {
+			surrender_limit = 0.20
+			resistance_target_on_our_occupied_states = 0.3
+			resistance_growth_on_our_occupied_states = 0.2
+			resistance_decay_on_our_occupied_states = -0.2
+			resistance_damage_to_garrison_on_our_occupied_states = 0.25
+		}
+		complete_effect = {
+			
+		}
+	}
+	
+	can_cjc_foreign_scientist_imigrants = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = CAN_foreign_immigrants
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 10
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					amount_research_slots < 5
+				}
+				add_research_slot = 1
+			}
+			else = {
+				add_tech_bonus = {
+					name = cjc_tech_can_card
+					bonus = 1.0
+					uses = 3
+					category = armor
+					category = motorized_equipment
+					category = air_equipment
+					category = industry
+					category = synth_resources
+					category = infantry_weapons
+					category = artillery
+					category = naval_equipment
+					category = electronics	
+					category = rocketry
+					category = support_tech
+				}
+			}
+		}
+	}
+	
+	CAN_mine_aluminium_decision = {
+		icon = aluminium
+		#highlight_state_targets = {
+		#	
+		#}
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			controls_state = 468
+		}
+		visible = {
+			has_completed_focus = CAN_steel_is_victory
+		}
+		fire_only_once = yes
+
+		cost = 15
+		days_remove = 60
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		
+		remove_effect = {
+			468 = {
+				add_resource = {
+				type = aluminium
+				amount = 12
+				}
+			}
+		}
+	}
+	
+	CAN_mine_tungsten_decision = {
+		icon = tungsten
+		#highlight_state_targets = {
+		#	
+		#}
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			controls_state = 468
+		}
+		visible = {
+			has_completed_focus = CAN_steel_is_victory
+		}
+		fire_only_once = yes
+
+		cost = 15
+		days_remove = 60
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+			civilian_factory_use = 3
+		}
+		
+		remove_effect = {
+			473 = {
+				add_resource = {
+				type = tungsten
+				amount = 22
+				}
+			}
+		}
+	}
+	
+	CAN_start_usa_civilwar_decision = {
+		icon = generic_independence
+		#highlight_state_targets = {
+		#	
+		#}
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			network_strength = {
+				target = USA
+				value > 50
+			}
+			USA = {
+				has_stability < 0.4
+				communism > 0.2
+				not = {
+					has_government = communism
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = CAN_coordinate_with_cpa
+		}
+		fire_only_once = yes
+
+		cost = 100
+		days_remove = 30
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			
+		}
+		
+		remove_effect = {
+			country_event = cjc_canada.7
+			custom_effect_tooltip = CAN_start_usa_civilwar_effect_tt
+		}
+	}
+	
+	can_fortilize_our_land_decision = {
+		icon = generic_industry
+
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+		}
+		visible = {
+			has_government = communism
+			has_country_flag = CAN_unlock_fortilize_our_land_flag
+			any_core_state = {
+				not = {
+					has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+				}
+			}
+		}
+		cost = 20
+		fire_only_once = no
+		days_remove = 15
+		ai_will_do = {
+			factor = 0 #200
+		}
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			every_core_state = {
+				limit = {
+					not = {
+						has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_america_state_modifier_fortilized_state
+				}
+			}
+			unlock_decision_tooltip = can_remove_fortilize_state_decision
+		}
+	}
+	
+	can_remove_fortilize_state_decision = {
+		icon = generic_industry
+
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			any_core_state = {
+				has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+			}
+		}
+		cost = 20
+		fire_only_once = no
+		days_remove = 1
+		ai_will_do = {
+			factor = 0 #200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			every_core_state = {
+				limit = {
+					has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+				}
+				remove_dynamic_modifier = {
+					modifier = cjc_america_state_modifier_fortilized_state
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	can_cjc_expand_the_militia = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			or = {
+				has_completed_focus = CAN_revolution_committee
+				has_completed_focus = CAN_strengthen_defence_line
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			if = {
+				limit = { has_idea = can_cjc_idea_red_army }
+				swap_ideas = {
+					remove_idea = can_cjc_idea_red_army
+					add_idea = can_cjc_idea_red_army_2
+				}
+			}
+			else_if = {
+				limit = { has_idea = can_cjc_idea_red_worker_guards }
+				swap_ideas = {
+					remove_idea = can_cjc_idea_red_worker_guards
+					add_idea = can_cjc_idea_red_worker_guards_2
+				}
+			}
+			custom_effect_tooltip = CAN_cjc_get_militia_1_tt
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					division_template = {
+						name = "Militia Guards"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							infantry = { x = 3 y = 0 }
+							infantry = { x = 3 y = 1 }
+							infantry = { x = 3 y = 2 }
+							artillery_brigade = { x = 4 y = 0 }
+							anti_air_brigade = { x = 4 y = 1 }
+							anti_tank_brigade = { x = 4 y = 2 }
+						}
+						regimental_support = {
+							fire_support = { x = 0 y = 0 }
+							fire_support = { x = 1 y = 0 }
+							fire_support = { x = 2 y = 0 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							recon = { x = 0 y = 1 }
+							logistics_company = { x = 0 y = 2 }
+							field_hospital = { x = 0 y = 3 }
+							artillery = { x = 0 y = 4 }
+						}
+					}
+				}
+				else = {
+					division_template = {
+						name = "Militia Guards"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 1 y = 3 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							infantry = { x = 2 y = 3 }
+						}
+						regimental_support = {
+							fire_support = { x = 0 y = 0 }
+							fire_support = { x = 1 y = 0 }
+							fire_support = { x = 2 y = 0 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 276 }
+					create_unit = {
+						division = "name = \"Militia Guards 1\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 2\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 3\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 4\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 5\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 6\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 7\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 8\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 9\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 10\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 11\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 12\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						owner = CAN
+					}
+					if = {
+						limit = { CAN = { is_ai = yes } }
+						create_unit = {
+							division = "name = \"Militia Guards 13\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
+							owner = CAN
+						}
+						create_unit = {
+							division = "name = \"Militia Guards 14\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
+							owner = CAN
+						}
+						create_unit = {
+							division = "name = \"Militia Guards 15\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
+							owner = CAN
+						}
+						create_unit = {
+							division = "name = \"Militia Guards 16\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
+							owner = CAN
+						}
+						create_unit = {
+							division = "name = \"Militia Guards 17\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
+							owner = CAN
+						}
+						create_unit = {
+							division = "name = \"Militia Guards 18\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
+							owner = CAN
+						}
+						create_unit = {
+							division = "name = \"Militia Guards 19\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
+							owner = CAN
+						}
+						create_unit = {
+							division = "name = \"Militia Guards 20\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
+							owner = CAN
+						}
+					}
+				}
+			}
+		}
+	}
+
+}
+
+can_cjc_common_development_cat = {
+	
+	can_cjc_invest_infrastructure = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			not = {
+				has_country_flag = cjc_can_doing_common_development_flag
+			}
+		}
+		visible = {
+			has_government = communism
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 90
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			set_country_flag = {
+				flag = cjc_can_doing_common_development_flag
+				days = 90
+				value = 1
+			}
+			every_country = {
+				limit = {
+					has_government = communism
+					not = {
+						has_war_with = ROOT
+						tag = ROOT
+					}
+					num_of_factories > 50
+				}
+				country_event = cjc_canada.8
+			}
+			custom_effect_tooltip = cjc_can_other_communist_countries_support_us_tt
+		}
+	}
+	
+	can_cjc_invest_steel_factory = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			not = {
+				has_country_flag = cjc_can_doing_common_development_flag
+			}
+		}
+		visible = {
+			has_government = communism
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 90
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			set_country_flag = {
+				flag = cjc_can_doing_common_development_flag
+				days = 90
+				value = 1
+			}
+			every_country = {
+				limit = {
+					has_government = communism
+					not = {
+						has_war_with = ROOT
+						tag = ROOT
+					}
+					num_of_factories > 50
+				}
+				country_event = cjc_canada.9
+			}
+			custom_effect_tooltip = cjc_can_other_communist_countries_support_us_tt
+		}
+	}
+	
+	can_cjc_invest_industry = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			not = {
+				has_country_flag = cjc_can_doing_common_development_flag
+			}
+		}
+		visible = {
+			has_government = communism
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 90
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			set_country_flag = {
+				flag = cjc_can_doing_common_development_flag
+				days = 90
+				value = 1
+			}
+			every_country = {
+				limit = {
+					has_government = communism
+					not = {
+						has_war_with = ROOT
+						tag = ROOT
+					}
+					num_of_factories > 50
+				}
+				country_event = cjc_canada.11
+			}
+			custom_effect_tooltip = cjc_can_other_communist_countries_support_us_tt
+		}
+	}
+
+}
+
+can_form_north_america_socialist_union_decisions = {
+	
+	can_cjc_establish_SUNA_contact_usa = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = CAN_socialist_union_of_north_america
+			any_country = {
+				original_tag = USA
+				has_government = communism
+				not = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 10
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					any_country = {
+						original_tag = USA
+						has_government = communism
+						not = {
+							has_war_with = ROOT
+						}
+					}
+				}
+				every_country = {
+					limit = {
+						original_tag = USA
+						has_government = communism
+						not = {
+							has_war_with = ROOT
+						}
+					}
+					country_event = { id = cjc_canada.1 days = 1 }
+				}
+			}
+		}
+	}
+	
+	can_cjc_establish_SUNA = {
+		icon = generic_independence
+		allowed = {
+			original_tag = CAN
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = CAN_socialist_union_of_north_america
+			not = {
+				has_cosmetic_tag = cjc_SUNA
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 1
+		ai_will_do = {
+			factor = 10
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = can_cjc_establish_SUNA_tt
+			hidden_effect = {
+				set_cosmetic_tag = cjc_SUNA
+			}
+		}
+	}
+	
+	can_establish_local_committee = {
+		cost = 30
+		
+		days_remove = 20
+		available = {
+			FROM = {
+				compliance > 50
+				is_core_of = USA
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_only
+		#targets = {  }
+		target_array = controlled_states
+		
+		target_trigger = {
+			from = {
+				NOT = {
+					is_core_of = ROOT
+				}
+				is_core_of = USA
+			}
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = 20
+				}
+			}
+		}
+		remove_effect = {
+			FROM = {
+				add_core_of = ROOT
+			}
+			transfer_state = FROM
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+}
+
+can_supply_our_allies_decisions = {
+	
+	can_supply_our_allies_political = {
+		cost = 20
+		
+		days_remove = 90
+		available = {
+			
+		}
+		target_array = global.countries
+		target_trigger = {
+			from = {
+				is_in_faction_with = root
+				has_government = communism
+			}
+		}
+		complete_effect = {
+			from = {
+				add_war_support = 0.02
+				add_stability = 0.02
+				add_political_power = 30
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	can_supply_our_allies_infantry = {
+		cost = 0
+		
+		days_remove = 60
+		available = {
+			has_equipment = { infantry_equipment > 9999 }
+		}
+		target_array = global.countries
+		target_trigger = {
+			from = {
+				is_in_faction_with = root
+				has_government = communism
+			}
+		}
+		complete_effect = {
+			send_equipment = {
+				target = from
+				equipment = infantry_equipment
+				amount = 10000
+				old_prioritised = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	can_supply_our_allies_supports = {
+		cost = 0
+		
+		days_remove = 60
+		available = {
+			has_equipment = { support_equipment > 999 }
+			has_equipment = { artillery_equipment > 999 }
+		}
+		target_array = global.countries
+		target_trigger = {
+			from = {
+				is_in_faction_with = root
+				has_government = communism
+			}
+		}
+		complete_effect = {
+			send_equipment = {
+				target = from
+				equipment = support_equipment
+				amount = 1000
+				old_prioritised = yes
+			}
+			send_equipment = {
+				target = from
+				equipment = artillery_equipment
+				amount = 1000
+				old_prioritised = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	can_supply_our_allies_moto = {
+		cost = 0
+		
+		days_remove = 60
+		available = {
+			has_equipment = { motorized_equipment > 999 }
+		}
+		target_array = global.countries
+		target_trigger = {
+			from = {
+				is_in_faction_with = root
+				has_government = communism
+			}
+		}
+		complete_effect = {
+			send_equipment = {
+				target = from
+				equipment = motorized_equipment
+				amount = 1000
+				old_prioritised = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+}
+
+can_train_allies_airforce_cat = {
+	can_train_allies_airforce_decision = {
+		cost = 50
+		
+		days_remove = 1
+		available = {
+			
+		}
+		target_array = global.countries
+		target_trigger = {
+			from = {
+				not = {
+					has_war_with = ROOT
+					has_idea = can_cjc_idea_peoples_airforce_to_allies
+				}
+				has_government = communism
+			}
+		}
+		complete_effect = {
+			from = {
+				air_experience = 25
+				add_ideas = can_cjc_idea_peoples_airforce_to_allies
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 20
+				from = {
+					is_major = yes
+				}
+			}
+		}
+	}
+
+}
+
+CAN_Canada_is_authorized_to_interfere_category = {
+	CAN_Ensure_the_domestic_political_situation = { #确保国内政治局势
+		icon = GFX_decision_generic_political_discourse
+		
+		allowed = {
+			original_tag = CAN
+		}
+	
+		available = {
+			SPR_scw_in_progress = yes
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 50 #决议需要的花费
+		days_remove = 120 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+		
+		modifier = { #填入修正效果
+		    political_power_gain = 0.2 #每日获得的政治点数
+			mobilization_laws_cost_factor = -0.25 #征兵法案花费
+			trade_laws_cost_factor = -0.25 #贸易法案花费
+			economy_cost_factor = -0.25 #经济法案花费
+			political_advisor_cost_factor = -0.25 #政治顾问花费
+		}
+	
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+		
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+		
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+			
+		}
+	
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		  	
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+	
+	CAN_Canadian_Volunteer_Corps = { #加拿大志愿军团
+		icon = GFX_decision_generic_reorganize_irregulars
+		
+		allowed = {
+			original_tag = CAN
+		}
+	
+		available = {
+			SPR_scw_in_progress = yes
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 15 #决议需要的花费
+		days_remove = -1 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+		
+		modifier = { #填入修正效果
+		    experience_gain_army_factor =0.15 #陆军经验增长
+			terrain_trait_xp_gain_factor = 0.2
+			army_leader_cost_factor = -0.2
+			experience_gain_army_unit_factor = 0.1
+			command_power_gain = 0.3 #每日指挥点数增长
+			political_power_cost =0.1 #每日消耗的政治点数
+		}
+	
+		complete_effect = {#完成（点选）决议时触发的效果
+			set_rule = {
+				can_send_volunteers = yes #可以派遣志愿军
+			}
+			add_ideas = CAN_Commitment_to_the_Spanish_Civil_War
+			create_equipment_variant = { #Note: There is a copy of this variant in Finnish National Focus file (FIN_bring_foreign_armor_experts). Any changes here should also be applied there
+				name = "实验型轻坦"
+				type = light_tank_chassis_1
+				design_team = mio:ENG_vickers_armstrong_eng_organization
+				parent_version = 0
+				show_position = no
+				modules = {
+					main_armament_slot = tank_close_support_gun #主要武器
+					turret_type_slot = tank_light_three_man_tank_turret #炮塔类型
+					special_type_slot_1 = tank_radio_1 #无线电
+		
+					suspension_type_slot = tank_bogie_suspension #悬挂
+					armor_type_slot = tank_riveted_armor #装甲
+					engine_type_slot = tank_gasoline_engine #发动机
+				}
+				upgrades = {
+					tank_nsb_armor_upgrade = 4 #装甲
+					tank_nsb_engine_upgrade = 0 #引擎
+				}
+			}
+			division_template = {
+				name = "实验性装甲部队"			
+				division_names_group = CAN_INF_01
+			
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+			
+					light_armor = { x = 1 y = 0 }
+			
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					light_tank_recon = { x = 0	y = 2 }
+				}
+				priority = 10
+			}
+			random_core_state = {
+				create_unit = { 
+					division = "name = \"实验性装甲部队\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
+					owner = CAN
+				}  #1
+				create_unit = { 
+					division = "name = \"实验性装甲部队\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
+					owner = CAN
+				}  #2
+				create_unit = { 
+					division = "name = \"实验性装甲部队\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
+					owner = CAN
+				}  #3
+				create_unit = { 
+					division = "name = \"实验性装甲部队\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
+					owner = CAN
+				}  #4
+			}
+		}
+		
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+		
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+			
+		}
+	
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		  	
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Intervene_in_the_Spanish_Civil_War = { #介入西班牙内战
+		icon = GFX_decision_spr_garrison_control_none
+		
+		allowed = {
+			original_tag = CAN
+		}
+	
+		available = {
+			SPR_scw_in_progress = yes
+			has_idea = CAN_Commitment_to_the_Spanish_Civil_War #民族精神
+			has_army_manpower = { size > 300000 } #陆军现役兵力
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 15 #决议需要的花费
+		days_remove = -1 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+		
+		modifier = { #填入修正效果
+		    
+		}
+	
+		complete_effect = {#完成（点选）决议时触发的效果
+			create_wargoal = {
+				type = topple_government
+				target = SPR
+				expire = 0
+			}
+		}
+		
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+		
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+			
+		}
+	
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		  	
+		}
+		
+		ai_will_do = {
+			factor = 0 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Secret_support	= { #秘密支持美国共产党
+		icon = GFX_decision_generic_reorganize_irregulars
+		
+		allowed = {
+			original_tag = CAN
+		}
+	
+		available = {
+			has_equipment = { infantry_equipment > 3999 }
+			country_exists = USA
+		}
+	
+		visible = {
+			has_completed_focus = CAN_defence_scheme_no_1
+			country_exists = USA
+			has_global_flag = cjc_debug_flag
+		}
+	
+		cost = 50 #决议需要的花费
+		days_remove = 100 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+		
+		modifier = { #填入修正效果
+		    
+		}
+	
+		complete_effect = {#完成（点选）决议时触发的效果
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -4000
+			}
+		}
+		
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+		
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+			
+		}
+	
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			if = {
+				limit = {
+					USA = {
+						communism < 0.6
+					}
+				}
+				USA = {
+					add_popularity = { ideology = communism popularity = 0.15 }
+				}
+			}
+			else_if = {
+				limit = {
+					USA = {
+						communism > 0.6
+					}
+				}
+				USA = {
+					set_politics = { ruling_party = communism elections_allowed = yes }
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Communism_in_the_Americas = { #美洲共产主义
+		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		
+		allowed = {
+			original_tag = CAN
+		}
+	
+		available = {
+			
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 50 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+		
+		modifier = { #填入修正效果
+			
+		}
+	
+		complete_effect = {#完成（点选）决议时触发的效果
+			every_other_country = {
+				limit = {
+					capital_scope = {
+						is_on_continent = north_america
+					}
+				}
+				#add_ideas = CAN_Ideological_indoctrination
+				#add_popularity = { ideology = communism popularity = 0.05 }
+				add_timed_idea = {
+					idea = CAN_impact
+					days = 210
+				}
+			}
+			every_other_country = {
+				limit = {
+					capital_scope = {
+						is_on_continent = south_america
+					}
+				}
+				#add_ideas = CAN_Ideological_indoctrination
+				add_popularity = { ideology = communism popularity = 0.05 }
+				add_timed_idea = {
+					idea = CAN_impact
+					days = 210
+				}
+			}
+		}
+		
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+		
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+			
+		}
+	
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		  	
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Secret_support_America	= { #秘密支持美洲共产党
+		icon = GFX_decision_generic_reorganize_irregulars
+		
+		allowed = {
+			original_tag = CAN
+		}
+	
+		available = {
+			has_government = communism
+			has_equipment = { infantry_equipment > 2999 }
+		}
+	
+		visible = {
+			has_completed_focus = CAN_ban_the_interface_of_usa
+		}
+	
+		cost = 50 #决议需要的花费
+		days_remove = 90 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+		
+		modifier = { #填入修正效果
+		    political_power_cost = 0.5 #每日消耗的政治点数
+		}
+	
+		complete_effect = {#完成（点选）决议时触发的效果
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -3000
+			}
+		}
+		
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+		
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+			
+		}
+	
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		  	every_other_country = {
+				limit = {
+					capital_scope = {
+						is_on_continent = north_america
+					}
+					NOT = {
+						original_tag = USA
+						has_government = communism
+					}
+				}
+				add_popularity = { ideology = communism popularity = 0.15 }
+			}
+			every_other_country = {
+				limit = {
+					capital_scope = {
+						is_on_continent = south_america
+					}
+					NOT = {
+						has_government = communism
+					}
+				}
+				add_popularity = { ideology = communism popularity = 0.2 }
+			}
+			set_country_flag = CAN_Secret_support_America.flag
+		}
+		
+		ai_will_do = {
+			factor = 0 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Full_support_for_the_Communist_Party_of_the_Americas = { #全面支持美洲共产党
+		icon = GFX_decision_generic_reorganize_irregulars
+		
+		allowed = {
+			original_tag = CAN
+		}
+	
+		available = {
+			has_government = communism
+			has_equipment = { infantry_equipment > 4999 }
+		}
+	
+		visible = {
+			has_country_flag = CAN_Secret_support_America.flag
+			NOT = { has_country_flag = CAN_South_American_Communist_Union.flag }
+			has_global_flag = cjc_debug_flag #废弃
+		}
+	
+		cost = 50 #决议需要的花费
+		days_remove = 90 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+		
+		modifier = { #填入修正效果
+		    political_power_cost = 0.5 #每日消耗的政治点数
+		}
+	
+		complete_effect = {#完成（点选）决议时触发的效果
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -5000
+			}
+		}
+		
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+		
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+			
+		}
+	
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		  	every_other_country = {
+				limit = {
+					capital_scope = {
+						is_on_continent = north_america
+					}
+					NOT = {
+						original_tag = USA
+						has_government = communism
+					}
+				}
+				add_popularity = { ideology = communism popularity = 0.2 }
+			}
+			every_other_country = {
+				limit = {
+					capital_scope = {
+						is_on_continent = south_america
+					}
+					NOT = {
+						has_government = communism
+					}
+				}
+				add_popularity = { ideology = communism popularity = 0.2 }
+			}
+			set_country_flag = CAN_Full_support_for_the_Communist_Party_of_the_Americas.flag
+		}
+		
+		ai_will_do = {
+			factor = 0 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Interfere_with_an_election = { #干涉美洲选举
+		icon = GFX_decision_eng_blackshirt_speech
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			CHL = { communism > 0.5 }
+			URG = { communism > 0.5 }
+			PAR = { communism > 0.5 }
+			BOL = { communism > 0.5 }
+			PRU = { communism > 0.5 }
+			ECU = { communism > 0.5 }
+			VEN = { communism > 0.5 }
+			has_country_flag = CAN_Full_support_for_the_Communist_Party_of_the_Americas.flag
+		}
+	
+		visible = {
+	        NOT = { has_country_flag = CAN_South_American_Communist_Union.flag }
+			has_global_flag = cjc_debug_flag
+		}
+	
+		cost = 50 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+		custom_effect_tooltip = CAN_Interfere_with_an_election_tt
+			every_other_country = {
+				limit = {
+					communism > 0.5
+					capital_scope = {
+						is_on_continent = north_america
+					}
+					has_idea = CAN_Ideological_indoctrination
+					NOT = {
+						has_government = communism
+					}
+				}
+				country_event = { id = cjc_canada.18 days = 6 }
+			}
+			every_other_country = {
+				limit = {
+					communism > 0.5
+					capital_scope = {
+						is_on_continent = south_america
+					}
+					has_idea = CAN_Ideological_indoctrination
+					NOT = {
+						has_government = communism
+					}
+				}
+				country_event = { id = cjc_canada.18 days = 6 }
+			}
+			hidden_effect = {
+				every_other_country = {
+					limit = {
+						capital_scope = {
+							is_on_continent = north_america
+						}
+						has_government = communism
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = CAN
+						value = 500
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = CAN
+						value = 500
+					}
+				}
+				every_other_country = {
+					limit = {
+						capital_scope = {
+							is_on_continent = south_america
+						}
+						has_government = communism
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = CAN
+						value = 500
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = CAN
+						value = 500
+					}
+				}
+			}
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+				  
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Assistance_to_Asia = { #援助我们的亚洲同志
+		icon = GFX_decision_generic_industry
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			PRC = { has_war_with = CHI }
+		}
+	
+		visible = {
+			has_completed_focus = CAN_communist_labor_total_war_committee2
+			has_global_flag = cjc_debug_flag
+		}
+	
+		cost = 0 #决议需要的花费
+		days_remove = -1 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+		    experience_gain_army_factor =0.15 #陆军经验增长
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			PRC = { country_event = { id = cjc_canada.19 days = 6 } }
+			create_wargoal = {
+				type = topple_government
+				target = CHI
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = MAN
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = YUN
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = GXC
+				expire = 0
+			}
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			  
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Fomenting_civil_war_in_Argentina	= { #煽动阿根廷内战
+		icon = GFX_decision_category_SOV_permanent_revolution
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			country_exists = ARG #存在
+			ARG = { 
+				communism > 0.5
+				has_stability < 0.6
+			}
+			network_strength = {
+				target = ARG
+				value > 35
+			}
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			hidden_effect = {
+				ARG = {
+					load_focus_tree = usa_focus
+					load_focus_tree = argentine_focus_tree
+					complete_national_focus = ARG_a_call_to_reform
+					complete_national_focus = ARG_invite_ghioldi_back_to_argentina
+					complete_national_focus = ARG_support_the_spanish_republicans
+					complete_national_focus = ARG_legitimize_the_PCA
+					complete_national_focus = ARG_reach_out_to_the_soviet_union
+					complete_national_focus = ARG_unite_the_workers_of_argentina
+					complete_national_focus = ARG_viva_la_revolucion
+					complete_national_focus = ARG_forge_our_own_future
+					add_timed_idea = {
+						idea = CAN_Support_for_Canada
+						days = 180
+					}
+					dismantle_faction = yes
+					add_ideas = CJC_common_spirit_of_revolution_idea
+					division_template = {
+						name = "阿根廷革命军"			
+						division_names_group = ARM_GAR_01
+					
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+					
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 1 y = 3 }
+		
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							infantry = { x = 2 y = 3 }
+					
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+							recon = { x = 0	y = 2 }
+						}
+						priority = 10
+					}
+					random_core_state = {
+						create_unit = { 
+							division = "name = \"阿根廷革命军\" division_template = \"阿根廷革命军\" start_experience_factor = 0.4" 
+							owner = ARG
+						}  #1
+						create_unit = { 
+							division = "name = \"阿根廷革命军\" division_template = \"阿根廷革命军\" start_experience_factor = 0.4" 
+							owner = ARG
+						}  #2
+						create_unit = { 
+							division = "name = \"阿根廷革命军\" division_template = \"阿根廷革命军\" start_experience_factor = 0.4" 
+							owner = ARG
+						}  #3
+						create_unit = { 
+							division = "name = \"阿根廷革命军\" division_template = \"阿根廷革命军\" start_experience_factor = 0.4" 
+							owner = ARG
+						}  #4
+						create_unit = { 
+							division = "name = \"阿根廷革命军\" division_template = \"阿根廷革命军\" start_experience_factor = 0.4" 
+							owner = ARG
+						}  #5
+						create_unit = { 
+							division = "name = \"阿根廷革命军\" division_template = \"阿根廷革命军\" start_experience_factor = 0.4" 
+							owner = ARG
+						}  #6
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = CAN
+						value = 500
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = CAN
+						value = 500
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = JAP
+						value = 200
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = JAP
+						value = 200
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = PRC
+						value = 200
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = PRC
+						value = 200
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = SOV
+						value = 200
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = SOV
+						value = 200
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = GUA
+						value = 400
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = GUA
+						value = 400
+					}
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 0 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Inciting_civil_war_in_Brazil = { #煽动巴西内战
+		icon = GFX_decision_category_SOV_permanent_revolution
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			country_exists = BRA #存在
+			BRA = { 
+				communism > 0.5
+				has_stability < 0.6
+			}
+			network_strength = {
+				target = BRA
+				value > 35
+			}
+			has_country_flag = CAN_Secret_support_America.flag
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			hidden_effect = {
+				BRA = {
+					load_focus_tree = usa_focus
+					load_focus_tree = brazil_tree
+					complete_national_focus = BRA_prepare_for_second_intentona
+					complete_national_focus = BRA_infilitrate_the_military
+					complete_national_focus = BRA_radicalize_the_proletariat
+					complete_national_focus = BRA_revive_the_anl
+					complete_national_focus = BRA_sway_the_cangaco
+					complete_national_focus = BRA_launch_the_revolution
+					complete_national_focus = BRA_oust_prestes
+					add_timed_idea = {
+						idea = CAN_Support_for_Canada
+						days = 180
+					}
+					add_ideas = CJC_common_spirit_of_revolution_idea
+					division_template = {
+						name = "巴西革命军"			
+						division_names_group = ARM_GAR_01
+					
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+					
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 1 y = 3 }
+		
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							infantry = { x = 2 y = 3 }
+					
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+							recon = { x = 0	y = 2 }
+						}
+						priority = 10
+					}
+					random_core_state = {
+						create_unit = { 
+							division = "name = \"巴西革命军\" division_template = \"巴西革命军\" start_experience_factor = 0.4" 
+							owner = BRA
+						}  #1
+						create_unit = { 
+							division = "name = \"巴西革命军\" division_template = \"巴西革命军\" start_experience_factor = 0.4" 
+							owner = BRA
+						}  #2
+						create_unit = { 
+							division = "name = \"巴西革命军\" division_template = \"巴西革命军\" start_experience_factor = 0.4" 
+							owner = BRA
+						}  #3
+						create_unit = { 
+							division = "name = \"巴西革命军\" division_template = \"巴西革命军\" start_experience_factor = 0.4" 
+							owner = BRA
+						}  #4
+						create_unit = { 
+							division = "name = \"巴西革命军\" division_template = \"巴西革命军\" start_experience_factor = 0.4" 
+							owner = BRA
+						}  #5
+						create_unit = { 
+							division = "name = \"巴西革命军\" division_template = \"巴西革命军\" start_experience_factor = 0.4" 
+							owner = BRA
+						}  #6
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = CAN
+						value = 500
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = CAN
+						value = 500
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = JAP
+						value = 200
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = JAP
+						value = 200
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = PRC
+						value = 200
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = PRC
+						value = 200
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = SOV
+						value = 200
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = SOV
+						value = 200
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = GUA
+						value = 400
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = GUA
+						value = 400
+					}
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 0 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_South_American_Communist_Union	= { #南美共产主义联合
+		icon = GFX_decision_category_generic_communist_revolution
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			country_exists = ARG #存在
+			BRA = { has_government = communism }
+			ARG = { has_government = communism }
+			CHL = { has_government = communism }
+			URG = { has_government = communism }
+			PAR = { has_government = communism }
+			BOL = { has_government = communism }
+			PRU = { has_government = communism }
+			ECU = { has_government = communism }
+			COL = { has_government = communism }
+			VEN = { has_government = communism }
+			if = {
+				limit = { country_exists = GYA  }
+				GYA = { has_government = communism }
+			}
+			if = {
+				limit = { country_exists = SUR  }
+				SUR = { has_government = communism }
+			}
+			if = {
+				limit = { country_exists = CAY  }
+				CAY = { has_government = communism }
+			}
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 50 #决议需要的花费
+		days_remove = 30 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			set_country_flag = CAN_South_American_Communist_Union.flag
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			ARG = { country_event = cjc_canada.27 }
+			if = {
+				limit = { owns_state = 687 }
+				ARG = { transfer_state = 687 }
+			}
+			if = {
+				limit = { owns_state = 309 }
+				ARG = { transfer_state = 309 }
+			}
+			if = {
+				limit = { owns_state = 310 }
+				ARG = { transfer_state = 310 }
+			}
+			if = {
+				limit = { owns_state = 691 }
+				ARG = { transfer_state = 691 }
+			}
+			if = {
+				limit = { owns_state = 692 }
+				ARG = { transfer_state = 692 }
+			}
+			if = {
+				limit = { owns_state = 694 }
+				ARG = { transfer_state = 694 }
+			}
+			if = {
+				limit = { owns_state = 308 }
+				ARG = { transfer_state = 308 }
+			}
+			if = {
+				limit = { owns_state = 695 }
+				ARG = { transfer_state = 695 }
+			}
+			if = {
+				limit = { owns_state = 299 }
+				ARG = { transfer_state = 299 }
+			}
+			if = {
+				limit = { owns_state = 720 }
+				ARG = { transfer_state = 720 }
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_United_States_of_America	= { #中美洲联合
+		icon = GFX_decision_category_generic_communist_revolution
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			OR = {
+				AND = {
+					country_exists = CUB
+					CUB = { has_government = communism }
+				}
+				owns_state = 315
+			}
+			OR = {
+				AND = {
+					country_exists = BAH
+					BAH = { has_government = communism }
+				}
+				owns_state = 690
+				owns_state = 693
+			}
+			OR = {
+				AND = {
+					country_exists = JAM
+					JAM = { has_government = communism }
+				}
+				owns_state = 689
+			}
+			OR = {
+				AND = {
+					country_exists = HAI
+					HAI = { has_government = communism }
+				}
+				owns_state = 318
+			}
+			OR = {
+				AND = {
+					country_exists = DOM
+					DOM = { has_government = communism }
+				}
+				owns_state = 319
+			}
+			OR = {
+				AND = {
+					country_exists = PUE
+					PUE = { has_government = communism }
+				}
+				owns_state = 686
+			}
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25 #决议需要的花费
+		days_remove = 15 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    GUA = { country_event = cjc_canada.30 }
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+}
+
+CAN_Defense_of_North_America = {
+	CAN_Homeland_Defense = { #本土防御
+		icon = GFX_decision_category_army_reform
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_completed_focus = cjc_CAN_foc_defence_our_land
+			any_state = {
+				is_core_of = CAN
+				NOT = {
+					is_controlled_by = CAN
+				}
+			}
+			has_civil_war = no
+			has_defensive_war = yes
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 0 #决议需要的花费
+		days_remove = 90 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+		mobilization_speed =0.3 #动员速度
+		weekly_manpower =2000 #每周人力
+		training_time_army_factor =-0.1 #陆军师训练时间
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			set_war_support = 1
+			every_core_state = {
+				add_dynamic_modifier = {
+					modifier = cjc_defence_our_land_state
+					scope = CAN
+				}
+			}
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_United_Communist_Party_of_America = { #联合美国共产党
+		icon = GFX_decision_generic_USA_flag
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_completed_focus = CAN_continent_army_of_north_america
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 0 #决议需要的花费
+		days_remove = 30 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			political_power_factor =0.1 #政治点数
+			stability_weekly =0.001 #每周稳定度增长
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			add_political_power = 150
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			add_stability = 0.15
+			add_war_support = 0.15
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = CAN_harry_white
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = CAN_victor_perlo
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = CAN_whittaker_chambers
+			set_country_flag = CAN_United_Communist_Party_of_America.flag
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_General_Election = { #北美大选 ---------未来的方向
+		icon = GFX_decision_generic_political_rally
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_country_flag = CAN_United_Communist_Party_of_America.flag
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 10 #决议需要的花费
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			country_event = cjc_canada.20
+			set_capital = { state = 361 }
+			set_province_name = {
+				id = 3957
+				name = CAN_Union_Special_Zone
+
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Integrating_Alaska = { #整合阿拉斯加
+		icon = GFX_decision_generic_nationalism
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_country_flag = CAN_United_Communist_Party_of_America.flag
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25 #决议需要的花费
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			463 = { add_core_of = ROOT }
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Integration_of_US_military_industrial_enterprises = { #整合美国军工企业
+		icon = GFX_decision_generic_industry
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_completed_focus = CAN_continent_army_of_north_america
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 0 #决议需要的花费
+		days_remove = 60 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+		   political_power_cost = 0.3 #每日消耗的政治点数
+		   stability_weekly = -0.002 #每周稳定度
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			custom_effect_tooltip = available_mio_tt
+			show_mio_tooltip = CAN_sikorsky_organization
+			show_mio_tooltip = CAN_generic_mobile_tank_organization
+			show_mio_tooltip = CAN_brooklyn_naval_yard_organization
+			show_mio_tooltip = CAN_electric_boat_company_organization
+			show_mio_tooltip = CAN_newport_news_shipbuilding_organization
+			show_mio_tooltip = CAN_norfolk_naval_yard_organization
+			show_mio_tooltip = CAN_douglas_aircraft_company_organization
+			set_country_flag = CAN_Integration_of_US_military_industrial_enterprises.flag
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Integrated_Scientific_Research_Navy = { #整合美国海军科研成果
+		icon = GFX_decision_generic_merge_plant_ship
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_completed_focus = CAN_reset_shipyard_construction
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 0 #决议需要的花费
+		days_remove = 60 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+		political_power_cost = 0.3 #每日消耗的政治点数
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    custom_effect_tooltip = CAN_Integrated_Scientific_Research_Navy_tt
+			navy_experience = 100
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_light } }
+					set_technology = { early_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = sonar } }
+					set_technology = { sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = smoke_generator } }
+					set_technology = { smoke_generator = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_depth_charges } }
+					set_technology = { basic_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_light } }
+					set_technology = { basic_ship_hull_light = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_depth_charges } }
+					set_technology = { improved_depth_charges = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_sonar } }
+					set_technology = { improved_sonar = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_cruiser } }
+					set_technology = { early_ship_hull_cruiser = 1 }
+				}
+				#if = {
+				#	limit = { NOT = { has_tech = improved_airplane_launcher } }
+				#	set_technology = { improved_airplane_launcher = 1 }
+				#}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_cruiser } }
+					set_technology = { basic_ship_hull_cruiser = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_cruiser_armor_scheme } }
+					set_technology = { basic_cruiser_armor_scheme = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_heavy_armor_scheme } }
+					set_technology = { basic_heavy_armor_scheme = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_heavy } }
+					set_technology = { early_ship_hull_heavy = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_heavy } }
+					set_technology = { basic_ship_hull_heavy = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_carrier } }
+					set_technology = { early_ship_hull_carrier = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_carrier } }
+					set_technology = { basic_ship_hull_carrier = 1 }
+				}
+	
+				if = {
+					limit = { NOT = { has_tech = early_ship_hull_submarine } }
+					set_technology = { early_ship_hull_submarine = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_ship_hull_submarine } }
+					set_technology = { basic_ship_hull_submarine = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_battery } }
+					set_technology = { basic_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_light_battery } }
+					set_technology = { basic_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_light_shell } }
+					set_technology = { basic_light_shell = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_light_shell } }
+					set_technology = { basic_light_shell = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_light_battery } }
+					set_technology = { improved_light_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_dp_light_battery } }
+					set_technology = { basic_dp_light_battery = 1 }
+				}
+				#if = {
+				#	limit = { NOT = { has_tech = basic_medium_battery } }
+				#	set_technology = { basic_medium_battery = 1 }
+				#}
+				#if = {
+				#	limit = { NOT = { has_tech = basic_medium_shell } }
+				#	set_technology = { basic_medium_shell = 1 }
+				#}
+				#if = {
+				#	limit = { NOT = { has_tech = improved_medium_battery } }
+				#	set_technology = { improved_medium_battery = 1 }
+				#}
+				if = {
+					limit = { NOT = { has_tech = basic_heavy_battery } }
+					set_technology = { basic_heavy_battery = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_heavy_shell } }
+					set_technology = { basic_heavy_shell = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_heavy_battery } }
+					set_technology = { improved_heavy_battery = 1 }
+				}
+	
+				if = {
+					limit = { NOT = { has_tech = damage_control_1 } }
+					set_technology = { damage_control_1 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_ship_torpedo_launcher } }
+					set_technology = { improved_ship_torpedo_launcher = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = magnetic_detonator } }
+					set_technology = { magnetic_detonator = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = damage_control_1 } }
+					set_technology = { damage_control_1 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = damage_control_2 } }
+					set_technology = { damage_control_2 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = fire_control_methods_1 } }
+					set_technology = { fire_control_methods_1 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = fire_control_methods_2 } }
+					set_technology = { fire_control_methods_2 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = mtg_transport } }
+					set_technology = { damage_control_1 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_naval_mines } }
+					set_technology = { basic_naval_mines = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = submarine_mine_laying } }
+					set_technology = { submarine_mine_laying = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = improved_naval_mines } }
+					set_technology = { improved_naval_mines = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = degaussing } }
+					set_technology = { degaussing = 1 }
+				}
+			}
+			create_equipment_variant = {
+				name = "渥太华级"
+				type = ship_hull_carrier_1
+				name_group = USA_CV_HISTORICAL
+				parent_version = 0
+				modules = {
+					###################上3########################
+					front_1_custom_slot = ship_deck_space #舰首自选装备 甲板1
+					mid_1_custom_slot = ship_deck_space  #中段自选装备1 甲板1
+					###################7########################
+					fixed_ship_deck_slot_1 = ship_deck_space #甲板空间1 甲板1
+					fixed_ship_deck_slot_2 = ship_deck_space #甲板空间2 甲板1
+					fixed_ship_anti_air_slot = ship_anti_air_2 #防空炮 防空炮2
+					fixed_ship_radar_slot = empty #雷达
+					fixed_ship_engine_slot = carrier_ship_engine_2 #引擎 航母引擎2
+					fixed_ship_secondaries_slot = ship_secondaries_2 #副炮 副炮2
+					 #中段自选装备
+				}
+			}
+			create_equipment_variant = {
+				name = "蒙特利尔级"				
+				type = ship_hull_heavy_2
+				name_group = USA_BB_HISTORICAL
+				parent_version = 0
+				modules = {
+					###################上4########################
+					front_1_custom_slot = ship_heavy_battery_2 #舰首自选装备 重炮2
+					mid_1_custom_slot = ship_secondaries_2 #中段自选装备1 副炮2
+					mid_2_custom_slot = ship_secondaries_2 #中段自选装备2 副炮2
+					rear_1_custom_slot = ship_heavy_battery_1 #舰尾自选装备 重炮2
+					###################下7########################
+					fixed_ship_battery_slot = ship_heavy_battery_2 #主炮槽 重炮2
+					fixed_ship_anti_air_slot = ship_anti_air_2 #防空炮 防空炮2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1 #火控 火控1
+					fixed_ship_radar_slot = empty #雷达 无
+					fixed_ship_engine_slot = heavy_ship_engine_2 #引擎 战列引擎2
+					fixed_ship_secondaries_slot = ship_secondaries_2 #副炮 副炮2
+					fixed_ship_armor_slot = ship_armor_bc_1 #装甲 战列巡洋舰装甲1
+				}
+			}
+			create_equipment_variant = {
+				name = "哈利法克斯级"				
+				type = ship_hull_cruiser_2
+				name_group = USA_BB_HISTORICAL
+				parent_version = 0
+				modules = {
+					###################上4########################
+					front_1_custom_slot = ship_medium_battery_2 #舰首自选装备 重巡炮2
+					mid_1_custom_slot = ship_medium_battery_2 #中段自选装备1 重巡炮2
+					mid_2_custom_slot = ship_medium_battery_2 #中段自选装备2 重巡炮2
+					rear_1_custom_slot = ship_medium_battery_2 #舰尾自选装备 重巡炮2
+					###################下7########################
+					fixed_ship_battery_slot = ship_medium_battery_2 #主炮槽 重巡炮2
+					fixed_ship_anti_air_slot = ship_anti_air_2 #防空炮 防空炮2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1 #火控 火控1
+					fixed_ship_radar_slot = empty #雷达 无
+					fixed_ship_engine_slot = cruiser_ship_engine_1 #引擎 巡洋引擎2
+					fixed_ship_secondaries_slot = ship_secondaries_2 #副炮 副炮2
+					fixed_ship_armor_slot = ship_armor_cruiser_1 #装甲 巡洋舰装甲1
+				}
+			}
+			create_equipment_variant = {
+				name = "温哥华级"				
+				type = ship_hull_cruiser_2
+				name_group = USA_BB_HISTORICAL
+				parent_version = 0
+				modules = {
+					###################上4########################
+					front_1_custom_slot = ship_light_medium_battery_2 #舰首自选装备 轻巡炮2
+					mid_1_custom_slot = ship_light_medium_battery_2 #中段自选装备1 轻巡炮2
+					mid_2_custom_slot = ship_light_medium_battery_2 #中段自选装备2 轻巡炮2
+					rear_1_custom_slot = ship_light_medium_battery_2 #舰尾自选装备 轻巡炮2
+					###################下7########################
+					fixed_ship_battery_slot = ship_light_medium_battery_2 #主炮槽 轻巡炮2
+					fixed_ship_anti_air_slot = ship_anti_air_2 #防空炮 防空炮2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1 #火控 火控1
+					fixed_ship_radar_slot = empty #雷达 无
+					fixed_ship_engine_slot = cruiser_ship_engine_1 #引擎 巡洋引擎2
+					fixed_ship_secondaries_slot = ship_secondaries_2 #副炮 副炮2
+					fixed_ship_armor_slot = ship_armor_cruiser_1 #装甲 巡洋舰装甲1
+				}
+			}
+			create_equipment_variant = {
+				name = "多伦多级"				
+				type = ship_hull_light_2
+				name_group = USA_BB_HISTORICAL
+				parent_version = 0
+				modules = {
+					###################上4########################
+					mid_1_custom_slot = ship_torpedo_1 #中段自选装备1 深水炸弹
+					rear_1_custom_slot = ship_depth_charge_1 #舰尾自选装备 鱼雷
+					###################下7########################
+					fixed_ship_battery_slot = dp_light_battery_2 #主炮槽 高平两用炮2
+					fixed_ship_anti_air_slot = empty #防空炮 无
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1 #火控 火控1
+					fixed_ship_radar_slot = ship_sonar_1 #雷达 声纳1
+					fixed_ship_engine_slot = light_ship_engine_2 #引擎 驱逐引擎2
+					fixed_ship_torpedo_slot = ship_torpedo_1 #鱼雷 鱼雷
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Integrated_Scientific_Research_Air = { #整合美国空军科研成果
+		icon = GFX_decision_generic_air
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_completed_focus = CAN_merge_science_research
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 0 #决议需要的花费
+		days_remove = 60 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+		political_power_cost = 0.3 #每日消耗的政治点数
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			custom_effect_tooltip = CAN_Integrated_Scientific_Research_Air_tt
+			air_experience = 100
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_tech = iw_small_airframe } }
+					set_technology = { iw_small_airframe = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_small_airframe } }
+					set_technology = { basic_small_airframe = 1 }
+				}
+	
+				if = {
+					limit = { NOT = { has_tech = iw_medium_airframe } }
+					set_technology = { iw_medium_airframe = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_medium_airframe } }
+					set_technology = { basic_medium_airframe = 1 }
+				}
+	
+				if = {
+					limit = { NOT = { has_tech = iw_large_airframe } }
+					set_technology = { iw_large_airframe = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = basic_large_airframe } }
+					set_technology = { basic_large_airframe = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = bba_early_transport_plane } }
+					set_technology = { bba_early_transport_plane = 1 }
+				}
+	
+				if = {
+					limit = { NOT = { has_tech = early_bombs } }
+					set_technology = { early_bombs = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = armor_piercing_bombs } }
+					set_technology = { armor_piercing_bombs = 1 }
+				}
+	
+				if = {
+					limit = { NOT = { has_tech = aa_lmg } }
+					set_technology = { aa_lmg = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = photo_reconnaisance } }
+					set_technology = { photo_reconnaisance = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = air_torpedoe_1 } }
+					set_technology = { air_torpedoe_1 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = aircraft_construction } }
+					set_technology = { aircraft_construction = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = engines_1 } }
+					set_technology = { engines_1 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = range_improvements } }
+					set_technology = { range_improvements = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = engines_2 } }
+					set_technology = { engines_2 = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = survivability_studies } }
+					set_technology = { survivability_studies = 1 }
+				}
+				if = {
+					limit = { NOT = { has_tech = aa_hmg } }
+					set_technology = { aa_hmg = 1 }
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Seize_the_islands_of_America = { #夺取美洲殖民地
+		icon = GFX_decision_generic_confiscation
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			ENG = { has_war_with = FRA }
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25  #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			every_country = {
+				limit = {
+					or = {
+						controls_state = 696
+						controls_state = 690
+						controls_state = 693
+						controls_state = 689
+						controls_state = 687
+						controls_state = 308
+						controls_state = 692
+						controls_state = 691
+						controls_state = 694
+						controls_state = 730
+						controls_state = 309
+						controls_state = 310
+						controls_state = 695
+						controls_state = 299
+						controls_state = 720
+					}
+				}
+				country_event = cjc_canada.25
+			}
+		    transfer_state = 696
+			transfer_state = 690
+			transfer_state = 693
+			transfer_state = 689
+			transfer_state = 687
+			transfer_state = 308
+			transfer_state = 692
+			transfer_state = 691
+			transfer_state = 694
+			transfer_state = 730
+			transfer_state = 309
+			transfer_state = 310
+			transfer_state = 695
+			transfer_state = 299
+			transfer_state = 720
+		}
+		
+		ai_will_do = {
+			factor = 10 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Blockade_Greenland = { #封锁格陵兰
+		icon = GFX_decision_FIN_stop_motti_tactics
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			threat > 0.8 #全球紧张度
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25  #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		every_country = {
+			limit = {
+				controls_state = 101
+			}
+			country_event = cjc_canada.26
+		}
+		    transfer_state = 101
+		}
+		
+		ai_will_do = {
+			factor = 10 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Forward = { #从大不列颠岛直抵波德平原与亚平宁山脉
+		icon = GFX_decision_generic_operation
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_army_manpower = { size > 10000000 } #陆军现役兵力
+			OR = {
+				AND = {
+					has_war_with = ENG
+					ENG = { casualties > 5000000 }
+				}
+				AND = {
+					has_war_with = GER
+					GER = { casualties > 5000000 }
+				}
+				AND = {
+					has_war_with = ITA
+					ITA = { casualties > 5000000 }
+				}
+			}
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25  #决议需要的花费
+		days_remove = -1 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			command_power_gain = 1 #每日指挥点数增长
+			max_command_power = 50 #最大指挥点数提高
+		}
+
+		targeted_modifier= {
+			tag = ENG #对哪个国家的战斗修正
+			#战斗修正种类
+			attack_bonus_against = 0.1 #攻击修正
+			defense_bonus_against = 0.1 #防御修正
+		}
+		targeted_modifier= {
+			tag = GER #对哪个国家的战斗修正
+			#战斗修正种类
+			attack_bonus_against = 0.1 #攻击修正
+			defense_bonus_against = 0.1 #防御修正
+		}
+		targeted_modifier= {
+			tag = ITA #对哪个国家的战斗修正
+			#战斗修正种类
+			attack_bonus_against = 0.1 #攻击修正
+			defense_bonus_against = 0.1 #防御修正
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		   
+		}
+		
+		ai_will_do = {
+			factor = 10 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Forward_factor_in_Iceland	= { #冰岛前线基地
+		icon = GFX_decision_generic_merge_plant_ship
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25  #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    add_state_claim = 100
+			add_state_claim = 337
+		    create_wargoal = {
+				type = topple_government
+				target = ICE
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = DEN
+				expire = 0
+			}
+		}
+		
+		ai_will_do = {
+			factor = 0 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Life_Route	= { #生命航线
+		icon = GFX_decision_generic_naval
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			100 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			101 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+			337 = {
+				state_is_fully_controlled_by_ROOT_or_subject = yes
+			}
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25  #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    100 = {
+				add_building_construction = {
+					type = naval_base
+					level = 10
+					province = 12674
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 10
+					province = 13276
+					instant_build = yes
+				}
+			}
+		    101 = {
+				add_building_construction = {
+					type = naval_base
+					level = 10
+					province = 12512
+					instant_build = yes
+				}
+			}
+			337 = {
+				add_building_construction = {
+					type = naval_base
+					level = 10
+					province = 13003
+					instant_build = yes
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 0 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_March_on_Britain = { #进军不列颠
+		icon = GFX_decision_category_ICE_the_viking_spirit
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_war_with = ENG
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25  #决议需要的花费
+		days_remove = 10 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			set_country_flag = CAN_March_on_Britain.flag
+			custom_effect_tooltip = CAN_March_on_Britain_tt
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    119 = { add_dynamic_modifier = { modifier = CAN_Landing_Plan scope = CAN } }
+			132 = { add_dynamic_modifier = { modifier = CAN_Landing_Plan scope = CAN } }
+			130 = { add_dynamic_modifier = { modifier = CAN_Landing_Plan scope = CAN } }
+		}
+		
+		ai_will_do = {
+			factor = 10 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_March_on_Britain_Planned_Offensive = { #进军不列颠计划攻势
+		icon = GFX_decision_hol_draw_up_staff_plans
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_war_with = ENG
+		}
+
+		custom_cost_text = decision_cost_CP_25
+		custom_cost_trigger = {
+			command_power > 24
+		}
+	
+		visible = {
+			has_country_flag = CAN_March_on_Britain.flag
+			FROM = {
+				OR = {
+					AND = {
+						is_controlled_by = ENG
+						any_neighbor_state = {
+							is_controlled_by = CAN
+						}
+					}
+					AND = {
+						is_controlled_by = CAN
+						any_neighbor_state = {
+							is_controlled_by = ENG
+						}
+					}
+				}
+			}
+		}
+
+		state_target = yes
+		target_root_trigger = {
+			has_war_with = ENG
+			num_of_controlled_states > 0
+		}
+		on_map_mode = map_only
+		cost = 0  #决议需要的花费
+		days_remove = 10 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = {
+						is_controlled_by = CAN
+						any_neighbor_state = {
+							is_controlled_by = ENG
+						}
+					}
+					AND = {
+						is_controlled_by = ENG
+						any_neighbor_state = {
+							is_controlled_by = CAN
+						}
+					}
+				}
+			}
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+		    add_command_power = -25
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    FROM = {
+				add_dynamic_modifier = {
+					modifier = CAN_Planned_Offensive
+					scope = ROOT
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Landing_in_Europe = { #登上欧陆
+		icon = GFX_decision_category_saf_anti_colonialist_crusade
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_war_with = GER
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 25  #决议需要的花费
+		days_remove = 10 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			set_country_flag = CAN_Landing_in_Europe.flag
+			custom_effect_tooltip = CAN_Landing_in_Europe_tt
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    14 = { add_dynamic_modifier = { modifier = CAN_Landing_Plan scope = CAN } }
+			15 = { add_dynamic_modifier = { modifier = CAN_Landing_Plan scope = CAN } }
+			30 = { add_dynamic_modifier = { modifier = CAN_Landing_Plan scope = CAN } }
+		}
+		
+		ai_will_do = {
+			factor = 10 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Landing_in_Europe_Planned_Offensive = { #在德国计划攻势
+		icon = GFX_decision_hol_draw_up_staff_plans
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_war_with = GER
+		}
+
+		custom_cost_text = decision_cost_CP_25
+		custom_cost_trigger = {
+			command_power > 24
+		}
+	
+		visible = {
+			has_country_flag = CAN_Landing_in_Europe.flag
+			FROM = {
+				OR = {
+					AND = {
+						is_controlled_by = CAN
+						any_neighbor_state = {
+							is_controlled_by = GER
+						}
+					}
+					AND = {
+						is_controlled_by = GER
+						any_neighbor_state = {
+							is_controlled_by = CAN
+						}
+					}
+				}
+			}
+		}
+
+		state_target = yes
+		target_root_trigger = {
+			has_war_with = GER
+			num_of_controlled_states > 0
+		}
+		on_map_mode = map_only
+		cost = 0  #决议需要的花费
+		days_remove = 10 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = {
+						is_controlled_by = CAN
+						any_neighbor_state = {
+							is_controlled_by = GER
+						}
+					}
+					AND = {
+						is_controlled_by = GER
+						any_neighbor_state = {
+							is_controlled_by = CAN
+						}
+					}
+				}
+			}
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+		    add_command_power = -25
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    FROM = {
+				add_dynamic_modifier = {
+					modifier = CAN_Planned_Offensive
+					scope = ROOT
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Landing_in_Europe_Planned_Offensive_ITA = { #在意大利计划攻势
+		icon = GFX_decision_hol_draw_up_staff_plans
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_war_with = ITA
+		}
+
+		custom_cost_text = decision_cost_CP_25
+		custom_cost_trigger = {
+			command_power > 24
+		}
+	
+		visible = {
+			has_country_flag = CAN_Landing_in_Europe.flag
+			FROM = {
+				OR = {
+					AND = {
+						is_controlled_by = CAN
+						any_neighbor_state = {
+							is_controlled_by = ITA
+						}
+					}
+					AND = {
+						is_controlled_by = ITA
+						any_neighbor_state = {
+							is_controlled_by = CAN
+						}
+					}
+				}
+			}
+		}
+
+		state_target = yes
+		target_root_trigger = {
+			has_war_with = ITA
+			num_of_controlled_states > 0
+		}
+		on_map_mode = map_only
+		cost = 0  #决议需要的花费
+		days_remove = 10 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = {
+						is_controlled_by = CAN
+						any_neighbor_state = {
+							is_controlled_by = ITA
+						}
+					}
+					AND = {
+						is_controlled_by = ITA
+						any_neighbor_state = {
+							is_controlled_by = CAN
+						}
+					}
+				}
+			}
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+		    add_command_power = -25
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    FROM = {
+				add_dynamic_modifier = {
+					modifier = CAN_Planned_Offensive
+					scope = ROOT
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Landing_in_Europe_Planned_Offensive_FRA = { #在法国计划攻势
+		icon = GFX_decision_hol_draw_up_staff_plans
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_war_with = FRA
+		}
+
+		custom_cost_text = decision_cost_CP_25
+		custom_cost_trigger = {
+			command_power > 24
+		}
+	
+		visible = {
+			has_country_flag = CAN_Landing_in_Europe.flag
+			FROM = {
+				OR = {
+					AND = {
+						is_controlled_by = CAN
+						any_neighbor_state = {
+							is_controlled_by = FRA
+						}
+					}
+					AND = {
+						is_controlled_by = FRA
+						any_neighbor_state = {
+							is_controlled_by = CAN
+						}
+					}
+				}
+			}
+		}
+
+		state_target = yes
+		target_root_trigger = {
+			has_war_with = FRA
+			num_of_controlled_states > 0
+		}
+		on_map_mode = map_only
+		cost = 0  #决议需要的花费
+		days_remove = 10 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = {
+						is_controlled_by = CAN
+						any_neighbor_state = {
+							is_controlled_by = FRA
+						}
+					}
+					AND = {
+						is_controlled_by = FRA
+						any_neighbor_state = {
+							is_controlled_by = CAN
+						}
+					}
+				}
+			}
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+		    add_command_power = -25
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    FROM = {
+				add_dynamic_modifier = {
+					modifier = CAN_Planned_Offensive
+					scope = ROOT
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_West_Coast_Line = { #西海岸防线
+		icon = GFX_decision_generic_coastal_fortification
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_war = yes
+			has_completed_focus = CAN_continent_army_of_north_america
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 0 #决议需要的花费
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）决议时触发的效果
+		    custom_effect_tooltip = CAN_West_Coast_Line_tt
+			effect_tooltip = { add_dynamic_modifier = {	modifier = CAN_Coastal_Defense_Line } }
+			hidden_effect = {
+				378 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				385 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				386 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				473 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				471 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				463 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				740 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				739 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_East_Coast_Defense_Line = { #东海岸防线
+		icon = GFX_decision_generic_coastal_fortification
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_war = yes
+			has_completed_focus = CAN_continent_army_of_north_america
+		}
+	
+		visible = {
+			
+		}
+	
+		cost = 0 #决议需要的花费
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）决议时触发的效果
+		    custom_effect_tooltip = CAN_East_Coast_Defense_Line_tt
+			effect_tooltip = { add_dynamic_modifier = {	modifier = CAN_Coastal_Defense_Line } }
+		    hidden_effect = {
+				375 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				371 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				370 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				367 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				366 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				365 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				364 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				363 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				362 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				361 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				360 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				359 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				358 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				357 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				464 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				465 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				468 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				863 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				860 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				466 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				862 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				682 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				866 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				687 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				683 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				332 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+				331 = { add_dynamic_modifier = { modifier = CAN_Coastal_Defense_Line } }
+		    }
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+}
+
+CAN_Industrialization_Construction = {
+	CAN_Nationalization_of_industry = { #工业国有化
+		icon = GFX_decision_generic_factory
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_tech = basic_machine_tools
+			OR = {
+				has_tech = concentrated_industry
+				has_tech = dispersed_industry
+			}
+			has_completed_focus = CAN_national_defence_committee
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 10 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = {CAN_production_factory_max_efficiency_factor = 0.01 tooltip =production_factory_max_efficiency_factor_tt }
+			add_to_variable = {CAN_industrial_capacity_factory = 0.02 tooltip =industrial_capacity_factory_tt }
+			add_to_variable = {CAN_industrial_capacity_dockyard = 0.02 tooltip =industrial_capacity_dockyard_tt }
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+				  
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Domestic_Industrial_Research = { #本国工业研究
+		icon = GFX_decision_generic_factory
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_tech = improved_machine_tools
+			OR = {
+				has_tech = concentrated_industry2
+				has_tech = dispersed_industry2
+			}
+			has_completed_focus = CAN_national_defence_committee
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 10 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = {CAN_production_factory_max_efficiency_factor = 0.01 tooltip =production_factory_max_efficiency_factor_tt }
+			add_to_variable = {CAN_industrial_capacity_factory = 0.02 tooltip =industrial_capacity_factory_tt }
+			add_to_variable = {CAN_industrial_capacity_dockyard = 0.02 tooltip =industrial_capacity_dockyard_tt }
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+				  
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Invest_in_industrial_areas_in_Canada = { #投资加拿大工业区
+		icon = GFX_decision_generic_factory
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_tech = advanced_machine_tools
+			OR = {
+				has_tech = concentrated_industry3
+				has_tech = dispersed_industry3
+			}
+			has_completed_focus = CAN_national_defence_committee
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 10 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = {CAN_production_factory_max_efficiency_factor = 0.01 tooltip =production_factory_max_efficiency_factor_tt }
+			add_to_variable = {CAN_industrial_capacity_factory = 0.02 tooltip =industrial_capacity_factory_tt }
+			add_to_variable = {CAN_industrial_capacity_dockyard = 0.02 tooltip =industrial_capacity_dockyard_tt }
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+				  
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Invite_foreign_experts = { #邀请国外专家
+		icon = GFX_decision_generic_factory
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_tech = assembly_line_production
+			OR = {
+				has_tech = concentrated_industry4
+				has_tech = dispersed_industry4
+			}
+			has_completed_focus = CAN_national_defence_committee
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 10 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = {CAN_production_factory_max_efficiency_factor = 0.01 tooltip =production_factory_max_efficiency_factor_tt }
+			add_to_variable = {CAN_industrial_capacity_factory = 0.02 tooltip =industrial_capacity_factory_tt }
+			add_to_variable = {CAN_industrial_capacity_dockyard = 0.02 tooltip =industrial_capacity_dockyard_tt }
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+				  
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Industrial_integration	= { #产业整合
+		icon = GFX_decision_generic_factory
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			OR = {
+				has_tech = flexible_line
+				has_tech = streamlined_line
+			}
+			OR = {
+				has_tech = concentrated_industry5
+				has_tech = dispersed_industry5
+			}
+			has_completed_focus = CAN_national_defence_committee
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 10 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = {CAN_production_factory_max_efficiency_factor = 0.01 tooltip =production_factory_max_efficiency_factor_tt }
+			add_to_variable = {CAN_industrial_capacity_factory = 0.02 tooltip =industrial_capacity_factory_tt }
+			add_to_variable = {CAN_industrial_capacity_dockyard = 0.02 tooltip =industrial_capacity_dockyard_tt }
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+				  
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Build_the_Peoples_Building	= { #建设人民大厦
+		icon = GFX_decision_generic_construction
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_tech = construction1
+			has_tech = excavation1
+			has_completed_focus = CAN_national_defence_committee
+			controls_state = 276 #要求控制省份
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 10 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = {CAN_consumer_goods_factor = -0.02 tooltip =consumer_goods_factor_tt }
+			add_to_variable = {CAN_production_speed_buildings_factor = 0.01 tooltip =production_speed_buildings_factor_tt }
+			random_core_state = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			NOT = { controls_state = 276 }
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    276 = {
+				add_dynamic_modifier = {
+					modifier = CAN_Build_the_Peoples_Building
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Development_Ontario	= { #开发安大略区
+		icon = GFX_decision_generic_construction
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_tech = construction2
+			has_tech = excavation2
+			has_completed_focus = CAN_national_defence_committee
+			controls_state = 866 #要求控制省份
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 10 #决议需要的花费
+		days_remove = 30 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+		    production_speed_buildings_factor =-0.05 #建造速度
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = {CAN_consumer_goods_factor = -0.02 tooltip =consumer_goods_factor_tt }
+			add_to_variable = {CAN_production_speed_buildings_factor = 0.01 tooltip =production_speed_buildings_factor_tt }
+			random_core_state = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			NOT = { controls_state = 866 }
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    866 = { 
+				set_state_category= city
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Development_of_Northern_Quebec	= { #开发北魁北克
+		icon = GFX_decision_generic_construction
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_tech = construction3
+			has_tech = excavation3
+			has_completed_focus = CAN_national_defence_committee
+			controls_state = 466 #要求控制省份
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 10 #决议需要的花费
+		days_remove = 30 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+		    production_speed_buildings_factor =-0.05 #建造速度
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = {CAN_consumer_goods_factor = -0.02 tooltip =consumer_goods_factor_tt }
+			add_to_variable = {CAN_production_speed_buildings_factor = 0.01 tooltip =production_speed_buildings_factor_tt }
+			random_core_state = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			NOT = { controls_state = 466 } 
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			466 = { 
+				set_state_category= city
+			} 
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+    CAN_Rocky_Mountain_Resource_Development	= { #落基山脉资源开采
+		icon = GFX_decision_generic_construction
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_tech = construction4
+			has_tech = excavation4
+			has_completed_focus = CAN_national_defence_committee
+			controls_state = 470 #要求控制省份
+			controls_state = 471 #要求控制省份
+			controls_state = 472 #要求控制省份
+			controls_state = 473 #要求控制省份
+			controls_state = 864 #要求控制省份
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 10 #决议需要的花费
+		days_remove = 30 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			local_resources_factor = -0.1
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = {CAN_consumer_goods_factor = -0.02 tooltip =consumer_goods_factor_tt }
+			add_to_variable = {CAN_production_speed_buildings_factor = 0.01 tooltip =production_speed_buildings_factor_tt }
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			NOT = {
+				controls_state = 470 #要求控制省份
+				controls_state = 471 #要求控制省份
+				controls_state = 472 #要求控制省份
+				controls_state = 473 #要求控制省份
+				controls_state = 864 #要求控制省份
+			}
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+			470 = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
+			471 = {
+				add_resource = {
+					type = tungsten
+					amount = 10
+				}
+			}
+			472 = {
+				add_resource = {
+					type = aluminium
+					amount = 7
+				}
+			}
+			473 = {
+				add_resource = {
+					type = chromium
+					amount = 9
+				}
+			}
+			864 = {
+				add_resource = {
+					type = oil
+					amount = 8
+				}
+			}
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Transforming_Nature	= { #改造自然
+		icon = GFX_decision_generic_construction
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_tech = construction5
+			has_tech = excavation5
+			has_completed_focus = CAN_national_defence_committee
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 10 #决议需要的花费
+		days_remove = 30 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			production_speed_buildings_factor =-0.1 #建造速度
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = {CAN_consumer_goods_factor = -0.02 tooltip =consumer_goods_factor_tt }
+			add_to_variable = {CAN_production_speed_buildings_factor = 0.01 tooltip =production_speed_buildings_factor_tt }
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    466 = { set_state_category= rural } 
+			472 = { set_state_category= rural } 
+			683 = { set_state_category= rural } 
+			471 = { set_state_category= rural } 
+			473 = { set_state_category= large_town } 
+			470 = { set_state_category= city } 
+			469 = { set_state_category= city } 
+			467 = { set_state_category= city } 
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Northern_Railway_Network = { #北部铁路网
+		icon = GFX_decision_generic_train
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_completed_focus = CAN_connect_west_and_east
+			controls_state = 864
+			controls_state = 472
+			controls_state = 683
+			controls_state = 867
+			controls_state = 866
+			controls_state = 682
+			controls_state = 862
+			controls_state = 867
+			controls_state = 466
+			controls_state = 860
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 20 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+		    build_railway = { 
+			    level = 2
+				path = { 12149 1356 4769 7807 10715 7683 10534 7810 }
+			}
+			build_railway = { 
+			    level = 2
+				path = { 7683 12600 3208 7364 12147 }
+			}
+			build_railway = { 
+			    level = 2
+				path = { 12147 13196 490 11682 10621 9740 761 4753 10605 7185 }
+			}
+			build_railway = { 
+			    level = 2
+				path = { 7185 5239 10721 2947 7901 13075 2407 7696 10703 3606 7869 }
+			}
+			build_railway = { 
+			    level = 2
+				path = { 7869 1872 1799 10548 10228 10258 10273 1393 1408 }
+			}
+			860 = {
+				add_building_construction = {
+					type = naval_base
+					level = 5
+					province = 10715
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = supply_node
+					level = 3
+					province = 7810
+					instant_build = yes
+				}
+			}
+			466 = {
+				add_building_construction = {
+					type = naval_base
+					level = 5
+					province = 3208
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 5
+					province = 13196
+					instant_build = yes
+				}
+			}
+			867 = {
+				add_building_construction = {
+					type = naval_base
+					level = 5
+					province = 7185
+					instant_build = yes
+				}
+			}
+			472 = {
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					province = 13075
+					instant_build = yes
+				}
+			}
+			864 = {
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					province = 7869
+					instant_build = yes
+				}
+			}
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			NOT = { 
+				controls_state = 864
+				controls_state = 472
+				controls_state = 683
+				controls_state = 867
+				controls_state = 866
+				controls_state = 682
+				controls_state = 862
+				controls_state = 867
+				controls_state = 466
+				controls_state = 860
+			}
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+            
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Invitation_to_invest = { #邀请国外投资
+		icon = GFX_decision_generic_consumer_goods
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			has_completed_focus = CAN_attract_foreign_invest
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 50 #决议需要的花费
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			every_country = {
+				limit = {
+					has_government = communism
+					not = {
+						has_war_with = ROOT
+						tag = ROOT
+					}
+				}
+				country_event = { id = cjc_canada.21 hours = 6 }
+			}
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+				  
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+
+	CAN_Belonging_to_Canadas_Industrial_Revolution = { #属于加拿大的工业革命
+		icon = GFX_decision_generic_wreckers
+	
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			num_of_factories > 600
+			has_completed_focus = CAN_national_defence_committee
+		}
+	
+		visible = {
+	        
+		}
+	
+		cost = 100 #决议需要的花费
+		days_remove = 180 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+
+		fire_only_once = yes
+	
+		modifier = { #填入修正效果
+			
+		}
+
+		complete_effect = {#完成（点选）决议时触发的效果
+			every_country = {
+				limit = {
+					has_government = communism
+					has_country_flag = CAN_Support_for_Canada.flag
+					not = {
+						has_war_with = ROOT
+						tag = ROOT
+					}
+					num_of_factories > 50
+				}
+				country_event = { id = cjc_canada.24 hours = 6 }
+			}
+		}
+	
+		cancel_trigger = { #满足什么条件会立刻取消（中断）此决议，会立刻打断正在读条的决议
+			
+		}
+	
+		cancel_effect = { #决议被打断时触发的效果（这个效果与其他效果不同，它不会在鼠标悬停于决议上方时显示出来）
+				
+		}
+
+		remove_effect = { #决议移除（读条完毕）时触发的效果
+		    custom_effect_tooltip = CAN_Belonging_to_Canadas_Industrial_Revolution_tt
+		    hidden_effect = {
+				remove_dynamic_modifier = {	modifier = CAN_Process_of_industrialization	}
+			    add_dynamic_modifier = { modifier = CAN_Star_of_Industry }
+			}
+			custom_effect_tooltip = CAN_Star_of_Industry_tt
+			add_to_variable = {CAN_production_factory_max_efficiency_factor = 0.05 tooltip =production_factory_max_efficiency_factor_tt }
+			add_to_variable = {CAN_industrial_capacity_factory = 0.05 tooltip =industrial_capacity_factory_tt }
+			add_to_variable = {CAN_industrial_capacity_dockyard = 0.05 tooltip =industrial_capacity_dockyard_tt }
+			add_to_variable = {CAN_line_change_production_efficiency_factor = 0.1 tooltip =line_change_production_efficiency_factor_tt }
+			add_to_variable = {CAN_local_resources_factor = 0.1 tooltip = local_resources_factor_tt }
+		}
+		
+		ai_will_do = {
+			factor = 100 #ai点选这个决议的意愿
+		}
+	}
+}
+
+
+
+
+
+can_ai_cjc_common_decisions_cat = {
+	
+	can_ai_get_main_buff_decision = {
+
+		icon = generic_independence
+		
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			not = {
+				has_idea = cjc_can_idea_ai_main_buff
+			}
+		}
+		visible = {
+			is_ai = yes
+			not = {
+				has_idea = cjc_can_idea_ai_main_buff
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 1
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_ideas = cjc_can_idea_ai_main_buff
+			add_stability = 0.08
+			add_war_support = 0.08
+		}
+	}
+
+}

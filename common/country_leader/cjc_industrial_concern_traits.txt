@@ -1,0 +1,115 @@
+leader_traits = {
+	
+	cjc_jap_central_planning_commission = { #工业发展委员会
+		random = no
+		political_power_cost = 0.15
+        consumer_goods_factor = -0.10
+		global_building_slots_factor = 0.2
+		production_speed_buildings_factor = 0.1
+		industrial_capacity_factory = 0.05
+		industrial_capacity_dockyard = 0.05
+        local_resources_factor = 0.1
+		economy_cost_factor = -0.25
+		trade_laws_cost_factor = -0.25
+	}
+	
+	cjc_jap_state_owned_heavy_industry = {
+		random = no
+
+		local_resources_factor = 0.1
+		production_factory_max_efficiency_factor = 0.05
+		production_factory_start_efficiency_factor = 0.1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_jap_standardized_ordnance_production = {
+		random = no
+		
+		production_speed_dockyard_factor = 0.05
+		production_speed_arms_factory_factor = 0.05
+		industrial_capacity_factory = 0.1
+		industrial_capacity_dockyard = 0.1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_jap_state_industrial_coordination = {
+		random = no
+		
+		production_speed_buildings_factor = 0.1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_jap_construction_bank = {
+		random = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_jap_builder_mutual_aid_community = {
+		random = no
+
+        production_speed_buildings_factor = 0.05
+        production_speed_industrial_complex_factor = 0.2
+	}
+	
+	cjc_jap_military_industry_labor_committee = {
+		random = no
+		
+		production_factory_max_efficiency_factor = 0.05
+		production_factory_start_efficiency_factor = 0.1
+		production_speed_dockyard_factor = 0.1
+		production_speed_arms_factory_factor = 0.1
+
+	}
+	
+	cjc_jap_collective_transportation = {
+		random = no
+
+		production_speed_infrastructure_factor = 0.2
+		production_speed_rail_way_factor = 0.3
+		production_speed_supply_node_factor = 0.5
+		equipment_bonus = {
+			train_equipment = {
+				build_cost_ic = -0.2
+				armor_value = 0.1
+			}
+		}
+
+	}
+	
+	cjc_jap_mining_representative_conference = {
+		random = no
+
+		local_resources_factor = 0.10
+		production_lack_of_resource_penalty_factor = -0.1
+		country_resource_steel = 10
+		country_resource_coal = 10
+		country_resource_aluminium = 10
+		country_resource_tungsten = 5
+		country_resource_chromium = 5
+
+	}
+	
+	cjc_jap_industrial_concern = {
+		random = no
+		country_resource_steel = 10
+		country_resource_coal = 6
+		local_resources_coal_factor = 0.05
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+}

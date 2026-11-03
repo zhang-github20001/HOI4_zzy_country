@@ -1,0 +1,632 @@
+
+add_namespace = cjc_GUA_event
+add_namespace = cjc_GUA_news
+add_namespace = GUA_border_conflict
+country_event = { #开局
+	id = cjc_GUA_event.0
+	is_triggered_only = yes
+	hidden = yes
+	immediate = {
+		SOV = {
+			if = {
+				limit = { is_ai = yes }
+			}
+			set_global_flag = flag_trotsky_has_returned_to_ussr_from_mexico #托司机返回苏联
+			set_country_flag = SOV_trotskys_assassination_attempt_flag #停止刺杀
+		}
+	}
+}	
+####################################################################################################
+####################################################################################################
+##突袭联合果品公司 边境冲突
+####################################################################################################
+####################################################################################################
+	country_event = { #GUA wins 311
+		id = GUA_border_conflict.1
+		title = GUA_border_conflict.1.t
+		desc = GUA_border_conflict.1.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = GUA_border_conflict.1.a
+			trigger = {
+				original_tag = GUA
+			}
+			transfer_state = 311
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.05
+			}
+		}
+		option = {
+			name = GUA_border_conflict.1.b
+			trigger = {
+				original_tag = ELS
+			}
+			army_experience = 20
+		}
+	}
+	country_event = { #GUA loses 311
+		id = GUA_border_conflict.2
+		title = GUA_border_conflict.2.t
+		desc = GUA_border_conflict.2.desc
+		picture = GFX_report_event_japanese_soldiers_03
+		is_triggered_only = yes
+		option = {
+			name = GUA_border_conflict.2.a
+			trigger = {
+				original_tag = GUA
+			}
+			army_experience = 25
+			add_political_power = -50
+			add_stability = -0.05
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = 0.05
+			}
+		}
+		option = {
+			name = GUA_border_conflict.2.b
+			trigger = {
+				original_tag = ELS
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+	country_event = { #GUA wins 314
+		id = GUA_border_conflict.3
+		title = GUA_border_conflict.3.t
+		desc = GUA_border_conflict.3.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = GUA_border_conflict.3.a
+			trigger = {
+				original_tag = GUA
+			}
+			transfer_state = 314
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.05
+			}
+		}
+		option = {
+			name = GUA_border_conflict.3.b
+			trigger = {
+				original_tag = ELS
+			}
+			army_experience = 20
+		}
+	}
+	country_event = { #GUA loses 314
+		id = GUA_border_conflict.4
+		title = GUA_border_conflict.4.t
+		desc = GUA_border_conflict.4.desc
+		picture = GFX_report_event_japanese_soldiers_03
+		is_triggered_only = yes
+		option = {
+			name = GUA_border_conflict.4.a
+			trigger = {
+				original_tag = GUA
+			}
+			army_experience = 25
+			add_political_power = -50
+			add_stability = -0.05
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = 0.05
+			}
+		}
+		option = {
+			name = GUA_border_conflict.4.b
+			trigger = {
+				original_tag = ELS
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+	country_event = { #GUA wins 685
+		id = GUA_border_conflict.5
+		title = GUA_border_conflict.5.t
+		desc = GUA_border_conflict.5.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = GUA_border_conflict.5.a
+			trigger = {
+				original_tag = GUA
+			}
+			transfer_state = 685
+		}
+		option = {
+			name = GUA_border_conflict.5.b
+			trigger = {
+				original_tag = USA
+			}
+			army_experience = 20
+			if = {
+				limit = { has_idea = undisturbed_isolation }
+				add_ideas = low_economic_mobilisation
+			}
+		}
+	}
+	country_event = { #GUA loses 685
+		id = GUA_border_conflict.6
+		title = GUA_border_conflict.6.t
+		desc = GUA_border_conflict.6.desc
+		picture = GFX_report_event_japanese_soldiers_03
+		is_triggered_only = yes
+		option = {
+			name = GUA_border_conflict.6.a
+			trigger = {
+				original_tag = GUA
+			}
+			army_experience = 10
+		}
+		option = {
+			name = GUA_border_conflict.6.b
+			trigger = {
+				original_tag = USA
+			}
+			add_political_power = 20
+		}
+	}
+#########################
+	country_event = { #政府围剿
+		id = cjc_GUA_event.1
+		is_triggered_only = yes
+		hidden = yes
+		trigger = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_begins_flag } #中美洲内战已经开始
+		}
+		immediate = {
+			cjc_GUA_eff_Government_crackdown = yes #政府围剿
+		}
+	}
+	country_event = { #政府围剿行动失败
+		id = cjc_GUA_event.2
+		title = cjc_GUA_event.2.t
+		desc = cjc_GUA_event.2.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.2.a
+			add_days_mission_timeout = {
+				mission = cjc_GUA_dec_Government_crackdown
+				days = 30
+			}
+			custom_effect_tooltip = cjc_GUA_event_2_tt #稳定度
+			add_to_variable = { cjc_GUA_var_Civilwar_1_stability = 0.03 }
+			add_to_variable = { cjc_GUA_var_Civilwar_2_stability = -0.03 }
+			hidden_effect = {
+				country_event = { id = cjc_GUA_event.1 days = 30 random = 3 }
+			}
+		}
+	}
+	country_event = { #政府围剿行动僵持
+		id = cjc_GUA_event.3
+		title = cjc_GUA_event.3.t
+		desc = cjc_GUA_event.3.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.2.a
+			add_days_mission_timeout = {
+				mission = cjc_GUA_dec_Government_crackdown
+				days = 10
+			}
+			# custom_effect_tooltip = cjc_GUA_event_3_tt #
+			hidden_effect = {
+				country_event = { id = cjc_GUA_event.1 days = 30 random = 3 }
+			}
+		}
+	}
+	country_event = { #政府围剿行动成功
+		id = cjc_GUA_event.4
+		title = cjc_GUA_event.4.t
+		desc = cjc_GUA_event.4.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.2.a
+			custom_effect_tooltip = cjc_GUA_event_4_tt #武器
+			add_to_variable = { cjc_GUA_var_Civilwar_2_infantry_equipment = 1000 }
+			hidden_effect = {
+				country_event = { id = cjc_GUA_event.1 days = 30 random = 3 }
+			}
+		}
+	}
+	country_event = { #内战添加军队_政府军
+		id = cjc_GUA_event.5
+		hidden = yes
+		is_triggered_only = yes
+		immediate = {
+			cjc_GUA_eff_Civil_war_begins_army_2 = yes #内战添加军队_政府军
+			add_stability = GUA.cjc_GUA_var_Civilwar_2_stability
+			add_equipment_to_stockpile = { 
+				type = infantry_equipment
+				amount = GUA.cjc_GUA_var_Civilwar_2_infantry_equipment
+				producer = root
+			}		
+		}
+	}
+	country_event = { #垃圾事件系统，一堆bug，爬
+		id = cjc_GUA_event.6
+		hidden = yes
+		is_triggered_only = yes
+		immediate = {
+			country_event = { id = cjc_GUA_event.6 days = cjc_GUA_var_Bridge_of_America_days?60 }
+			if = {
+				limit = { 
+					not = { 
+						has_country_flag = cjc_GUA_manufacturer_Bridge_of_America_start_flag #开始项目	
+					}
+				} 
+				clr_country_flag = cjc_GUA_manufacturer_Bridge_of_America_on_flag #正在进行项目 
+			}	
+			else = {
+				if = {
+					limit = {
+						any_controlled_state = {
+							is_core_of = root
+							not = {
+								has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥 
+								has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+							}
+						}
+					}
+					country_event = { id = cjc_GUA_event.7 }
+				}
+				if = {
+					limit = {
+						check_variable = { cjc_GUA_var_Bridge_of_America_num_of_faction > 0	}
+					}
+					add_political_power = 2
+					random_other_country = {
+						limit = {
+							is_in_faction_with = root 
+							any_controlled_state = {
+								is_core_of = PREV
+								not = {
+									has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥 
+									has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+								}
+							}
+						}
+						country_event = { id = cjc_GUA_event.8 days = 2 }
+					}
+				}
+			}
+		}
+	}
+	country_event = { #美洲之桥项目
+		id = cjc_GUA_event.7
+		title = cjc_GUA_event.7.t
+		desc = cjc_GUA_event.7.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.7.a
+			random_core_state = {
+				limit = { 
+					is_controlled_by = root
+					not = {
+						has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥 
+						has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+					} 
+				} 
+				cjc_GUA_eff_ide_Bridge_of_America = yes #美洲之桥项目
+			}
+		}
+	}
+	country_event = { #美洲之桥项目_盟友
+		id = cjc_GUA_event.8
+		title = cjc_GUA_event.8.t
+		desc = cjc_GUA_event.8.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.8.a
+			random_core_state = {
+				limit = { 
+					not = {
+						has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥 
+						has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+					} 
+				} 
+				cjc_GUA_eff_ide_Bridge_of_America = yes
+			}
+			clr_country_flag = cjc_GUA_dec_Bridge_of_America_flag #盟友触发
+		}
+	}
+	country_event = { #联合果品公司的动向
+		id = cjc_GUA_event.9
+		title = cjc_GUA_event.9.t
+		desc = cjc_GUA_event.9.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		trigger = {
+			ELS = {
+				exists = yes
+			}
+		}
+		option = {
+			name = cjc_GUA_event.9.a
+		}
+	}
+	country_event = { #巴拿马公投
+		id = cjc_GUA_event.10
+		title = cjc_GUA_event.10.t
+		desc = cjc_GUA_event.10.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.10.a
+			ai_chance = {
+				base = 10
+			}
+			FROM = {
+				annex_country = { target = PAN transfer_troops = yes }
+			}
+		}
+		option = {
+			name = cjc_GUA_event.10.b
+			ai_chance = {
+				base = 0
+			}
+			FROM = {
+				create_wargoal = {
+					target = MEX
+					type = topple_government
+				}
+			}
+		}
+	}
+	country_event = { #邀请托洛茨基
+		id = cjc_GUA_event.11
+		title = cjc_GUA_event.11.t
+		desc = cjc_GUA_event.11.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.11.a
+			ai_chance = {
+				base = 10
+			}
+			custom_effect_tooltip = available_chief_of_army
+			show_ideas_tooltip = GUA_leon_trotsky
+			set_global_flag = cjc_GUA_trotsky_join_government_to_Central_America_flag #托洛茨基加入中美洲
+		}
+		option = {
+			name = cjc_GUA_event.11.b
+			ai_chance = {
+				base = 0
+			}
+			add_country_leader_role = {
+				character = GUA_leon_trotsky
+				promote_leader = yes
+				country_leader = {
+					ideology = leninism
+					expire = "1965.1.1.1"
+					traits = { exiled_revolutionary }
+				}
+			}
+			set_global_flag = cjc_GUA_trotsky_join_government_to_Central_America_flag #托洛茨基加入中美洲
+		}
+	}
+	country_event = { #与斯大林和解
+		id = cjc_GUA_event.12
+		title = cjc_GUA_event.12.t
+		desc = cjc_GUA_event.12.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.12.a
+			ai_chance = {
+				base = 10
+			}
+			FROM = {
+				country_event = { id = cjc_GUA_event.13 days = 1 }
+			}
+			set_variable = { SOV_the_politburo_operative_slot = 1 }
+			unlock_national_focus = SOV_behead_the_snake #斩断蛇头
+			# complete_national_focus = SOV_behead_the_snake #斩断蛇头
+			if = {
+				limit = {
+					has_idea = trotskyite_plot_nsb
+				}
+				remove_ideas = trotskyite_plot_nsb
+			}
+			else = {
+				remove_ideas = trotskyite_plot_purged
+			}
+		}
+		option = {
+			name = cjc_GUA_event.12.b
+			ai_chance = {
+				base = 0
+			}
+			add_war_support = 0.1
+			FROM = {
+				country_event = { id = cjc_GUA_event.14 days = 1 }
+			}
+		}
+	}
+	country_event = { #与斯大林和解_同意
+		id = cjc_GUA_event.13
+		title = cjc_GUA_event.13.t
+		desc = cjc_GUA_event.13.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.13.a
+			ai_chance = {
+				base = 10
+			}
+			add_political_power = 10
+		}
+	}
+	country_event = { #与斯大林和解_同意
+		id = cjc_GUA_event.14
+		title = cjc_GUA_event.14.t
+		desc = cjc_GUA_event.14.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.14.a
+			ai_chance = {
+				base = 10
+			}
+			
+		}
+	}
+	country_event = { #USA_突袭联合果品
+		id = cjc_GUA_event.15
+		title = cjc_GUA_event.15.t
+		desc = cjc_GUA_event.15.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.15.a
+			ai_chance = {
+				base = 10
+			}
+			add_war_support = 0.03
+			cjc_GUA_eff_ide_United_Fruit_Company_down = yes #联合果品公司降级
+			add_ai_strategy = {
+				type = antagonize
+				id = GUA
+				value = 50
+			}
+		}
+	}
+	country_event = { #USA_巴拿马公投
+		id = cjc_GUA_event.16
+		title = cjc_GUA_event.16.t
+		desc = cjc_GUA_event.16.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.16.a
+			ai_chance = {
+				base = 10
+			}
+			add_war_support = 0.05
+			add_ai_strategy = {
+				type = antagonize
+				id = GUA
+				value = 100
+			}
+		}
+	}
+	country_event = { #USA_巴拿马运河边境冲突
+		id = cjc_GUA_event.17
+		title = cjc_GUA_event.17.t
+		desc = cjc_GUA_event.17.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.17.a
+			ai_chance = {
+				base = 10
+			}
+			add_war_support = 0.08
+			add_ai_strategy = {
+				type = antagonize
+				id = GUA
+				value = 100
+			}
+		}
+	}
+	country_event = { #USA_进攻墨西哥
+		id = cjc_GUA_event.18
+		title = cjc_GUA_event.18.t
+		desc = cjc_GUA_event.18.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.18.a
+			ai_chance = {
+				base = 10
+			}
+			add_war_support = 0.1
+			add_ai_strategy = {
+				type = antagonize
+				id = GUA
+				value = 100
+			}
+		}
+	}
+	country_event = { #USA_清除联合果品
+		id = cjc_GUA_event.19
+		title = cjc_GUA_event.19.t
+		desc = cjc_GUA_event.19.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.19.a
+			ai_chance = {
+				base = 10
+			}
+			if = {
+				limit ={ has_idea = cjc_GUA_ide_United_Fruit_Company }
+				remove_ideas = cjc_GUA_ide_United_Fruit_Company
+			}
+			else_if = {
+				limit ={ has_idea = cjc_GUA_ide_United_Fruit_Company_2 }
+				remove_ideas = cjc_GUA_ide_United_Fruit_Company_2
+			}
+			else_if = {
+				limit ={ has_idea = cjc_GUA_ide_United_Fruit_Company_3 }
+				remove_ideas = cjc_GUA_ide_United_Fruit_Company_3
+			}
+			add_war_support = 0.08
+			add_ai_strategy = {
+				type = antagonize
+				id = GUA
+				value = 100
+			}
+		}
+	}
+	country_event = { #国中之国
+		id = cjc_GUA_event.20
+		title = cjc_GUA_event.20.t
+		desc = cjc_GUA_event.20.desc
+		picture = GFX_report_event_generic_parliament
+		is_triggered_only = yes
+		option = {
+			name = cjc_GUA_event.20.a
+			ai_chance = {
+				base = 10
+			}
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = 0.1
+			}
+			add_ideas = cjc_GUA_manufacturer_United_Fruit_Company #联合果品公司
+			release = ELS
+			hidden_effect = {
+				ELS = {
+					transfer_state = 311
+					transfer_state = 314
+					add_state_core = 311
+					add_state_core = 314
+					cjc_GUA_eff_United_Fruit_Company_army = yes #联合果品军队
+				}	
+			}
+			USA = {
+				add_ideas = cjc_GUA_ide_United_Fruit_Company #联合果品公司
+				set_autonomy = {
+					target = ELS
+					autonomy_state = autonomy_puppet
+				}
+			}
+		}
+	}
+
+####################################################################################################
+####################################################################################################
+##
+####################################################################################################
+####################################################################################################
+

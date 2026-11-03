@@ -1,0 +1,94 @@
+spriteTypes = {	
+	spriteType = {
+		name = "GFX_idea_prc_people_worry"
+		texturefile = "gfx/interface/ideas/prc_people_worry.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_prc_urban_chaos"
+		texturefile = "gfx/interface/ideas/prc_urban_chaos.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_urban_support"
+		texturefile = "gfx/interface/ideas/prc_urban_support.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_rural_chaos"
+		texturefile = "gfx/interface/ideas/prc_rural_chaos.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_rural_support"
+		texturefile = "gfx/interface/ideas/prc_rural_support.dds"
+	}
+
+
+
+	spriteType = {
+		name = "GFX_idea_prc_156"
+		texturefile = "gfx/interface/ideas/prc_156.dds"
+	}	
+	spriteType = {
+		name = "GFX_idea_prc_five_year_plan"
+		texturefile = "gfx/interface/ideas/prc_five_year_plan.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_heavy_industry_fundation"
+		texturefile = "gfx/interface/ideas/prc_heavy_industry_fundation.dds"
+	}	
+	spriteType = {
+		name = "GFX_idea_prc_inward_economy"
+		texturefile = "gfx/interface/ideas/prc_inward_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_industrial_complementarity"
+		texturefile = "gfx/interface/ideas/prc_industrial_complementarity.dds"
+	}	
+	spriteType = {
+		name = "GFX_idea_prc_realism_industrialization"
+		texturefile = "gfx/interface/ideas/prc_realism_industrialization.dds"
+	}	
+	spriteType = {
+		name = "GFX_idea_prc_chemical_plant"
+		texturefile = "gfx/interface/ideas/prc_chemical_plant.dds"
+	}	
+	spriteType = {
+		name = "GFX_idea_prc_medicine_complex"
+		texturefile = "gfx/interface/ideas/prc_medicine_complex.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_rapid_militarize"
+		texturefile = "gfx/interface/ideas/prc_rapid_militarize.dds"
+	}	
+	spriteType = {
+		name = "GFX_idea_prc_tighten_belt"
+		texturefile = "gfx/interface/ideas/prc_tighten_belt.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_light_weapon_produce"
+		texturefile = "gfx/interface/ideas/prc_light_weapon_produce.dds"
+	}	
+	spriteType = {
+		name = "GFX_idea_prc_heavy_weapon_produce"
+		texturefile = "gfx/interface/ideas/prc_heavy_weapon_produce.dds"
+	}
+
+	spriteType = {
+		name = "GFX_idea_prc_armor_produce"
+		texturefile = "gfx/interface/ideas/prc_armor_produce.dds"
+	}	
+	spriteType = {
+		name = "GFX_idea_prc_metal_shortage"
+		texturefile = "gfx/interface/ideas/prc_metal_shortage.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_metal_shortage_1"
+		texturefile = "gfx/interface/ideas/prc_metal_shortage_1.dds"
+	}	
+	spriteType = {
+		name = "GFX_idea_prc_military_produce"
+		texturefile = "gfx/interface/ideas/prc_military_produce.dds"
+	}
+
+
+
+}

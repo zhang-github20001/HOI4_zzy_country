@@ -1,0 +1,237 @@
+characters={
+
+	GUA_Carlos_Salgado={	#卡洛斯·萨尔加多
+		name=GUA_Carlos_Salgado_name
+		portraits={
+			army={
+				small="gfx/leaders/Dom/idea_dom_carlos_salgado.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = GUA_Carlos_Salgado
+			available = {
+				has_government = communism
+			}
+			allowed = {
+				original_tag = GUA
+			}
+			traits = {
+				Dom_trait_NIC_Carlos_Salgado
+			}
+		}		
+	}
+	
+	GUA_Pedro_Altamirano={	#佩德罗·阿尔塔米拉诺
+		name=GUA_Pedro_Altamirano_name
+		portraits={
+			army={
+				small="gfx/leaders/Dom/idea_dom_pedro_altamirano.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = GUA_Pedro_Altamirano
+			available = {
+				has_government = communism
+			}
+			allowed = {
+				original_tag = GUA
+			}
+			traits = {
+				Dom_trait_NIC_Pedro_Altamirano
+			}
+		}		
+	}
+	
+	GUA_Juan_Pablo_Umanzor={	#胡安·巴勃罗·乌蛮索尔
+		name=GUA_Juan_Pablo_Umanzor_name
+		portraits={
+			army={
+				small="gfx/leaders/Dom/idea_dom_juan_pablo_umanzor.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = GUA_Juan_Pablo_Umanzor
+			available = {
+				has_government = communism
+			}
+			allowed = {
+				original_tag = GUA
+			}
+			traits = {
+				Dom_trait_NIC_Juan_Pablo_Umanzor
+			}
+		}		
+	}
+	
+	GUA_Pedro_Jose_Zepeda={	#佩德罗·何塞·塞佩达
+		name=GUA_Pedro_Jose_Zepeda_name
+		portraits={
+			army={
+				small="gfx/leaders/Dom/idea_dom_pedro_jose_zepeda.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = GUA_Pedro_Jose_Zepeda
+			available = {
+				has_government = communism
+			}
+			allowed = {
+				original_tag = GUA
+			}
+			traits = {
+				Dom_trait_NIC_Pedro_Jose_Zepeda
+			}
+		}		
+	}
+	
+	GUA_Santos_Lopez={	#桑托斯·佩洛斯
+		name=GUA_Santos_Lopez_name
+		portraits={
+			army={
+				small="gfx/leaders/Dom/idea_dom_santos_lopez.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = GUA_Santos_Lopez
+			available = {
+				has_government = communism
+			}
+			allowed = {
+				original_tag = GUA
+			}
+			traits = {
+				Dom_trait_NIC_Santos_Lopez
+			}
+		}		
+	}
+	
+	GUA_Pedro_Antonio_Irias={	#佩德罗·安东尼奥·伊里亚斯
+		name=GUA_Pedro_Antonio_Irias_name
+		portraits={
+			army={
+				small="gfx/leaders/Dom/idea_dom_pedro_antonio_irias.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = GUA_Pedro_Antonio_Irias
+			available = {
+				has_government = communism
+			}
+			allowed = {
+				original_tag = GUA
+			}
+			traits = {
+				Dom_trait_NIC_Pedro_Antonio_Irias
+			}
+		}		
+	}
+	
+	GUA_Miguel_Angel_Ortez={	#米格尔·安赫尔·奥特斯
+		name=GUA_Miguel_Angel_Ortez_name
+		portraits={
+			army={
+				small="gfx/leaders/Dom/idea_dom_miguel_angel_ortez.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = GUA_Miguel_Angel_Ortez
+			available = {
+				has_government = communism
+			}
+			allowed = {
+				original_tag = GUA
+			}
+			traits = {
+				Dom_trait_NIC_Miguel_Angel_Ortez
+			}
+		}		
+	}
+	
+	GUA_Francisco_Estrada={	#弗朗西斯科·埃斯特拉达
+		name=GUA_Francisco_Estrada_name
+		portraits={
+			army={
+				small="gfx/leaders/Dom/idea_dom_francisco_estrada.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = GUA_Francisco_Estrada
+			available = {
+				has_government = communism
+			}
+			allowed = {
+				original_tag = GUA
+			}
+			traits = {
+				Dom_trait_NIC_Francisco_Estrada
+			}
+		}		
+	}
+	
+	GUA_Carmen_Torres={	#卡门·托雷斯
+		name=GUA_Carmen_Torres_name
+		portraits={
+			army={
+				small="gfx/leaders/Dom/idea_dom_carmen_torres.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = GUA_Carmen_Torres
+			available = {
+				has_government = communism
+			}
+			allowed = {
+				original_tag = GUA
+			}
+			traits = {
+				Dom_trait_NIC_Carmen_Torres
+			}
+		}		
+	}
+	
+}

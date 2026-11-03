@@ -1,0 +1,545 @@
+ideas = {
+	economy = { #经济法案
+		law = yes
+		use_list_view = yes
+		PRC_ide_Wartime_economy_of_base_areas = {
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				num_of_factories > 50
+				has_war = no
+			}
+			ai_will_do = {
+   				factor = 0
+			}
+			modifier = {
+				political_power_gain = 0.1 #每日政治点数增长
+				consumer_goods_expected_value = 0.15 #生活消费品工厂
+				# production_speed_infrastructure_factor = -0.2 #基础设施建造速度
+				# production_speed_arms_factory_factor = -0.2 #军用工厂建造速度
+				# industrial_capacity_factory = 0.1 #工厂产出
+				equipment_capture_factor = 0.05 #装备缴获比例修正
+				supply_consumption_factor = -0.05 #补给消耗
+				conversion_cost_civ_to_mil_factor = -0.2 #民转军花费
+				conversion_cost_mil_to_civ_factor = -0.2 #军转民花费
+				generate_wargoal_tension = 0.5 #制造战争目标的紧张度限制
+				agency_upgrade_time = -0.2 #情报机构升级时间
+				conscription_factor = 0.2 #适役人口修正
+			}
+			cancel_if_invalid = no
+		}
+	}
+	country = {
+	#############################################################################
+	####纯显示
+	#############################################################################
+		cjc_GUA_ide_The_fire_of_revolution = { #革命之火_纯显示
+			picture = FRA_scw_intervention_nationalists_focus
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				communism_drift = 0.05 #共产支持率每日增加
+			}
+		}
+	#############################################################################
+	####开局
+	#############################################################################
+		cjc_GUA_ide_Backward_technology = { #技术落后
+			picture = generic_research_bonus
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				research_speed_factor = -0.2 #研究速度
+			}
+		}
+		cjc_GUA_ide_Backward_technology_2 = { #技术落后
+			picture = generic_research_bonus
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				research_speed_factor = -0.1 #研究速度
+			}
+		}
+		cjc_GUA_ide_Tropical_agricultural_economy = { #热带农业经济
+			picture = generic_agrarian_society
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				conscription_factor = -0.2 #适役人口修正
+				consumer_goods_factor = -0.03 #生活消费品工厂
+			}
+		}
+		cjc_GUA_ide_Tropical_agricultural_economy_2 = { #热带工业经济
+			picture = generic_agrarian_society
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = -0.03 #生活消费品工厂
+				industrial_capacity_factory = 0.05 #工厂产出
+			}
+		}
+		cjc_GUA_ide_Tropical_agricultural_economy_3 = { #热带农业经济
+			picture = generic_agrarian_society
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = -0.09 #生活消费品工厂
+				fuel_gain_factor_from_states = 0.2 #从炼油厂获得的燃油
+			}
+		}
+		cjc_GUA_ide_Monroe_Doctrine_2_1 = { #门罗主义
+			picture = HUN_treaty_of_triannon
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				economy_cost_factor = 0.5 #经济法案花费
+				min_export = 0.2 #可出口资源
+				join_faction_tension = 0.5 #加入阵营紧张度
+				generate_wargoal_tension = 0.5 #制造战争目标的紧张度限制
+				justify_war_goal_time = 1 #正当化战争目标所需时间
+			}
+		}
+		cjc_GUA_ide_Monroe_Doctrine_2_0 = { #门罗主义
+			picture = HUN_treaty_of_triannon
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				min_export = 0.1 #可出口资源
+				join_faction_tension = 0.5 #加入阵营紧张度
+				generate_wargoal_tension = 0.5 #制造战争目标的紧张度限制
+				justify_war_goal_time = 1 #正当化战争目标所需时间
+			}
+		}
+		cjc_GUA_ide_Monroe_Doctrine_1_1 = { #门罗主义
+			picture = HUN_treaty_of_triannon
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				economy_cost_factor = 0.5 #经济法案花费
+				min_export = 0.15 #可出口资源
+				join_faction_tension = 0.25 #加入阵营紧张度
+				generate_wargoal_tension = 0.25 #制造战争目标的紧张度限制
+				justify_war_goal_time = 0.5 #正当化战争目标所需时间
+			}
+		}
+		cjc_GUA_ide_Monroe_Doctrine_1_0 = { #门罗主义
+			picture = HUN_treaty_of_triannon
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				min_export = 0.05 #可出口资源
+				join_faction_tension = 0.25 #加入阵营紧张度
+				generate_wargoal_tension = 0.25 #制造战争目标的紧张度限制
+				justify_war_goal_time = 0.5 #正当化战争目标所需时间
+			}
+		}
+		cjc_GUA_ide_Monroe_Doctrine_0_1 = { #门罗主义
+			picture = HUN_treaty_of_triannon
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				economy_cost_factor = 0.5 #经济法案花费
+				min_export = 0.1 #可出口资源
+			}
+		}
+		cjc_GUA_ide_United_Fruit_Company = { #联合果品公司
+			picture = HUN_treaty_of_triannon
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = -0.1 #生活消费品工厂
+			}
+		}
+		cjc_GUA_ide_United_Fruit_Company_2 = { #联合果品公司
+			picture = HUN_treaty_of_triannon
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = -0.08 #生活消费品工厂
+			}
+		}
+		cjc_GUA_ide_United_Fruit_Company_3 = { #联合果品公司
+			picture = HUN_treaty_of_triannon
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = -0.06 #生活消费品工厂
+			}
+		}
+	#############################################################################
+	####正常
+	#############################################################################
+		cjc_GUA_ide_Revolutionary_friendship = { #革命的友谊
+			picture = generic_communist_army
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				send_volunteer_divisions_required = -0.5
+				send_volunteer_size = 6
+			}
+		}
+		cjc_GUA_ide_Revolutionary_friendship_2 = { #革命的友谊
+			picture = generic_communist_army
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				send_volunteer_divisions_required = -1 #派遣志愿军需要的部队数量
+				send_volunteer_size = 10 #志愿军部队数上限
+				send_volunteer_factor = 0.2 #志愿军部队数上限（百分比）
+				communism_drift = 0.1 #每日共产主义新增支持率
+			}
+		}
+		cjc_GUA_ide_Support_national_capital = { #扶持民族资本
+			picture = SPR_relocate_the_gold_reserves
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = 0.1 #每日政治点数增长
+				consumer_goods_factor = 0.06 #生活消费品工厂
+			}
+		}
+		cjc_GUA_ide_Attract_national_capital = { #拉拢民族资本
+			picture = SPR_seize_the_gold_reserves
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			on_remove = { 
+				add_political_power = 1
+				add_ideas = cjc_GUA_ide_national_capital #民族资本
+			}
+			modifier = {
+				consumer_goods_factor = -0.1 #生活消费品工厂
+				production_factory_efficiency_gain_factor = 0.2 #生产效率增长
+			}
+		}
+		cjc_GUA_ide_national_capital = { #民族资本
+			picture = SPR_seize_the_gold_reserves
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = -0.05 #生活消费品工厂
+				production_factory_efficiency_gain_factor = 0.05 #生产效率增长
+			}
+		}
+		cjc_GUA_ide_restoration_and_development = { #重建与发展
+			picture = generic_exploit_mines
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				industry_repair_factor = 0.2 #工厂修复速度（所有工厂）
+				production_speed_infrastructure_factor = 0.1 #基础设施建造速度
+				consumer_goods_factor = -0.1 #生活消费品工厂
+			}
+		}
+		cjc_GUA_ide_Break_the_shackles = { #打破枷锁
+			picture = gre_agricultural_communes
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = 0.1 #每日政治点数增长
+				line_change_production_efficiency_factor = 0.1 #生产效率保持
+				stability_factor = 0.05 #稳定度
+			}
+		}
+		cjc_GUA_ide_Break_the_shackles_2 = { #打破枷锁
+			picture = gre_agricultural_communes
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = 0.1 #每日政治点数增长
+				line_change_production_efficiency_factor = 0.1 #生产效率保持
+				stability_factor = 0.05 #稳定度
+				conscription_factor = 0.1
+			}
+		}
+		cjc_GUA_ide_Break_the_shackles_3 = { #打破枷锁
+			picture = gre_agricultural_communes
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_gain = 0.1 #每日政治点数增长
+				line_change_production_efficiency_factor = 0.1 #生产效率保持
+				stability_factor = 0.15 #稳定度
+				conscription_factor = 0.1
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+		cjc_GUA_ide_revolutionary_enthusiasm = { #革命热情
+			picture = trotskyite_plot
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				conscription_factor = 0.15 #适役人口修正
+				mobilization_speed = 0.2 #动员速度
+				army_core_attack_factor = 0.1
+				surrender_limit = 0.15
+			}
+		}
+		cjc_GUA_ide_Five_year_plan = { #五年计划
+			picture = SOV_second_five_year_plan
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = 0.05 #生活消费品工厂
+				production_factory_efficiency_gain_factor = 0.1 #生产效率增长
+				production_speed_buildings_factor = 0.1 #建造速度
+				stability_factor = 0.05 #稳定度
+				power_balance_weekly = -0.005 #每周权力平衡变化
+			}
+		}
+		cjc_GUA_ide_Central_America_National_Military_Academy = { #中美洲国家军事学院
+			picture = saf_history_of_segregation
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_leader_start_defense_level = 1 #新将领初始防御技能等级
+				army_leader_start_planning_level = 1 #新将领初始规划技能等级
+			}
+		}
+		cjc_GUA_ide_Central_America_National_Military_Academy_2 = { #中美洲国家军事学院2
+			picture = saf_history_of_segregation_2
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_leader_start_defense_level = 1 #新将领初始防御技能等级
+				army_leader_start_planning_level = 1 #新将领初始规划技能等级
+				army_leader_start_attack_level = 1 #新将领初始进攻技能等级
+				army_leader_start_logistics_level = 1 #新将领初始后勤技能等级
+			}
+		}
+		cjc_GUA_ide_animal_husbandry = { #畜牧业
+			picture = ETH_national_studs
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				unit_cavalry_design_cost_factor = -0.5 #骑兵单位编成花费
+				consumer_goods_factor = -0.08
+				# modifier_unit_recon_design_cost_factor = -0.5 #骑兵侦察分队单位编成花费
+			}
+		}
+		cjc_GUA_ide_Encourage_fertility = { #鼓励生育
+			picture = ITA_battaglie_per_la_nascite
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				monthly_population = 0.6 #每月人口
+			}
+		}
+		cjc_GUA_ide_National_Women_University = { #国立女子大学
+			picture = jap_supremacy_of_technology
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				research_speed_factor = 0.10 #科研速度
+				production_factory_start_efficiency_factor = 0.05 #基础生产效率
+			}
+		}
+		cjc_GUA_ide_National_Security_Act = { #国家安全法案
+			picture = generic_constitutional_guarantees
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				defensive_war_stability_factor = 0.1 #战争防御对稳定度修正
+				army_core_attack_factor = 0.05 #陆军核心攻击
+				army_core_defence_factor = 0.05 #陆军核心防御
+				conscription_factor = 0.2
+			}
+		}
+		cjc_GUA_ide_National_Security_Act_2 = { #国家安全法案
+			picture = generic_constitutional_guarantees
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				offensive_war_stability_factor = 0.1 #战争进攻对稳定度修正
+				defensive_war_stability_factor = 0.1 #战争防御对稳定度修正
+				army_core_attack_factor = 0.05 #陆军核心攻击
+				army_core_defence_factor = 0.05 #陆军核心防御
+				conscription_factor = 0.2
+				repair_speed_arms_factory_factor = 0.2 #军用工厂修复速度
+				conversion_cost_civ_to_mil_factor = -0.3 #民转军花费
+			}
+		}
+		cjc_GUA_ide_Anti_colonial_movement = { #反殖民运动
+			picture = SPR_torchbearers_of_tomorrow
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_against_major_factor = 0.05 #对主要国家的攻击
+				army_defence_against_major_factor = 0.05 #对主要国家的防御力
+				army_breakthrough_against_major_factor = 0.05 #对主要国家的突破
+			}
+		}
+	}
+	industrial_concern = {
+		cjc_GUA_manufacturer_United_Fruit_Company = { #联合果品公司
+			picture = generic_agrarian_reform
+			cost = 50
+			ai_will_do = {
+				factor = 0
+			}
+			allowed = {
+				original_TAG = GUA
+			}
+			allowed_to_remove = {
+				power_balance_value = { id = cjc_GUA_bop_power_balance value < 0.3 }
+			}
+			available = {
+				not = { has_completed_focus = cjc_GUA_foc_Radical_land_reform } #激进土地改革
+			}
+			visible = {
+				not = { has_country_flag = cjc_GUA_dec_bop_Acquisition_of_United_Fruit_Company_flag } #收购联合果品公司 
+			}
+			on_add = {
+				
+			}
+			on_remove = {
+
+			}
+			research_bonus = {
+				industry = 0.15
+			}
+			traits = { industrial_concern }
+			modifier = {
+				consumer_goods_factor = 0.2 #生活消费品工厂
+				production_speed_industrial_complex_factor = 0.05 #民用工厂建造速度
+			}
+		}
+		cjc_GUA_manufacturer_United_Fruit_Company_2 = { #中美洲国家果品公司
+			picture = generic_agrarian_reform
+			cost = 50
+			ai_will_do = {
+				factor = 50
+			}
+			allowed = {
+				original_TAG = GUA
+			}
+			allowed_to_remove = {
+				
+			}
+			available = {
+				
+			}
+			visible = {
+				has_country_flag = cjc_GUA_dec_bop_Acquisition_of_United_Fruit_Company_flag #收购联合果品公司
+			}
+			on_add = {
+				
+			}
+			on_remove = {
+
+			}
+			research_bonus = {
+				industry = 0.15
+			}
+			traits = { industrial_concern }
+			modifier = {
+				production_speed_industrial_complex_factor = 0.05 #民用工厂建造速度
+			}
+		}
+		cjc_GUA_manufacturer_Bridge_of_America = { #美洲之桥
+			picture = generic_industrial_concern_2
+			cost = 50
+			ai_will_do = {
+				factor = 200
+			}
+			allowed = {
+				original_TAG = GUA
+			}
+			allowed_to_remove = {
+				
+			}
+			available = {
+				has_completed_focus = cjc_GUA_foc_Bridge_of_America #美洲之桥
+			}
+			visible = {
+				not = {
+					has_completed_focus = cjc_GUA_foc_Bridge_of_the_World #世界之桥
+				}
+			}
+			on_add = {
+				activate_mission = cjc_GUA_dec_Bridge_of_America_0 #美洲之桥
+			}
+			on_remove = {
+			}
+			research_bonus = {
+				industry = 0.15
+			}
+			traits = { railway_company }
+			modifier = {
+				custom_modifier_tooltip = cjc_GUA_manufacturer_Bridge_of_America_tt
+				production_speed_infrastructure_factor = 0.05 #基础设施建造速度
+			}
+		}
+		cjc_GUA_manufacturer_Bridge_of_the_World = { #世界之桥
+			picture = generic_industrial_concern_2
+			cost = 50
+			ai_will_do = {
+				factor = 200
+			}
+			allowed = {
+				original_TAG = GUA
+			}
+			allowed_to_remove = {
+				
+			}
+			available = {
+				
+			}
+			visible = {
+				has_completed_focus = cjc_GUA_foc_Bridge_of_the_World #世界之桥
+			}
+			on_add = {
+				activate_mission = cjc_GUA_dec_Bridge_of_America_0 #美洲之桥
+			}
+			on_remove = {
+			}
+			research_bonus = {
+				industry = 0.15
+			}
+			traits = { railway_company }
+			modifier = {
+				custom_modifier_tooltip = cjc_GUA_manufacturer_Bridge_of_America_tt
+				production_speed_infrastructure_factor = 0.05 #基础设施建造速度
+			}
+		}
+	}
+}
+
+
+
+
+
+

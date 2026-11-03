@@ -1,0 +1,259 @@
+
+ENG_Rescue_Committee = {
+	priority = 0
+
+	icon = GFX_decision_category_NOR_fascist_deploy_prep
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		has_completed_focus = ENG_Communist_haven
+	}
+}
+
+ENG_Aid_overseas_international_struggle_desc = {
+	priority = 1
+
+	icon = GFX_decision_category_SOV_civil_puppet_interaction
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		has_completed_focus = ENG_Aid_overseas_international_struggle
+	}
+}
+
+ENG_Incite_the_communist_trend_of_thought_in_Europe = {
+	priority = 2
+
+	icon = GFX_decision_category_SOV_paranoia
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		has_completed_focus = ENG_Incite_the_communist_trend_of_thought_in_Europe
+	}
+}
+
+ENG_industry_migrate= {
+	priority = 4
+
+	icon = GFX_decision_category_generic_economy
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		has_completed_focus = ENG_transfer_factories_out_focus
+	}
+}
+
+ENG_resource_development= {
+	priority = 3
+
+	icon = GFX_decision_category_generic_prospect_for_resources
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		has_completed_focus = ENG_Resource_Migration
+	}
+}
+
+ENG_AI_War= {
+	priority = 5
+
+	icon = GFX_decision_category_usa_intervention_mandate
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		
+	}
+}
+
+ENG_Imperial_Federation= {
+	priority = 30
+
+	icon = GFX_decision_category_eng_appeal_to_imperial_loyalists
+	picture = GFX_decision_ENG_Imperial_Federation
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		NOT = { has_country_flag = ENG_Shared_Imperial_route_2.flag }
+		is_ai = no
+	}
+}
+
+ENG_Decolonization= {
+	priority = 29
+
+	icon = GFX_decision_category_ICE_infiltrate_the_british_isles
+	picture = GFX_decision_cat_picture_soviet_comecon
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		NOT = { has_country_flag = ENG_Shared_Imperial_route_1.flag }
+		is_ai = no
+	}
+}
+
+ENG_Great_Britain= {
+	priority = 99
+
+	icon = GFX_decision_category_NOR_monarchist_prep
+	picture = GFX_decision_ENG_Great_Britain
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		
+	}
+}
+
+Aid_China_in_Anti_Japanese_War = {
+	icon = generic_political_actions
+	picture = GFX_decision_cat_picture_spr_the_inevitable_civil_war
+	priority = 28
+
+	allowed = {
+		original_tag = ENG
+	}
+}
+
+ENG_National_industrial_revival_decision= {
+	priority = 50
+
+	icon = GFX_decision_category_gre_paying_ifc_debt
+
+	picture = GFX_decision_cat_picture_NOR_rousing_proletariat
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		
+	}
+}
+
+ENG_Anjou_empire= {
+	priority = 98
+
+	icon = GFX_decision_category_gre_hellenic_academy
+
+	picture = GFX_decision_ENG_Anjou_empire
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		
+	}
+}
+
+ENG_the_empire_on_which_the_sun_never_sets= {
+	priority = 40
+
+	icon = GFX_decision_category_gre_hellenic_academy
+
+	picture = GFX_decision_ENG_Imperial_Federation
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		NOT = { has_country_flag = ENG_the_empire_on_which_the_sun_never_sets_1.flag }
+	}
+}
+
+ENG_Allied_war_planning_office= {
+	priority = 70
+
+	icon = GFX_decision_category_usa_intervention_mandate
+
+	picture = GFX_decision_ENG_Victory
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		has_completed_focus = ENG_We_will_never_surrender
+	}
+}
+
+ENG_Treaty_of_Versailles = {
+	icon = generic_political_actions
+	picture = GFX_decision_ENG_Treaty_of_Versailles
+	priority = 80
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		has_completed_focus = ENG_Implementation_of_the_Treaty_of_Versailles
+	}
+}
+
+ENG_Anglo_German_cooperation_agreement = {
+	icon = GFX_decision_category_generic_fascism
+	picture = GFX_decision_cat_picture_ITA_missiolinis
+	priority = 40
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		has_completed_focus = ENG_alliance_with_germany
+	}
+}
+
+ENG_Overseas_territory_management = {
+	icon = GFX_decision_category_ICE_the_viking_spirit
+	picture = GFX_decision_cat_picture_ARG_international_loan_decisions
+	priority = 60
+
+	allowed = {
+		original_tag = ENG
+	}
+
+	visible = {
+		
+	}
+}
+
+GBR_internal_factions_categoires = {
+	icon = usa_congress
+	picture = GFX_ENG_UK_Parliament_logo
+	scripted_gui = GBR_internal_factions_decision_ui
+	priority = 1000
+	visible_when_empty = yes
+	allowed = {
+		original_tag = ENG
+	}
+
+}

@@ -1,0 +1,913 @@
+
+add_namespace = ENG_AI_War_event
+
+country_event = {
+	id =  ENG_AI_War_event.1
+	title = ENG_AI_War_event.1.title
+	desc =  ENG_AI_War_event.1.desc
+	
+	picture = GFX_report_event_polish_tanks_02
+
+	fire_only_once = yes
+
+	trigger = {
+		is_ai = yes
+		original_tag = ENG
+		has_war = yes
+		has_global_flag = ENG_AI_1
+	}
+
+	immediate = {
+		load_oob = ENG_war_1
+		set_country_flag = ENG_AI_War.flag
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 20000
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 20000
+		}
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 20000
+		}
+		add_equipment_to_stockpile = {
+			type = light_tank_chassis
+			amount = 20000
+			producer = ENG
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_chassis
+			amount = 20000
+			producer = ENG
+		}
+	}
+	
+	option = {
+		name =  ENG_AI_War_event.1.a
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.2
+	title = ENG_AI_War_event.2.title
+	desc =  ENG_AI_War_event.2.desc
+	
+	picture = GFX_report_event_polish_tanks_02
+
+	fire_only_once = yes
+
+	trigger = {
+		is_ai = yes
+		original_tag = ENG
+		has_war = yes
+		has_global_flag = ENG_AI_2
+	}
+
+	immediate = {
+		load_oob = ENG_war_2
+		set_country_flag = ENG_AI_War.flag
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 30000
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 30000
+		}
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 30000
+		}
+		add_equipment_to_stockpile = {
+			type = light_tank_chassis
+			amount = 30000
+			producer = ENG
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_chassis
+			amount = 30000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = heavy_tank_chassis
+			amount = 30000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = mechanized_equipment
+			amount = 30000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = motorized_equipment_1
+			amount = 30000
+			producer = ENG
+		}
+	}
+	
+	option = {
+		name =  ENG_AI_War_event.2.a
+	}
+}
+
+
+country_event = {
+	id =  ENG_AI_War_event.3
+	title = ENG_AI_War_event.3.title
+	desc =  ENG_AI_War_event.3.desc
+	
+	picture = GFX_report_event_polish_tanks_02
+
+	fire_only_once = yes
+
+	trigger = {
+		is_ai = yes
+		original_tag = ENG
+		has_war = yes
+		has_global_flag = ENG_AI_3
+	}
+
+	immediate = {
+		load_oob = ENG_war_3
+		set_country_flag = ENG_AI_War.flag
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 30000
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 30000
+		}
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 10000
+		}
+		add_equipment_to_stockpile = {
+			type = light_tank_chassis
+			amount = 30000
+			producer = ENG
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_chassis
+			amount = 30000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = heavy_tank_chassis
+			amount = 30000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = mechanized_equipment
+			amount = 30000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = motorized_equipment_1
+			amount = 30000
+			producer = ENG
+		}
+	}
+	
+	option = {
+		name =  ENG_AI_War_event.3.a
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.4
+	title = ENG_AI_War_event.4.title
+	desc =  ENG_AI_War_event.4.desc
+	
+	picture = GFX_report_event_chamberlain
+
+	is_triggered_only = yes
+
+	option = {
+		name =  ENG_AI_War_event.4.a  #基础
+        set_global_flag = ENG_AI_1
+		set_global_flag = ENG_AI1
+	}
+
+	option = {
+		name =  ENG_AI_War_event.4.b  #进阶
+		set_global_flag = ENG_AI_2
+		set_global_flag = ENG_AI2
+	}
+	
+	option = {
+		name =  ENG_AI_War_event.4.c  #选择下一项
+		country_event = { id = ENG_AI_War_event.9 }
+	}
+
+	option = {
+		name =  ENG_AI_War_event.4.d #结束
+
+	}
+}
+
+#limit = { not = {has_global_flag = RGCZ_Adapts_with_other_mods}}
+
+country_event = {
+	id =  ENG_AI_War_event.5
+	title = ENG_AI_War_event.5.title
+	desc =  ENG_AI_War_event.5.desc
+	
+	picture = GFX_report_event_polish_army
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name =  ENG_AI_War_event.5.a
+		ENG = { country_event = { id = ENG_AI_War_event.6 } }
+	}
+
+	option = {
+		name =  ENG_AI_War_event.5.b
+		ENG = { country_event = { id = ENG_AI_War_event.7 } }
+	}
+
+	option = {
+		name =  ENG_AI_War_event.5.c
+		ENG = { country_event = { id = ENG_AI_War_event.8 } }
+	}
+
+	option = {
+		name =  ENG_AI_War_event.5.d
+
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.501
+	title = ENG_AI_War_event.501.title
+	desc =  ENG_AI_War_event.501.desc
+	
+	picture = GFX_report_event_polish_army
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name =  ENG_AI_War_event.501.a
+		ENG = { country_event = { id = ENG_AI_War_event.601 } }
+	}
+	option = {
+		name =  ENG_AI_War_event.501.b
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.601
+	title = ENG_AI_War_event.601.title
+	desc =  ENG_AI_War_event.601.desc
+	
+	picture = GFX_report_event_polish_army
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name =  ENG_AI_War_event.601.a
+		ai_chance = {
+			factor = 100
+		}
+		set_cosmetic_tag = ENG_imperial_federation_unified
+		news_event = { id = mtg_news.8 days = 1 }
+		SAF = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = SAF
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = SAF
+			}
+			add_core_of = ENG
+		}
+		AST = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = AST
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = AST
+			}
+			add_core_of = ENG
+		}
+		NZL = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = NZL
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = NZL
+			}
+			add_core_of = ENG
+		}
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.6
+	title = ENG_AI_War_event.6.title
+	desc =  ENG_AI_War_event.6.desc
+	
+	picture = GFX_report_event_polish_army
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name =  ENG_AI_War_event.6.a
+		ai_chance = {
+			factor = 100
+		}
+		set_cosmetic_tag = ENG_imperial_federation_unified
+		news_event = { id = mtg_news.8 days = 1 }
+		CAN = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = CAN
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = CAN
+			}
+			add_core_of = ENG
+		}
+		SAF = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = SAF
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = SAF
+			}
+			add_core_of = ENG
+		}
+		AST = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = AST
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = AST
+			}
+			add_core_of = ENG
+		}
+		NZL = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = NZL
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = NZL
+			}
+			add_core_of = ENG
+		}
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.7
+	title = ENG_AI_War_event.7.title
+	desc =  ENG_AI_War_event.7.desc
+	
+	picture = GFX_report_event_polish_army
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name =  ENG_AI_War_event.6.a
+		ai_chance = {
+			factor = 100
+		}
+		set_cosmetic_tag = ENG_imperial_federation_india_unified
+		news_event = { id = mtg_news.9 days = 1 }
+		CAN = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = CAN
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = CAN
+			}
+			add_core_of = ENG
+		}
+		SAF = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = SAF
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = SAF
+			}
+			add_core_of = ENG
+		}
+		RAJ = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = RAJ
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = RAJ
+			}
+			add_core_of = ENG
+		}
+		PAK = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = PAK
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = PAK
+			}
+			add_core_of = ENG
+		}
+		BRM = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = BRM
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = BRM
+			}
+			add_core_of = ENG
+		}
+		AST = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = AST
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = AST
+			}
+			add_core_of = ENG
+		}
+		NZL = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = NZL
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = NZL
+			}
+			add_core_of = ENG
+		}
+		MAL = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = MAL
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = MAL
+			}
+			add_core_of = ENG
+		}
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.8
+	title = ENG_AI_War_event.8.title
+	desc =  ENG_AI_War_event.8.desc
+	
+	picture = GFX_report_event_polish_army
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+
+	option = {
+		name =  ENG_AI_War_event.8.a
+		ai_chance = {
+			factor = 100
+		}
+		set_cosmetic_tag = ENG_imperial_federation_india_unified
+		news_event = { id = mtg_news.9 days = 1 }
+		CAN = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = CAN
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = CAN
+			}
+			add_core_of = ENG
+		}
+		SAF = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = SAF
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = SAF
+			}
+			add_core_of = ENG
+		}
+		RAJ = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		PAK = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = PAK
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = PAK
+			}
+			add_core_of = ENG
+		}
+		BRM = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = BRM
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = BRM
+			}
+			add_core_of = ENG
+		}
+		annex_country = {
+			target = RAJ
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = RAJ
+			}
+			add_core_of = ENG
+		}
+		AST = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = AST
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = AST
+			}
+			add_core_of = ENG
+		}
+		NZL = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = NZL
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = NZL
+			}
+			add_core_of = ENG
+		}
+		MAL = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = MAL
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = MAL
+			}
+			add_core_of = ENG
+		}
+		USA = {
+			every_unit_leader = {
+				set_nationality = ENG
+			}
+		}
+		annex_country = {
+			target = USA
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = USA
+			}
+			add_core_of = ENG
+		}
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.9
+	title = ENG_AI_War_event.9.title
+	desc =  ENG_AI_War_event.9.desc
+	
+	picture = GFX_report_event_chamberlain
+
+	is_triggered_only = yes
+
+	option = {
+		name =  ENG_AI_War_event.9.a  #简单
+		set_global_flag = ENG_AI_3
+		set_global_flag = ENG_AI3
+		if = {
+			limit = { not = {has_global_flag = RGCZ_Adapts_with_other_mods}}
+			ENG = { add_ideas = ENG_AI_War_ideas_1 }
+		}	
+	}
+
+	option = {
+		name =  ENG_AI_War_event.9.b  #普通
+		set_global_flag = ENG_AI_4
+		set_global_flag = ENG_AI4
+		if = {
+			limit = { not = {has_global_flag = RGCZ_Adapts_with_other_mods}}
+			ENG = { add_ideas = ENG_AI_War_ideas_2 }
+		}
+	}
+
+	option = {
+		name =  ENG_AI_War_event.9.c #困难
+		set_global_flag = ENG_AI_5
+		set_global_flag = ENG_AI5
+		if = {
+			limit = { not = {has_global_flag = RGCZ_Adapts_with_other_mods}}
+			ENG = { add_ideas = ENG_AI_War_ideas_3 }
+		}
+		
+	}
+
+	option = { 
+		name =  ENG_AI_War_event.9.d #结束
+		country_event = { id = ENG_AI_War_event.4 }
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.10
+	title = ENG_AI_War_event.10.title
+	desc =  ENG_AI_War_event.10.desc
+	
+	picture = GFX_report_event_polish_tanks_02
+
+	fire_only_once = yes
+
+	trigger = {
+		is_ai = yes
+		original_tag = ENG
+		has_war = yes
+		has_global_flag = ENG_AI_4
+	}
+
+	immediate = {
+		load_oob = ENG_war_4
+		set_country_flag = ENG_AI_War.flag
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 50000
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 50000
+		}
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 50000
+		}
+		add_equipment_to_stockpile = {
+			type = light_tank_chassis
+			amount = 50000
+			producer = ENG
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_chassis
+			amount = 50000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = heavy_tank_chassis
+			amount = 50000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = mechanized_equipment
+			amount = 50000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = motorized_equipment_1
+			amount = 50000
+			producer = ENG
+		}
+	}
+	
+	option = {
+		name =  ENG_AI_War_event.10.a
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.11
+	title = ENG_AI_War_event.11.title
+	desc =  ENG_AI_War_event.11.desc
+	
+	picture = GFX_report_event_polish_tanks_02
+
+	fire_only_once = yes
+
+	trigger = {
+		is_ai = yes
+		original_tag = ENG
+		has_war = yes
+		has_global_flag = ENG_AI_5
+	}
+
+	immediate = {
+		load_oob = ENG_war_5
+		set_country_flag = ENG_AI_War.flag
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 100000
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 100000
+		}
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 100000
+		}
+		add_equipment_to_stockpile = {
+			type = light_tank_chassis
+			amount = 100000
+			producer = ENG
+		}
+		add_equipment_to_stockpile = {
+			type = medium_tank_chassis
+			amount = 100000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = heavy_tank_chassis
+			amount = 100000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = mechanized_equipment
+			amount = 100000
+			producer = ENG
+		}
+
+		add_equipment_to_stockpile = {
+			type = motorized_equipment_1
+			amount = 100000
+			producer = ENG
+		}
+	}
+	
+	option = {
+		name =  ENG_AI_War_event.11.a
+	}
+}
+
+country_event = {
+	id =  ENG_AI_War_event.12
+	title = ENG_AI_War_event.12.title
+	desc =  ENG_AI_War_event.12.desc
+	
+	picture = GFX_report_event_polish_tanks_02
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name =  ENG_AI_War_event.12.a
+		set_global_flag = ENG_AI_Give.flag
+	}
+
+	option = {
+		name =  ENG_AI_War_event.12.b
+	}
+}

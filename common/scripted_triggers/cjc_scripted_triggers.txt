@@ -1,0 +1,215 @@
+
+cjc_jap_our_alliance_are_crushed = {
+	custom_trigger_tooltip = {
+		tooltip = cjc_jap_our_alliance_are_crushed_tt
+		or = {
+			is_in_faction_with = PRC
+			is_in_faction_with = SOV
+		}
+		and = {
+			PRC = {
+				or = {
+					has_capitulated = yes
+					exists = no
+					not = { has_government = communism }
+				}
+			}
+			SOV = {
+				or = {
+					has_capitulated = yes
+					exists = no
+					not = { has_government = communism }
+				}
+			}
+		}
+		any_country = {
+			is_faction_leader = yes
+			has_war_with = JAP
+		}
+	}
+}
+
+cjc_east_asia_is_not_peace = {
+	custom_trigger_tooltip = {
+		tooltip = cjc_east_asia_is_not_peace_tt
+		CHI= {
+			exists = yes
+		}
+		YUN = {
+			exists = yes
+		}
+		GXC = {
+			exists = yes
+		}
+	}
+}
+
+cjc_jap_one_year_after_civilwar = {
+	custom_trigger_tooltip = {
+		tooltip = cjc_jap_one_year_after_civilwar_tt
+		has_country_flag = {
+			flag = JAP_finish_revo
+			days > 729
+		}
+	}
+}
+
+cjc_is_any_pacific_states = {
+	custom_trigger_tooltip = {
+		tooltip = cjc_is_any_pacific_states_tt
+		or = {
+			is_core_of = AST
+			is_core_of = INS
+			is_core_of = MAL
+			is_core_of = PHI
+			is_core_of = NZL
+			is_core_of = FSM
+			is_core_of = GUM
+			is_core_of = HAW
+			is_core_of = FIJ
+			region = 83
+			region = 97
+			region = 178
+			region = 179
+			region = 32
+			region = 109
+			region = 88
+			region = 167
+			region = 84
+		}
+	}
+}
+
+cjc_is_west_siberia_railway_states = {
+	or = {
+		state = 582
+		state = 402
+		state = 403
+		state = 583
+		state = 881
+		state = 590
+		state = 882
+		state = 589
+		state = 571
+		state = 572
+		state = 653
+	}
+}
+
+cjc_is_middle_siberia_railway_states = {
+	or = {
+		state = 588
+		state = 570
+		state = 40
+		state = 654
+		state = 569
+		state = 578
+		state = 568
+		state = 567
+		state = 566
+		state = 564
+		state = 575
+	}
+}
+
+cjc_is_east_siberia_railway_states = {
+	or = {
+		state = 565
+		state = 563
+		state = 574
+		state = 561
+		state = 562
+		state = 560
+		state = 409
+		state = 408
+		state = 409
+		state = 655
+	}
+}
+
+cjc_german_buff_mod_is_on = {
+	has_global_flag = GB_difficulty_selected
+	GER = {
+		or = {
+			has_country_flag = GER_easy
+			has_country_flag = GER_normal
+			has_country_flag = GER_hard
+		}
+	}
+}
+
+cjc_ger_fall_blau_target_states = {
+	or = {
+		and = {
+			is_core_of = UKR
+			is_owned_by = SOV
+		}
+		state = 220
+		state = 258
+		state = 260
+		state = 240
+		state = 137
+		state = 194
+		state = 218
+		state = 265
+		state = 245
+		state = 238
+		state = 234
+		state = 222
+		state = 224
+		state = 241
+	}
+}
+
+cjc_sov_rebuild_defence_line_target_states = {
+	or = {
+		#北方
+		state = 146 #卡累利阿
+		state = 195 #列宁格勒
+		state = 244
+		state = 264
+		state = 216
+		state = 215
+		state = 879
+		state = 351
+		state = 214
+		state = 880
+		#中部
+		state = 219 #莫斯科
+		state = 247
+		state = 248
+		state = 253
+		state = 252
+		state = 254
+		state = 257
+		state = 255
+		state = 239
+		state = 400
+		state = 833
+		state = 256
+		state = 249
+		state = 399
+		#南部
+		state = 217 #斯大林格勒
+		state = 265
+		state = 829
+		state = 401
+		state = 407
+		state = 236
+		state = 406
+		state = 237
+		state = 250
+		state = 251
+		state = 652
+		#高加索
+		state = 229 #巴库
+		state = 232
+		state = 230
+		state = 231
+		state = 821
+		state = 828
+		state = 827
+		state = 233
+		state = 826
+	}
+}

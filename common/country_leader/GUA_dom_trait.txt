@@ -1,0 +1,149 @@
+leader_traits = {
+
+	Dom_trait_NIC_Carlos_Salgado = {	#卡洛斯·萨尔加多——快乐的业余政客——乐观的革命者
+		sprite = 13
+		random = no
+		
+		production_speed_buildings_factor = -0.05	#建造速度
+		political_power_gain = 0.2	#每日获得政治点数
+		political_power_factor = 0.15
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Dom_trait_NIC_Pedro_Altamirano = {	#佩德罗·阿尔塔米拉诺——狂热的桑地诺主义者——革命的追随者
+		sprite = 18
+		random = no
+		
+		political_power_gain = -0.15
+		conscription_factor = 0.05
+		army_core_attack_factor = 0.1
+		army_core_defence_factor = 0.1
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Dom_trait_NIC_Juan_Pablo_Umanzor = {	#胡安·巴勃罗·乌蛮索尔——意识形态十字军——红色十字军
+		sprite = 13
+		random = no
+		
+		opinion_gain_monthly_same_ideology_factor = 1.0	#相同意识形态每月关系变化
+		send_volunteer_size = 6	#志愿军部队数上限
+		#war_support_weekly_factor = 1
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Dom_trait_NIC_Pedro_Jose_Zepeda = {	#佩德罗·何塞·塞佩达——铁腕狂人——强硬派
+		sprite = 12
+		random = no
+		
+		war_support_factor = 0.1	#战争支持度
+		war_support_weekly = 0.002
+		power_balance_weekly = -0.003
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Dom_trait_NIC_Santos_Lopez = {	#桑托斯·佩洛斯——影中之匕——国家安全局
+		sprite = 15
+		random = no
+		
+		operative_slot = 2
+		political_power_gain = -0.1
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Dom_trait_NIC_Pedro_Antonio_Irias = {	#佩德罗·安东尼奥·伊里亚斯——工程巨头——工程巨头
+		sprite = 10
+		random = no
+		
+		production_speed_buildings_factor = 0.10
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Dom_trait_NIC_Miguel_Angel_Ortez = {	#米格尔·安赫尔·奥特斯——罪恶斗士——人民卫士
+		sprite = 13
+		random = no
+		
+		stability_weekly = 0.002	#每周稳定度
+		conscription_factor = -0.03	#适宜人口修正
+		industrial_capacity_factory = 0.1
+		industrial_capacity_dockyard = 0.1
+		political_power_gain = -0.1
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Dom_trait_NIC_Francisco_Estrada = {	#弗朗西斯科·埃斯特拉达——铁路大亨——铁道建设者
+		sprite = 6
+		random = no
+		
+		political_power_gain = -0.1
+		production_speed_rail_way_factor = 0.8	#铁路建造速度
+		production_speed_supply_node_factor = 0.8	#补给中心建造速度
+		equipment_bonus = {
+			train_equipment = {	#火车
+				build_cost_ic = -0.1	#生产花费
+				instant = yes
+			}
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Dom_trait_NIC_Carmen_Torres = {	#卡门·托雷斯——人民领袖——为联盟服务
+		sprite = 18
+		random = no
+		
+		conscription_factor = 0.15	#适宜热口修正
+		weekly_manpower = 1000
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Dom_trait_NIC_USA = {	#亲美
+		sprite = 11
+		random = no
+		
+		democratic_acceptance = 80
+		power_balance_weekly = 0.005
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Dom_trait_NIC_GER = {	#亲德
+		sprite = 11
+		random = no
+		
+		fascism_acceptance = 30
+		power_balance_weekly = 0.005
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+}

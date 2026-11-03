@@ -1,0 +1,591 @@
+# 随机将大量装甲师堆在一起吃补给，别的地方都是薄弱填线师，是愚蠢的行为。
+GER_aifc_linear_offence_strategy = {
+	allowed = { original_tag = GER }
+	enable = {
+		date > 1940.1.1 #马上与苏联开战
+	}
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = force_concentration_factor
+		value = -200  #-100 Just don't
+	}
+}
+
+GER_cjc_ai_fuck_vanilla_we_can_upgrade_weapon = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		is_historical_focus_on = yes
+		has_equipment = { infantry_equipment < 60000 }
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = production_upgrade_desire_offset
+		id = infantry_equipment_3
+		value = 100
+	}
+}
+
+GER_cjc_we_shall_ignore_north_america = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		is_in_faction_with = ENG
+		not = {
+			has_war_with = USA
+		}
+		or = {
+			date < 1943.1.1
+			SOV = {
+				surrender_progress < 0.4
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = front_unit_request
+		area = south_america
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = north_america
+		value = -50
+	}
+	
+	ai_strategy = {
+		type = area_priority
+		id = south_america
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = north_america
+		value = -200
+	}
+}
+
+GER_cjc_we_shall_ignore_pacific = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		is_in_faction_with = ENG
+		has_war_with = SOV
+		or = {
+			date < 1945.6.1
+			SOV = {
+				surrender_progress < 0.80
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = SOV
+		value = 60
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		area = cjc_india_sub_continent
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = cjc_indo_china_peninsula
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = burma
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = east_indies
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = pacific
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = oceania
+		value = -50
+	}
+	
+	ai_strategy = {
+		type = area_priority
+		id = cjc_india_sub_continent
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = cjc_indo_china_peninsula
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = burma
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = east_indies
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = pacific
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = oceania
+		value = -200
+	}
+}
+
+GER_force_act_on_danzig_if_things_went_south = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_war_with = CZE
+		date < 1940.6.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = POL
+		value = 2000
+	}
+}
+
+GER_dont_fight_sov_because_glorious_peace = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		SOV = {
+			has_country_flag = SOV_glorious_peace_treat_write_flag
+		}
+		not = { has_war_with = SOV }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = SOV
+		value = -2000 
+	}
+}
+
+GER_gotta_have_enough_amphibious_heavy_tanks = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1941.1.1
+		num_of_military_factories > 120
+		or = {
+			has_country_flag = ger_ai_super_panzer_division_3_start
+			has_country_flag = ger_ai_super_panzer_division_3_2_start
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_amphibious_chassis
+		value = 8  # Germany need heavy amphibious tanks to crush the human enemies!
+	}
+}
+
+GER_cjc_prepare_yug_during_sudetenland = {
+	allowed = {
+		original_tag = GER
+	}
+
+	enable = {
+		date < 1939.3.1
+
+		focus_progress = {
+			focus = GER_demand_sudetenland
+			progress > 0.01
+		}
+
+		country_exists = YUG
+		YUG = {
+			has_capitulated = no
+		}
+
+		NOT = {
+			has_war_with = YUG
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = prepare_for_war
+		id = YUG
+		value = 40
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = YUG
+		value = 20
+	}
+}
+
+GER_force_act_on_cze_cjc = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		not = {
+			has_war_with = CZE
+		}
+		has_wargoal_against = CZE
+		date < 1940.6.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = CZE
+		value = 2000
+	}
+}
+
+GER_we_shall_break_cze = {
+
+	allowed = {
+		original_tag = GER
+	}
+
+	enable = {
+		date < 1940.9.1
+		has_war_with = CZE
+		CZE = {
+			has_capitulated = no
+		}
+		has_idea = GER_break_sudetendland
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = consider_weak
+		id = CZE
+		value = 50
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = CZE
+		value = 80
+	}
+
+	ai_strategy = {
+		type = front_control
+		tag = CZE
+		ratio = 0.0 #0.25
+		priority = 200
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+
+}
+
+GER_axis_we_shall_ensure_pol_surrender_after_cze = {
+	
+	allowed = {
+		original_tag = GER
+	}
+	
+	enable = {
+		is_in_faction_with = ENG
+		has_war_with = POL
+		#POL = { #暂时用不着，目前一切表现正常。如果之后打罗马尼亚南斯拉夫还是有问题的话，再试试。
+		#	has_capitulated = no
+		#}
+		date < 1940.6.1 #If the war takes too long, then it proves the Poland is not weak as we thought, we should be more careful.
+		or = {
+			not = {
+				has_war_with = CZE
+			}
+			CZE = {
+				has_capitulated = yes
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = consider_weak
+		id = POL
+		value = 50
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = POL
+		value = 60
+	}
+	
+	ai_strategy = {
+		type = front_control
+		tag = POL
+		ratio = 0.05 #0.35
+		priority = 150
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+
+}
+
+GER_axis_we_shall_finish_the_small_countries = {
+
+	enable = {
+		or = {
+			original_tag = GER
+			original_tag = ITA
+		}
+		is_in_faction_with = ENG
+		or = {
+			and = {
+				has_war_with = YUG
+				YUG = {
+					has_capitulated = no
+				}
+			}
+			and = {
+				has_war_with = ROM
+				ROM = {
+					has_capitulated = no
+				}
+			}
+		}
+		or = {
+			not = {
+				has_war_with = CZE
+			}
+			CZE = {
+				has_capitulated = yes
+			}
+		}
+		or = {
+			not = {
+				has_war_with = POL
+			}
+			POL = {
+				has_capitulated = yes
+			}
+		}
+		#or = {
+		#	not = {
+		#		has_war_with = FRA
+		#	}
+		#	FRA = {
+		#		has_capitulated = yes
+		#	}
+		#}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = YUG
+		value = 60
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = ROM
+		value = 60
+	}
+	
+	ai_strategy = {
+		type = front_control
+		tag = YUG
+		ratio = 0.05 #0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+	
+	ai_strategy = {
+		type = front_control
+		tag = ROM
+		ratio = 0.05 #0.25
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+
+}
+
+GER_dont_afraid_bel_you_are_strong = {
+	
+	allowed = {
+		original_tag = GER
+	}
+	
+	enable = {
+		or = {
+			not = {
+				has_war_with = CZE
+			}
+			CZE = {
+				has_capitulated = yes
+			}
+		}
+		or = {
+			not = {
+				has_war_with = POL
+			}
+			POL = {
+				has_capitulated = yes
+			}
+		}
+		or = {
+			not = {
+				has_war_with = FRA
+			}
+			FRA = {
+				has_capitulated = yes
+			}
+		}
+		has_wargoal_against = BEL
+	}
+
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = declare_war
+		id = "BEL"
+		value = 2000
+	}
+
+}
+
+GER_dont_send_volunteers_to_china = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		always = yes
+	}
+
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "CHI"
+		value = 50
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "GXC"
+		value = 50
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "YUN"
+		value = 50
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "SHX"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "XSM"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "SIK"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "GDC"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "SND"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "SIC"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "NXM"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "GSM"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "XIC"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "KHM"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "KUM"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "RNG"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "HBC"
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = "TIB"
+		value = -1000
+	}
+}

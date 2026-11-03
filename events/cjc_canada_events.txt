@@ -1,0 +1,1671 @@
+add_namespace = cjc_canada
+
+country_event = { # 北美合并
+	id = cjc_canada.1
+	title = cjc_canada.1.t
+	desc = cjc_canada.1.d
+	picture = GFX_report_event_tur_politician_march
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.1.a
+		CAN = { country_event = cjc_canada.101 }
+		custom_effect_tooltip = can_cjc_usa_we_will_be_annexed_tt
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_canada.1.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { # 北美合并2
+	id = cjc_canada.101
+	title = cjc_canada.101.t
+	desc = cjc_canada.101.d
+	picture = GFX_report_event_tur_politician_march
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.101.a
+		CAN = {
+			annex_country = {
+				target = FROM
+				transfer_troops = yes
+			}
+		}
+		if = {
+			limit = { is_ai = yes }
+			every_state = {
+				limit = {
+					is_core_of = USA
+					is_owned_by = CAN
+				}
+				add_compliance = 100
+			}
+		}
+		else = {
+			every_state = {
+				limit = {
+					is_core_of = USA
+					is_owned_by = CAN
+				}
+				add_compliance = 45
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = { # 力量就在工会中 - 爱丽丝 - 女性劳工
+	id = cjc_canada.2
+	title = cjc_canada.2.t
+	desc = cjc_canada.2.d
+	picture = GFX_report_cjc_red_women_1
+	
+	fire_only_once = yes
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.2.a
+		add_political_power = 50
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = { # 平等就业法案
+	id = cjc_canada.3
+	title = cjc_canada.3.t
+	desc = cjc_canada.3.d
+	picture = GFX_report_cjc_poster_4
+	
+	fire_only_once = yes
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.3.a
+		add_stability = 0.03
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_canada.3.b
+		add_political_power = 50
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { # 索取纽芬兰
+	id = cjc_canada.4
+	title = cjc_canada.4.t
+	desc = cjc_canada.4.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.4.a
+		CAN = { country_event = cjc_canada.401 }
+		
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 5
+				CAN = { num_of_factories > 79 }
+			}
+			modifier = {
+				add = 5
+				CAN = {
+					has_army_manpower = { size > 599999 }
+				}
+			}
+			modifier = {
+				add = 5
+				CAN = {
+					has_army_manpower = { size > 899999 }
+				}
+			}
+			modifier = {
+				add = 5
+				CAN = {
+					has_army_manpower = { size > 1299999 }
+				}
+			}
+			modifier = {
+				add = 5
+				CAN = {
+					is_in_faction = yes
+				}
+			}
+			modifier = {
+				add = 5
+				CAN = {
+					or = {
+						is_in_faction_with = SOV
+						is_in_faction_with = USA
+						is_in_faction_with = JAP
+						is_in_faction_with = PRC
+					}
+				}
+			}
+			modifier = {
+				add = 10
+				has_war = yes
+			}
+			modifier = {
+				factor = 0
+				has_war_with = CAN
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_canada.4.b
+		CAN = { country_event = cjc_canada.402 }
+		
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+	}
+}
+
+country_event = { # 同意
+	id = cjc_canada.401
+	title = cjc_canada.401.t
+	desc = cjc_canada.401.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.401.a
+		transfer_state = 331
+		transfer_state = 332
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = { # 拒绝
+	id = cjc_canada.402
+	title = cjc_canada.402.t
+	desc = cjc_canada.402.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.402.a
+		create_wargoal = {
+			type = take_state_focus
+			target = FROM
+			expire = 0
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = { # 加入日本所在联盟
+	id = cjc_canada.5
+	title = cjc_canada.5.t
+	desc = cjc_canada.5.d
+	picture = report_cjc_marx_1
+	
+	fire_only_once = yes
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.5.a
+		if = {
+			limit = {
+				is_ai = no
+				or = {
+					is_faction_leader = yes
+					and = {
+						any_country = {
+							is_faction_leader = yes
+							is_in_faction_with = ROOT
+							is_ai = yes
+						}
+					}
+				}
+			}
+			CAN = { country_event = cjc_canada.502 }
+		}
+		else = {
+			every_country = {
+				limit = {
+					is_faction_leader = yes
+					is_in_faction_with = ROOT
+				}
+				country_event = cjc_canada.501
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_canada.5.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { # 日本同意，转发给联盟主
+	id = cjc_canada.501
+	title = cjc_canada.501.t
+	desc = cjc_canada.501.d
+	picture = report_cjc_marx_1
+	
+	fire_only_once = yes
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.501.a
+		CAN = { country_event = cjc_canada.502 }
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_canada.501.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { # 同意，给加拿大
+	id = cjc_canada.502
+	title = cjc_canada.502.t
+	desc = cjc_canada.502.d
+	picture = report_cjc_marx_1
+	
+	fire_only_once = yes
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.502.a
+		if = {
+			limit = {
+				JAP = {
+					has_government = communism 
+					is_in_faction = yes
+				}
+			}
+			every_country = {
+				limit = {
+					has_government = communism
+					is_faction_leader = yes
+					or = {
+						is_in_faction_with = JAP
+						tag = JAP
+					}
+				}
+				add_to_faction = CAN
+			}
+		}
+		else = {
+			every_country = {
+				limit = {
+					has_government = communism
+					is_faction_leader = yes
+					or = {
+						is_in_faction_with = PRC
+						tag = PRC
+					}
+				}
+				add_to_faction = CAN
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 美国干涉
+	id = cjc_canada.6
+	title = cjc_canada.6.t
+	desc = cjc_canada.6.d
+	picture = GFX_report_event_tur_politician_march
+	
+	fire_only_once = yes
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.6.a
+		add_ideas = CAN_cjc_usa_interrupt
+		USA = {
+			diplomatic_relation = {
+				country = CAN
+				relation = guarantee
+				active = no
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 美共起义
+	id = cjc_canada.7
+	title = cjc_canada.7.t
+	desc = cjc_canada.7.d
+	picture = GFX_report_cjc_lenin_3
+	
+	fire_only_once = yes
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.7.a
+		if = {
+			limit = {
+				USA = {
+					controls_state = 395
+					communism > 0.3
+				}
+			}
+			USA = {
+				start_civil_war = {
+					ideology = communism
+					size = 0.3
+					capital = 395
+					states = { 391 392 394 395 396 261 393 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				USA = {
+					controls_state = 395
+				}
+			}
+			USA = {
+				start_civil_war = {
+					ideology = communism
+					size = 0.2
+					capital = 395
+					states = { 391 392 394 395 396 261 393 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				USA = {
+					controls_state = 378
+					communism > 0.3
+				}
+			}
+			USA = {
+				start_civil_war = {
+					ideology = communism
+					size = 0.3
+					capital = 378
+					states = { 378 379 385 386 387 388 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				USA = {
+					controls_state = 378
+				}
+			}
+			USA = {
+				start_civil_war = {
+					ideology = communism
+					size = 0.2
+					capital = 378
+					states = { 378 379 385 386 387 388 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				USA = {
+					communism > 0.3
+				}
+			}
+			USA = {
+				start_civil_war = {
+					ideology = communism
+					size = 0.3
+				}
+			}
+		}
+		else = {
+			USA = {
+				start_civil_war = {
+					ideology = communism
+					size = 0.2
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				is_in_faction = yes
+			}
+			every_country = {
+				limit = {
+					original_tag = USA
+					has_government = communism
+				}
+				every_country = {
+					limit = {
+						has_government = communism
+						is_faction_leader = yes
+						or = {
+							is_in_faction_with = CAN
+							tag = CAN
+						}
+					}
+					add_to_faction = PREV
+				}
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 共同开发 - 基础设施建设
+	id = cjc_canada.8
+	title = cjc_canada.8.t
+	desc = cjc_canada.8.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.8.a
+		add_political_power = 50
+		add_timed_idea = {
+			idea = CAN_cjc_idea_invest_canada_construction
+			days = 60
+		}
+		CAN = { country_event = cjc_canada.801 }
+		ai_chance = {
+			factor = 80
+		}
+	}
+	
+	option = {
+		name = cjc_canada.8.b
+		CAN = { country_event = cjc_canada.802 }
+		
+		ai_chance = {
+			factor = 20
+		}
+	}
+	
+}
+
+country_event = { # 共同开发 - 基础设施建设 from 同意
+	id = cjc_canada.801
+	title = cjc_canada.801.t
+	desc = cjc_canada.801.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.801.a
+		effect_tooltip = {
+			FROM = {
+				add_timed_idea = {
+					idea = CAN_cjc_idea_invest_canada_construction
+					days = 60
+				}
+			}
+		}
+		random_owned_controlled_state = {
+			limit = { 
+				free_building_slots = {
+					building = infrastructure
+					size > 0
+				}
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		random_owned_controlled_state = {
+			limit = { 
+				free_building_slots = {
+					building = infrastructure
+					size > 0
+				}
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		random_owned_controlled_state = {
+			limit = { 
+				free_building_slots = {
+					building = infrastructure
+					size > 0
+				}
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		random_owned_controlled_state = {
+			limit = { 
+				free_building_slots = {
+					building = infrastructure
+					size > 0
+				}
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 共同开发 - 基础设施建设 from 拒绝
+	id = cjc_canada.802
+	title = cjc_canada.802.t
+	desc = cjc_canada.802.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.802.a
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 共同开发 - 钢铁厂
+	id = cjc_canada.9
+	title = cjc_canada.9.t
+	desc = cjc_canada.9.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.9.a
+		add_political_power = 50
+		add_timed_idea = {
+			idea = CAN_cjc_idea_invest_canada_construction
+			days = 60
+		}
+		CAN = {
+			country_event = cjc_canada.901
+			276 = {
+				add_resource = {
+					type = steel
+					amount = 10
+				}
+			}
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+	
+	option = {
+		name = cjc_canada.9.b
+		CAN = { country_event = cjc_canada.902 }
+		
+		ai_chance = {
+			factor = 20
+		}
+	}
+	
+}
+
+country_event = { # 共同开发 - 钢铁厂 from 同意
+	id = cjc_canada.901
+	title = cjc_canada.901.t
+	desc = cjc_canada.901.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.901.a
+		effect_tooltip = {
+			FROM = {
+				add_timed_idea = {
+					idea = CAN_cjc_idea_invest_canada_construction
+					days = 60
+				}
+			}
+			276 = {
+				add_resource = {
+					type = steel
+					amount = 10
+				}
+			}
+		}
+		
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 共同开发 - 钢铁厂 from 拒绝
+	id = cjc_canada.902
+	title = cjc_canada.902.t
+	desc = cjc_canada.902.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.902.a
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 共同开发 - 工厂
+	id = cjc_canada.11
+	title = cjc_canada.11.t
+	desc = cjc_canada.11.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.11.a
+		add_political_power = 50
+		add_timed_idea = {
+			idea = CAN_cjc_idea_invest_canada_construction
+			days = 60
+		}
+		CAN = {
+			country_event = cjc_canada.1101
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+		ai_chance = {
+			factor = 80
+		}
+	}
+	
+	option = {
+		name = cjc_canada.11.b
+		CAN = { country_event = cjc_canada.1102 }
+		
+		ai_chance = {
+			factor = 20
+		}
+	}
+	
+}
+
+country_event = { # 共同开发 - 工厂 from 同意
+	id = cjc_canada.1101
+	title = cjc_canada.1101.t
+	desc = cjc_canada.1101.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.1101.a
+		effect_tooltip = {
+			FROM = {
+				add_timed_idea = {
+					idea = CAN_cjc_idea_invest_canada_construction
+					days = 60
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+		
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 共同开发 - 工厂 from 拒绝
+	id = cjc_canada.1102
+	title = cjc_canada.1102.t
+	desc = cjc_canada.1102.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.1102.a
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 飞机方向
+	id = cjc_canada.12
+	title = cjc_canada.12.t
+	desc = cjc_canada.12.d
+	picture = GFX_report_event_generic_bombers
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.12.a
+		swap_ideas = {
+			remove_idea = can_cjc_idea_peoples_airforce_0
+			add_idea = can_cjc_idea_peoples_airforce_1
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_canada.12.b
+		swap_ideas = {
+			remove_idea = can_cjc_idea_peoples_airforce_0
+			add_idea = can_cjc_idea_peoples_airforce_2
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 美国准备攻击
+	id = cjc_canada.13
+	title = cjc_canada.13.t
+	desc = cjc_canada.13.d
+	picture = GFX_report_cjc_lenin_3
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.13.a
+		add_political_power = 80
+		add_war_support = 0.05
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 内战1，我们随时都可能会与君主主义者爆发一场内战，支持我们的军队和地区数量将取决于我们为争取自由与解放所作出的行动与努力
+	id = cjc_canada.14
+	title = cjc_canada.14.t
+	desc = cjc_canada.14.d
+	picture = GFX_report_event_british_artillery
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.14.a
+		
+		if = {
+			limit = {
+				has_country_flag = can_cjc_more_provinces_in_civilwar_flag
+				has_country_flag = can_cjc_more_troops_in_civilwar_flag
+			}
+			can_civilwar_more_states_little_size = yes
+		}
+		else_if = {
+			limit = {
+				has_country_flag = can_cjc_more_provinces_in_civilwar_flag
+			}
+			can_civilwar_more_states_large_size = yes
+		}
+		else_if = {
+			limit = {
+				has_country_flag = can_cjc_more_troops_in_civilwar_flag
+			}
+			can_civilwar_less_states_little_size = yes
+		}
+		else = {
+			can_civilwar_less_states_large_size = yes
+		}
+		if = {
+			limit = {
+				not = { has_completed_focus = CAN_peoples_free_land }
+			}
+			complete_national_focus = CAN_peoples_free_land
+		}
+		set_country_flag = {
+			flag = cjc_eng_cannot_interrupt_canada_civilwar_flag
+			days = 90
+			value = 1
+		}
+		hidden_effect = {
+			country_event = { id = cjc_canada.17 days = 10 }
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 凭什么要让我的女儿饿着肚子去支持英国的国王打仗？
+	id = cjc_canada.15
+	title = cjc_canada.15.t
+	desc = cjc_canada.15.d
+	picture = GFX_report_cjc_break_chains_1
+	
+	is_triggered_only = yes 
+	
+	option = {
+		name = cjc_canada.15.a
+		add_popularity = {
+			ideology = communism
+			popularity = 0.05
+		}
+		add_war_support = 0.05
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 国王退婚跟我们有什么关系？
+	id = cjc_canada.16
+	title = cjc_canada.16.t
+	desc = cjc_canada.16.d
+	picture = GFX_report_event_generic_parliament
+	
+	fire_only_once = yes
+	trigger = {
+		tag = CAN
+		has_completed_focus = CAN_no_more_tragedies
+		has_country_flag = ENG_abdication_crisis_dominion_will_leave
+	}
+	
+	option = {
+		name = cjc_canada.16.a
+		add_political_power = 15
+		clr_country_flag = ENG_abdication_crisis_dominion_will_leave
+		custom_effect_tooltip = cjc_can_no_disturbed_by_eng_king_marry_tt
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 共产国际内战支援
+	id = cjc_canada.17
+	title = cjc_canada.17.t
+	desc = cjc_canada.17.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.17.a
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 80 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 80 }
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 北美联盟要求公投   -----------发给美洲非共产主义国家
+	id = cjc_canada.18
+	title = cjc_canada.18.t
+	desc = cjc_canada.18.d
+	picture = GFX_report_event_canada_treaty
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.18.a
+		set_politics = {
+			ruling_party = communism
+			elections_allowed = no
+		}
+		
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = cjc_canada.18.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { # 来自加拿大的援助   -----------发给中共
+	id = cjc_canada.19
+	title = cjc_canada.19.t
+	desc = cjc_canada.19.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.19.a
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 80 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 80 }
+		add_timed_idea = { idea = CAN_Canadian_Staff_Corps days = 30 }
+		hidden_effect = {
+			country_event = {
+				id = cjc_canada.28
+				days = 30
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = { # 北美共产主义大选   
+	id = cjc_canada.20
+	title = cjc_canada.20.t
+	desc = cjc_canada.20.d
+	picture = GFX_report_event_canada_patriation
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.20.a
+		add_country_leader_trait = GER_staunch_stalinist
+		add_country_leader_trait = JUNO_socialist_economist
+		ai_chance = {
+			factor = 34
+		}
+	}
+
+	option = {
+		name = cjc_canada.20.b
+		create_country_leader = {
+			name = "厄尔·白劳德"
+			desc = " "
+			picture = GFX_portrait_USA_earl_browder
+			expire = "1965.1.1"
+			ideology = stalinism
+			traits = {
+				CAN_An_organizer_of_the_union_movement
+				CAN_Americanized_communism
+			}
+		}
+		ai_chance = {
+			factor = 33
+		}
+	}
+
+	option = {
+		name = cjc_canada.20.c
+		create_country_leader = {
+			name = "威廉·泽布伦·福斯特"
+			desc = " "
+			picture = GFX_Portrait_CAN_WilliamZFoster
+			expire = "1965.1.1"
+			ideology = marxism
+			traits = {
+				CAN_A_staunch_Marxist
+				CAN_The_leader_of_the_labor_movement
+			}
+		}
+		ai_chance = {
+			factor = 33
+		}
+	}
+}
+
+country_event = { # 投资加拿大   
+	id = cjc_canada.21
+	title = cjc_canada.21.t
+	desc = cjc_canada.21.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.21.a
+		CAN = { country_event = { id = cjc_canada.22 hours = 6 } }
+		add_timed_idea = { idea = CAN_Support_for_Canada days = 60	}
+		set_country_flag = CAN_Support_for_Canada.flag
+		
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = cjc_canada.21.b
+		CAN = { country_event = { id = cjc_canada.23 hours = 6 } }
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #   投资加拿大  --------同意
+	id = cjc_canada.22
+	title = cjc_canada.22.t
+	desc = cjc_canada.22.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.22.a
+		custom_effect_tooltip = CAN_Industrialization_Construction_tt
+			add_to_variable = { CAN_consumer_goods_factor = -0.01 tooltip =consumer_goods_factor_tt }
+			add_to_variable = { CAN_production_factory_start_efficiency_factor = 0.01 tooltip =production_factory_start_efficiency_factor_tt }
+			add_to_variable = { CAN_production_factory_max_efficiency_factor = 0.01 tooltip =production_factory_max_efficiency_factor_tt }
+			add_to_variable = { CAN_local_resources_factor = 0.02 tooltip =local_resources_factor_tt }
+			#add_to_variable = {CAN_local_resources_factor = 0.05 tooltip = local_resources_factor_tt }
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = { # 投资加拿大   ---------拒绝
+	id = cjc_canada.23
+	title = cjc_canada.23.t
+	desc = cjc_canada.23.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.23.a
+		
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = { # 加拿大的回报   
+	id = cjc_canada.24
+	title = cjc_canada.24.t
+	desc = cjc_canada.24.d
+	picture = GFX_report_event_generic_construction_site
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.24.a
+		add_ideas = CAN_Reward
+		
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = { # 加拿大夺取我们在美洲的岛屿 -----------发送给英法   
+	id = cjc_canada.25
+	title = cjc_canada.25.t
+	desc = cjc_canada.25.d
+	picture = GFX_report_event_generic_construction_site
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.25.a
+		
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = { # 加拿大封锁格陵兰 -----------发送给丹麦   
+	id = cjc_canada.26
+	title = cjc_canada.26.t
+	desc = cjc_canada.26.d
+	picture = GFX_report_event_generic_construction_site
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.25.a
+		
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = { # 南美共产主义联合 -----------发送给阿根廷
+	id = cjc_canada.27
+	title = cjc_canada.27.t
+	desc = cjc_canada.27.d
+	picture = GFX_report_event_generic_construction_site
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.27.a
+		BRA = {
+			every_unit_leader = {
+				set_nationality = ARG
+			}
+		}
+		annex_country = {
+			target = BRA
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = BRA
+			}
+			add_core_of = ARG
+		}
+		CHL = {
+			every_unit_leader = {
+				set_nationality = ARG
+			}
+		}
+		annex_country = {
+			target = CHL
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = CHL
+			}
+			add_core_of = ARG
+		}
+
+		URG = {
+			every_unit_leader = {
+				set_nationality = ARG
+			}
+		}
+		annex_country = {
+			target = URG
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = URG
+			}
+			add_core_of = ARG
+		}
+		PAR = {
+			every_unit_leader = {
+				set_nationality = ARG
+			}
+		}
+		annex_country = {
+			target = PAR
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = PAR
+			}
+			add_core_of = ARG
+		}
+		BOL = {
+			every_unit_leader = {
+				set_nationality = ARG
+			}
+		}
+		annex_country = {
+			target = BOL
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = BOL
+			}
+			add_core_of = ARG
+		}
+		PRU = {
+			every_unit_leader = {
+				set_nationality = ARG
+			}
+		}
+		annex_country = {
+			target = PRU
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = PRU
+			}
+			add_core_of = ARG
+		}
+		ECU = {
+			every_unit_leader = {
+				set_nationality = ARG
+			}
+		}
+		annex_country = {
+			target = ECU
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = ECU
+			}
+			add_core_of = ARG
+		}
+		COL = {
+			every_unit_leader = {
+				set_nationality = ARG
+			}
+		}
+		annex_country = {
+			target = COL
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = COL
+			}
+			add_core_of = ARG
+		}
+		VEN = {
+			every_unit_leader = {
+				set_nationality = ARG
+			}
+		}
+		annex_country = {
+			target = VEN
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = VEN
+			}
+			add_core_of = ARG
+		}
+		if = {
+			limit = { country_exists = GYA  }
+			GYA = {
+				every_unit_leader = {
+					set_nationality = ARG
+				}
+			}
+			annex_country = {
+				target = GYA
+				transfer_troops = yes
+			}
+			every_state = {
+				limit = {
+					is_core_of = GYA
+				}
+				add_core_of = ARG
+			}
+		}
+		if = {
+			limit = { country_exists = SUR  }
+			SUR = {
+				every_unit_leader = {
+					set_nationality = ARG
+				}
+			}
+			annex_country = {
+				target = SUR
+				transfer_troops = yes
+			}
+			every_state = {
+				limit = {
+					is_core_of = SUR
+				}
+				add_core_of = ARG
+			}
+		}
+		if = {
+			limit = { country_exists = CAY  }
+			CAY = {
+				every_unit_leader = {
+					set_nationality = ARG
+				}
+			}
+			annex_country = {
+				target = CAY
+				transfer_troops = yes
+			}
+			every_state = {
+				limit = {
+					is_core_of = CAY
+				}
+				add_core_of = ARG
+			}
+		}
+		687 = { add_core_of = ROOT }
+		309 = { add_core_of = ROOT }
+		310 = { add_core_of = ROOT }
+		691 = { add_core_of = ROOT }
+		692 = { add_core_of = ROOT }
+		694 = { add_core_of = ROOT }
+		308 = { add_core_of = ROOT }
+		695 = { add_core_of = ROOT }
+		299 = { add_core_of = ROOT }
+		720 = { add_core_of = ROOT }
+		complete_national_focus = ARG_improve_patagonia
+		if = {
+			limit = { NOT = { has_completed_focus = ARG_integrate_the_motherland } }
+			complete_national_focus = ARG_integrate_the_motherland
+		}
+		if = {
+			limit = { NOT = { has_completed_focus = ARG_a_red_south_america } }
+			complete_national_focus = ARG_a_red_south_america
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = { # 来自加拿大的援助   -----------发给中共
+	id = cjc_canada.28
+	title = cjc_canada.28.t
+	desc = cjc_canada.28.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.28.a
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 100 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 5000 }
+		swap_ideas = {
+			remove_idea = CAN_Canadian_Staff_Corps
+			add_idea = CAN_Canadian_Army_Officer_Corps
+			days = 180
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = { #美国公投   -----------发给美国
+	id = cjc_canada.29
+	title = cjc_canada.29.t
+	desc = cjc_canada.29.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.29.a
+		set_politics = { ruling_party = communism elections_allowed = yes }
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = cjc_canada.29.b
+		USA = {
+			start_civil_war = {
+				ideology = communism
+				size = 0.7
+				capital = 395
+				states = { 391 392 394 395 396 261 393 }
+			}
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { # 中美州联合   -----------发给中美州
+	id = cjc_canada.30
+	title = cjc_canada.30.t
+	desc = cjc_canada.30.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_canada.30.a
+		if = {
+			limit = { country_exists = CUB CUB = { has_government = communism } }
+			GUA = {
+				CUB = {
+					every_unit_leader = {
+						set_nationality = GUA
+					}
+				}
+				annex_country = {
+					target = CUB
+					transfer_troops = yes
+				}
+				every_state = {
+					limit = {
+						is_core_of = CUB
+					}
+					add_core_of = GUA
+				}
+			}
+		}
+		else = {
+			GUA = { transfer_state = 315  }
+			315 = { add_core_of = GUA }
+		}
+		if = {
+			limit = { country_exists = BAH BAH = { has_government = communism } }
+			GUA = {
+				BAH = {
+					every_unit_leader = {
+						set_nationality = GUA
+					}
+				}
+				annex_country = {
+					target = BAH
+					transfer_troops = yes
+				}
+				every_state = {
+					limit = {
+						is_core_of = BAH
+					}
+					add_core_of = GUA
+				}
+			}
+		}
+		else = {
+			GUA = { transfer_state = 690  }
+			GUA = { transfer_state = 693  }
+			690 = { add_core_of = GUA }
+			693 = { add_core_of = GUA }
+		}
+		if = {
+			limit = { country_exists = JAM JAM = { has_government = communism } }
+			GUA = {
+				JAM = {
+					every_unit_leader = {
+						set_nationality = GUA
+					}
+				}
+				annex_country = {
+					target = JAM
+					transfer_troops = yes
+				}
+				every_state = {
+					limit = {
+						is_core_of = JAM
+					}
+					add_core_of = GUA
+				}
+			}
+		}
+		else = {
+			GUA = { transfer_state = 689  }
+			689 = { add_core_of = GUA }
+		}
+		if = {
+			limit = { country_exists = HAI HAI = { has_government = communism } }
+			GUA = {
+				HAI = {
+					every_unit_leader = {
+						set_nationality = GUA
+					}
+				}
+				annex_country = {
+					target = HAI
+					transfer_troops = yes
+				}
+				every_state = {
+					limit = {
+						is_core_of = HAI
+					}
+					add_core_of = GUA
+				}
+			}
+		}
+		else = {
+			GUA = { transfer_state = 318  }
+			318 = { add_core_of = GUA }
+		}
+		if = {
+			limit = { country_exists = DOM DOM = { has_government = communism } }
+			GUA = {
+				DOM = {
+					every_unit_leader = {
+						set_nationality = GUA
+					}
+				}
+				annex_country = {
+					target = DOM
+					transfer_troops = yes
+				}
+				every_state = {
+					limit = {
+						is_core_of = DOM
+					}
+					add_core_of = GUA
+				}
+			}
+		}
+		else = {
+			GUA = { transfer_state = 319  }
+			319 = { add_core_of = GUA }
+		}
+		if = {
+			limit = { country_exists = PUE PUE = { has_government = communism } }
+			GUA = {
+				PUE = {
+					every_unit_leader = {
+						set_nationality = GUA
+					}
+				}
+				annex_country = {
+					target = PUE
+					transfer_troops = yes
+				}
+				every_state = {
+					limit = {
+						is_core_of = PUE
+					}
+					add_core_of = GUA
+				}
+			}
+		}
+		else = {
+			GUA = { transfer_state = 686  }
+			686 = { add_core_of = GUA }
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+}

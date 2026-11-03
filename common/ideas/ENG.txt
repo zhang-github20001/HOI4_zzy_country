@@ -1,0 +1,2520 @@
+ideas = {
+	country = {
+		
+		british_convoy_discount_2 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			picture = generic_navy_bonus
+			
+			equipment_bonus = {
+				ship_hull_cruiser = {
+					sub_attack = 0.25
+					sub_detection = 0.25
+					instant = yes
+				}
+				ship_hull_light = {
+					sub_attack = 0.25
+					sub_detection = 0.25
+					build_cost_ic = -0.1
+					instant = yes
+				}
+				convoy = {
+					build_cost_ic = -0.1
+					instant = yes
+				}
+			}
+		}
+		
+		ENG_Industry_Assistance_0= {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = ARG_civilian_economy_boost
+			equipment_bonus = {
+				convoy = {
+					instant = yes
+					build_cost_ic = -0.1
+				}
+			}
+			modifier = {
+				consumer_goods_factor =0.05 #生活消费品系数
+				#local_building_slots_factor =0.1 #地区最大工业值
+				#production_lack_of_resource_penalty_factor =-0.1 #缺乏战略资源惩罚
+			}
+		}
+
+		ENG_Industry_Assistance_1= {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = ARG_economic_reactivation
+			
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+				#production_factory_start_efficiency_factor = 0.05
+			}
+		}
+
+		ENG_Industry_Assistance_2= {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = ARG_economic_reactivation
+			
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+				consumer_goods_factor = -0.1 #生活消费品系数
+			}
+		}
+
+		ENG_Industry_Assistance_3= {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = ARG_economic_reactivation
+			
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+				global_building_slots_factor = 0.2 #工业值
+			}
+		}
+		
+		ENG_Industry_Assistance_4= {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = ARG_civilian_economy_boost
+			equipment_bonus = {
+				convoy = {
+					instant = yes
+					build_cost_ic = -0.1
+				}
+			}
+			modifier = {
+				consumer_goods_factor =0.05 #生活消费品系数
+				production_lack_of_resource_penalty_factor =-0.15 #缺乏战略资源惩罚
+			}
+		}
+		
+		ENG_Industry_Assistance_5= {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = ARG_civilian_economy_boost
+			equipment_bonus = {
+				convoy = {
+					instant = yes
+					build_cost_ic = -0.1
+				}
+			}
+			modifier = {
+				consumer_goods_factor =0.05 #生活消费品系数
+				local_resources_factor = 0.1
+			}
+		}
+		
+		ENG_Commonwealth_Economic_Council_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_flexible_foreign_policy2
+
+			removal_cost = -1
+
+			modifier = {
+				trade_laws_cost_factor  =-0.15 #贸易法案花费
+				production_speed_buildings_factor = 0.1 #建造速度		
+				political_power_factor = 0.1 #政治点数（百分比）
+				stability_factor =0.1 #稳定度
+				war_support_factor =0.1 #战争支持度
+			}
+		}
+
+		ENG_Commonwealth_ties_0 = {
+
+			allowed = { always = no }
+
+			picture = generic_flexible_foreign_policy2
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor =0.05 #陆军攻击
+				army_defence_factor =0.05 #陆军防御
+				land_doctrine_cost_factor =-0.05 #陆军学说花费
+				naval_doctrine_cost_factor =-0.05 # 海军学说花费
+				air_doctrine_cost_factor =-0.05 # 空军学说花费
+			}
+		}
+
+		ENG_Commonwealth_ties_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_flexible_foreign_policy2
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor =-0.05 #生活消费品系数
+				land_doctrine_cost_factor =-0.1 #陆军学说花费
+				naval_doctrine_cost_factor =-0.1 #海军学说花费
+				air_doctrine_cost_factor =-0.1 #空军学说花费
+				army_attack_factor =0.1 #陆军攻击
+				army_defence_factor =0.1 #陆军防御
+				research_speed_factor =0.1 #科研速度
+		        local_resources_factor =0.1 #战略资源获取率
+			}
+		}
+
+		Integration_of_the_wartime_economy_in_the_Commonwealth_1 = {
+
+			allowed = { always = no }
+
+			picture = hol_caved_to_the_british
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_arms_factory_factor =0.1 #军用工厂建造速度
+			}
+		}
+
+		ENG_Condemn_the_March_into_the_Rhineland_1 = {
+
+			allowed = { always = no }
+
+			picture = ARG_british_influences
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor =-0.05 #稳定度
+				war_support_factor =-0.05 #战争支持度
+			}
+		}
+
+		ENG_Condemn_the_March_into_the_Rhineland_2 = {
+
+			allowed = { always = no }
+
+			picture = ARG_british_influences
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = -0.10 #每日政治点数增长
+				stability_factor =-0.10 #稳定度
+				war_support_factor =-0.15 #战争支持度
+				production_factory_max_efficiency_factor =-0.05 #生产效率上限
+		        production_lack_of_resource_penalty_factor = 1 #缺乏战略资源惩罚
+				army_attack_factor =-0.05 #陆军攻击
+				army_defence_factor =-0.05 #陆军防御
+				army_speed_factor =-0.05 #陆军师速度
+			}
+		}
+
+		ENG_War_Propaganda_1 = {
+
+			allowed = { always = no }
+
+			picture = FRA_scw_intervention_republicans_focus
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_weekly =0.003 #每周战争支持度增长
+				production_speed_arms_factory_factor = 0.1 #军用工厂建造速度
+				line_change_production_efficiency_factor =0.1 #生产效率保持
+				production_factory_efficiency_gain_factor =0.1 #生产效率增长
+			}
+		}
+
+		ENG_Prepare_for_all_out_war_1 = {
+
+			allowed = { always = no }
+
+			picture = ARG_construction_guilds
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.1 #军用工厂建造速度
+				production_factory_efficiency_gain_factor =0.1 #生产效率增长
+				industrial_capacity_factory =0.1 #工厂产出
+		        industrial_capacity_dockyard =0.1 #海军船坞产出
+			}
+		}
+		
+		ENG_Total_rearmament_1 = {
+
+			allowed = { always = no }
+
+			picture = FIN_finnish_federation_of_trade_unions_heavy
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05 #生产效率上限
+				consumer_goods_factor =-0.05 #生活消费品系数
+				global_building_slots_factor = 0.1
+			}
+		}
+
+		ENG_Increase_the_defense_budget_1 = {
+
+			allowed = { always = no }
+
+			picture = FIN_finnish_federation_of_trade_unions_light
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor =-0.05 #生活消费品系数
+				production_speed_buildings_factor =0.05 #建造速度
+				send_volunteers_tension = -1 #派遣志愿军的紧张度限制
+			}
+		}
+
+		ENG_Homeland_Defense_Proposal_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_fortify_the_borders
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor =0.1 #陆军核心攻击
+		        army_core_defence_factor =0.1 #陆军核心防御
+		        production_factory_max_efficiency_factor =0.05 #生产效率上限
+				production_speed_buildings_factor =0.05 #建造速度
+			}
+		}
+
+		ENG_War_Mobilization_Act_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_reserve_divisions
+
+			removal_cost = -1
+
+			modifier = {
+				mobilization_speed =0.5 #动员速度
+				conscription =0.01 #适役人口
+				conscription_factor =0.25 #适役人口修正
+			}
+		}
+
+		ENG_We_will_never_surrender_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_volunteer_expedition_bonus
+
+			removal_cost = -1
+
+			modifier = {
+				surrender_limit = 0.2	#更改国家需要失去控制才能投降的胜利点数百分比。	
+				weekly_casualties_war_support =0.003	#根据该国遭受的伤亡情况修改该国的每周战争支持收益。	
+				weekly_convoys_war_support = 0.003	#根据被击沉的车队数量修改该国的每周战争支援收益。	
+				weekly_bombing_war_support = 0.003	#根据敌人对其国家的轰炸来修改该国的每周战争支持收益。
+			}
+		}
+
+		ENG_We_will_never_surrender_2 = {
+
+			allowed = { always = no }
+
+			picture = generic_volunteer_expedition_bonus
+
+			removal_cost = -1
+
+			modifier = {
+				surrender_limit = 0.2	#更改国家需要失去控制才能投降的胜利点数百分比。	
+				production_factory_efficiency_gain_factor =0.05 #生产效率增长
+		        production_factory_max_efficiency_factor =0.05 #生产效率上限
+				weekly_casualties_war_support =0.003	#根据该国遭受的伤亡情况修改该国的每周战争支持收益。	
+				weekly_convoys_war_support = 0.003	#根据被击沉的车队数量修改该国的每周战争支援收益。	
+				weekly_bombing_war_support = 0.003	#根据敌人对其国家的轰炸来修改该国的每周战争支持收益。
+			}
+		}
+
+		
+		ENG_We_will_never_surrender_3 = {
+
+			allowed = { always = no }
+
+			picture = generic_volunteer_expedition_bonus
+
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					NOT = {is_in_faction_with = ENG}
+					has_capitulated = no
+					has_war = no
+				}
+		    }
+
+			modifier = {
+				compliance_growth_on_our_occupied_states =-0.2 #我们被敌人占领地区的顺从度增长速度
+				resistance_target_on_our_occupied_states = 0.25 #我们被敌人占领地区的抵抗目标
+				resistance_growth_on_our_occupied_states = 0.25 #我们被敌人占领地区的抵抗增长速度
+				weekly_manpower = 2500 #每周人力
+				custom_modifier_tooltip = ENG_We_will_never_surrender_3_tt
+			}
+		}
+
+		
+		ENG_We_will_never_surrender_4 = {
+
+			allowed = { always = no }
+
+			picture = generic_volunteer_expedition_bonus
+
+			removal_cost = -1
+
+			cancel = {
+				OR = {
+					NOT = {is_in_faction_with = ENG}
+					has_capitulated = yes
+					has_war = no
+				}
+		    }
+
+			modifier = {
+				army_core_attack_factor = 0.20 #陆军核心攻击
+		        army_core_defence_factor = 0.20 #陆军核心防御
+				mobilization_speed = 0.5 #动员速度
+				conscription = 0.02 #适役人口
+				conscription_factor =0.10 #适役人口修正
+				production_factory_efficiency_gain_factor =0.1 #生产效率增长
+				weekly_casualties_war_support =0.003	#根据该国遭受的伤亡情况修改该国的每周战争支持收益。	
+				weekly_convoys_war_support = 0.003	#根据被击沉的车队数量修改该国的每周战争支援收益。	
+				weekly_bombing_war_support = 0.003	#根据敌人对其国家的轰炸来修改该国的每周战争支持收益。
+				surrender_limit	 =0.1 #更改国家需要失去控制才能投降的胜利点数百分比。	
+				custom_modifier_tooltip = ENG_We_will_never_surrender_4_tt
+			}
+		}
+
+		ENG_Contact_the_Polish_Resistance_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_spy_intel
+
+			removal_cost = -1
+			
+			cancel = {
+				OR = {
+					NOT = {is_in_faction_with = ENG}
+					has_capitulated = no
+					has_war = no
+				}
+		    }
+
+			modifier = {
+				weekly_manpower =1500 #每周人力
+				legitimacy_daily = 0.1	#改变每天获得的合法性数量。
+				exile_manpower_factor = 0.25	#给予东道国的人力数量。	
+				exiled_government_weekly_manpower =500	#每周提供给东道国的人力数量。
+				custom_modifier_tooltip = ENG_We_will_never_surrender_3_tt
+			}
+		}
+
+		ENG_Imperial_Mobilization_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_infantry_bonus
+
+			removal_cost = -1
+			
+
+			modifier = {
+				production_speed_buildings_factor =0.1 #建造速度
+				mobilization_speed =0.5 #动员速度
+				conscription =0.03 #适役人口
+				conscription_factor =0.35 #适役人口修正
+				consumer_goods_factor =-0.15 #生活消费品系数
+                consumer_goods_expected_value =-0.15 #设置预期消费品的基线百分比。
+			}
+		}
+
+		ENG_Prepare_for_a_counterattack_1 = {
+
+			allowed = { always = no }
+
+			picture =gre_schachtplan
+
+			removal_cost = -1
+
+			modifier = {
+				#planning_speed =0.1 #计划速度
+				max_planning =0.05 #计划上限
+				no_supply_grace =24 #携行补给（小时数）
+			}
+		}
+
+		ENG_The_Normandy_invasion_1 = {
+
+			allowed = { always = no }
+
+			picture = FIN_german_threat
+
+			removal_cost = -1
+			
+
+			targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.15
+				breakthrough_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+		}
+
+		ENG_The_Normandy_invasion_2 = {
+
+			allowed = { always = no }
+
+			picture = FIN_german_threat
+
+			removal_cost = -1
+			
+
+			targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.25
+				breakthrough_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+		}
+		
+		ENG_Sicily_Landing_1 = {
+
+			allowed = { always = no }
+
+			picture = ITA_italian_irredentism
+
+			removal_cost = -1
+			
+
+			targeted_modifier = {
+				tag = ITA
+				attack_bonus_against = 0.15
+				breakthrough_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+		}
+
+		ENG_Sicily_Landing_2 = {
+
+			allowed = { always = no }
+
+			picture = ITA_italian_irredentism
+
+			removal_cost = -1
+			
+
+			targeted_modifier = {
+				tag = ITA
+				attack_bonus_against = 0.25
+				breakthrough_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+		}
+		
+		ENG_Southeast_Asia_counterattack_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_japanese_conflict
+
+			removal_cost = -1
+			
+
+			targeted_modifier = {
+				tag = JAP
+				attack_bonus_against = 0.15
+				breakthrough_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+		}
+
+		ENG_Southeast_Asia_counterattack_2 = {
+
+			allowed = { always = no }
+
+			picture = generic_japanese_conflict
+
+			removal_cost = -1
+			
+
+			targeted_modifier = {
+				tag = JAP
+				attack_bonus_against = 0.25
+				breakthrough_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+		}
+
+		ENG_Maintain_order_in_the_country_1 = {
+
+			allowed = { always = no }
+
+			picture =neutrality_idea
+
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = 0.005 #每周稳定度增长
+			}
+		}
+
+		ENG_Ensure_political_stability_1 = {
+
+			allowed = { always = no }
+
+			picture =generic_disjointed_gov
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor =0.25 #政治点数（百分比）
+				political_advisor_cost_factor =-0.33 #政治顾问花费
+			}
+		}
+
+		ENG_Anglo_German_Agreement_1 = {
+
+			allowed = { always = no }
+
+			picture = hol_caved_to_the_germans
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor =0.1 #陆军攻击
+				army_defence_factor =0.05 #陆军防御
+				supply_consumption_factor =-0.05 #补给消耗
+				planning_speed =0.1 #计划速度
+		        max_planning =0.1 #计划上限
+			}
+		}
+
+		ENG_Anglo_German_Agreement_2 = {
+
+			allowed = { always = no }
+
+			picture = hol_caved_to_the_germans
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_efficiency_gain_factor =0.05 #生产效率增长
+		        production_factory_max_efficiency_factor =0.02 #生产效率上限
+				production_speed_arms_factory_factor =0.1 #军用工厂建造速度
+				consumer_goods_factor =-0.05 #生活消费品系数
+				production_lack_of_resource_penalty_factor =-0.1 #缺乏战略资源惩罚
+			}
+		}
+
+		ENG_North_Atlantic_Treaty_Organization_Plan_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_constitutional_guarantee
+
+			removal_cost = -1
+
+			modifier = {
+				operative_slot =2 #修改特工槽的数量。
+				communism_acceptance = -100 #共产主义外交接纳度
+				nuclear_production_factor = 0.25 #核弹生产
+				production_speed_radar_station_factor = 0.15 #雷达站建造速度
+				production_speed_rocket_site_factor = 0.15 #火箭基地建造速度
+				production_speed_nuclear_reactor_factor = 0.15 #核反应堆建造速度
+				production_speed_buildings_factor =0.1 #建造速度
+				trade_opinion_factor = 0.5 #贸易关系协定修正
+			}
+		}
+
+		ENG_Promulgate_a_new_constitution_1 = {
+
+			allowed = { always = no }
+
+			picture = gre_schachtplan3
+
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly =0.005 #每周稳定度增长
+		        war_support_weekly =0.001 #每周战争支持度增长
+			}
+		}
+
+		ENG_Form_a_new_cabinet_1 = {
+
+			allowed = { always = no }
+
+			picture = SOV_scientist_defect
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain =0.1 #每日政治点数增长
+				mobilization_laws_cost_factor =-0.33 #征兵法案花费
+				trade_laws_cost_factor  =-0.33 #贸易法案花费
+				economy_cost_factor =-0.33 #经济法案花费
+			}
+		}
+
+		ENG_Form_a_new_cabinet_2 = {
+
+			allowed = { always = no }
+
+			picture = SOV_scientist_defect
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain =0.1 #每日政治点数增长
+				mobilization_laws_cost_factor =-0.33 #征兵法案花费
+				trade_laws_cost_factor  =-0.33 #贸易法案花费
+				economy_cost_factor =-0.33 #经济法案花费
+				army_chief_cost_factor =-0.33 #陆军部长花费
+				navy_chief_cost_factor =-0.33 #海军部长花费
+				air_chief_cost_factor =-0.33 #空军部长花费
+			}
+		}
+
+		ENG_The_kings_power_is_above_everything_else_1 = {
+
+			allowed = { always = no }
+
+			picture = SOV_scientist_defect
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain =0.1 #每日政治点数增长
+				mobilization_laws_cost_factor =-0.2 #征兵法案花费
+				trade_laws_cost_factor  =-0.2 #贸易法案花费
+				economy_cost_factor =-0.2 #经济法案花费
+			}
+		}
+		
+		ENG_The_kings_power_is_above_everything_else_2 = {
+
+			allowed = { always = no }
+
+			picture = SOV_scientist_defect
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain =0.1 #每日政治点数增长
+				mobilization_laws_cost_factor =-0.2 #征兵法案花费
+				trade_laws_cost_factor  =-0.2 #贸易法案花费
+				economy_cost_factor =-0.2 #经济法案花费
+				stability_factor = 0.05
+				production_factory_start_efficiency_factor = 0.05 #基础生产效率
+				#production_speed_industrial_complex_factor = 0.05 #民用工厂建造速度
+			}
+		}
+
+		ENG_The_kings_power_is_above_everything_else_3 = {
+
+			allowed = { always = no }
+
+			picture = SOV_scientist_defect
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain =0.1 #每日政治点数增长
+				political_advisor_cost_factor = -0.50
+				consumer_goods_factor = -0.05
+				mobilization_laws_cost_factor =-0.2 #征兵法案花费
+				trade_laws_cost_factor  =-0.2 #贸易法案花费
+				economy_cost_factor =-0.2 #经济法案花费
+				army_chief_cost_factor =-0.2 #陆军部长花费
+				navy_chief_cost_factor =-0.2 #海军部长花费
+				air_chief_cost_factor =-0.2 #空军部长花费
+			}
+		}
+		
+		ENG_The_kings_power_is_above_everything_else_4 = {
+
+			allowed = { always = no }
+
+			picture = SOV_scientist_defect
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain =0.1 #每日政治点数增长
+				political_advisor_cost_factor = -0.50
+				consumer_goods_factor = -0.05
+				mobilization_laws_cost_factor =-0.2 #征兵法案花费
+				trade_laws_cost_factor  =-0.2 #贸易法案花费
+				economy_cost_factor =-0.2 #经济法案花费
+				army_chief_cost_factor =-0.2 #陆军部长花费
+				navy_chief_cost_factor =-0.2 #海军部长花费
+				air_chief_cost_factor =-0.2 #空军部长花费
+				stability_factor = 0.05
+				production_factory_start_efficiency_factor = 0.05 #基础生产效率
+				#production_speed_industrial_complex_factor = 0.05 #民用工厂建造速度
+			}
+		}
+
+		ENG_Colonial_assimilation_1 = {
+
+			allowed = { always = no }
+
+			picture = ITA_devaluated_lira
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain =-0.25 #每日政治点数增长
+				#conscription =-0.005 #适役人口
+				conscription_factor =-0.15 #适役人口修正
+				stability_factor = -0.05
+			}
+		}
+
+		ENG_Colonial_assimilation_2 = {
+
+			allowed = { always = no }
+
+			picture = ITA_devaluated_lira
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain =-0.5 #每日政治点数增长
+				stability_factor = -0.1
+				war_support_factor = -0.05
+				conscription_factor =-0.15 #适役人口修正
+				industrial_capacity_factory =-0.05 #工厂产出
+				industrial_capacity_dockyard =-0.05 #海军船坞产出
+				#local_building_slots_factor =-0.1 #地区最大工业值
+			}
+		}
+
+		ENG_National_Construction_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_agrarian_reform
+
+			removal_cost = -1
+
+			modifier = {
+			   production_speed_buildings_factor =0.1 #建造速度
+			}
+		}
+
+		ENG_Implementation_of_public_itineraries_1 = {
+
+			allowed = { always = no }
+
+			picture = ARG_invest_in_roads
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_infrastructure_factor =0.25 #基础设施建造速度
+			}
+		}
+		
+		ENG_stimulate_the_economy_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_foreign_capital
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor =-0.05 #生活消费品系数
+				production_factory_efficiency_gain_factor =0.05 #生产效率增长
+				#production_factory_max_efficiency_factor = 0.05  #生产效率上限
+			}
+		}
+
+		ENG_Promote_industrial_development_1 = {
+
+			allowed = { always = no }
+
+			picture = SOV_third_five_year_plan_civilian
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor =0.1 #民用工厂建造速度
+			}
+		}
+
+		ENG_Promote_industrial_development_2 = {
+
+			allowed = { always = no }
+
+			picture = SOV_third_five_year_plan_military
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor =0.1 #民用工厂建造速度
+				production_speed_arms_factory_factor =0.1 #军用工厂建造速度
+			}
+		}
+
+		ENG_political_propaganda_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_political_support
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor =0.10 #政治点数（百分比）  
+				fascism_drift = 0.05 #每日法西斯主义新增支持率
+			}
+		}
+
+		ENG_Interfere_with_Spain_1 = {
+
+			allowed = { always = no }
+
+			picture = chi_chinese_support
+
+			removal_cost = -1
+
+			modifier = {
+				send_volunteer_divisions_required =-0.5 #派遣志愿军需要的部队数量
+		        send_volunteer_size =10 #志愿军部队数上限
+				send_volunteers_tension = -1 #派遣志愿军紧张度限制
+			}
+		}
+		
+		ENG_Promote_public_ownership_of_means_of_production_1 = {
+
+			allowed = { always = no }
+
+			picture = eng_spirit_of_the_industrial_revolution
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_start_efficiency_factor =0.05 #基础生产效率
+				production_factory_efficiency_gain_factor =0.05 #生产效率增长
+				#industrial_capacity_factory =0.05 #工厂产出
+				#industrial_capacity_dockyard =0.05 #海军船坞产出
+			}
+		}
+
+				
+		ENG_Strengthen_trade_unions_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_political_support
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor =-0.05 #政治点数（百分比
+				production_factory_max_efficiency_factor =0.05 #生产效率上限 
+				industrial_capacity_factory =0.05 #工厂产出
+				industrial_capacity_dockyard =0.05 #海军船坞产出
+				local_building_slots_factor =0.15 #地区最大工业值
+			}
+		}
+
+		ENG_Legal_equality_1 = {
+
+			allowed = { always = no }
+
+			picture = ARG_women_in_industry
+
+			removal_cost = -1
+
+			modifier = {
+				monthly_population =0.3 #每月人口（百分比）
+				mobilization_speed =0.3 #动员速度
+				conscription =0.01 #适役人口
+				conscription_factor =0.25 #适役人口修正
+			}
+		}
+
+		ENG_Start_the_first_three_year_plan_1 = {
+
+			allowed = { always = no }
+
+			picture = ARG_economic_reactivation
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor =0.05 #建造速度
+			}
+		}
+
+		ENG_Start_the_first_three_year_plan_2 = {
+
+			allowed = { always = no }
+
+			picture = ARG_economic_reactivation
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.1 #生活消费品
+				production_speed_buildings_factor =0.15 #建造速度
+			}
+		}
+
+		
+		ENG_spirit_of_the_industrial_revolution_idea_2 = {
+
+			allowed = {
+				always = no
+			}
+			
+			research_bonus = {
+				industry = 0.10
+			}
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				global_building_slots = 1 #地区最大工业槽		
+			}
+
+			picture = eng_spirit_of_the_industrial_revolution
+			
+			removal_cost = -1	
+
+		}
+
+		ENG_eight_hour_day_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				conversion_cost_civ_to_mil_factor =-0.3 #民转军花费
+				conversion_cost_mil_to_civ_factor =-0.3 #军转民花费
+				army_org_factor =0.05 #部队组织度（百分比
+				political_power_factor =0.05 #政治点数（百分比
+			}
+
+			picture = por_iberian_workers_united
+			
+			removal_cost = -1	
+
+		}
+
+		ENG_eight_hour_day_2 = {
+
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				conversion_cost_civ_to_mil_factor =-0.3 #民转军花费
+				conversion_cost_mil_to_civ_factor =-0.3 #军转民花费
+				army_org_factor =0.1 #部队组织度（百分比
+				political_power_factor =0.05 #政治点数（百分比
+				compliance_growth =0.1 #顺从度增长速度
+				compliance_gain = 0.01 #每日顺从度增长
+				resistance_activity =-0.3 #抵抗活动几率
+			}
+
+			picture = por_iberian_workers_united
+			
+			removal_cost = -1	
+
+		}
+
+		ENG_Implement_compulsory_education_1 = {
+
+			allowed = {
+				always = no
+			}
+
+			modifier = {
+				research_speed_factor =0.05 #科研速度
+		        local_resources_factor =0.1 #战略资源获取率
+			}
+
+			picture = hol_haven_of_tolerance
+			
+			removal_cost = -1	
+
+		}
+
+		ENG_Establish_the_Political_Bureau_of_communist_party_1 = {
+
+			allowed = { always = no }
+
+			picture = FRA_national_mobilization_focus
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain =0.25 #每日政治点数增长
+				communism_drift =0.05 #每日共产主义新增支持率
+				drift_defence_factor =1 #意识形态抵制力度
+				industrial_concern_cost_factor =-0.33 #工业企业花费
+				mobilization_laws_cost_factor =-0.33  #征兵法案花费
+				trade_laws_cost_factor  =-0.33  #贸易法案花费
+				economy_cost_factor =-0.33  #经济法案花费
+				political_advisor_cost_factor =-0.33  #政治顾问花费
+			}
+		}
+
+		ENG_Fourth_International_1 = {
+			name = ENG_Fourth_International_name
+
+			allowed = { always = no }
+
+			picture = fourth_international
+
+			removal_cost = -1
+
+			modifier = {
+				subversive_activites_upkeep =-0.5 #颠覆活动代价
+			}
+		}
+
+		ENG_Fourth_International_2 = {
+			name = ENG_Fourth_International_name
+
+			allowed = { always = no }
+
+			picture = fourth_international
+
+			removal_cost = -1
+
+			modifier = {
+				subversive_activites_upkeep =-0.5 #颠覆活动代价
+				army_attack_factor =0.05 #陆军攻击
+				army_defence_factor =0.05 #陆军防御
+				planning_speed =0.05 #计划速度
+		        max_planning =0.05 #计划上限
+			}
+		}
+
+		ENG_Fourth_International_3 = {
+			name = ENG_Fourth_International_name
+
+			allowed = { always = no }
+
+			picture = fourth_international
+
+			removal_cost = -1
+
+			modifier = {
+				subversive_activites_upkeep =-0.8 #颠覆活动代价
+				army_attack_factor =0.1 #陆军攻击
+				army_defence_factor =0.1 #陆军防御
+				planning_speed =0.1 #计划速度
+		        max_planning =0.1 #计划上限
+			}
+		}
+
+
+		ENG_Incite_the_communist_trend_of_thought_in_Europe_communism = {
+
+			allowed = { always = no }
+
+			picture = generic_communism_drift_bonus
+
+			removal_cost = -1
+
+			modifier = {
+				communism_drift =0.05 #每日共产主义新增支持率
+				fascism_drift =-0.03 #每日法西斯主义新增支持率
+				neutrality_drift =-0.03 #每日中立主义新增支持率
+				democratic_drift =-0.03 #每日民主主义新增支持率
+				stability_weekly =-0.002 #每周稳定度增长
+				war_support_weekly =-0.002 #每周战争支持度增长
+			}
+		}
+
+		
+		ENG_maintaining_imperial_integrity_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_deal_with_the_devil2
+
+			removal_cost = -1
+
+			modifier = {
+				command_power_gain =0.2 #每日指挥点数增长
+				max_command_power =30 #最大指挥点数提高
+				industrial_capacity_factory =0.05 #工厂产出
+		        industrial_capacity_dockyard =0.05 #海军船坞产出
+			}
+		}
+
+		ENG_god_save_the_king_1 = {
+
+			allowed = { always = no }
+
+			picture = can_send_in_the_zombies
+
+			removal_cost = -1
+
+			modifier = {
+		        conscription_factor = 0.10 #适役人口修正
+				production_factory_efficiency_gain_factor =0.05 #生产效率增长
+				master_ideology_drift = 0.02
+			}
+		}
+		
+		ENG_god_save_the_king_2 = {
+
+			allowed = { always = no }
+
+			picture = can_send_in_the_zombies
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = 0.05
+		        conscription_factor = 0.15 #适役人口修正
+				production_factory_efficiency_gain_factor =0.05 #生产效率增长
+				army_org_factor = 0.05
+				master_ideology_drift = 0.05
+			}
+		}
+
+		ENG_consolidate_the_british_isles_1 = {
+
+			allowed = { always = no }
+
+			picture = eng_the_sun_never_sets
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor =0.10 #陆军核心攻击
+		        army_core_defence_factor =0.10 #陆军核心防御
+				monthly_population =0.3 #每月人口（百分比）
+			}
+		}
+
+		ENG_consolidate_the_british_isles_2 = {
+
+			allowed = { always = no }
+
+			picture = eng_the_sun_never_sets
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor =0.10 #陆军核心攻击
+		        army_core_defence_factor =0.10 #陆军核心防御
+				monthly_population =0.3 #每月人口（百分比）
+				army_org_factor =0.05 #部队组织度（百分比）
+				#land_night_attack =0.05 #夜战攻击
+				consumer_goods_factor = -0.05 #生活消费品系数
+			}
+		}
+
+		ENG_consolidate_the_british_isles_3 = {
+
+			allowed = { always = no }
+
+			picture = eng_the_sun_never_sets
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor =0.10 #陆军核心攻击
+		        army_core_defence_factor =0.10 #陆军核心防御
+				monthly_population =0.3 #每月人口（百分比）
+				army_org_factor =0.1 #部队组织度（百分比）
+				#land_night_attack =0.1 #夜战攻击
+				army_infantry_attack_factor =0.05 #步兵攻击
+		        army_infantry_defence_factor =0.05 #步兵防御
+				consumer_goods_factor =-0.1 #生活消费品系数
+				production_factory_start_efficiency_factor =0.05 #基础生产效率
+			}
+		}
+
+		ENG_organize_the_blackshirts_1 = {
+
+			allowed = { always = no }
+
+			picture = eng_the_sun_never_sets
+			allowed_civil_war = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor =0.15 #陆军核心攻击
+		        army_core_defence_factor =0.15 #陆军核心防御
+				army_org_factor =0.05 #部队组织度（百分比）
+			}
+		}
+
+		ENG_organize_the_blackshirts_2 = {
+
+			allowed = { always = no }
+
+			picture = eng_the_sun_never_sets
+			allowed_civil_war = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor =0.15 #陆军核心攻击
+		        army_core_defence_factor =0.15 #陆军核心防御
+				army_org_factor =0.05 #部队组织度（百分比）
+				subversive_activites_upkeep =-0.3	#改变颠覆活动的成本
+				resistance_growth = -0.2 #抵抗增长速度
+			}
+		}
+
+		ENG_organize_the_blackshirts_3 = {
+
+			allowed = { always = no }
+
+			picture = eng_the_sun_never_sets
+			allowed_civil_war = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor =0.15 #陆军核心攻击
+		        army_core_defence_factor =0.15 #陆军核心防御
+				army_org_factor =0.05 #部队组织度（百分比）
+				subversive_activites_upkeep =-0.3	#改变颠覆活动的成本
+				resistance_growth = -0.2 #抵抗增长速度
+				army_attack_factor =0.05 #陆军攻击
+				army_defence_factor =0.05 #陆军防御
+				#terrain_penalty_reduction =0.05 #地形惩罚
+			}
+		}
+
+		
+		ENG_organize_the_blackshirts_4 = {
+
+			allowed = { always = no }
+
+			picture = eng_the_sun_never_sets
+			allowed_civil_war = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor =0.15 #陆军核心攻击
+		        army_core_defence_factor =0.15 #陆军核心防御
+				army_org_factor =0.05 #部队组织度（百分比）
+				subversive_activites_upkeep =-0.3	#改变颠覆活动的成本
+				resistance_growth = -0.2 #抵抗增长速度
+				army_attack_factor =0.1 #陆军攻击
+				army_defence_factor =0.1 #陆军防御
+				#terrain_penalty_reduction =0.05 #地形惩罚
+				no_supply_grace =24 #携行补给（小时数）
+			}
+		}
+
+		ENG_organize_the_blackshirts_5 = {
+
+			allowed = { always = no }
+
+			picture = eng_the_sun_never_sets
+			allowed_civil_war = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor =0.15 #陆军核心攻击
+		        army_core_defence_factor =0.15 #陆军核心防御
+				army_org_factor =0.05 #部队组织度（百分比）
+				subversive_activites_upkeep =-0.3	#改变颠覆活动的成本
+				resistance_growth = -0.2 #抵抗增长速度
+				army_attack_factor =0.05 #陆军攻击
+				army_defence_factor =0.05 #陆军防御
+				#terrain_penalty_reduction =0.05 #地形惩罚
+				industrial_capacity_dockyard =0.15 #海军船坞产出
+				navy_org_factor =0.1 #海军组织度（百分比）
+				naval_speed_factor =0.05 #海军速度
+				screening_efficiency =0.05 #屏卫效率
+			}
+		}
+
+		ENG_organize_the_blackshirts_6 = {
+
+			allowed = { always = no }
+
+			picture = eng_the_sun_never_sets
+			allowed_civil_war = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_attack_factor =0.15 #陆军核心攻击
+		        army_core_defence_factor =0.15 #陆军核心防御
+				army_org_factor =0.05 #部队组织度（百分比）
+				subversive_activites_upkeep =-0.3	#改变颠覆活动的成本
+				resistance_growth = -0.2 #抵抗增长速度
+				army_attack_factor =0.1 #陆军攻击
+				army_defence_factor =0.05 #陆军防御
+				#terrain_penalty_reduction =0.05 #地形惩罚
+				land_doctrine_cost_factor =-0.1 #陆军学说花费
+				naval_doctrine_cost_factor =-0.1 #海军学说花费
+				air_doctrine_cost_factor =-0.1 #空军学说花费
+			}
+		}
+
+		ENG_Appeasement_policy = {
+
+			allowed = { always = no }
+
+			picture = ARG_anti_british_sentiment
+			allowed_civil_war = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor =0.1 #稳定度
+				war_support_factor =-0.2 #战争支持度
+		        conscription_factor =-0.1 #适役人口系数
+				production_speed_arms_factory_factor =-0.3 #军用工厂建造速度
+			}
+		}
+
+		ENG_Appeasement_policy_1 = {
+
+			allowed = { always = no }
+
+			picture = ARG_anti_british_sentiment
+			allowed_civil_war = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor =0.05 #稳定度
+				war_support_factor =-0.1 #战争支持度
+		        conscription_factor =-0.05 #适役人口系数
+				production_speed_arms_factory_factor =-0.15 #军用工厂建造速度
+			}
+		}
+
+		ENG_Anglo_Irish_trade_war = {
+
+			allowed = { always = no }
+
+			picture = ARG_argentine_beef_trade
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor =-0.05 #稳定度
+				consumer_goods_factor =0.1 #生活消费品工厂系数
+				min_export =0.2 #出口资源
+			}
+		}
+
+		ENG_The_winner_of_the_world_war = {
+
+			allowed = { always = no }
+
+			picture = generic_victors_of_ww1
+
+			removal_cost = -1
+
+			modifier = {
+				experience_loss_factor = 0.20
+		        attrition =0.1 #部队损耗
+				land_doctrine_cost_factor =0.3 #陆军学说花费
+				naval_doctrine_cost_factor =0.3 #海军学说花费
+				air_doctrine_cost_factor =0.3 #空军学说花费
+				war_support_factor =-0.1 #战争支持度
+			}
+		}
+
+		ENG_The_winner_of_the_world_war_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_victors_of_ww1
+
+			removal_cost = -1
+
+			modifier = {
+				experience_loss_factor = 0.10
+		        attrition =0.05 #部队损耗
+				land_doctrine_cost_factor =0.15 #陆军学说花费
+				naval_doctrine_cost_factor =0.15 #海军学说花费
+				air_doctrine_cost_factor =0.15 #空军学说花费
+				war_support_factor =-0.05 #战争支持度
+			}
+		}
+
+		ENG_An_army_not_ready_for_war = {
+
+			allowed = { always = no }
+
+			picture = chi_forced_conscription
+
+			removal_cost = -1
+
+			modifier = {
+				planning_speed =-0.15 #计划速度
+				max_planning =-0.15 #计划加成上限
+				supply_consumption_factor =0.1 #补给消耗
+				land_reinforce_rate =-0.01 #增援率
+				coordination_bonus =-0.05 #协同性
+				war_support_factor =-0.1 #战争支持度
+			}
+		}
+
+		ENG_An_army_not_ready_for_war_1 = {
+
+			allowed = { always = no }
+
+			picture = chi_forced_conscription
+
+			removal_cost = -1
+
+			modifier = {
+				planning_speed =-0.1 #计划速度
+				max_planning =-0.05 #计划加成上限
+				supply_consumption_factor =0.05 #补给消耗
+				coordination_bonus =-0.02 #协同性
+			}
+		}
+##################################联合国策树############################################
+		ENG_Shared_Commonwealth_Economic_Organization_1 = {
+
+			allowed = { always = no }
+
+			picture = can_defence_of_canada_regulations_democratic
+
+			cancel = {
+				#British_Commonwealth_basic_joint_trigger = no
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				faction_trade_opinion_factor = 0.5 #阵营贸易影响力系数
+				production_speed_industrial_complex_factor =0.05 #民用工厂建造速度
+				custom_modifier_tooltip = ENG_Shared_tt
+			}
+		}
+
+		ENG_Shared_Commonwealth_Economic_Organization_2 = {
+
+			allowed = { always = no }
+
+			picture = can_defence_of_canada_regulations_democratic
+
+			cancel = {
+				#British_Commonwealth_basic_joint_trigger = no
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				faction_trade_opinion_factor = 0.5 #阵营贸易影响力系数
+				production_speed_industrial_complex_factor =0.1 #民用工厂建造速度
+				custom_modifier_tooltip = ENG_Shared_tt
+			}
+		}
+
+		ENG_Shared_Commonwealth_financial_conference_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_agrarian_reform
+
+			cancel = {
+				#British_Commonwealth_basic_joint_trigger = no
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor =-0.05 #生活消费品系数
+				production_speed_buildings_factor = 0.1 #建造速度
+				industry_free_repair_factor =0.25 #改变建筑物在不分配工厂的情况下自行修复的速度。
+				custom_modifier_tooltip = ENG_Shared_tt
+			}
+		}
+
+		ENG_Shared_Commonwealth_command_1 = {
+
+			allowed = { always = no }
+
+			picture =ENG_Shared_BC_ideas_conductor
+
+			cancel = {
+				#British_Commonwealth_basic_joint_trigger = no
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_speed_factor =0.1 #陆军师速度
+				army_org_factor =0.05 #部队组织度（百分比）
+				max_planning =0.05 #计划上限
+				naval_morale_factor =0.05 #海军组织度恢复
+				naval_speed_factor =0.1 #海军速度
+				navy_max_range_factor =0.15 #海军最大航程参数
+				air_agility_factor =0.05 #机动
+				air_range_factor =0.1 #空军航程
+				army_bonus_air_superiority_factor =0.05 #空优
+				custom_modifier_tooltip = ENG_Shared_tt
+			}
+		}
+
+		ENG_Shared_Modular_air_force_production_1 = {
+
+			allowed = { always = no }
+
+			picture = generic_air_research
+
+			cancel = {
+				#British_Commonwealth_basic_joint_trigger = no
+				always = no
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = { # WARNING!! Any changes here need to be applied in the Dynamic Modifier custom tooltip. Thanks for your attention.
+			small_plane_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			cv_small_plane_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			small_plane_cas_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			cv_small_plane_cas_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			small_plane_naval_bomber_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			cv_small_plane_naval_bomber_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			medium_plane_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			medium_plane_fighter_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			medium_plane_scout_plane_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			large_plane_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			large_plane_maritime_patrol_plane_airframe = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+			transport_plane_equipment = {
+				instant = yes
+				build_cost_ic = -0.1
+			}
+		    }
+
+			modifier = {
+				custom_modifier_tooltip = ENG_Shared_tt
+			}
+		}
+
+
+		ENG_Shared_airborne_troops_1 = {
+
+			allowed = { always = no }
+	
+			picture = DEN_flyvertroppernes_organization
+	
+			removal_cost = -1
+	
+			modifier = {
+				extra_paratrooper_supply_grace =72 #改变给予伞兵的补给宽限。
+				paradrop_organization_factor =1.2  ##伞兵组织度系数
+				paratrooper_aa_defense =0.5  #伞兵对空防御
+				custom_modifier_tooltip = ENG_Shared_tt
+			}
+		}
+	
+		ENG_Shared_Marine_Corps_1 = {
+	
+			allowed = { always = no }
+	
+			picture = Cockatoo_doe
+
+			cancel = {
+				#British_Commonwealth_basic_joint_trigger = no
+				always = no
+			}
+	
+			removal_cost = -1
+	
+			modifier = {
+				amphibious_invasion =0.3 #两栖登陆速度
+				naval_invasion_capacity =10 #登陆作战上限 
+				invasion_preparation =-0.5 #登陆准备时间
+				amphibious_invasion_defence =0.3 #修改了海军入侵的惩罚。
+				naval_invasion_penalty =-0.25 #登陆惩罚
+				custom_modifier_tooltip = ENG_Shared_tt
+			}
+		}
+################################################################################################
+		ENG_AI_War_ideas_1 = {
+	
+			allowed = { always = no }
+	
+			picture = ENG_Ai_War_1
+
+			removal_cost = -1
+	
+			modifier = {
+				army_attack_factor = 0.1 #陆军攻击
+	            army_defence_factor = 0.1 #陆军防御
+				industrial_capacity_factory = 0.15 #工厂产出
+				conscription = 0.01 #适役人口
+				land_reinforce_rate = 0.05 #增援率
+	            attrition = -0.1 #部队损耗）
+				local_resources_factor = 0.15 #战略资源获取率
+				surrender_limit = 0.15 #投降界限
+				min_export = -0.1 # 可出口资源
+	            production_speed_buildings_factor = 0.1 #建造速度
+				stability_weekly = 0.002 #每周稳定度增长
+				war_support_weekly = 0.002 #每周战争支持度增长
+				navy_org = 5 #海军组织度
+				navy_max_range_factor = 0.1 #海军最大航程参数
+				invasion_preparation = -0.1 #登陆准备时间
+	            amphibious_invasion = 0.1 #两栖登陆速度
+				industrial_capacity_dockyard = 0.15 #海军船坞产出
+				army_bonus_air_superiority_factor = 0.1 #空优
+			}
+		}
+
+		ENG_AI_War_ideas_2 = {
+	
+			allowed = { always = no }
+	
+			picture = ENG_Ai_War_2
+	
+			removal_cost = -1
+	
+			modifier = {
+				army_attack_factor = 0.15 #陆军攻击
+	            army_defence_factor = 0.15 #陆军防御
+				industrial_capacity_factory = 0.25 #工厂产出
+				conscription = 0.03 #适役人口
+	            conscription_factor = 0.2 #适役人口修正
+				land_reinforce_rate = 0.15 #增援率
+	            attrition = -0.2 #部队损耗
+				monthly_population = 0.3 #每月人口（百分比）
+	            mobilization_speed = 0.5 #动员速度
+				local_resources_factor = 0.3 #战略资源获取率
+				surrender_limit = 0.3 #投降界限
+				min_export = -0.2 # 可出口资源
+				consumer_goods_factor = -0.1 #生活消费品系数
+	            production_speed_buildings_factor = 0.2 #建造速度
+				stability_weekly = 0.005 #每周稳定度增长
+				war_support_weekly = 0.005 #每周战争支持度增长
+				navy_org = 10 #海军组织度
+				navy_max_range_factor = 0.15 #海军最大航程参数
+				invasion_preparation = -0.2 #登陆准备时间
+	            amphibious_invasion = 0.2 #两栖登陆速度
+				industrial_capacity_dockyard = 0.25 #海军船坞产出
+				army_bonus_air_superiority_factor = 0.1 #空优
+				air_mission_efficiency =0.1 #空军任务效率
+			}
+		}
+
+		ENG_AI_War_ideas_3 = {
+	
+			allowed = { always = no }
+	
+			picture = ENG_Ai_War_3
+	
+			removal_cost = -1
+	
+			modifier = {
+				army_attack_factor = 0.2 #陆军攻击
+	            army_defence_factor = 0.2 #陆军防御
+				industrial_capacity_factory = 0.5 #工厂产出
+				conscription = 0.05 #适役人口
+	            conscription_factor = 0.3 #适役人口修正
+	            non_core_manpower = 0.2 #非核心人力
+				land_reinforce_rate = 0.2 #增援率
+				army_speed_factor = 0.3 #陆军师速度
+				required_garrison_factor = -0.3 #驻军需求
+	            attrition = -0.3 #部队损耗
+				monthly_population = 0.5 #每月人口（百分比）
+	            mobilization_speed = 0.9 #动员速度
+				local_resources_factor = 0.6 #战略资源获取率
+				surrender_limit = 0.5 #投降界限
+				min_export = -0.4 # 可出口资源
+				consumer_goods_factor = -0.15 #生活消费品系数
+	            production_speed_buildings_factor = 0.3 #建造速度
+				stability_weekly = 0.01 #每周稳定度增长
+				war_support_weekly = 0.01 #每周战争支持度增长
+				navy_org = 15 #海军组织度
+				naval_speed_factor = 0.2 #海军速度
+				navy_max_range_factor = 0.2 #海军最大航程参数
+				invasion_preparation = -0.3 #登陆准备时间
+	            amphibious_invasion = 0.3 #两栖登陆速度
+				industrial_capacity_dockyard = 0.5 #海军船坞产出
+				army_bonus_air_superiority_factor = 0.15 #空优
+	            air_cas_present_factor = 0.15 #地面支援
+	            air_accidents = -0.15 #空军事故概率
+	            air_weather_penalty = -0.15 #空军恶劣天气惩罚
+	            air_attack_factor = 0.15 #对空攻击
+				air_agility_factor = 0.15 #机动
+				air_mission_efficiency =0.15 #空军任务效率
+			}
+		}
+
+		ENG_Develop_dominion = {
+	
+			allowed = { always = no }
+	
+			picture = por_hydroelectric_power
+	
+			removal_cost = -1
+	
+			modifier = {
+				political_power_factor =-0.15 #政治点数 百分比
+				consumer_goods_factor = 0.15 #生活消费品系数
+				weekly_manpower = -500 #每周人力
+				min_export =0.1 #可出口资源
+				research_speed_factor = -0.05 #科研速度
+		        local_resources_factor = -0.1 #战略资源获取率
+			}
+		}
+
+		ENG_Federal_proposal_1 = {
+	
+			allowed = { always = no }
+	
+			picture = EST_exploit_the_banks
+	
+			removal_cost = -1
+	
+			modifier = {
+				political_power_factor =-0.5 #政治点数 百分比
+				consumer_goods_factor = 0.25 #生活消费品系数
+				production_speed_buildings_factor = -0.2 #建造速度
+				research_speed_factor = -0.2 #科研速度
+		        local_resources_factor = -0.3 #战略资源获取率
+			}
+		}
+
+		ENG_Federal_proposal_2 = {
+	
+			allowed = { always = no }
+	
+			picture = EST_exploit_the_banks
+	
+			removal_cost = -1
+	
+			modifier = {
+				political_power_factor =-0.25 #政治点数 百分比
+				consumer_goods_factor = 0.15 #生活消费品系数
+				production_speed_buildings_factor = -0.4 #建造速度
+				research_speed_factor = -0.1 #科研速度
+		        local_resources_factor = -0.15 #战略资源获取率
+			}
+		}
+
+		Re_examine_colonial_policy_1 = {
+	
+			allowed = { always = no }
+	
+			picture = generic_democracy_banned
+	
+			removal_cost = -1
+	
+			modifier = {
+				political_power_factor =0.15 #政治点数 百分比
+				consumer_goods_factor = -0.1 #生活消费品系数
+				production_speed_buildings_factor = 0.1 #建造速度
+				research_speed_factor = 0.1 #科研速度
+		        local_resources_factor = 0.1 #战略资源获取率
+			}
+		}
+
+		ENG_Great_Britain_ideas = {
+	
+			allowed = { always = no }
+	
+			picture = eng_guided_by_britain
+	
+			removal_cost = -1
+	
+			modifier = {
+				command_power_gain = 0.25 #每日指挥点数增长
+				max_command_power =20 #最大指挥点数提高
+				resistance_target_on_our_occupied_states = 0.1 #我们被敌人占领地区的抵抗目标
+				resistance_growth_on_our_occupied_states = 0.2 #我们被敌人占领地区的抵抗增长速度
+				compliance_growth_on_our_occupied_states = -0.03 #我们被敌人占领地区的顺从度增长速度
+			}
+		}
+
+		ENG_Diplomatic_pressure_from_the_allies = {
+	
+			allowed = { always = no }
+	
+			picture = generic_deal_with_the_devil2
+	
+			removal_cost = -1
+	
+			modifier = {
+				political_power_cost =0.1 #每日消耗的政治点数
+				political_power_factor =-0.05 #政治点数
+				stability_weekly =-0.001 #每周稳定度增长
+			}
+		}
+
+		ENG_The_expansion_of_the_army_was_blocked= {
+	
+			allowed = { always = no }
+	
+			picture = tfv_can_conscription_crisis
+	
+			removal_cost = -1
+	
+			modifier = {
+				mobilization_speed =-0.3 #动员速度
+				conscription =-0.01 #适役人口
+				conscription_factor =-0.1 #适役人口系数
+				training_time_army_factor =0.25 #陆军师训练时间
+			}
+		}
+
+		ENG_Germany_pays_war_reparations= {
+	
+			allowed = { always = no }
+	
+			picture = generic_economic_increase
+	
+			removal_cost = -1
+	
+			modifier = {
+				consumer_goods_factor =-0.15 #生活消费品工厂系数
+			}
+		}
+
+		ENG_Pay_war_reparations= {
+	
+			allowed = { always = no }
+	
+			picture = chi_hyper_inflation3
+	
+			removal_cost = -1
+	
+			modifier = {
+				consumer_goods_factor =0.45 #生活消费品工厂系数
+			}
+		}
+
+		ENG_Abide_by_the_Versailles_contract = {
+	
+			allowed = { always = no }
+	
+			picture = tur_disorganised_armed_forces
+
+			cancel = {
+				has_war = yes
+			}
+	
+			removal_cost = -1
+	
+			modifier = {
+				military_leader_cost_factor =1 #指挥官花费
+				training_time_army_factor =1 #陆军师训练时间
+				production_speed_arms_factory_factor =-0.15 #军用工厂建造速度
+				production_speed_dockyard_factor =-0.15 #海军船坞建造速度
+				industrial_capacity_factory =-0.2 #工厂产出
+		        industrial_capacity_dockyard =-0.2 #海军船坞产出
+			}
+		}
+
+		ENG_decolonize_ideas = {
+	
+			allowed = { always = no }
+	
+			picture = generic_flexible_foreign_policy
+	
+			removal_cost = -1
+	
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.3 #缺乏战略资源惩罚
+				conscription = 0.05 #适役人口
+				conscription_factor = 0.10 #适役人口系数
+				weekly_manpower = 2000 #每周人力
+			}
+		}
+
+		ENG_Anglo_German_cooperation_agreement_1_ideas = {
+	
+			allowed = { always = no }
+	
+			picture = can_wartime_prices_and_trade_board
+	
+			removal_cost = -1
+			
+			research_bonus = {
+				armor = 0.05
+				air_equipment = 0.05
+				naval_equipment = 0.05
+			}
+			modifier = {
+				political_power_gain = 0.1
+				stability_factor = 0.05
+				#local_building_slots_factor =0.10 #不生效的
+			}
+		}
+
+		ENG_Anglo_German_cooperation_agreement_2_ideas = {
+	
+			allowed = { always = no }
+	
+			picture = ARG_resource_extration_focus
+	
+			removal_cost = -1
+	
+			modifier = {
+				state_resource_steel = 20 #资源铁
+				state_resource_tungsten = 10 #资源钨
+				state_resource_aluminium = 10 #资源铝
+				state_resource_chromium = 10 #资源铬
+				state_resource_rubber = 10 #资源橡胶
+				state_resource_oil = 10 #资源石油
+			}
+		}
+
+		ENG_Supply_Germany_ideas = {
+	
+			allowed = { always = no }
+	
+			picture = generic_foreign_capital
+
+	
+			removal_cost = -1
+	
+			modifier = {
+				consumer_goods_expected_value =-0.05 #用于生产生活消费品的期望工厂数量
+				production_factory_max_efficiency_factor =0.05 #生产效率上限
+			}
+		}
+
+		ENG_Aid_Italy_ideas = {
+	
+			allowed = { always = no }
+	
+			picture = generic_foreign_capital
+	
+			removal_cost = -1
+	
+			modifier = {
+				consumer_goods_expected_value =-0.05 #用于生产生活消费品的期望工厂数量
+				production_factory_max_efficiency_factor =0.05 #生产效率上限
+				global_building_slots =01 #地区最大工业槽 #地区最大工厂数
+		        production_speed_buildings_factor =0.1 #建造速度
+			}
+		}
+
+		ENG_London_Berlin_Rome_axis_ideas = {
+	
+			allowed = { always = no }
+	
+			picture = tur_sectarian_woes
+	
+			removal_cost = -1
+	
+			modifier = {
+				max_planning =0.05 #计划加成上限
+				naval_coordination =0.05 #舰队协同性
+				spotting_chance =0.05 #索敌速度
+				air_superiority_detect_factor = 0.1
+			}
+		}
+
+		ENG_the_war_to_end_all_wars_1 = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = ENG_the_war_to_end_all_wars
+						
+			modifier = {
+				conscription_factor = -0.10 #适役人口修正
+				army_attack_factor =-0.05 #陆军攻击
+				army_morale_factor =-0.10 #陆军师组织度恢复速率
+				mobilization_speed =-0.20 #动员速度
+				army_org_factor =-0.04 #陆军师组织度
+				org_loss_when_moving =0.10 #移动中组织度损失
+			}
+		}
+
+		ENG_the_war_to_end_all_wars_1_1 = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = ENG_the_war_to_end_all_wars
+						
+			modifier = {
+				consumer_goods_factor =10 #生活消费品工厂系数
+                consumer_goods_expected_value =10 #用于生产生活消费品的期望工厂数量
+			}
+		}
+
+		ENG_project_ideas = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = jap_supremacy_of_technology
+						
+			modifier = {
+				production_speed_facility_factor  = 0.2 #设施建造速度
+				special_project_facility_supply_consumption_factor = -0.5 #设施补给消耗
+				scientist_xp_gain_factor = 0.25 #科学家经验增长
+				scientist_research_bonus_factor = 0.2 #研究加成
+			}
+		}
+
+		ENG_project_modifiers_ideas_1 = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = SWE_neither_death_nor_dishonor
+						
+			modifier = {
+				sp_tag_bomb_speed_factor = 0.25 #炸弹特殊项目速度
+				sp_tag_guided_bomb_speed_factor = 0.25 #制导炸弹特殊项目速度
+                sp_tag_tank_speed_factor =0.25  #坦克特殊项目速度
+				sp_tag_artillery_speed_factor =0.25  #火炮特殊项目速度
+				production_speed_facility_factor  = 0.2 #设施建造速度
+				special_project_facility_supply_consumption_factor = -0.5 #设施补给消耗
+				scientist_xp_gain_factor = 0.25 #科学家经验增长
+				scientist_research_bonus_factor = 0.2 #研究加成
+				special_project_speed_factor = 0.1
+			}
+		}
+
+		ENG_project_modifiers_ideas_2 = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = SWE_neither_death_nor_dishonor
+						
+			modifier = {
+				sp_tag_aircraft_speed_factor =0.25  #飞行器特殊项目速度
+				sp_tag_helicopter_speed_factor = 0.25 #直升机特殊项目速度
+				sp_tag_jet_speed_factor = 0.25 #喷气式飞机特殊项目速度
+				sp_tag_bomb_speed_factor = 0.25 #炸弹特殊项目速度
+				sp_tag_guided_bomb_speed_factor = 0.25 #制导炸弹特殊项目速度
+                sp_tag_tank_speed_factor =0.25  #坦克特殊项目速度
+				sp_tag_artillery_speed_factor =0.25  #火炮特殊项目速度
+				sp_tag_submarine_speed_factor = 0.25 #潜艇特殊项目速度
+				sp_tag_surface_ship_speed_factor =0.25  #水面舰艇特殊项目速度
+				production_speed_facility_factor =0.1  #设施建造速度
+			}
+		}
+
+		ENG_project_modifiers_ideas_3 = {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = SWE_neither_death_nor_dishonor
+						
+			modifier = {
+				sp_tag_aircraft_speed_factor =0.25  #飞行器特殊项目速度
+				sp_tag_helicopter_speed_factor = 0.25 #直升机特殊项目速度
+				sp_tag_jet_speed_factor = 0.25 #喷气式飞机特殊项目速度
+				sp_tag_rocket_speed_factor =0.25  #火箭项目速度
+				sp_tag_bomb_speed_factor = 0.25 #炸弹特殊项目速度
+				sp_tag_guided_bomb_speed_factor = 0.25 #制导炸弹特殊项目速度
+                sp_tag_tank_speed_factor =0.25  #坦克特殊项目速度
+				sp_tag_artillery_speed_factor =0.25  #火炮特殊项目速度
+				sp_tag_submarine_speed_factor = 0.25 #潜艇特殊项目速度
+				sp_tag_surface_ship_speed_factor =0.25  #水面舰艇特殊项目速度
+				sp_tag_nuclear_warfare_speed_factor =0.25  #核战争特殊项目速度
+				sp_tag_nuclear_power_speed_factor =0.25  #核能特殊项目速度
+				sp_tag_radar_speed_factor =0.25  #雷达专项计划速度 
+				production_speed_facility_factor =0.3  #设施建造速度
+			}
+		}
+
+		ENG_Weapons_Research_and_Development_Department	= {
+			
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			picture = generic_artillery_regiments
+						
+			modifier = {
+				
+			}
+			equipment_bonus = { 
+				motorized_rocket_equipment = {
+					instant = yes
+					build_cost_ic = -0.1
+					reliability = 0.1 #可靠性
+					soft_attack = 0.3 #对人员杀伤
+					hard_attack = 1 #对装甲杀伤
+					defense = 0.2 #防御
+		            breakthrough = 1 #突破
+					ap_attack =1 #穿甲深度
+		            maximum_speed =0.1 #最大速度
+				}
+				medium_tank_artillery_chassis = {
+					instant = yes
+					build_cost_ic = -0.1
+					reliability = 0.2 #可靠性
+					soft_attack = 0.1 #对人员杀伤
+					hard_attack = 0.25 #对装甲杀伤
+					ap_attack =0.3 #穿甲深度
+					breakthrough =0.2 #突破
+					armor_value = 0.2 #装甲厚度
+		            maximum_speed =0.1 #最大速度
+				}
+		    }
+		}
+	}
+
+	industrial_concern = {
+		ENG_AI_industry = { 
+
+			picture = english_electric
+			
+			allowed = {
+				original_tag = ENG
+			}
+
+			visible = {
+				is_ai = yes
+			}
+
+			available = {
+				is_ai = yes
+				OR = {
+					has_global_flag = ENG_AI1
+					has_global_flag = ENG_AI2
+					has_global_flag = ENG_AI3
+					has_global_flag = ENG_AI4
+					has_global_flag = ENG_AI5
+				}
+			}
+
+			cost = 0
+			
+			research_bonus = {
+				industry = 0.15
+				electronics = 0.15
+			}
+			
+			traits = { construction_company }
+
+			modifier = {
+				
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+		
+		ENG_dorman_long = { 
+
+			picture = GFX_idea_ENG_dorman_long
+			
+			allowed = {
+				original_tag = ENG
+			}
+
+			visible = {
+				not = { has_completed_focus = ENG_wartime_industrial_company }
+			}
+
+			available = {
+				
+			}
+
+			cost = 150
+			
+			research_bonus = {
+				industry = 0.15
+			}
+			
+			traits = { construction_company }
+
+			modifier = {
+				
+			}
+			equipment_bonus = { 
+
+		    }
+			ai_will_do = {
+				factor = 10
+			}
+		}
+
+		ENG_dorman_long_2 = { 
+
+			picture = GFX_idea_ENG_dorman_long
+			
+			allowed = {
+				original_tag = ENG
+			}
+
+			visible = {
+				has_completed_focus = ENG_wartime_industrial_company
+			}
+
+			available = {
+				
+			}
+
+			cost = 150
+			
+			research_bonus = {
+				industry = 0.15
+			}
+			
+			traits = { construction_company }
+
+			modifier = {
+				industry_air_damage_factor = -0.25	#工厂受轰炸易损性
+                industry_repair_factor = 0.3	#工厂修复速度
+                industry_free_repair_factor = 0.5	#免费维修
+				production_speed_buildings_factor = 0.05 #建造速度
+			}
+			equipment_bonus = { 
+
+		    }
+			ai_will_do = {
+				factor = 2
+			}
+		}
+		
+		ENG_Quartermaster_supply_department	= { 
+
+			picture = generic_production_bonus
+			
+			allowed = {
+				original_tag = ENG
+			}
+
+			visible = {
+				not = { has_completed_focus = ENG_wartime_industrial_company }
+			}
+
+			available = {
+				
+			}
+
+			research_bonus = {
+				industry = 0.15
+			}
+
+			cost = 150
+			
+			traits = { industrial_concern }
+
+			modifier = {
+				production_factory_efficiency_gain_factor =0.1 #生产效率增长
+			}
+			equipment_bonus = { 
+
+		    }
+			ai_will_do = {
+				factor = 20
+			}
+		}
+
+		ENG_Quartermaster_supply_department_2 = { 
+
+			picture = generic_production_bonus
+			
+			allowed = {
+				original_tag = ENG
+			}
+
+			visible = {
+				has_completed_focus = ENG_wartime_industrial_company
+			}
+
+			available = {
+				
+			}
+
+			research_bonus = {
+				industry = 0.15
+			}
+
+			cost = 150
+			
+			traits = { industrial_concern }
+
+			modifier = {
+				industrial_capacity_factory =0.1 #工厂产出
+		        industrial_capacity_dockyard =0.1 #海军船坞产出
+				production_factory_efficiency_gain_factor =0.1 #生产效率增长
+			}
+			equipment_bonus = { 
+
+		    }
+			ai_will_do = {
+				factor = 20
+			}
+		}
+	}
+}

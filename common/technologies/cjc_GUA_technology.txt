@@ -1,0 +1,13 @@
+technologies = {
+	cjc_GUA_foc_angels_in_white_technology = {
+		field_hospital = {
+			casualty_trickleback = 0.15
+			experience_loss_factor = -0.15
+		}
+		research_cost = 1.5
+		start_year = 1936
+		allow = {
+			always = no
+		}
+	}
+}

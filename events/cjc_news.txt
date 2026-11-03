@@ -1,0 +1,1809 @@
+add_namespace = cjc_news
+
+
+news_event = {
+	id = cjc_news.1
+	title = cjc_news.1.t
+	desc = cjc_news.1.d
+	picture = GFX_news_event_001
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.1.a
+		trigger = {
+			NOT = {
+				TAG = JAP
+				TAG = PRC
+			}
+		}
+	}
+	option = {
+		name = cjc_news.1.b
+		trigger = { TAG = JAP }
+	}
+	option = {
+		name = cjc_news.1.c
+		trigger = { TAG = PRC }
+	}
+	
+}
+
+news_event = { #共同防御委员会
+	id = cjc_news.2
+	title = cjc_news.2.t
+	desc = cjc_news.2.d
+	picture = GFX_news_event_prc_declared
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.2.a
+		trigger = {
+			NOT = {
+				TAG = JAP
+				TAG = PRC
+			}
+		}
+	}
+	option = {
+		name = cjc_news.2.b
+		trigger = { TAG = JAP }
+	}
+	option = {
+		name = cjc_news.2.c
+		trigger = { TAG = PRC }
+	}
+	
+}
+
+news_event = { #国共内战
+	id = cjc_news.3
+	title = cjc_news.3.t
+	desc = cjc_news.3.d
+	picture = GFX_news_cjc_prc_liberate_shanghai #GFX_news_event_001
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.3.a
+		trigger = {
+			NOT = {
+				TAG = JAP
+				TAG = PRC
+			}
+		}
+	}
+	option = {
+		name = cjc_news.3.b
+		trigger = { TAG = JAP }
+	}
+	option = {
+		name = cjc_news.3.c
+		trigger = { TAG = PRC }
+	}
+	
+}
+
+news_event = { #阵营合并
+	id = cjc_news.4
+	title = cjc_news.4.t
+	desc = cjc_news.4.d
+	picture = GFX_news_cjc_marx_1 #GFX_news_event_006
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.4.a
+		trigger = {
+			NOT = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.4.b
+		trigger = { has_government = communism }
+        
+		if = {
+			limit = {
+				OR = {
+				    original_tag = SOV
+					is_in_faction_with = SOV
+				}
+				has_global_flag = cjc_join_the_great_anti_fascist_war_flag
+			}
+			add_timed_idea = {
+			    idea = cjc_inspiring_alliance_idea
+			    days = 90
+		    }
+		}
+		
+	}
+	
+	
+}
+
+news_event = { #旧日本残军
+	id = cjc_news.5
+	title = cjc_news.5.t
+	desc = cjc_news.5.d
+	picture = GFX_news_event_012
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.5.a
+		trigger = {
+			NOT = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.5.b
+		trigger = { has_government = communism }
+	}
+	
+	
+}
+
+news_event = { #美国宣布干涉
+	id = cjc_news.6
+	title = cjc_news.6.t
+	desc = cjc_news.6.d
+	picture = GFX_news_event_038
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.6.a
+		trigger = {
+			NOT = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.6.b
+		trigger = { has_government = communism }
+	}
+	
+	
+}
+
+news_event = { #中共加入国际
+	id = cjc_news.7
+	title = cjc_news.7.t
+	desc = cjc_news.7.d
+	picture = GFX_news_cjc_marx_1
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.7.a
+		trigger = {
+			NOT = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.7.b
+		trigger = { has_government = communism }
+	}
+	
+	
+}
+
+news_event = { #156工程
+	id = cjc_news.8
+	title = cjc_news.8.t
+	desc = cjc_news.8.d
+	picture = GFX_news_cjc_prc_stalin_1
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.8.a
+		trigger = {
+			NOT = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.8.b
+		trigger = { has_government = communism }
+	}
+	
+	
+}
+
+news_event = { #美国加入轴心抗苏
+	id = cjc_news.9
+	title = cjc_news.9.t
+	desc = cjc_news.9.d
+	picture = GFX_news_event_038
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.9.a
+		trigger = {
+			NOT = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.9.b
+		trigger = { has_government = communism }
+	}
+	
+	
+}
+
+news_event = { #五一之歌
+	id = cjc_news.11
+	title = cjc_news.11.t
+	desc = cjc_news.11.d
+	picture = GFX_news_cjc_marx_1
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.11.a
+		trigger = {
+			NOT = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.11.b
+		trigger = { has_government = communism }
+	}
+	
+	
+}
+
+news_event = { #收复北京
+	id = cjc_news.12
+	title = cjc_news.12.t
+	desc = cjc_news.12.d
+	picture = GFX_news_cjc_prc_liberate_shanghai #GFX_news_event_001
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.12.a
+		trigger = {
+			NOT = {
+				TAG = JAP
+				TAG = PRC
+			}
+		}
+	}
+	option = {
+		name = cjc_news.12.b
+		trigger = { TAG = JAP }
+	}
+	option = {
+		name = cjc_news.12.c
+		trigger = { TAG = PRC }
+	}
+	
+}
+
+news_event = { #收复上海
+	id = cjc_news.13
+	title = cjc_news.13.t
+	desc = cjc_news.13.d
+	picture = GFX_news_cjc_prc_liberate_shanghai #GFX_news_event_001
+	
+	major = yes
+	
+	#is_triggered_only = yes
+	trigger = {
+		613 = { is_fully_controlled_by = PRC }
+		613 = { is_owned_by = CHI }
+		NOT = { has_global_flag = prc_shanghai_is_liberated_flag }
+	}
+	
+	immediate = {
+		set_global_flag = prc_shanghai_is_liberated_flag
+		613 = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = CHI_shanghai_international_settlement }
+				}
+				remove_dynamic_modifier = { modifier = CHI_shanghai_international_settlement }
+			}
+		}
+	}
+	
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = cjc_news.13.a
+		effect_tooltip = {
+			613 = {
+				remove_dynamic_modifier = { modifier = CHI_shanghai_international_settlement }
+			}
+		}
+		trigger = {
+			NOT = {
+				TAG = JAP
+				TAG = PRC
+			}
+		}
+	}
+	option = {
+		name = cjc_news.13.b
+		effect_tooltip = {
+			613 = {
+				remove_dynamic_modifier = { modifier = CHI_shanghai_international_settlement }
+			}
+		}
+		trigger = { TAG = JAP }
+	}
+	option = {
+		name = cjc_news.13.c
+		effect_tooltip = {
+			613 = {
+				remove_dynamic_modifier = { modifier = CHI_shanghai_international_settlement }
+			}
+		}
+		trigger = { TAG = PRC }
+	}
+	
+}
+
+news_event = { #新中国成立
+	id = cjc_news.14
+	title = wtt_news.37.t
+	desc = wtt_news.37.desc
+	picture = GFX_news_event_prc_declared
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.14.a
+		trigger = {
+			has_government = communism
+			not = {
+				TAG = PRC
+			}
+		}
+	}
+	option = {
+		name = wtt_news.37.d
+		trigger = { not = { has_government = communism } }
+	}
+	option = {
+		name = cjc_news.14.c
+		trigger = { TAG = PRC }
+	}
+	
+}
+
+news_event = { #联合舰队-重燃太平洋
+	id = cjc_news.15
+	title = cjc_news.15.t
+	desc = cjc_news.15.d
+	picture = GFX_news_cjc_reburn_pacific
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.15.a
+		trigger = {
+			has_government = communism
+			not = {
+				TAG = JAP
+			}
+		}
+	}
+	option = {
+		name = cjc_news.15.b
+		trigger = { not = { has_government = communism } }
+	}
+	option = {
+		name = cjc_news.15.c
+		trigger = { TAG = JAP }
+	}
+}
+
+news_event = { #赤旗之胜利
+	id = cjc_news.16
+	title = cjc_news.16.t
+	desc = cjc_news.16.d
+	picture = GFX_news_cjc_generic_9
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.16.a
+		trigger = {
+			has_government = communism
+			or = {
+				tag = PRC
+				tag = JAP
+			}
+		}
+	}
+	option = {
+		name = cjc_news.16.b
+		trigger = { not = { has_government = communism } }
+	}
+	option = {
+		name = cjc_news.16.c
+		trigger = {
+			has_government = communism
+			not = {
+				tag = PRC
+				tag = JAP
+			}
+		}
+	}
+}
+
+news_event = { #最终胜利
+	id = cjc_news.17
+	title = cjc_news.17.t
+	desc = cjc_news.17.d
+	picture = GFX_news_cjc_generic_7
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.17.a
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.17.b
+		trigger = { not = { has_government = communism } }
+	}
+}
+
+news_event = { #中美洲合邦
+	id = cjc_news.18
+	title = cjc_news.18.t
+	desc = cjc_news.18.d
+	picture = GFX_news_cjc_generic_6
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.18.a
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.18.b
+		trigger = { not = { has_government = communism } }
+	}
+}
+
+news_event = { #小协约国投降
+	id = cjc_news.19
+	title = cjc_news.19.t
+	desc = cjc_news.19.d
+	picture = GFX_news_event_generic_sign_treaty2
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.19.a
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.19.b
+		trigger = { not = { has_government = communism } }
+	}
+}
+
+news_event = { #德军总部崛起
+	id = cjc_news.21
+	title = cjc_news.21.t
+	desc = cjc_news.21.d
+	picture = GFX_news_cjc_wolfenstein_1
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.21.a
+		add_war_support = 0.05
+		trigger = {
+			has_government = communism
+			not = {
+				tag = GER
+			}
+		}
+	}
+	option = {
+		name = cjc_news.21.b
+		trigger = {
+			not = { has_government = communism }
+			not = {
+				tag = GER
+			}
+		}
+	}
+	option = {
+		name = cjc_news.21.c
+		trigger = { tag = GER }
+	}
+}
+
+news_event = { #解放明斯克
+	id = cjc_news.22
+	title = cjc_news.22.t
+	desc = cjc_news.22.d
+	picture = GFX_news_cjc_minsk_ruin_1
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.22.a
+		trigger = {
+			has_government = communism
+			not = {
+				tag = SOV
+			}
+		}
+	}
+	option = {
+		name = cjc_news.22.e
+		trigger = {
+			has_government = communism
+			tag = SOV
+		}
+	}
+	option = {
+		name = cjc_news.22.b
+		trigger = {
+			not = { has_government = communism }
+			not = {
+				tag = GER
+			}
+		}
+	}
+	option = {
+		name = cjc_news.22.c
+		trigger = { tag = GER }
+	}
+}
+
+news_event = { #解放基辅
+	id = cjc_news.23
+	title = cjc_news.23.t
+	desc = cjc_news.23.d
+	picture = GFX_news_cjc_kiev_ruin_1
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.23.a
+		trigger = {
+			has_government = communism
+			not = {
+				tag = SOV
+			}
+		}
+	}
+	option = {
+		name = cjc_news.23.e
+		trigger = {
+			has_government = communism
+			tag = SOV
+		}
+	}
+	option = {
+		name = cjc_news.23.b
+		trigger = {
+			not = { has_government = communism }
+			not = {
+				tag = GER
+			}
+		}
+	}
+	option = {
+		name = cjc_news.23.c
+		trigger = { tag = GER }
+	}
+}
+
+news_event = { #解放奥斯维辛集中营
+	id = cjc_news.24
+	title = cjc_news.24.t
+	desc = cjc_news.24.d
+	picture = GFX_news_cjc_auschwitz_1
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.24.a
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.24.b
+		trigger = {
+			not = { has_government = communism }
+			not = {
+				tag = GER
+			}
+		}
+	}
+	option = {
+		name = cjc_news.24.c
+		trigger = { tag = GER }
+	}
+}
+
+news_event = { #第一节动漫艺术展
+	id = cjc_news.25
+	title = cjc_news.25.t
+	desc = cjc_news.25.d
+	picture = GFX_news_cjc_japanese_anime_1
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.25.a
+		trigger = {
+			tag = JAP
+		}
+	}
+	option = {
+		name = cjc_news.25.b
+		trigger = {
+			not = { has_government = fascism }
+			not = {
+				tag = JAP
+			}
+		}
+	}
+	option = {
+		name = cjc_news.24.c
+		trigger = { has_government = fascism }
+	}
+}
+
+news_event = { #台尔曼被杀害
+	id = cjc_news.26
+	title = cjc_news.26.t
+	desc = cjc_news.26.d
+	picture = GFX_news_cjc_execute_commune_1
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.26.a
+		custom_effect_tooltip = cjc_we_will_revenge_for_thalmann_tt
+		add_war_support = 0.02
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.26.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+				has_government = fascism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.26.c
+		trigger = { has_government = fascism }
+	}
+}
+
+news_event = { #美国战争动员
+	id = cjc_news.27
+	title = cjc_news.27.t
+	desc = cjc_news.27.d
+	picture = GFX_news_event_generic_factory
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.27.a
+		
+		trigger = {
+			tag = USA
+		}
+	}
+	option = {
+		name = cjc_news.27.b
+		
+		trigger = {
+			not = {
+				tag = USA
+			}
+		}
+	}
+}
+
+news_event = { # 白求恩纪念日
+	id = cjc_news.28
+	title = cjc_news.28.t
+	desc = cjc_news.28.d
+	picture = GFX_news_cjc_bethune
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.28.a
+		
+		trigger = {
+			not = { tag = CAN }
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.28.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.28.c
+		
+		trigger = {
+			tag = CAN
+			has_government = communism
+		}
+	}
+}
+
+news_event = { # 红色加拿大 - 北境红星
+	id = cjc_news.29
+	title = cjc_news.29.t
+	desc = cjc_news.29.d
+	picture = GFX_news_cjc_generic_7
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.29.a
+		
+		trigger = {
+			not = { tag = CAN }
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.29.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.29.c
+		
+		trigger = {
+			tag = CAN
+			has_government = communism
+		}
+	}
+}
+
+news_event = { # 北美社会主义联盟
+	id = cjc_news.31
+	title = cjc_news.31.t
+	desc = cjc_news.31.d
+	picture = GFX_news_cjc_establish_of_SUNA
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.31.a
+		
+		trigger = {
+			not = { tag = CAN }
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.31.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.31.c
+		
+		trigger = {
+			tag = CAN
+			has_government = communism
+		}
+	}
+}
+
+news_event = { # 土耳其入轴
+	id = cjc_news.32
+	title = cjc_news.32.t
+	desc = cjc_news.32.d
+	picture = GFX_news_event_003
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.32.a
+		set_country_flag = cjc_can_build_caucasus_mountain_defence_flag
+		unlock_decision_tooltip = SOV_build_the_caucasus_mountain_defense_line_decision
+		trigger = {
+			has_government = communism
+			tag = SOV
+		}
+	}
+	option = {
+		name = cjc_news.32.e
+		
+		trigger = {
+			has_government = communism
+			not = {
+				tag = SOV
+			}
+		}
+	}
+	option = {
+		name = cjc_news.32.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+				tag = GER
+				tag = TUR
+			}
+		}
+	}
+	option = {
+		name = cjc_news.32.c
+		
+		trigger = {
+			OR = {
+				tag = GER
+				tag = TUR
+			}
+		}
+	}
+}
+
+news_event = { # 日共进入柏林
+	id = cjc_news.33
+	title = cjc_news.33.t
+	desc = cjc_news.33.d
+	picture = GFX_news_event_german_reichstag_ruins
+	
+	major = yes
+	trigger = {
+		64 = { is_controlled_by = JAP }
+		64 = { is_owned_by = GER }
+		JAP = { has_war_with = GER }
+		NOT = { has_global_flag = red_japan_fall_of_berlin_flag }
+	}
+	
+	immediate = {
+		set_global_flag = red_japan_fall_of_berlin_flag
+	}
+	
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = cjc_news.33.a
+		
+		trigger = {
+			has_government = communism
+			tag = JAP
+		}
+	}
+	option = {
+		name = cjc_news.33.e
+		
+		trigger = {
+			has_government = communism
+			not = {
+				tag = JAP
+			}
+		}
+	}
+	option = {
+		name = cjc_news.33.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+				tag = GER
+			}
+		}
+	}
+	option = {
+		name = cjc_news.33.c
+		
+		trigger = {
+			tag = GER
+		}
+	}
+}
+
+news_event = { # 戈培尔演讲
+	id = cjc_news.34
+	title = cjc_news.34.t
+	desc = cjc_news.34.d
+	picture = GFX_news_goebbels_speech
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.34.a
+		effect_tooltip = {
+			GER = {
+				add_ideas = GER_total_war_mobilization
+			}
+		}
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.34.b
+		effect_tooltip = {
+			GER = {
+				add_ideas = GER_total_war_mobilization
+			}
+		}
+		trigger = {
+			not = {
+				has_government = communism
+				tag = GER
+			}
+		}
+	}
+	option = {
+		name = cjc_news.34.c
+		
+		trigger = {
+			tag = GER
+		}
+	}
+}
+
+news_event = { # name回到英联邦
+	id = cjc_news.35
+	title = cjc_news.35.t
+	desc = cjc_news.35.d
+	picture = GFX_news_event_generic_sign_treaty2
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.35.a
+		effect_tooltip = {
+			ENG = {
+				set_autonomy = { target = FROM autonomy_state = autonomy_puppet }
+			}
+		}
+		
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.35.b
+		effect_tooltip = {
+			ENG = {
+				set_autonomy = { target = FROM autonomy_state = autonomy_puppet }
+			}
+		}
+		
+		trigger = {
+			not = {
+				has_government = communism
+				tag = ENG
+			}
+		}
+	}
+	option = {
+		name = cjc_news.35.c
+		effect_tooltip = {
+			ENG = {
+				set_autonomy = { target = FROM autonomy_state = autonomy_puppet }
+			}
+		}
+		
+		trigger = {
+			tag = ENG
+		}
+	}
+}
+
+news_event = { # 太平洋战争开始
+	id = cjc_news.36
+	title = cjc_news.36.t
+	desc = cjc_news.36.d
+	picture = GFX_news_cjc_pacific_war
+	
+	major = yes
+	trigger = {
+		JAP = {
+			has_war_with = USA
+		}
+		NOT = { has_global_flag = cjc_pacific_war_starts_flag }
+	}
+	
+	immediate = {
+		set_global_flag = cjc_pacific_war_starts_flag
+	}
+	
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = cjc_news.36.a
+		
+		
+		trigger = {
+			has_government = communism
+			not = {
+				tag = JAP
+				tag = USA
+			}
+		}
+	}
+	option = {
+		name = cjc_news.36.b
+		
+		
+		trigger = {
+			not = {
+				has_government = communism
+				tag = JAP
+				tag = USA
+			}
+		}
+	}
+	option = {
+		name = cjc_news.36.c
+		
+		
+		trigger = {
+			tag = JAP
+		}
+	}
+	option = {
+		name = cjc_news.36.e
+		
+		
+		trigger = {
+			tag = USA
+		}
+	}
+}
+
+news_event = { # 占领关岛
+	id = cjc_news.37
+	title = cjc_news.37.t
+	desc = cjc_news.37.d
+	picture = GFX_news_cjc_pacific_war_2
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.37.a
+		
+		
+		trigger = {
+			has_government = communism
+			not = {
+				tag = JAP
+				tag = USA
+			}
+		}
+	}
+	option = {
+		name = cjc_news.37.b
+		
+		
+		trigger = {
+			not = {
+				has_government = communism
+				tag = JAP
+				tag = USA
+			}
+		}
+	}
+	option = {
+		name = cjc_news.37.c
+		
+		
+		trigger = {
+			tag = JAP
+		}
+	}
+	option = {
+		name = cjc_news.37.e
+		
+		
+		trigger = {
+			tag = USA
+		}
+	}
+}
+
+news_event = { # 占领中途岛
+	id = cjc_news.38
+	title = cjc_news.38.t
+	desc = cjc_news.38.d
+	picture = GFX_news_cjc_midway_battle
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.38.a
+		
+		
+		trigger = {
+			has_government = communism
+			not = {
+				tag = JAP
+				tag = USA
+			}
+		}
+	}
+	option = {
+		name = cjc_news.38.b
+		
+		
+		trigger = {
+			not = {
+				has_government = communism
+				tag = JAP
+				tag = USA
+			}
+		}
+	}
+	option = {
+		name = cjc_news.38.c
+		
+		
+		trigger = {
+			tag = JAP
+		}
+	}
+	option = {
+		name = cjc_news.38.e
+		
+		
+		trigger = {
+			tag = USA
+		}
+	}
+}
+
+news_event = { # 荷兰屈服英国
+	id = cjc_news.39
+	title = cjc_news.39.t
+	desc = cjc_news.39.d
+	picture = GFX_news_event_generic_sign_treaty2
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.39.a
+		effect_tooltip = {
+			ENG = {
+				set_autonomy = { target = HOL autonomy_state = autonomy_puppet }
+				annex_country = { target = INS }
+			}
+		}
+		
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.39.b
+		effect_tooltip = {
+			ENG = {
+				set_autonomy = { target = HOL autonomy_state = autonomy_puppet }
+				annex_country = { target = INS }
+			}
+		}
+		
+		trigger = {
+			not = {
+				has_government = communism
+				tag = ENG
+			}
+		}
+	}
+	option = {
+		name = cjc_news.39.c
+		effect_tooltip = {
+			ENG = {
+				set_autonomy = { target = HOL autonomy_state = autonomy_puppet }
+				annex_country = { target = INS }
+			}
+		}
+		
+		trigger = {
+			tag = ENG
+		}
+	}
+}
+
+news_event = { # 德国蓝色方案
+	id = cjc_news.41
+	title = cjc_news.41.t
+	desc = cjc_news.41.d
+	picture = GFX_news_event_german_soldiers
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.41.a
+		
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.41.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+				tag = GER
+			}
+		}
+	}
+	option = {
+		name = cjc_news.41.c
+		
+		trigger = {
+			tag = GER
+		}
+	}
+}
+
+news_event = { # 花园口决堤
+	id = cjc_news.42
+	title = news.409.t
+	desc = news.409.d
+	picture = GFX_news_event_074
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = news.409.a
+		effect_tooltip = {
+			CHI = {
+				add_war_support = -0.05
+			}
+		}
+		trigger = {
+			OR = {
+				TAG = CHI
+				is_in_faction_with = CHI
+			}
+		}
+	}
+	option = {
+		name = news.409.e
+		effect_tooltip = {
+			CHI = {
+				add_war_support = -0.05
+			}
+		}
+		trigger = {
+			OR = {
+				TAG = PRC
+				is_in_faction_with = PRC
+			}
+		}
+	}
+	option = {
+		name = news.409.c
+		effect_tooltip = {
+			CHI = {
+				add_war_support = -0.05
+			}
+		}
+		trigger = {
+			NOT = {
+				TAG = CHI
+				TAG = PRC
+				is_in_faction_with = PRC
+				is_in_faction_with = CHI
+			}
+		}
+	}
+}
+
+news_event = { #东南革命 - 大成功
+	id = cjc_news.43
+	title = cjc_news.43.t
+	desc = cjc_news.43.d
+	picture = GFX_news_event_018
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.43.a
+		
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.43.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.43.c
+		
+		trigger = {
+			tag = FRA
+		}
+	}
+}
+
+news_event = { #东南革命 - 部分成功
+	id = cjc_news.44
+	title = cjc_news.44.t
+	desc = cjc_news.44.d
+	picture = GFX_news_event_018
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.44.a
+		
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.44.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.44.c
+		
+		trigger = {
+			tag = FRA
+		}
+	}
+}
+
+news_event = { #印度革命
+	id = cjc_news.45
+	title = cjc_news.45.t
+	desc = cjc_news.45.d
+	picture = GFX_news_event_004
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.45.a
+		
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.45.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.45.c
+		
+		trigger = {
+			tag = ENG
+		}
+	}
+}
+
+news_event = { #爱尔兰沦陷
+	id = cjc_news.46
+	title = cjc_news.46.t
+	desc = cjc_news.46.d
+	picture = GFX_news_cjc_minsk_ruin_1
+	
+	major = yes
+	trigger = {
+		113 = { is_controlled_by = ENG }
+		113 = { is_owned_by = IRE }
+		IRE = { has_war_with = ENG }
+		NOT = { has_global_flag = cjc_Ireland_fall_to_eng_flag }
+	}
+	
+	immediate = {
+		set_global_flag = cjc_Ireland_fall_to_eng_flag
+	}
+	
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = cjc_news.46.a
+		
+		trigger = {
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.46.b
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+	option = {
+		name = cjc_news.46.c
+		
+		trigger = {
+			tag = ENG
+		}
+	}
+}
+
+news_event = { #日本陷入分裂
+	id = cjc_news.47
+	title = cjc_news.47.t
+	desc = cjc_news.47.d
+	picture = GFX_news_cjc_anti_war
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.47.a
+		
+		trigger = {
+		    tag = JAP
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.47.b
+		
+		trigger = {
+			not = {
+				tag = JAP
+			}
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.47.c
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+}
+
+news_event = { #中共进攻满洲地区
+	id = cjc_news.48
+	title = cjc_news.48.t
+	desc = cjc_news.48.d
+	picture = GFX_news_event_001
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.48.a
+		
+		trigger = {
+			OR = {
+			    tag = PRC
+				tag = JAP
+				tag = KOR
+			}
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.48.b
+		
+		trigger = {
+			not = {
+				tag = PRC
+			}
+			not = {
+				tag = JAP
+			}
+			not = {
+				tag = KOR
+			}
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.48.c
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+}
+
+news_event = { #国民党向中共宣战
+	id = cjc_news.49
+	title = cjc_news.49.t
+	desc = cjc_news.49.d
+	picture = GFX_news_event_chinese_soldiers_city_ruin
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.49.a
+		
+		trigger = {
+		    tag = PRC
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.49.b
+		
+		trigger = {
+			not = {
+				tag = PRC
+			}
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.49.c
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+}
+
+news_event = { #苏联成立远东军区
+	id = cjc_news.51
+	title = cjc_news.51.t
+	desc = cjc_news.51.d
+	picture = GFX_news_cjc_soviet_3
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.51.a
+		
+		trigger = {
+		    tag = SOV
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.51.b
+		
+		trigger = {
+			not = {
+				tag = SOV
+			}
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.51.c
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+}
+
+news_event = { #东亚终局
+	id = cjc_news.52
+	title = cjc_news.52.t
+	desc = cjc_news.52.d
+	picture = GFX_news_cjc_generic_9
+	
+	major = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_news.52.a
+		
+		trigger = {
+		    OR = {
+			    tag = PRC
+				tag = JAP
+				tag = KOR
+			}
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.52.b
+		
+		trigger = {
+			not = {
+				tag = PRC
+			}
+			not = {
+				tag = JAP
+			}
+			not = {
+				tag = KOR
+			}
+			has_government = communism
+		}
+	}
+	option = {
+		name = cjc_news.52.c
+		
+		trigger = {
+			not = {
+				has_government = communism
+			}
+		}
+	}
+}
+
+news_event = { #明斯克陷落
+	id = cjc_news.53
+	title = cjc_news.53.t
+	desc = cjc_news.53.d
+	picture = GFX_news_cjc_minsk_ruin_1
+	
+	major = yes
+	is_triggered_only = yes
+	#trigger = {
+	#	206 = { is_controlled_by = GER }
+	#	206 = { is_owned_by = SOV }
+	#	GER = { has_war_with = SOV }
+	#	NOT = { has_global_flag = fall_of_minsk_cjc }
+	#}
+	
+	#immediate = {
+	#	set_global_flag = fall_of_minsk_cjc
+	#}
+	
+	#mean_time_to_happen = {
+	#	days = 2
+	#}
+	
+	option = {
+		name = cjc_news.53.a
+		
+		trigger = {
+		    tag = SOV
+		}
+	}
+	option = {
+		name = cjc_news.53.b
+		
+		trigger = {
+			tag = GER
+		}
+	}
+	option = {
+		name = cjc_news.53.c
+		
+		trigger = {
+			not = {
+				tag = SOV
+				tag = GER
+			}
+		}
+	}
+}

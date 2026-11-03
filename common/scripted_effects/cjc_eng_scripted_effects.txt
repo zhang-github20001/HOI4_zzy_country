@@ -1,0 +1,94 @@
+eng_ai_build_army_dont_build_trash = {
+	ENG = {
+		add_ai_strategy = {
+			type = build_army
+			id = motorized
+			value = 1
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = garrison
+			value = 1
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = paratroopers
+			value = 1
+		}
+	}
+}
+
+eng_ai_build_army_1936 = {
+	ENG = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 80
+		}
+	}
+}
+
+eng_ai_build_army_1938 = {
+	ENG = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 100
+		}
+	}
+}
+
+eng_ai_build_army_1938_armor = { #有38中坦之后，180in+60ar
+	ENG = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 60
+		}
+	}
+}
+
+eng_ai_build_army_1940 = { #1940，标准中坦出来后，300in+200ar
+	ENG = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 120
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 140
+		}
+	}
+}
+
+eng_ai_build_army_1942 = { #1942，600in+450ar
+	ENG = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 300
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 300
+		}
+	}
+}
+
+eng_ai_build_army_1943 = { #1943，1200in+900ar
+	ENG = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 600
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 450
+		}
+	}
+}

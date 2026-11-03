@@ -1,0 +1,249 @@
+
+#限制战斗机
+cjc_fighter_limiter = {
+	enable = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = fighter
+			size > 20000
+		}
+	}
+	
+	abort = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = fighter
+			size < 18000
+		}	
+	}
+	
+	#AI生产意愿减5000#
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = -10000
+	}
+	
+	#AI使用最少工厂数减5000（原版德国AI哪怕再穷也会用至少4个军工造战斗机，所以这个有必要）#
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = -5000
+	}
+	
+	#AI生产意愿减5000#
+	ai_strategy = {
+		type = equipment_production_factor
+		id = heavy_fighter
+		value = -5000
+	}
+	
+	#AI使用最少工厂数减5000（原版德国AI哪怕再穷也会用至少4个军工造战斗机，所以这个有必要）#
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = heavy_fighter
+		value = -5000
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = suicide
+		value = -5000
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = suicide
+		value = -5000
+	}
+
+	#ai_strategy = {
+	#	type = equipment_production_factor
+	#	id = air_transport
+	#	value = -5000
+	#}
+	#ai_strategy = {
+	#	type = equipment_production_min_factories
+	#	id = air_transport
+	#	value = -5000
+	#}
+
+}
+
+#限制截击机#
+cjc_interceptor_limiter = {
+	enable = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = interceptor
+			size > 1000
+		}
+	}
+	abort = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = interceptor
+			size < 500
+		}	
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = interceptor
+		value = -5000
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = interceptor
+		value = -5000
+	}
+}
+#限制近距支援机#
+cjc_cas_limiter = {
+	enable = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = cas
+			size > 5000
+		}
+	}
+	abort = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = cas
+			size < 4000
+		}	
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = -5000
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = cas
+		value = -5000
+	}
+}
+#限制战术轰炸机#
+cjc_tactical_bomber_limiter = {
+	enable = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = tactical_bomber
+			size > 1000
+		}
+	}
+	abort = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = tactical_bomber
+			size < 500
+		}	
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = tactical_bomber
+		value = -5000
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = tactical_bomber
+		value = -5000
+	}
+}
+#限制战略轰炸机#
+cjc_strategic_bomber_limiter = {
+	enable = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = strategic_bomber
+			size > 2000
+		}
+	}
+	abort = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = strategic_bomber
+			size < 1500
+		}	
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = strategic_bomber
+		value = -5000
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = strategic_bomber
+		value = -5000
+	}
+}
+#限制海军轰炸机#
+cjc_naval_bomber_limiter = {
+	enable = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = naval_bomber
+			size > 3000
+		}
+	}
+	abort = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = naval_bomber
+			size < 2000
+		}	
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = naval_bomber
+		value = -5000
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = naval_bomber
+		value = -5000
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = maritime_patrol_plane
+		value = -5000
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = maritime_patrol_plane
+		value = -5000
+	}
+}
+#限制侦察机，注意，在空军界面，侦察机算重战#
+cjc_scout_plane_limiter = {
+	enable = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = scout_plane
+			size > 1000
+		}
+	}
+	abort = {
+		has_global_flag = cjc_limit_ai_arcraft_production_flag
+		has_deployed_air_force_size = {
+			type = scout_plane
+			size < 800
+		}	
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = scout_plane
+		value = -5000
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = scout_plane
+		value = -5000
+	}
+}

@@ -1,0 +1,601 @@
+CJC_PRC_AI_army_building_strategy_infantry_1_base = { #36年到解放前保底150个步兵师
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		date > 1936.1.1
+	}
+
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 150
+	}
+	
+}
+
+######## 1936y: 150in，base 150in
+
+CJC_PRC_AI_army_building_strategy_infantry_2_base = { #38年6月之后，或解放战争国策之后，保底步兵师增加到250个
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		or = {
+			has_completed_focus = PRC_liberating_war
+			date > 1938.6.1
+		}
+	}
+
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 100
+	}
+	
+	ai_strategy = { #卫戍部队不造
+		type = build_army
+		id = garrison
+		value = 1
+	}
+	
+	ai_strategy = { #摩托化不造
+		type = build_army
+		id = motorized
+		value = 1
+	}
+	
+	ai_strategy = { #空降师不造
+		type = build_army
+		id = paratroopers
+		value = 0
+	}
+	
+	ai_strategy = { #山地师不造
+		type = build_army
+		id = mountaineers
+		value = 1
+	}
+	
+	ai_strategy = { #骑兵师不造
+		type = build_army
+		id = cavalry
+		value = 1
+	}
+}
+
+CJC_PRC_AI_army_building_strategy_infantry_3 = { #38年6月之后，如果装备够，额外造200步兵师
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		date > 1938.6.1
+		or = {
+			has_equipment = { infantry_equipment > 60000 }
+			has_army_manpower = { size < 5000000 } #不造兵的前提是确保部队足够大来填线
+			has_war = no #战前确保扩张
+		}
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+		has_army_manpower = { size > 5000000 } #不造兵的前提是确保部队足够大来填线
+		has_war = yes #战前确保扩张
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 200
+	}
+}
+
+######## 1938y: 450in，base 250in
+
+CJC_PRC_AI_army_building_strategy_armor_1_base = { #保底60个装甲师
+	allowed = {
+		original_tag = PRC
+	}
+	enable = { #有了科技，以及1941之后、或如果已经有了编制。
+		or = {
+			date > 1941.1.1
+			has_template_majority_unit = medium_armor
+		}
+		has_tech = improved_medium_tank_chassis
+	}
+
+	abort = {
+		always = no
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 60
+	}
+}
+
+
+CJC_PRC_AI_army_building_strategy_armor_2 = { #装备够，就额外再造140个装甲师
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		or = {
+			date > 1941.1.1
+			has_template_majority_unit = medium_armor
+		}
+		has_tech = improved_medium_tank_chassis
+		or = { #中坦多的话，没枪也尝试造一造
+			has_equipment = { infantry_equipment > 60000 }
+			has_equipment = { medium_tank_chassis > 3000 }
+			has_army_manpower = { size < 5000000 } #不造兵的前提是确保部队足够大来填线
+			has_war = no #战前确保扩张
+		}
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+		has_equipment = { medium_tank_chassis < 10 }
+		has_army_manpower = { size > 5000000 } #不造兵的前提是确保部队足够大来填线
+		has_war = yes #战前确保扩张
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 140
+	}
+}
+
+######## 1941y: 450in 200ar，base 250in, 60ar
+
+CJC_PRC_AI_army_building_strategy_armor_3_base = { #42年后，军工达到180时，保底增加40个装甲师
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		date > 1942.4.1
+		has_tech = improved_medium_tank_chassis
+		num_of_military_factories > 179
+	}
+
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 40
+	}
+}
+
+######## 1942y: 450in 240ar，base 250in, 100ar
+
+CJC_PRC_AI_army_building_strategy_infantry_4 = { #43年之后，装备够，就额外再造200个步兵师
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		date > 1943.4.1
+		has_equipment = { infantry_equipment > 60000 }
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 200
+	}
+}
+
+CJC_PRC_AI_army_building_strategy_armor_4 = { #43年之后，装备够，就额外再造120个装甲师
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		date > 1943.4.1
+		has_tech = improved_medium_tank_chassis
+		or = { #没枪有坦克也试着造一造
+			has_equipment = { infantry_equipment > 60000 }
+			has_equipment = { medium_tank_chassis > 5000 }
+		}
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+		has_equipment = { medium_tank_chassis < 10 }
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 120
+	}
+}
+
+######## 1943y: 650in 360ar，base 250in, 100ar
+
+CJC_PRC_AI_army_building_strategy_infantry_5 = { #44年之后，装备够，就额外再造450个步兵师
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		date > 1944.6.1
+		has_equipment = { infantry_equipment > 80000 }
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 450
+	}
+}
+
+CJC_PRC_AI_army_building_strategy_armor_5 = { #44年之后，装备够，就额外再造300个装甲师
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		date > 1944.6.1
+		has_tech = improved_medium_tank_chassis
+		has_equipment = { infantry_equipment > 80000 }
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 300
+	}
+}
+
+######## 1944y: 1100in 660ar，base 250in, 100ar
+
+
+####################################################
+
+
+CHI_ignore_army = {
+	enable = {
+		or = {
+			original_tag = XSM
+			original_tag = SHX
+		}
+		
+	}
+	
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = ignore_army_incompetence
+		value = 50
+	}
+	
+}
+
+PRC_cjc_force_war_to_shx = {
+	
+	allowed = {
+		original_tag = PRC
+	}
+	
+	enable = {
+		has_completed_focus = PRC_get_the_road_of_suiyuan
+		#has_global_flag = MAN_border_war_fin_flag
+		not = {
+			controls_state = 621
+		}
+		has_wargoal_against = SHX
+	}
+
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = declare_war
+		id = "SHX"
+		value = 2000
+	}
+
+}
+
+PRC_cjc_force_war_to_sik = {
+	
+	allowed = {
+		original_tag = PRC
+	}
+	
+	enable = {
+		has_wargoal_against = SIK
+	}
+
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = declare_war
+		id = "SHX"
+		value = 2000
+	}
+
+}
+
+PRC_cjc_kill_man_first = {
+	
+	allowed = {
+		original_tag = PRC
+	}
+	
+	enable = {
+		has_war_with = MAN
+		not = {
+			controls_state = 716
+			controls_state = 328
+		}
+		MAN = {
+			has_capitulated = no
+		}
+	}
+
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = MAN
+		value = 60
+	}
+	
+	ai_strategy = {
+		type = front_control
+		tag = MAN
+		ratio = 0.4
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+
+}
+
+PRC_cjc_defence_sov_border = {
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		has_government = communism
+		is_in_faction_with = SOV
+		surrender_progress < 0.15
+	}
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = "SOV"
+		value = 50
+	}
+	
+	ai_strategy = {
+		type = befriend
+		id = "SOV"
+		value = 100
+	}
+	
+}
+
+CHI_cjc_ignore_imp_jap_border = {
+	allowed = {
+		original_tag = CHI
+	}
+	enable = {
+		or = {
+			PRC = { has_capitulated = no }
+			PRC = { surrender_progress < 0.7 }
+		}
+	}
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = "EZO"
+		value = 200
+	}
+	
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = "MAN"
+		value = 100
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = PRC
+		value = 100
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = JAP
+		value = -100
+	}
+	
+}
+
+XIC_cjc_focus_on_manchuria_border = {
+	allowed = {
+		original_tag = XIC
+	}
+	enable = {
+		country_exists = MAN
+	}
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = MAN
+		value = 100
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = MON
+		value = -50
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = SOV
+		value = -50
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = PRC
+		value = -50
+	}
+	
+}
+
+PRC_cjc_we_shall_focus_on_border_early_in_gew = {
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		is_in_faction_with = JAP
+		or = {
+			has_war_with = CHI
+			has_war_with = SIC
+			has_war_with = GDC
+			has_war_with = GXC
+			has_war_with = YUN
+		}
+		not = {
+			controls_state = 1032 #延安
+			controls_state = 615 #陕西
+			controls_state = 608 #北平
+		}
+	}
+	abort_when_not_enabled = yes
+	
+	
+	ai_strategy = {
+		type = front_unit_request
+		area = cjc_border_area_china
+		value = 50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = cjc_northwest_china
+		value = 50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = cjc_north_china
+		value = 50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = cjc_northeast_china
+		value = 50
+	}
+	
+	#-------------------------
+	
+	ai_strategy = {
+		type = area_priority
+		id = cjc_border_area_china
+		value = 100
+	}
+	ai_strategy = {
+		type = area_priority
+		id = cjc_northwest_china
+		value = 100
+	}
+	ai_strategy = {
+		type = area_priority
+		id = cjc_north_china
+		value = 100
+	}
+	ai_strategy = {
+		type = area_priority
+		id = cjc_northeast_china
+		value = 100
+	}
+}
+
+PRC_cjc_we_shouldnt_have_war_with_comrade_soviet = {
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		has_government = communism
+		SOV = {
+			has_government = communism
+		}
+		is_in_faction_with = JAP
+		not = {
+			has_war_with = SOV
+			is_in_faction_with = SOV
+		}
+		date < 1944.6.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = SOV
+		value = -2000
+	}
+	
+	ai_strategy = {
+		type = avoid_starting_wars
+		id = SOV
+		value = 200
+	}
+
+}
+
+PRC_cjc_now_we_shall_focus_on_armor_production = {
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		has_template_majority_unit = medium_armor
+		date > 1941.6.1 #晚一点，确保步兵充足
+		num_of_military_factories > 150
+	}
+	abort = {
+		always = no  # once we start we never go back to light armor
+	}
+	
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = 50
+	}
+	
+}

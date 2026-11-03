@@ -1,0 +1,489 @@
+cjc_GUA_eff_arr_Central_America = { #中美洲地区数组
+	#初始
+	add_to_array = { global.cjc_GUA_arr_Central_America = 311.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 312.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 313.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 314.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 316.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 317.id } #中美洲
+	#墨西哥
+	add_to_array = { global.cjc_GUA_arr_Central_America = 277.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 474.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 475.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 476.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 477.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 478.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 479.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 480.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 481.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 482.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 483.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 484.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 485.id } #中美洲
+	#巴拿马
+	add_to_array = { global.cjc_GUA_arr_Central_America = 304.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 685.id } #中美洲
+	#哥伦比亚
+	add_to_array = { global.cjc_GUA_arr_Central_America = 306.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 486.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 493.id } #中美洲
+	#委内瑞拉
+	add_to_array = { global.cjc_GUA_arr_Central_America = 307.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 488.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 489.id } #中美洲
+	#岛国
+	add_to_array = { global.cjc_GUA_arr_Central_America = 315.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 690.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 693.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 689.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 318.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 319.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 686.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 694.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 308.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 692.id } #中美洲
+	add_to_array = { global.cjc_GUA_arr_Central_America = 691.id } #中美洲
+
+}
+cjc_GUA_eff_Government_crackdown = { #政府围剿
+	if = {
+		limit = {
+			check_variable = { cjc_GUA_var_Guerrilla_force > 16 }
+		}
+		random_list = {
+			70 = {
+				country_event = { id = cjc_GUA_event.2 }
+			}
+			30 = {
+				country_event = { id = cjc_GUA_event.3 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { cjc_GUA_var_Guerrilla_force > 12 }
+		}
+		random_list = {
+			50 = {
+				country_event = { id = cjc_GUA_event.2 }
+			}
+			30 = {
+				country_event = { id = cjc_GUA_event.3 }
+			}
+			20 = {
+				country_event = { id = cjc_GUA_event.4 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { cjc_GUA_var_Guerrilla_force > 8 }
+		}
+		random_list = {
+			40 = {
+				country_event = { id = cjc_GUA_event.2 }
+			}
+			30 = {
+				country_event = { id = cjc_GUA_event.3 }
+			}
+			30 = {
+				country_event = { id = cjc_GUA_event.4 }
+			}
+		}
+	}
+	else = {
+		random_list = {
+			30 = {
+				country_event = { id = cjc_GUA_event.2 }
+			}
+			30 = {
+				country_event = { id = cjc_GUA_event.3 }
+			}
+			40 = {
+				country_event = { id = cjc_GUA_event.4 }
+			}
+		}
+	}
+}
+cjc_GUA_eff_Civil_war_begins = { #中美洲内战
+	# set_politics = {
+	# 	ruling_party = communism
+	# 	elections_allowed = no
+	# 	name = PRC_Chinese_National_Union
+	# 	long_name = PRC_Chinese_National_Union
+	# }
+	if = {
+		limit = { has_country_flag = cjc_GUA_foc_Organize_a_strike_in_the_north_flag } #在北方组织罢工
+		if = {
+			limit = { has_country_flag = cjc_GUA_foc_Develop_inside_line_flag } #降低内战规模
+			start_civil_war = { #内战
+				ruling_party = communism #原执政党，玩家主导 
+				ideology = neutrality #分离出来的国家
+				size = 0.3 #分离国家的规模
+				capital = 316 #分离国家的首都
+				states = { #分离国家包含的省份/州
+					316 317
+				}
+				keep_unit_leaders_trigger = { #由条件保留将领
+					has_trait = cjc_GUA_trait_communist
+				}
+			}
+		}
+		else = {
+			start_civil_war = { #内战
+				ruling_party = communism #原执政党，玩家主导 
+				ideology = neutrality #分离出来的国家
+				size = 0.5 #分离国家的规模
+				capital = 316 #分离国家的首都
+				states = { #分离国家包含的省份/州
+					316 317
+				}
+				keep_unit_leaders_trigger = { #由条件保留将领
+					has_trait = cjc_GUA_trait_communist
+				}
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_country_flag = cjc_GUA_foc_Develop_inside_line_flag } #降低内战规模
+			start_civil_war = { #内战
+				ruling_party = communism #原执政党，玩家主导 
+				ideology = neutrality #分离出来的国家
+				size = 0.3 #分离国家的规模
+				capital = 313 #分离国家的首都
+				states = { #分离国家包含的省份/州
+					313 312
+				}
+				keep_unit_leaders_trigger = { #由条件保留将领
+					has_trait = cjc_GUA_trait_communist
+				}
+			}
+		}
+		else = {
+			start_civil_war = { #内战
+				ruling_party = communism #原执政党，玩家主导 
+				ideology = neutrality #分离出来的国家
+				size = 0.5 #分离国家的规模
+				capital = 313 #分离国家的首都
+				states = { #分离国家包含的省份/州
+					313 312
+				}
+				keep_unit_leaders_trigger = { #由条件保留将领
+					has_trait = cjc_GUA_trait_communist
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		random_other_country = {
+			limit = {
+				original_tag = GUA
+				has_war_with = ROOT
+			}
+			set_country_flag = cjc_GUA_foc_Civil_war_government_troops_flag #政府军
+			inherit_technology = root #复制科技
+			country_event = { id = cjc_GUA_event.5 hours = 2 }
+		}
+		if = {
+			limit = { is_ai = yes }
+			add_manpower = 20000
+			add_political_power = 60
+			add_war_support = 0.1
+			army_experience = 50
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.1
+			}
+		}
+		cjc_GUA_eff_Civil_war_begins_army = yes #内战添加军队
+		add_field_marshal_role = { 
+			character = GUA_Augusto_Cesar_Sandino
+			traits = { brilliant_strategist cjc_GUA_trait_communist } 
+			skill = 4 
+			attack_skill = 5
+			defense_skill = 3 
+			planning_skill = 4
+			logistics_skill = 3 
+		} 
+	}
+}
+cjc_GUA_eff_statetpye_level_up = { #地块升级
+	if = {
+		limit = { 
+			has_state_category = enclave
+		}
+		set_state_category = rural
+	}
+	else_if = {
+		limit = { 
+			has_state_category = tiny_island
+		}
+		set_state_category = rural
+	}
+	else_if = {
+		limit = { 
+			has_state_category = small_island
+		}
+		set_state_category = rural
+	}
+	else_if = {
+		limit = { 
+			has_state_category = wasteland
+		}
+		set_state_category = rural
+	}
+	else_if = {
+		limit = { 
+			has_state_category = pastoral
+		}
+		set_state_category = rural
+	}
+	else_if = {
+		limit = { 
+			has_state_category = rural
+		}
+		set_state_category = town
+	}
+	else_if = {
+		limit = { 
+			has_state_category = town
+		}
+		set_state_category = large_town
+	}
+	else_if = {
+		limit = { 
+			has_state_category = large_town
+		}
+		set_state_category = city
+	}
+	else_if = {
+		limit = { 
+			has_state_category = city
+		}
+		set_state_category = large_city
+	}
+	else_if = {
+		limit = { 
+			has_state_category = large_city
+		}
+		set_state_category = metropolis
+	}
+	else_if = {
+		limit = { 
+			has_state_category = metropolis
+		}
+		set_state_category = megalopolis
+	}
+}
+cjc_GUA_eff_mexican_revolution = { #墨西哥内战
+	start_civil_war = { #内战
+		ruling_party = communism #原执政党，玩家主导 
+		ideology = neutrality #分离出来的国家
+		size = 0.4 #分离国家的规模
+		capital = 277 #分离国家的首都
+		states = { #分离国家包含的省份/州
+			277 478 479 485 477 476 475 474
+		}		
+	}
+	random_country = {
+		limit = {
+			is_faction_leader = yes
+			or = {
+				is_in_faction_with = GUA
+				tag = GUA
+			}
+		}
+		add_to_faction = MEX
+	}
+	
+}
+cjc_GUA_eff_ide_Backward_technology_down = { #技术落后降级
+	if = {
+		limit ={ has_idea = cjc_GUA_ide_Backward_technology }
+		swap_ideas = {
+			remove_idea = cjc_GUA_ide_Backward_technology
+			add_idea = cjc_GUA_ide_Backward_technology_2
+		}
+	}
+	else_if = {
+		limit ={ has_idea = cjc_GUA_ide_Backward_technology_2 }
+		hidden_effect = {
+			remove_ideas = cjc_GUA_ide_Backward_technology_2
+		}
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = cjc_GUA_ide_Backward_technology
+				add_idea = cjc_GUA_ide_Backward_technology_2
+			}
+		}
+	}
+}
+cjc_GUA_eff_ide_Monroe_Doctrine_down_economy = { #门罗主义降级_经济
+	if = {
+		limit ={ has_idea = cjc_GUA_ide_Monroe_Doctrine_2_1 }
+		swap_ideas = {
+			remove_idea = cjc_GUA_ide_Monroe_Doctrine_2_1
+			add_idea = cjc_GUA_ide_Monroe_Doctrine_2_0
+		}
+	}
+	else_if = {
+		limit ={ has_idea = cjc_GUA_ide_Monroe_Doctrine_1_1 }
+		swap_ideas = {
+			remove_idea = cjc_GUA_ide_Monroe_Doctrine_1_1
+			add_idea = cjc_GUA_ide_Monroe_Doctrine_1_0
+		}
+	}
+	else_if = {
+		limit ={ has_idea = cjc_GUA_ide_Monroe_Doctrine_0_1 }
+		hidden_effect = {
+			remove_ideas = cjc_GUA_ide_Monroe_Doctrine_0_1
+		}
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = cjc_GUA_ide_Monroe_Doctrine_2_1
+				add_idea = cjc_GUA_ide_Monroe_Doctrine_2_0
+			}
+		}
+		if = {
+			limit = { has_idea = undisturbed_isolation }
+			add_ideas = low_economic_mobilisation
+		}
+	}
+}
+cjc_GUA_eff_ide_Monroe_Doctrine_down_politics = { #门罗主义降级_军事
+	if = {
+		limit ={ has_idea = cjc_GUA_ide_Monroe_Doctrine_2_1 }
+		swap_ideas = {
+			remove_idea = cjc_GUA_ide_Monroe_Doctrine_2_1
+			add_idea = cjc_GUA_ide_Monroe_Doctrine_1_1
+		}
+	}
+	else_if = {
+		limit ={ has_idea = cjc_GUA_ide_Monroe_Doctrine_1_1 }
+		swap_ideas = {
+			remove_idea = cjc_GUA_ide_Monroe_Doctrine_1_1
+			add_idea = cjc_GUA_ide_Monroe_Doctrine_0_1
+		}
+	}
+	else_if = {
+		limit ={ has_idea = cjc_GUA_ide_Monroe_Doctrine_2_0 }
+		swap_ideas = {
+			remove_idea = cjc_GUA_ide_Monroe_Doctrine_2_0
+			add_idea = cjc_GUA_ide_Monroe_Doctrine_1_0
+		}
+	}
+	else_if = {
+		limit ={ has_idea = cjc_GUA_ide_Monroe_Doctrine_1_0 }
+		hidden_effect = {
+			remove_ideas = cjc_GUA_ide_Monroe_Doctrine_1_0
+		}
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = cjc_GUA_ide_Monroe_Doctrine_2_1
+				add_idea = cjc_GUA_ide_Monroe_Doctrine_1_1
+			}
+		}
+		if = {
+			limit = { has_idea = undisturbed_isolation }
+			add_ideas = low_economic_mobilisation
+		}
+	}
+}
+cjc_GUA_eff_ide_United_Fruit_Company_down = { #联合果品公司降级
+	if = {
+		limit ={ has_idea = cjc_GUA_ide_United_Fruit_Company }
+		swap_ideas = {
+			remove_idea = cjc_GUA_ide_United_Fruit_Company
+			add_idea = cjc_GUA_ide_United_Fruit_Company_2
+		}
+	}
+	else_if = {
+		limit ={ has_idea = cjc_GUA_ide_United_Fruit_Company_2 }
+		swap_ideas = {
+			remove_idea = cjc_GUA_ide_United_Fruit_Company_2
+			add_idea = cjc_GUA_ide_United_Fruit_Company_3
+		}
+	}
+}
+cjc_GUA_eff_ide_Bridge_of_America = { #美洲之桥项目
+	if = {
+		limit = {
+			infrastructure < 4 
+		}
+		add_building_construction = {
+			type = infrastructure
+			level = 1
+			instant_build = yes 
+		}
+	}
+	if = {
+		limit = { has_global_flag = cjc_GUA_foc_Bridge_of_the_World_flag } #世界之桥
+		add_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+	}
+	else = {
+		add_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥
+	}
+}
+cjc_GUA_eff_Revolutionary_friendship = { #革命友谊
+	add_opinion_modifier = {
+		target = ROOT
+		modifier = cjc_GUA_Revolutionary_friendship
+	}
+	add_ai_strategy = {
+		type = befriend
+		id = ROOT
+		value = 3000
+	}
+	add_ai_strategy = {
+		type = alliance
+		id = ROOT
+		value = 3000
+	}
+	add_ai_strategy = {
+		type = protect
+		id = ROOT
+		value = 3000
+	}
+	add_ai_strategy = {
+		type = send_volunteers_desire
+		id = ROOT
+		value = 3000
+	}
+	add_ai_strategy = {
+		type = support
+		id = ROOT
+		value = 3000
+	}
+	root = {
+		add_opinion_modifier = {
+			target = prev
+			modifier = cjc_GUA_Revolutionary_friendship
+		}
+		add_ai_strategy = {
+			type = alliance
+			id = prev
+			value = 100
+		}
+		add_ai_strategy = {
+			type = befriend
+			id = prev
+			value = 100
+		}
+		add_ai_strategy = {
+			type = protect
+			id = prev
+			value = 100
+		}
+		add_ai_strategy = {
+			type = send_volunteers_desire
+			id = prev
+			value = 100
+		}
+		add_ai_strategy = {
+			type = support
+			id = prev
+			value = 100
+		}
+	}
+}

@@ -1,0 +1,7626 @@
+add_namespace = cjc_common
+
+country_event = {
+	id = cjc_common.1
+	title = cjc_common.1.t
+	desc = cjc_common.1.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.1.a
+		
+	}
+	
+}
+
+country_event = { #经济合提案通过
+	id = cjc_common.101
+	title = cjc_common.101.t
+	desc = cjc_common.101.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.101.a
+		effect_tooltip = {
+			add_ideas = united_economy_system
+		}
+	}
+	
+}
+
+country_event = { #经济一体化提案通过
+	id = cjc_common.102
+	title = cjc_common.102.t
+	desc = cjc_common.102.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.102.a
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = united_economy_system
+				add_idea = united_economy_system2
+			}
+		}
+		custom_effect_tooltip = cjc_effect_will_be_reinforced_when_comintern_merge_tt
+	}
+	
+}
+
+country_event = { #移民条款达成
+	id = cjc_common.103
+	title = cjc_common.103.t
+	desc = cjc_common.103.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.103.a
+		effect_tooltip = {
+			add_manpower = 500000
+			PRC = {
+				add_manpower = -500000
+			}
+		}
+		set_country_flag = cjc_jap_has_imigration_from_prc_flag
+	}
+	
+}
+
+country_event = { #中国志愿军组建
+	id = cjc_common.104
+	title = cjc_common.104.t
+	desc = cjc_common.104.d
+	picture = GFX_report_event_SOV_mongolia_fortify_border
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.104.a
+		add_manpower = 500000
+		if = {
+			limit = {
+				not = { has_country_flag = cjc_jap_has_imigration_from_prc_2_flag }
+			}
+			set_country_flag = cjc_jap_has_imigration_from_prc_2_flag
+		}
+		if = {
+			limit = { JAP = { is_ai = no } }
+			random_owned_controlled_state = {
+				limit = {
+					arms_factory > 1
+					is_core_of = ROOT
+				}
+				remove_building = {
+					type = arms_factory
+					level = 1
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					industrial_complex > 1
+					is_core_of = ROOT
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 2
+				}
+			}
+		}
+		effect_tooltip = {
+			PRC = {
+				add_manpower = -500000
+				add_offsite_building = { type = industrial_complex level = 2 }
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+		}
+	}
+	
+}
+
+country_event = { #装备代工达成
+	id = cjc_common.105
+	title = cjc_common.105.t
+	desc = cjc_common.105.d
+	picture = GFX_report_event_spr_republican_soldiers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.105.a
+		effect_tooltip = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			PRC = {
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 1
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = arms_factory
+						level = 2
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 1
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = arms_factory
+						level = 2
+					}
+				}
+			}
+		}
+	}
+	
+}
+
+country_event = { #联合军事演习完成
+	id = cjc_common.106
+	title = cjc_common.106.t
+	desc = cjc_common.106.d
+	picture = GFX_report_event_chinese_soldiers_01
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.106.a
+		effect_tooltip = {
+			army_experience = 25
+			air_experience = 25
+			navy_experience = 25
+			add_political_power = -30
+		}
+	}
+	
+}
+
+country_event = { #联合战机制造协议完成
+	id = cjc_common.107
+	title = cjc_common.107.t
+	desc = cjc_common.107.d
+	picture = GFX_report_event_generic_bombers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.107.a
+		effect_tooltip = {
+			add_ideas = united_jet_production
+		}
+	}
+	
+}
+
+country_event = { #分工协议达成-陆军
+	id = cjc_common.108
+	title = cjc_common.108.t
+	desc = cjc_common.108.d
+	picture = GFX_report_event_tank_factory
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.108.a
+		effect_tooltip = {
+			add_ideas = union_army_specialized
+		}
+	}
+	
+}
+
+country_event = { #分工协议达成-海军
+	id = cjc_common.109
+	title = cjc_common.109.t
+	desc = cjc_common.109.d
+	picture = GFX_report_event_usa_heavy_cruiser
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.109.a
+		effect_tooltip = {
+			add_ideas = union_navy_specialized
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_common.2
+	title = cjc_common.2.t
+	desc = cjc_common.2.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.2.a
+		
+	}
+	
+}
+
+country_event = { #阵营合并2
+	id = cjc_common.3
+	title = cjc_common.3.t
+	desc = cjc_common.3.d
+	picture = GFX_report_cjc_poster_4
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.3.a
+		every_country = {
+			limit = {
+				has_government = communism
+				not = {
+					tag = PRC
+					tag = JAP
+					is_puppet_of = JAP
+					is_puppet_of = PRC
+				}
+				or = {
+					is_in_faction_with = JAP
+					is_in_faction_with = PRC
+				}
+			}
+			SOV = { add_to_faction = PREV }
+			#if = {
+			#	limit = { 
+			#		is_ai = no
+			#	}
+			#	add_faction_initiative = 1
+			#}
+		}
+		SOV = { add_to_faction = PRC }
+		SOV = { add_to_faction = JAP }
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.303 days = 1 } }
+			JAP = { country_event = { id = cjc_common.303 days = 1 } }
+			news_event = { id = cjc_news.4 days = 1 }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = cjc_common.3.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.304 days = 1 } }
+			JAP = { country_event = { id = cjc_common.304 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #同意阵营合并
+	id = cjc_common.301
+	title = cjc_common.301.t
+	desc = cjc_common.301.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.301.a
+		
+	}
+	
+}
+
+country_event = { #拒绝阵营合并
+	id = cjc_common.302
+	title = cjc_common.302.t
+	desc = cjc_common.302.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.302.a
+		
+	}
+	
+}
+
+country_event = { #苏联同意
+	id = cjc_common.303
+	title = cjc_common.303.t
+	desc = cjc_common.303.d
+	picture = GFX_report_cjc_poster_4
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.303.a
+		
+		add_faction_initiative = 1
+		add_faction_influence_ratio = 0.1
+	}
+	
+}
+
+country_event = { #苏联拒绝
+	id = cjc_common.304
+	title = cjc_common.304.t
+	desc = cjc_common.304.d
+	picture = GFX_report_event_stalin_01
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.304.a
+		
+	}
+	
+}
+
+country_event = { #AI自动阵营合并
+	id = cjc_common.4
+	title = cjc_common.4.t
+	desc = cjc_common.4.d
+	picture = GFX_report_cjc_poster_4
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		has_government = communism
+		is_faction_leader = yes
+		is_ai = no
+		PRC = {
+			is_ai = yes 
+			has_government = communism
+			num_of_factories > 100
+		}
+		JAP = {
+			is_ai = yes 
+			has_government = communism
+			num_of_factories > 100
+		}
+		date > 1941.5.1
+	
+	}
+	
+	option = {
+		name = cjc_common.4.a
+		set_global_flag = cjc_join_the_great_anti_fascist_war_flag
+		every_country = {
+			limit = {
+				has_government = communism
+				not = {
+					tag = PRC
+					tag = JAP
+					is_puppet_of = JAP
+					is_puppet_of = PRC
+				}
+				or = {
+					is_in_faction_with = JAP
+					is_in_faction_with = PRC
+				}
+			}
+			SOV = { add_to_faction = PREV }
+		}
+		SOV = { add_to_faction = PRC }
+		SOV = { add_to_faction = JAP }
+		hidden_effect = {
+			PRC = {
+				country_event = { id = cjc_common.303 days = 1 } 
+				add_faction_initiative = 1
+				add_faction_influence_ratio = 0.1
+			}
+			JAP = {
+				country_event = { id = cjc_common.303 days = 1 }
+				add_faction_initiative = 1
+				add_faction_influence_ratio = 0.1
+			}
+			news_event = { id = cjc_news.4 days = 1 }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = cjc_common.4.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.304 days = 1 } }
+			JAP = { country_event = { id = cjc_common.304 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #AI自动阵营合并2
+	id = cjc_common.401
+	title = cjc_common.401.t
+	desc = cjc_common.401.d
+	picture = GFX_report_cjc_poster_4
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		has_government = communism
+		is_faction_leader = yes
+		is_ai = yes
+		PRC = {
+			is_ai = yes 
+			has_government = communism
+			num_of_factories > 100
+		}
+		JAP = {
+			is_ai = yes 
+			has_government = communism
+			num_of_factories > 100
+		}
+		date > 1941.5.1
+		or = {
+			date > 1941.8.1
+			SOV = { surrender_progress > 0.25 }
+		}
+	}
+	
+	option = {
+		name = cjc_common.401.a
+		set_global_flag = cjc_join_the_great_anti_fascist_war_flag
+		every_country = {
+			limit = {
+				has_government = communism
+				not = {
+					tag = PRC
+					tag = JAP
+					is_puppet_of = JAP
+					is_puppet_of = PRC
+				}
+				or = {
+					is_in_faction_with = JAP
+					is_in_faction_with = PRC
+				}
+			}
+			SOV = { add_to_faction = PREV }
+		}
+		SOV = { add_to_faction = PRC }
+		SOV = { add_to_faction = JAP }
+		hidden_effect = {
+			PRC = {
+				country_event = { id = cjc_common.303 days = 1 } 
+				add_faction_initiative = 1
+				add_faction_influence_ratio = 0.1
+			}
+			JAP = {
+				country_event = { id = cjc_common.303 days = 1 }
+				add_faction_initiative = 1
+				add_faction_influence_ratio = 0.1
+			}
+			news_event = { id = cjc_news.4 days = 1 }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+country_event = { #德国闪电战
+	id = cjc_common.5
+	title = cjc_common.5.t
+	desc = cjc_common.5.d
+	picture = GFX_report_event_generic_read_write
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = GER
+		date > 1939.1.1
+	
+	}
+	
+	option = {
+		name = cjc_common.5.a
+		add_ideas = GER_lightningwar_creator
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #德国AI对玩家苏联巴巴罗萨
+	id = cjc_common.6
+	title = cjc_common.6.t
+	desc = cjc_common.6.d
+	picture = GFX_report_event_soviet_army_greeted
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = GER
+		is_ai = yes
+		has_war_with = SOV
+		SOV = { is_ai = no }
+	}
+	
+	option = {
+		name = cjc_common.6.a
+		add_manpower = 1000000
+		army_experience = 100
+		air_experience = 100
+		navy_experience = 100
+		add_political_power = 150
+		add_equipment_to_stockpile = { type = anti_tank_equipment amount = 1500 }
+		add_equipment_to_stockpile = { type = anti_air_equipment amount = 1500 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 3000 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 3000 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 40000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 2500 }
+		add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 500 }
+		if = {
+			limit = {
+				has_tech = advanced_medium_tank_chassis
+			}
+			add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 2000 }
+		}
+		else_if = {
+			limit = {
+				has_tech = improved_medium_tank_chassis
+			}
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 2000 }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = 2000 }
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #国际共产党大会
+	id = cjc_common.7
+	title = cjc_common.7.t
+	desc = cjc_common.7.d
+	picture = GFX_report_cjc_marx_1 #GFX_report_event_stalin_propaganda
+	
+	fire_only_once = no
+	
+	trigger = {
+		has_government = communism
+		date > 1940.1.1
+		JAP = {
+			has_government = communism
+		}
+		not = {
+			has_country_flag = world_workers_meeting
+		}
+	}
+	
+	option = {
+		name = cjc_common.7.a
+		add_political_power = -5
+		add_stability = 0.01
+		add_war_support = 0.01
+		country_event = { id = cjc_common.701 days = 5 }
+		set_country_flag = world_workers_meeting
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.7.b
+		add_war_support = -0.01
+		set_country_flag = world_workers_meeting
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #大会事件一，生产资料完全公有化
+	id = cjc_common.701
+	title = cjc_common.701.t
+	desc = cjc_common.701.d
+	picture = GFX_report_cjc_break_chains_1
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.701.a
+		country_event = { id = cjc_common.702 days = 4 }
+		add_political_power = -15
+		add_stability = 0.03
+		add_popularity = {
+			ideology = communism
+			popularity = 0.05
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.701.b
+		country_event = { id = cjc_common.702 days = 4 }
+		add_popularity = {
+			ideology = communism
+			popularity = -0.05
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #大会事件二，各种族，民族以及各类型少数群体平权
+	id = cjc_common.702
+	title = cjc_common.702.t
+	desc = cjc_common.702.d
+	picture = GFX_report_cjc_red_women_1
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.702.a
+		country_event = { id = cjc_common.703 days = 4 }
+		add_political_power = -25
+		add_ideas = CJC_human_rights_equality
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.702.b
+		country_event = { id = cjc_common.703 days = 4 }
+		add_stability = -0.03
+		add_popularity = {
+			ideology = communism
+			popularity = -0.05
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #大会事件三，反法西斯统一阵线
+	id = cjc_common.703
+	title = cjc_common.703.t
+	desc = cjc_common.703.d
+	picture = GFX_report_cjc_soviet_1
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.703.a
+		country_event = { id = cjc_common.704 days = 4 }
+		add_political_power = 20
+		add_war_support = 0.05
+		add_popularity = {
+			ideology = communism
+			popularity = 0.05
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.703.b
+		country_event = { id = cjc_common.704 days = 4 }
+		add_political_power = -50
+		add_popularity = {
+			ideology = communism
+			popularity = -0.05
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #大会闭幕
+	id = cjc_common.704
+	title = cjc_common.704.t
+	desc = cjc_common.704.d
+	picture = GFX_report_cjc_redflag_paper
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.704.a
+		add_political_power = 50
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #美国干涉，现英国干涉
+	id = cjc_common.8
+	title = cjc_common.8.t
+	desc = cjc_common.8.d
+	picture = GFX_report_event_generic_read_write
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.8.a
+		add_political_power = -50
+		add_manpower = -30000
+		army_experience = 20
+		air_experience = 10
+		
+		add_timed_idea = {
+			idea = USA_support_chi_anti_com
+			days = 120
+		}
+		hidden_effect = {
+			news_event = { id = cjc_news.6 days = 3 random_days = 2 }
+		}
+		CHI = { country_event = { id = cjc_common.801 days = 1 } }
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.8.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #美国干涉2
+	id = cjc_common.801
+	title = cjc_common.801.t
+	desc = cjc_common.801.d
+	picture = GFX_report_event_generic_read_write
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.801.a
+		add_political_power = 100
+		add_war_support = 0.15
+		if = {
+			limit = {
+				or = {
+					JAP = { is_ai = no }
+					PRC = { is_ai = no }
+				}
+			}
+			army_experience = 100
+		}
+		add_ideas = CHI_usa_mili_support
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 800 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 1000 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 800 }
+		
+		hidden_effect = {
+			division_template = {
+				name = "British Volunteer"
+				#is_locked = yes
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 0 y = 3 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 1 y = 3 }
+					artillery_brigade = { x = 2 y = 0 }
+				}
+				regimental_support = {
+					field_guns = { x = 0 y = 0 }
+					field_guns = { x = 1 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+					recon = { x = 0 y = 2 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 596 }
+				create_unit = {
+					division = "name = \"British Volunteer 1\" division_template = \"British Volunteer\" start_experience_factor = 0.2" 
+					owner = CHI
+				}
+				create_unit = {
+					division = "name = \"British Volunteer 2\" division_template = \"British Volunteer\" start_experience_factor = 0.2" 
+					owner = CHI
+				}
+				create_unit = {
+					division = "name = \"British Volunteer 3\" division_template = \"British Volunteer\" start_experience_factor = 0.2" 
+					owner = CHI
+				}
+				create_unit = {
+					division = "name = \"British Volunteer 4\" division_template = \"British Volunteer\" start_experience_factor = 0.2" 
+					owner = CHI
+				}
+				create_unit = {
+					division = "name = \"British Volunteer 5\" division_template = \"British Volunteer\" start_experience_factor = 0.2" 
+					owner = CHI
+				}
+				create_unit = {
+					division = "name = \"British Volunteer 6\" division_template = \"British Volunteer\" start_experience_factor = 0.2" 
+					owner = CHI
+				}
+			}
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #开局介绍
+	id = cjc_common.9
+	title = cjc_common.9.t
+	desc = cjc_common.9.d
+	picture = GFX_report_cjc_break_chains_1
+	
+	fire_only_once = no
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.9.a
+		set_country_flag = starting_introduction
+		hidden_effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ger_panzer_buff_rule
+						option = cjc_ger_panzer_buff_on_rule
+					}
+				}
+				country_event = { id = cjc_common.26 }
+			}
+			if = {
+				limit = {
+					tag = JAP
+					is_ai = no
+				}
+				country_event = { id = cjc_common.901 }
+			}
+			
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_easter_egg_rule
+						option = cjc_easter_egg_rule_on
+					}
+				}
+				country_event = { id = cjc_common.46 }
+				country_event = { id = cjc_common.4601 }
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_new_axis_rule
+						option = cjc_new_axis_established_rule
+					}
+					has_game_rule = {
+						rule = USA_request_middle_america_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = USA_cjc_join_eng_allies_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_ger_etra_manpower_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_ger_panzer_buff_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_easter_egg_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_merge_countries_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_moe_compatibility_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_ban_ai_submarine_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_eng_panzer_buff_rule
+						option = DEFAULT
+					}
+				}
+				if = {
+					limit = {
+						has_global_flag = cjc_english_version_flag
+					}
+					country_event = { id = cjc_common.907 }
+				}
+				else = {
+					country_event = { id = cjc_common.906 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.9.b
+		country_event = { id = cjc_common.61 }
+		set_country_flag = starting_introduction
+		hidden_effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ger_panzer_buff_rule
+						option = cjc_ger_panzer_buff_on_rule
+					}
+				}
+				country_event = { id = cjc_common.26 }
+			}
+			if = {
+				limit = {
+					tag = JAP
+					is_ai = no
+				}
+				country_event = { id = cjc_common.901 }
+			}
+			
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_easter_egg_rule
+						option = cjc_easter_egg_rule_on
+					}
+				}
+				country_event = { id = cjc_common.46 }
+				country_event = { id = cjc_common.4601 }
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_new_axis_rule
+						option = cjc_new_axis_established_rule
+					}
+					has_game_rule = {
+						rule = USA_request_middle_america_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = USA_cjc_join_eng_allies_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_ger_etra_manpower_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_ger_panzer_buff_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_easter_egg_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_merge_countries_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_moe_compatibility_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_ban_ai_submarine_rule
+						option = DEFAULT
+					}
+					has_game_rule = {
+						rule = cjc_eng_panzer_buff_rule
+						option = DEFAULT
+					}
+				}
+				if = {
+					limit = {
+						has_global_flag = cjc_english_version_flag
+					}
+					country_event = { id = cjc_common.907 }
+				}
+				else = {
+					country_event = { id = cjc_common.906 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	
+}
+
+country_event = { #开局介绍战术
+	id = cjc_common.901
+	title = cjc_common.901.t
+	desc = cjc_common.901.d
+	picture = GFX_report_event_soviet_tanks
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.901.a
+		add_political_power = 5
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	
+}
+
+country_event = { #中共开局将领
+	id = cjc_common.902
+	title = cjc_common.902.t
+	desc = cjc_common.902.d
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.902.a
+		set_country_flag = cjc_prc_recruit_extra_generals_flag
+		if = {
+			limit = { has_global_flag = cjc_english_version_flag }
+			create_corps_commander = {
+				name = "Zuo Quan"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_zuo_quan.dds"
+				traits = { infantry_officer trait_mountaineer career_officer PRC_communist }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 4
+				logistics_skill = 3
+			}
+
+			create_corps_commander = {
+				name = "Liu Bocheng "
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_liu_bocheng.dds"
+				traits = { trickster armor_officer PRC_communist }
+				skill = 4
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 4
+			}
+
+			create_corps_commander = {
+				name = "Nie Rongzhen "
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_nie_rongzhen.dds"
+				traits = { infantry_officer trait_mountaineer trait_reckless PRC_communist }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 4
+				logistics_skill = 4
+			}
+
+			create_corps_commander = {
+				name = "Ye Jianying "
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_ye_jianying.dds"
+				traits = { infantry_officer career_officer PRC_communist }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 4
+				planning_skill = 3
+				logistics_skill = 2
+			}
+			
+			create_corps_commander = {
+				name = "Xu Haidong"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_xu_haidong.dds"
+				traits = { infantry_officer trait_mountaineer PRC_communist }
+				skill = 2
+				attack_skill = 1
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+			}
+
+			create_corps_commander = {
+				name = "Zhang Yunyi"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_zhang_yunyi.dds"
+				traits = { infantry_officer trait_mountaineer PRC_communist }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 1
+				logistics_skill = 4
+			}
+
+			create_corps_commander = {
+				name = "Luo Ruiqing "
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_luo_ruiqing.dds"
+				traits = { offensive_doctrine armor_officer PRC_communist }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 4
+			}
+
+			create_corps_commander = {
+				name = "Xu Guangda"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_xu_guangda.dds"
+				traits = { infantry_officer trait_mountaineer PRC_communist }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 4
+			}
+
+			create_corps_commander = {
+				name = "Yang Chengwu"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_yang_chengwu.dds"
+				traits = { infantry_officer trait_mountaineer PRC_communist }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 1
+			}
+
+			create_corps_commander = {
+				name = "Ye Ting"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_ye_ting.dds"
+				traits = { infantry_officer harsh_leader career_officer PRC_communist }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 4
+				planning_skill = 2
+				logistics_skill = 3
+			}
+
+			create_navy_leader = {
+				name = "Xiao Jinguang"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_xiao_jinguang.dds"
+				traits = { navy_career_officer green_water_expert }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 4
+				maneuvering_skill = 3
+				coordination_skill = 2
+			}
+
+			create_navy_leader = {
+				name = "Liu Huaqing"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_liu_huaqing.dds"
+				traits = { navy_career_officer green_water_expert }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				maneuvering_skill = 3
+				coordination_skill = 3
+			}
+
+			create_navy_leader = {
+				name = "Zhang Aiping"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_zhang_aiping.dds"
+				traits = { navy_career_officer green_water_expert }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				maneuvering_skill = 4
+				coordination_skill = 2
+			}
+		}
+		else = {
+			create_corps_commander = {
+				name = "左权"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_zuo_quan.dds"
+				traits = { infantry_officer trait_mountaineer career_officer PRC_communist }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 4
+				logistics_skill = 3
+			}
+
+			create_corps_commander = {
+				name = "刘伯承 "
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_liu_bocheng.dds"
+				traits = { trickster armor_officer PRC_communist }
+				skill = 4
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 4
+			}
+
+			create_corps_commander = {
+				name = "聂荣臻 "
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_nie_rongzhen.dds"
+				traits = { infantry_officer trait_mountaineer trait_reckless PRC_communist }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 4
+				logistics_skill = 4
+			}
+
+			create_corps_commander = {
+				name = "叶剑英 "
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_ye_jianying.dds"
+				traits = { infantry_officer career_officer PRC_communist }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 4
+				planning_skill = 3
+				logistics_skill = 2
+			}
+			
+			create_corps_commander = {
+				name = "徐海东"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_xu_haidong.dds"
+				traits = { infantry_officer trait_mountaineer PRC_communist }
+				skill = 2
+				attack_skill = 1
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+			}
+
+			create_corps_commander = {
+				name = "张云逸"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_zhang_yunyi.dds"
+				traits = { infantry_officer trait_mountaineer PRC_communist }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 1
+				logistics_skill = 4
+			}
+
+			create_corps_commander = {
+				name = "罗瑞卿 "
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_luo_ruiqing.dds"
+				traits = { offensive_doctrine armor_officer PRC_communist }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 4
+			}
+
+			create_corps_commander = {
+				name = "许光达"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_xu_guangda.dds"
+				traits = { infantry_officer trait_mountaineer PRC_communist }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 4
+			}
+
+			create_corps_commander = {
+				name = "杨成武"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_yang_chengwu.dds"
+				traits = { infantry_officer trait_mountaineer PRC_communist }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 1
+			}
+
+			create_corps_commander = {
+				name = "叶挺"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_ye_ting.dds"
+				traits = { infantry_officer harsh_leader career_officer PRC_communist }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 4
+				planning_skill = 2
+				logistics_skill = 3
+			}
+
+			create_navy_leader = {
+				name = "肖劲光"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_xiao_jinguang.dds"
+				traits = { navy_career_officer green_water_expert }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 4
+				maneuvering_skill = 3
+				coordination_skill = 2
+			}
+
+			create_navy_leader = {
+				name = "刘华清"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_liu_huaqing.dds"
+				traits = { navy_career_officer green_water_expert }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				maneuvering_skill = 3
+				coordination_skill = 3
+			}
+
+			create_navy_leader = {
+				name = "张爱萍"
+				portrait_path = "gfx/leaders/PRC/GFX_portrait_prc_zhang_aiping.dds"
+				traits = { navy_career_officer green_water_expert }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				maneuvering_skill = 4
+				coordination_skill = 2
+			}
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.902.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	
+}
+
+country_event = { #bug说明
+	id = cjc_common.903
+	title = cjc_common.903.t
+	desc = cjc_common.903.d
+	
+	fire_only_once = no
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.903.a
+		add_political_power = 10
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.903.b
+		army_experience = 5
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #bug说明
+	id = cjc_common.904
+	title = cjc_common.904.t
+	desc = cjc_common.904.d
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.904.a
+		add_political_power = 5
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #2.18更新说明
+	id = cjc_common.905
+	title = cjc_common.905.t
+	desc = cjc_common.905.d
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes # 暂时废弃
+	
+	option = {
+		name = cjc_common.905.a
+		add_dynamic_modifier = { modifier = cjc_jap_dmi_red_army }
+		set_country_flag = cjc_got_feb_18_update_flag
+		if = {
+			limit = {
+				has_completed_focus = JAP_tech_solve_complexity
+			}
+			add_to_variable = { cjc_jap_var_amphibious_invasion_defence = 0.5 }
+			add_to_variable = { cjc_jap_var_naval_invasion_penalty = -0.3 }
+			add_to_variable = { cjc_jap_var_coordination_bonus = 0.03 }
+			add_to_variable = { cjc_jap_var_army_artillery_defence_factor = 0.05 }
+			add_to_variable = { cjc_jap_var_army_artillery_attack_factor = 0.05 }
+		}
+		if = {
+			limit = {
+				has_completed_focus = JAP_final_decicive_weapon
+			}
+			add_to_variable = { cjc_jap_var_max_planning = 0.05 }
+			add_to_variable = { cjc_jap_var_max_command_power = 25 }
+			add_to_variable = { cjc_jap_var_command_power_gain_mult = 0.10 }
+			add_to_variable = { cjc_jap_var_railway_gun_bombardment_factor = 0.3 }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #提示自定义游戏设置
+	id = cjc_common.906
+	title = cjc_common.906.t
+	desc = cjc_common.906.d
+	picture = GFX_report_cjc_start_setting_cn
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.906.a
+		add_political_power = 1
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.906.b
+		add_political_power = 1
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #提示自定义游戏设置 - 英语
+	id = cjc_common.907
+	title = cjc_common.907.t
+	desc = cjc_common.907.d
+	picture = GFX_report_cjc_start_setting_en
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.907.a
+		add_political_power = 1
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.907.b
+		add_political_power = 1
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { # 测试版内容测试
+	id = cjc_common.908
+	title = cjc_common.908.t
+	desc = cjc_common.908.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.908.a
+		division_template = {
+			name = "Far Eastern Front"
+			is_locked = no
+			priority = 2
+			template_counter = 69
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+			}
+			regimental_support = {
+				field_guns = { x = 0 y = 0 }
+				field_guns = { x = 1 y = 0 }
+				field_guns = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+			}				
+		
+		}
+		408 = {
+			create_unit = {
+				division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+				owner = ROOT
+			}
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.908.b
+		if = {
+			limit = {
+				has_equipment = { infantry_equipment < -1 }
+			}
+			add_political_power = 1
+		}
+		if = {
+			limit = {
+				stockpile_ratio = {
+					archetype = infantry_equipment
+					ratio < 0.01
+				}
+			}
+			add_political_power = 2
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #美国加入轴心抗苏
+	id = cjc_common.11
+	title = cjc_common.11.t
+	desc = cjc_common.11.d
+	picture = GFX_report_event_generic_read_write
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = USA
+		not = {
+			has_government = communism
+		}
+		JAP = {
+			is_in_faction_with = SOV
+			has_war_with = GER
+		}
+		PRC = {
+			is_in_faction_with = SOV
+			has_war_with = GER
+		}
+		SOV = {
+			has_war_with = GER
+		}
+		
+		not = {
+			and = {
+				GER = { has_government = communism }
+				has_war_with = SOV
+			}
+		}
+		
+		SOV = { surrender_progress < 0.05 }
+		GER = { surrender_progress > 0.22 }
+		
+		is_ai = yes
+		date > 1942.11.1
+	
+	}
+	
+	option = {
+		name = cjc_common.11.a
+		USA = {
+			declare_war_on = {
+				type = annex_everything
+				target = SOV
+			}
+		}
+		
+		if = {
+			limit = {
+				not = { has_war_with = ENG }
+			}
+			diplomatic_relation = {
+				country = ENG
+				relation = non_aggression_pact
+				active = yes
+			}
+		}
+		if = {
+			limit = {
+				not = { has_war_with = GER }
+			}
+			diplomatic_relation = {
+				country = GER
+				relation = non_aggression_pact
+				active = yes
+			}
+			diplomatic_relation = {
+				country = GER
+				relation = military_access
+				active = yes
+			}
+			GER = {
+				diplomatic_relation = {
+					country = USA
+					relation = military_access
+					active = yes
+				}
+			}
+		}
+		
+		hidden_effect = {
+			news_event = { id = cjc_news.9 days = 1 }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+country_event = { #美国加入苏联抗轴心
+	id = cjc_common.12
+	title = cjc_common.12.t
+	desc = cjc_common.12.d
+	picture = GFX_report_event_generic_read_write
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = USA
+		not = {
+			has_government = fascism
+		}
+		JAP = {
+			is_in_faction_with = SOV
+			has_war_with = GER
+		}
+		PRC = {
+			is_in_faction_with = SOV
+			has_war_with = GER
+		}
+		SOV = {
+			has_war_with = GER
+		}
+		
+		not = {
+			and = {
+				has_war_with = GER
+				GER = { has_government = communism }
+				has_war_with = SOV
+			}
+		}
+		
+		SOV = { surrender_progress > 0.90 }
+		GER = { surrender_progress < 0.05 }
+		
+		is_ai = yes
+		date > 1943.1.1
+	
+	}
+	
+	option = {
+		name = cjc_common.12.a
+		USA = {
+			declare_war_on = {
+				type = annex_everything
+				target = GER
+			}
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+country_event = { #玩家的重点科研决议组
+	id = cjc_common.13
+	title = cjc_common.13.t
+	desc = cjc_common.13.d
+	picture = GFX_report_event_generic_read_write
+
+	fire_only_once = no
+
+	trigger = {
+		has_government = communism
+		
+		not = {
+			or = {
+				tag = PRC
+				tag = JAP
+			}
+			has_war_with = JAP
+			has_country_flag = cjc_national_research_project
+		}
+		
+		is_ai = no
+		date > 1941.7.1
+	
+	}
+	
+	option = {
+		name = cjc_common.13.a
+		unlock_decision_category_tooltip = cjc_research_project
+		set_country_flag = cjc_national_research_project
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+country_event = { #英共飞机科技
+	id = cjc_common.14
+	title = cjc_common.14.t
+	desc = cjc_common.14.d
+	picture = GFX_report_event_generic_bombers
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = ENG
+		has_government = communism
+		has_war_with = GER
+		GER = {
+			not = { has_government = communism }
+		}
+		date > 1939.1.1
+	}
+	
+	option = {
+		name = cjc_common.14.a
+		add_ideas = ENG_cjc_jet_production
+		add_tech_bonus = {
+			name = ENG_emergency_jet_production
+			bonus = 1
+			uses = 1
+			category = air_equipment
+		}
+		
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = { #中日苏经济一体化
+	id = cjc_common.15
+	title = cjc_common.15.t
+	desc = cjc_common.15.d
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.15.a
+		add_ideas = united_economy_system3
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.1501 days = 1 } }
+			JAP = { country_event = { id = cjc_common.1501 days = 1 } }
+		}
+		custom_effect_tooltip = every_comrades_will_get_this_idea_tt
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = cjc_common.15.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #中日苏经济一体化
+	id = cjc_common.1501
+	title = cjc_common.1501.t
+	desc = cjc_common.1501.d
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.1501.a
+		swap_ideas = {
+			remove_idea = united_economy_system2
+			add_idea = united_economy_system3
+		}
+		custom_effect_tooltip = every_comrades_will_get_this_idea_tt
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #中日苏经济一体化扩散全世界
+	id = cjc_common.1502
+	title = cjc_common.1502.t
+	desc = cjc_common.1502.d
+
+	fire_only_once = no
+
+	trigger = {
+		has_government = communism
+		and = {
+			is_in_faction_with = JAP
+			is_in_faction_with = PRC
+			is_in_faction_with = SOV
+		}
+		JAP = { has_idea = united_economy_system3 }
+		PRC = { has_idea = united_economy_system3 }
+		SOV = { has_idea = united_economy_system3 }
+		not = {
+			tag = JAP
+			tag = PRC
+			tag = SOV
+		}
+		not = {
+			has_idea = united_economy_system3
+		}
+		not = {
+			has_country_flag = flag_got_united_economy_system
+		}
+	}
+	
+	option = {
+		name = cjc_common.1502.a
+		add_ideas = united_economy_system3
+		set_country_flag = flag_got_united_economy_system
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = cjc_common.1502.b
+		set_country_flag = flag_got_united_economy_system
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #紧急建设
+	id = cjc_common.16
+	title = cjc_common.16.t
+	desc = cjc_common.16.d
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.16.a
+		unlock_decision_category_tooltip = SOV_emergency_manufacture
+		set_country_flag = cjc_emergency_manufacture_for_sov
+		if = {
+			limit = {
+				and = {
+					is_ai = yes
+				}
+			}
+			add_political_power = 150
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #紧急建设
+	id = cjc_common.1601
+	title = cjc_common.1601.t
+	desc = cjc_common.1601.d
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.1601.a
+		unlock_decision_category_tooltip = SOV_emergency_manufacture
+		set_country_flag = cjc_emergency_manufacture_for_sov
+		if = {
+			limit = {
+				and = {
+					is_ai = yes
+				}
+			}
+			add_political_power = 150
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #紧急建设
+	id = cjc_common.1602
+	title = cjc_common.1602.t
+	desc = cjc_common.1602.d
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.1602.a
+		unlock_decision_category_tooltip = SOV_emergency_manufacture
+		set_country_flag = cjc_emergency_manufacture_for_sov
+		if = {
+			limit = {
+				and = {
+					is_ai = yes
+				}
+			}
+			add_political_power = 150
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #为什么？？！
+	id = cjc_common.17
+	title = cjc_common.17.t
+	desc = cjc_common.17.d
+
+	fire_only_once = yes
+
+	trigger = {
+		has_government = communism
+		has_country_flag = cjc_this_is_abandoned_currently_flag #临时废弃
+		is_ai = no
+		has_civil_war = no
+		or = {
+			tag = JAP
+			tag = PRC
+			tag = SOV
+		}
+		or = {
+			and = {
+				has_offensive_war_with = PRC #has_war_with
+				PRC = { 
+					has_government = communism 
+					is_ai = yes
+				}
+			}
+			and = {
+				has_offensive_war_with = JAP
+				JAP = { 
+					has_government = communism 
+					is_ai = yes
+				}
+			}
+			and = {
+				has_offensive_war_with = SOV
+				SOV = { 
+					has_government = communism 
+					is_ai = yes
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_common.17.a
+		add_political_power = -150
+		add_stability = -0.2
+		add_war_support = -0.3
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #pp补偿
+	id = cjc_common.18
+	title = cjc_common.18.t
+	desc = cjc_common.18.d
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		has_government = communism
+		date > 1943.4.1
+		is_ai = yes
+	}
+	
+	option = {
+		name = cjc_common.18.a
+		add_political_power = 180
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #pp补偿
+	id = cjc_common.1801
+	title = cjc_common.1801.t
+	desc = cjc_common.1801.d
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = PRC
+		has_government = communism
+		date > 1943.4.1
+		is_ai = yes
+	}
+	
+	option = {
+		name = cjc_common.1801.a
+		add_political_power = 180
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #pp补偿
+	id = cjc_common.1802
+	title = cjc_common.1802.t
+	desc = cjc_common.1802.d
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		has_government = communism
+		date > 1943.4.1
+		is_ai = yes
+	}
+	
+	option = {
+		name = cjc_common.1802.a
+		add_political_power = 180
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+#country_event = { #ai中日结盟
+#	id = cjc_common.19
+#	title = cjc_common.19.t
+#	desc = cjc_common.19.d
+
+#	fire_only_once = yes
+
+#	trigger = {
+#		tag = JAP
+#		has_government = communism
+#		is_ai = yes
+#		has_civil_war = no
+#		is_in_faction = no
+#		PRC = {
+#			is_ai = yes
+#			is_faction_leader = yes
+#			has_completed_focus = PRC_exploit_the_weak_neighbours
+#		}
+#	}
+	
+#	option = {
+#		name = cjc_common.19.a
+#		PRC = { add_to_faction = JAP }
+		
+#		ai_chance = {
+#		factor = 10
+#		}
+#	}
+	
+#}
+
+country_event = { #瑞典加入轴心
+	id = cjc_common.22
+	title = cjc_common.22.t
+	desc = cjc_common.22.d
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = SWE
+		ENG = {
+			is_in_faction_with = GER
+		}
+		GER = {
+			has_government = fascism
+		}
+		not = {
+			has_government = communism
+			has_war_with = GER
+		}
+		is_ai = yes
+		date > 1941.2.1
+	}
+	
+	option = {
+		name = cjc_common.22.a
+		add_popularity = {
+			ideology = fascism
+			popularity = 0.25
+		}
+		add_timed_idea = {
+			idea = SWE_idea_prefer_germany
+			days = 1000
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #瑞典加入轴心
+	id = cjc_common.2201
+	title = cjc_common.2201.t
+	desc = cjc_common.2201.d
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = SWE
+		GER = {
+			has_government = fascism
+			is_ai = yes
+			is_faction_leader = yes
+		}
+		has_government = fascism
+		not = {
+			has_war_with = GER
+			is_in_faction_with = GER
+		}
+		is_ai = yes
+		date > 1942.1.1
+	}
+	
+	option = {
+		name = cjc_common.2201.a
+		GER = { add_to_faction = SWE }
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #芬兰加入轴心
+	id = cjc_common.23
+	title = cjc_common.23.t
+	desc = cjc_common.23.d
+
+	fire_only_once = yes
+
+	is_triggered_only = yes #移除
+	
+	option = {
+		name = cjc_common.23.a
+		create_wargoal = {
+			type = annex_everything
+			target = SOV
+			expire = 0
+		}
+		country_event = { id = cjc_common.2301 days = 30 }
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #芬兰加入轴心
+	id = cjc_common.2301
+	title = cjc_common.2301.t
+	desc = cjc_common.2301.d
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.2301.a
+		
+		if = {
+			limit = {
+				not = {
+					has_war_with = SOV 
+					has_government = communism
+					has_war_with = GER
+					is_in_faction_with = SOV
+				}
+			}
+			FIN = {
+				declare_war_on = {
+					type = annex_everything
+					target = SOV
+				}
+			}
+			
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #反法西斯宣言
+	id = cjc_common.24
+	title = cjc_common.24.t
+	desc = cjc_common.24.d
+	picture = GFX_report_cjc_soviet_1 #GFX_report_event_soviet_tanks
+
+	fire_only_once = no
+
+	trigger = {
+		has_war_with = GER
+		has_government = communism
+		GER = {
+			has_government = fascism
+		}
+		not = {
+			has_country_flag = antifa_claim_event_flag
+		}
+		is_ai = no
+	}
+	
+	option = {
+		name = cjc_common.24.a
+		set_country_flag = antifa_claim_event_flag
+		add_war_support = 0.05
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #德国AI无限人力
+	id = cjc_common.25
+	title = cjc_common.25.t
+	desc = cjc_common.25.d
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.25.a
+		GER = {
+			set_country_flag = ger_ai_ultimate_manpower_event_flag
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.25.e
+		GER = {
+			add_manpower = 1000000
+			set_country_flag = cjc_ger_more_continuous_manpower_flag
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = cjc_common.25.b
+		GER = {
+			add_manpower = 2000000
+		}
+		custom_effect_tooltip = cjc_mp_will_count_muptiple_times_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = cjc_common.25.c
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #德国AI装甲师
+	id = cjc_common.26
+	title = cjc_common.26.t
+	desc = cjc_common.26.d
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.26.a
+		custom_effect_tooltip = cjc_ger_ai_superpanzer_diffculty_choose_hard_tt
+		country_event = { id = cjc_common.2609 }
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.26.b
+		GER = {
+			set_country_flag = ger_ai_super_panzer_division_2
+		}
+		custom_effect_tooltip = ger_ai_super_panzer_division_2_tt
+		SOV = {
+			set_country_flag = sov_ai_super_panzer_division_1
+		}
+		if = {
+			limit = {
+				any_other_country = {
+					is_ai = no
+				}
+			}
+			add_timed_idea = {
+				idea = cjc_idea_ger_ai_super_panzer_player_choose_2
+				days = 30
+			}
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.26.c
+		GER = {
+			set_country_flag = ger_ai_super_panzer_division_1
+		}
+		custom_effect_tooltip = ger_ai_super_panzer_division_1_tt
+		SOV = {
+			set_country_flag = sov_ai_super_panzer_division_1
+		}
+		if = {
+			limit = {
+				any_other_country = {
+					is_ai = no
+				}
+			}
+			add_timed_idea = {
+				idea = cjc_idea_ger_ai_super_panzer_player_choose_1
+				days = 30
+			}
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.26.e
+		custom_effect_tooltip = ger_ai_super_panzer_division_0_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #德国AI装甲师 - 第二页
+	id = cjc_common.2609
+	title = cjc_common.2609.t
+	desc = cjc_common.2609.d
+
+	is_triggered_only = yes
+	
+	option = { # 希望难度
+		name = cjc_common.2609.e
+		GER = {
+			set_country_flag = ger_ai_super_panzer_division_3
+			set_country_flag = ger_ai_super_panzer_division_3_extra_strengthen
+		}
+		custom_effect_tooltip = ger_ai_super_panzer_division_3_extra_strengthen_tt
+		SOV = {
+			set_country_flag = sov_ai_super_panzer_division_1
+		}
+		if = {
+			limit = {
+				any_other_country = {
+					is_ai = no
+				}
+			}
+			add_timed_idea = {
+				idea = cjc_idea_ger_ai_super_panzer_player_choose_5
+				days = 30
+			}
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.2609.a
+		GER = {
+			set_country_flag = ger_ai_super_panzer_division_3
+		}
+		custom_effect_tooltip = ger_ai_super_panzer_division_3_tt
+		SOV = {
+			set_country_flag = sov_ai_super_panzer_division_1
+		}
+		if = {
+			limit = {
+				any_other_country = {
+					is_ai = no
+				}
+			}
+			add_timed_idea = {
+				idea = cjc_idea_ger_ai_super_panzer_player_choose_4
+				days = 30
+			}
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.2609.b
+		GER = {
+			set_country_flag = ger_ai_super_panzer_division_3_2
+		}
+		custom_effect_tooltip = ger_ai_super_panzer_division_3_2_tt
+		SOV = {
+			set_country_flag = sov_ai_super_panzer_division_1
+		}
+		if = {
+			limit = {
+				any_other_country = {
+					is_ai = no
+				}
+			}
+			add_timed_idea = {
+				idea = cjc_idea_ger_ai_super_panzer_player_choose_3
+				days = 30
+			}
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.2609.c
+		custom_effect_tooltip = cjc_ger_ai_superpanzer_diffculty_choose_easy_tt
+		country_event = { id = cjc_common.26 }
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #德国AI装甲师
+	id = cjc_common.2601
+	title = cjc_common.2601.t
+	desc = cjc_common.2601.d
+	
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.2601.a
+		GER = {
+			set_country_flag = ger_ai_super_panzer_division_1_start
+		}
+		if = {
+			limit = {
+				not = { has_tech = basic_medium_tank_chassis }
+			}
+			set_technology = { basic_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_medium_tank_chassis }
+			}
+			set_technology = { improved_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery1 }
+			}
+			set_technology = { artillery1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery2 }
+			}
+			set_technology = { artillery2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery3 }
+			}
+			set_technology = { artillery3 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank1 }
+			}
+			set_technology = { antitank1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank2 }
+			}
+			set_technology = { antitank2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = electronic_mechanical_engineering }
+			}
+			set_technology = { electronic_mechanical_engineering = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = radio }
+			}
+			set_technology = { radio = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_radio }
+			}
+			set_technology = { improved_radio = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_logistics_company }
+			}
+			set_technology = { tech_logistics_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company }
+			}
+			set_technology = { tech_maintenance_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company2 }
+			}
+			set_technology = { tech_maintenance_company2 = 1 }
+		}
+		
+		if = {
+			limit = {
+				has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag
+				not = { has_idea = GER_strengthen_for_player_2_ar }
+				cjc_german_buff_mod_is_on = no
+			}
+			add_ideas = GER_strengthen_for_player_2_ar
+		}
+		else_if = {
+			limit = {
+				not = { has_idea = GER_strengthen_for_player_2 }
+				cjc_german_buff_mod_is_on = no
+			}
+			add_ideas = GER_strengthen_for_player_2
+		}
+		
+		cjc_ger_medium_tank_40_design_A = yes
+		if = {
+			limit = {
+				has_tech = advanced_medium_tank_chassis
+			}
+			add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 500 }
+			add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 200 }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 500 }
+			add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 200 }
+		}
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 3000 }
+		add_manpower = 1000000
+		hidden_effect = {
+			cjc_ger_super_armor_medium_40_template_A = yes
+				
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 64 }
+				create_unit = {
+					division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.2" 
+					owner = GER
+					count = 12
+				}
+			}
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #德国AI装甲师
+	id = cjc_common.2602
+	title = cjc_common.2602.t
+	desc = cjc_common.2602.d
+	
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.2602.a
+		GER = {
+			set_country_flag = ger_ai_super_panzer_division_2_start
+		}
+		if = {
+			limit = {
+				not = { has_tech = basic_medium_tank_chassis }
+			}
+			set_technology = { basic_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_medium_tank_chassis }
+			}
+			set_technology = { improved_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery1 }
+			}
+			set_technology = { artillery1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery2 }
+			}
+			set_technology = { artillery2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery3 }
+			}
+			set_technology = { artillery3 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank1 }
+			}
+			set_technology = { antitank1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank2 }
+			}
+			set_technology = { antitank2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = electronic_mechanical_engineering }
+			}
+			set_technology = { electronic_mechanical_engineering = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = radio }
+			}
+			set_technology = { radio = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_engineers2 }
+			}
+			set_technology = { tech_engineers2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_radio }
+			}
+			set_technology = { improved_radio = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_logistics_company }
+			}
+			set_technology = { tech_logistics_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company }
+			}
+			set_technology = { tech_maintenance_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company2 }
+			}
+			set_technology = { tech_maintenance_company2 = 1 }
+		}
+		
+		if = {
+			limit = {
+				has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag
+				not = { has_idea = GER_strengthen_for_player_ar }
+				cjc_german_buff_mod_is_on = no
+			}
+			add_ideas = GER_strengthen_for_player_ar
+		}
+		else_if = {
+			limit = {
+				not = { has_idea = GER_strengthen_for_player }
+				cjc_german_buff_mod_is_on = no
+			}
+			add_ideas = GER_strengthen_for_player
+		}
+		
+		cjc_ger_medium_tank_40_design_A = yes
+		create_equipment_variant = {
+			name = "Panzer III Flame"
+			type = medium_tank_flame_chassis_1
+			parent_version = 0
+			modules = {
+				main_armament_slot = flamethrower
+				turret_type_slot = tank_light_one_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = easy_maintenance
+				special_type_slot_2 = expanded_fuel_tank
+				special_type_slot_3 = expanded_fuel_tank
+				special_type_slot_4 = expanded_fuel_tank
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 6
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+		cjc_ger_medium_destroyer_40_design_A = yes
+		if = {
+			limit = {
+				has_tech = advanced_medium_tank_chassis
+			}
+			add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 1000 }
+			add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 400 }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 1000 }
+			add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 400 }
+		}
+		# add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 500 }
+		add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = 300 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 4000 }
+		add_manpower = 1500000
+		hidden_effect = {
+			cjc_ger_super_armor_medium_40_template_B = yes
+				
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 64 }
+				create_unit = {
+					division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.2" 
+					owner = GER
+					count = 28
+				}
+			}
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #德国AI装甲师
+	id = cjc_common.2603
+	title = cjc_common.2603.t
+	desc = cjc_common.2603.d
+	
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.2603.a
+		GER = {
+			set_country_flag = ger_ai_super_panzer_division_3_start
+		}
+		if = {
+			limit = {
+				not = { has_tech = basic_medium_tank_chassis }
+			}
+			set_technology = { basic_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_medium_tank_chassis }
+			}
+			set_technology = { improved_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = basic_heavy_tank_chassis }
+			}
+			set_technology = { basic_heavy_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = mechanised_infantry }
+			}
+			set_technology = { mechanised_infantry = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = amphibious_mechanized_infantry }
+			}
+			set_technology = { amphibious_mechanized_infantry = 1 }
+		}
+		#if = { #42年中旬再解锁升级
+		#	limit = {
+		#		not = { has_tech = amphibious_mechanized_infantry_2 }
+		#	}
+		#	set_technology = { amphibious_mechanized_infantry_2 = 1 }
+		#}
+		if = {
+			limit = {
+				not = { has_tech = antitank2 }
+			}
+			set_technology = { antitank2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank3 }
+			}
+			set_technology = { antitank3 = 1 }
+		}
+		#if = {
+		#	limit = { not = { has_tech = antitank4 } }
+		#	set_technology = { antitank4 = 1 }
+		#}
+		#if = {
+		#	limit = { not = { has_tech = antitank5 } }
+		#	set_technology = { antitank5 = 1 }
+		#}
+		if = {
+			limit = {
+				not = { has_tech = tech_logistics_company }
+			}
+			set_technology = { tech_logistics_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company }
+			}
+			set_technology = { tech_maintenance_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_heavy_tank_chassis }
+			}
+			set_technology = { improved_heavy_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = amphibious_drive }
+			}
+			set_technology = { amphibious_drive = 1 }
+		}
+		#if = {
+		#	limit = { not = { has_tech = advanced_heavy_tank_chassis } }
+		#	set_technology = { advanced_heavy_tank_chassis = 1 }
+		#}
+		
+		if = {
+			limit = {
+				has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag
+				not = { has_idea = GER_strengthen_for_player_heavy_ar }
+				cjc_german_buff_mod_is_on = no
+			}
+			add_ideas = GER_strengthen_for_player_heavy_ar
+		}
+		else_if = {
+			limit = {
+				not = { has_idea = GER_strengthen_for_player_heavy }
+				cjc_german_buff_mod_is_on = no
+			}
+			add_ideas = GER_strengthen_for_player_heavy
+		}
+		
+		if = {
+			limit = {
+				not = { has_tech = tech_engineers2 }
+			}
+			set_technology = { tech_engineers2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = armor_tech_2 }
+			}
+			set_technology = { armor_tech_2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = armor_tech_3 }
+			}
+			set_technology = { armor_tech_3 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = armor_tech_4 }
+			}
+			set_technology = { armor_tech_4 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = engine_tech_2 }
+			}
+			set_technology = { engine_tech_2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = engine_tech_3 }
+			}
+			set_technology = { engine_tech_3 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = engine_tech_4 }
+			}
+			set_technology = { engine_tech_4 = 1 }
+		}
+		create_equipment_variant = {
+			name = "Panzer III Flame"
+			type = medium_tank_flame_chassis_1
+			parent_version = 0
+			modules = {
+				main_armament_slot = flamethrower
+				turret_type_slot = tank_light_one_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = easy_maintenance
+				special_type_slot_2 = expanded_fuel_tank
+				special_type_slot_3 = expanded_fuel_tank
+				special_type_slot_4 = expanded_fuel_tank
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 6
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+		cjc_get_special_doctrine_tech_mountaineers = yes
+		cjc_get_special_doctrine_tech_amphibious = yes
+		#cjc_ger_amphibious_tigher_design_A = yes
+		cjc_ger_amphibious_tigher_design_improved = yes
+		cjc_get_medium_destroyer_40_design_A = yes
+		#原本是如果开了希望直接给43两栖和两栖机械化的，现在削弱强度挪到后续决议，让第一批部队不是43两栖
+		if = {
+			limit = { has_country_flag = ger_ai_super_panzer_division_3_extra_strengthen }
+			
+			add_ideas = cjc_idea_ger_ai_super_panzer_division_3_extra_strengthen
+			
+			add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = 500 }
+			add_equipment_to_stockpile = { type = heavy_tank_amphibious_chassis amount = 5000 }
+			add_equipment_to_stockpile = { type = amphibious_mechanized_equipment amount = 8000 }
+			add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 500 }
+		}
+		add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = 300 }
+		add_equipment_to_stockpile = { type = heavy_tank_amphibious_chassis amount = 3500 }
+		add_equipment_to_stockpile = { type = amphibious_mechanized_equipment amount = 7500 }
+		add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 500 }
+		add_manpower = 1500000
+		hidden_effect = {
+			
+			cjc_ger_amphibious_armor_35_template_A = yes
+				
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 64 }
+				create_unit = {
+					division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.7" 
+					owner = GER
+					count = 30
+				}
+				if = {
+					limit = {
+						GER = {
+							has_country_flag = ger_ai_super_panzer_division_3_extra_strengthen
+						}
+					}
+					create_unit = {
+						division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.8"
+						owner = GER
+						count = 24
+					}
+				}
+			}
+		}
+		
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #德国AI装甲师 - 新难度
+	id = cjc_common.260302
+	title = cjc_common.260302.t
+	desc = cjc_common.260302.d
+	
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.260302.a
+		GER = {
+			set_country_flag = ger_ai_super_panzer_division_3_2_start
+		}
+		if = {
+			limit = {
+				not = { has_tech = basic_heavy_tank_chassis }
+			}
+			set_technology = { basic_heavy_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = basic_medium_tank_chassis }
+			}
+			set_technology = { basic_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_medium_tank_chassis }
+			}
+			set_technology = { improved_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery1 }
+			}
+			set_technology = { artillery1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery2 }
+			}
+			set_technology = { artillery2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery3 }
+			}
+			set_technology = { artillery3 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = mechanised_infantry }
+			}
+			set_technology = { mechanised_infantry = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank2 }
+			}
+			set_technology = { antitank2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank3 }
+			}
+			set_technology = { antitank3 = 1 }
+		}
+		#if = {
+		#	limit = { not = { has_tech = antitank4 } }
+		#	set_technology = { antitank4 = 1 }
+		#}
+		#if = {
+		#	limit = { not = { has_tech = antitank5 } }
+		#	set_technology = { antitank5 = 1 }
+		#}
+		if = {
+			limit = {
+				not = { has_tech = tech_logistics_company }
+			}
+			set_technology = { tech_logistics_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company }
+			}
+			set_technology = { tech_maintenance_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_heavy_tank_chassis }
+			}
+			set_technology = { improved_heavy_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = amphibious_drive }
+			}
+			set_technology = { amphibious_drive = 1 }
+		}
+		#if = {
+		#	limit = { not = { has_tech = advanced_heavy_tank_chassis } }
+		#	set_technology = { advanced_heavy_tank_chassis = 1 }
+		#}
+		
+		if = {
+			limit = {
+				has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag
+				not = { has_idea = GER_strengthen_for_player_heavy_2_ar }
+				cjc_german_buff_mod_is_on = no
+			}
+			add_ideas = GER_strengthen_for_player_heavy_2_ar
+		}
+		else_if = {
+			limit = {
+				not = { has_idea = GER_strengthen_for_player_heavy_2 }
+				cjc_german_buff_mod_is_on = no
+			}
+			add_ideas = GER_strengthen_for_player_heavy_2
+		}
+		
+		if = {
+			limit = {
+				not = { has_tech = tech_engineers2 }
+			}
+			set_technology = { tech_engineers2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = armor_tech_2 }
+			}
+			set_technology = { armor_tech_2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = armor_tech_3 }
+			}
+			set_technology = { armor_tech_3 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = armor_tech_4 }
+			}
+			set_technology = { armor_tech_4 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = engine_tech_2 }
+			}
+			set_technology = { engine_tech_2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = engine_tech_3 }
+			}
+			set_technology = { engine_tech_3 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = engine_tech_4 }
+			}
+			set_technology = { engine_tech_4 = 1 }
+		}
+		create_equipment_variant = {
+			name = "Panzer III Flame"
+			type = medium_tank_flame_chassis_1
+			parent_version = 0
+			modules = {
+				main_armament_slot = flamethrower
+				turret_type_slot = tank_light_one_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = easy_maintenance
+				special_type_slot_2 = expanded_fuel_tank
+				special_type_slot_3 = expanded_fuel_tank
+				special_type_slot_4 = expanded_fuel_tank
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 6
+				tank_nsb_armor_upgrade = 0
+			}
+		}
+		# cjc_get_special_doctrine_tech_mountaineers = yes
+		cjc_ger_medium_tank_40_design_A = yes
+		#cjc_ger_amphibious_tigher_design_A = yes
+		cjc_ger_amphibious_tigher_design_improved = yes
+		if = {
+			limit = {
+				has_tech = advanced_medium_tank_chassis
+			}
+			add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 1000 }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 1000 }
+		}
+		add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = 300 }
+		add_equipment_to_stockpile = { type = heavy_tank_amphibious_chassis amount = 3000 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 4000 }
+		add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 500 }
+		add_manpower = 1500000
+		hidden_effect = {
+			cjc_ger_amphibious_armor_35_template_B = yes
+				
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 64 }
+				create_unit = {
+					division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.6" 
+					owner = GER
+					count = 30
+				}
+			}
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #德国AI装甲师
+	id = cjc_common.2605
+	title = cjc_common.2605.t
+	desc = cjc_common.2605.d
+	
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		is_ai = yes
+		or = {
+			has_country_flag = ger_ai_super_panzer_division_1_start
+			has_country_flag = ger_ai_super_panzer_division_2_start
+			has_country_flag = ger_ai_super_panzer_division_3_start
+			has_country_flag = ger_ai_super_panzer_division_3_2_start
+		}
+		date > 1942.4.1
+	}
+	
+	option = {
+		name = cjc_common.2605.a
+		if = {
+			limit = {
+				not = { has_tech = sp_armored_advanced_flamethrower_tech }
+			}
+			set_technology = { sp_armored_advanced_flamethrower_tech = 1 }
+		}
+		if = {
+			limit = { not = { has_tech = advanced_medium_tank_chassis } }
+			set_technology = { advanced_medium_tank_chassis = 1 }
+		}
+		cjc_ger_medium_tank_43_design_A = yes
+		
+		if = {
+			limit = {
+				or = {
+					has_country_flag = ger_ai_super_panzer_division_3_start
+					has_country_flag = ger_ai_super_panzer_division_3_2_start
+				}
+				not = {
+					has_country_flag = ger_ai_super_panzer_division_3_extra_strengthen
+				}
+			}
+			if = {
+				limit = { not = { has_tech = antitank4 } }
+				set_technology = { antitank4 = 1 }
+			}
+			if = {
+				limit = { not = { has_tech = antitank5 } }
+				set_technology = { antitank5 = 1 }
+			}
+			if = {
+				limit = { not = { has_tech = advanced_heavy_tank_chassis } }
+				set_technology = { advanced_heavy_tank_chassis = 1 }
+			}
+			cjc_ger_amphibious_tigher_design_A = yes
+		}
+		
+		if = {
+			limit = {
+				not = { has_tech = mechanised_infantry2 }
+				has_country_flag = ger_ai_super_panzer_division_3_start
+			}
+			set_technology = { mechanised_infantry2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = amphibious_mechanized_infantry_2 }
+				has_country_flag = ger_ai_super_panzer_division_3_start
+			}
+			set_technology = { amphibious_mechanized_infantry_2 = 1 }
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #德国AI装甲师
+	id = cjc_common.2606
+	title = cjc_common.2606.t
+	desc = cjc_common.2606.d
+	
+	fire_only_once = yes
+
+	trigger = {
+		tag = GER
+		is_ai = yes
+		has_country_flag = ger_ai_super_panzer_division_3_start
+		date > 1943.11.1
+	}
+	
+	option = {
+		name = cjc_common.2606.a
+		if = {
+			limit = {
+				not = { has_tech = mechanised_infantry3 }
+				has_country_flag = ger_ai_super_panzer_division_3_start
+			}
+			set_technology = { mechanised_infantry3 = 1 }
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #苏联AI装甲师
+	id = cjc_common.2607
+	title = cjc_common.2607.t
+	desc = cjc_common.2607.d
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes #废弃，因为有了共产国际装甲师加强
+	#trigger = {
+	#	tag = SOV
+	#	is_ai = yes
+	#	has_country_flag = sov_ai_super_panzer_division_1
+	#	any_country = {
+	#		or = {
+	#			has_country_flag = ger_ai_super_panzer_division_1_start
+	#			has_country_flag = ger_ai_super_panzer_division_2_start
+	#			has_country_flag = ger_ai_super_panzer_division_3_start
+	#			has_country_flag = ger_ai_super_panzer_division_3_2_start
+	#			is_ai = no
+	#		}
+	#		has_war_with = SOV
+	#		num_of_factories > 65
+	#	}
+	#	date > 1939.1.1
+	#}
+	
+	option = {
+		name = cjc_common.2607.a
+		SOV = {
+			set_country_flag = sov_ai_super_panzer_division_1_start
+		}
+		add_political_power = 50
+		if = {
+			limit = {
+				not = { has_tech = basic_medium_tank_chassis }
+			}
+			set_technology = { basic_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_medium_tank_chassis }
+			}
+			set_technology = { improved_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery1 }
+			}
+			set_technology = { artillery1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery2 }
+			}
+			set_technology = { artillery2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery3 }
+			}
+			set_technology = { artillery3 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank1 }
+			}
+			set_technology = { antitank1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank2 }
+			}
+			set_technology = { antitank2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = electronic_mechanical_engineering }
+			}
+			set_technology = { electronic_mechanical_engineering = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = radio }
+			}
+			set_technology = { radio = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_radio }
+			}
+			set_technology = { improved_radio = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_logistics_company }
+			}
+			set_technology = { tech_logistics_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company }
+			}
+			set_technology = { tech_maintenance_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company2 }
+			}
+			set_technology = { tech_maintenance_company2 = 1 }
+		}
+		cjc_sov_medium_tank_40_design_A = yes
+		if = {
+			limit = {
+				has_tech = advanced_medium_tank_chassis
+			}
+			add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 4000 }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 4000 }
+		}
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 4000 }
+		add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 500 }
+		hidden_effect = {
+			cjc_red_army_armor_medium_35_template_A = yes
+				
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 252 }
+				create_unit = {
+					division = "name = \"Soviet Armor\" division_template = \"Red Army Armor Division\" start_experience_factor = 0.2" 
+					owner = SOV
+					count = 7
+				}
+			}
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #中日苏战机制造
+	id = cjc_common.27
+	title = cjc_common.27.t
+	desc = cjc_common.27.d
+	picture = GFX_report_event_generic_bombers
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		has_government = communism
+		and = {
+			is_in_faction_with = JAP
+			is_in_faction_with = PRC
+		}
+		JAP = { has_idea = united_jet_production }
+		PRC = { has_idea = united_jet_production }
+	
+	}
+	
+	option = {
+		name = cjc_common.27.a
+		add_ideas = united_jet_production2
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.2701 days = 1 } }
+			JAP = { country_event = { id = cjc_common.2701 days = 1 } }
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = cjc_common.27.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #中日苏战机制造
+	id = cjc_common.2701
+	title = cjc_common.2701.t
+	desc = cjc_common.2701.d
+	picture = GFX_report_event_generic_bombers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.2701.a
+		swap_ideas = {
+			remove_idea = united_jet_production
+			add_idea = united_jet_production2
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #削减中国地区工厂数量
+	id = cjc_common.28
+	title = cjc_common.28.t
+	desc = cjc_common.28.d
+	picture = GFX_report_event_generic_bombers
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = CHI
+	}
+	
+	option = {
+		name = cjc_common.28.a
+		620 = {
+			remove_building = {
+				type = arms_factory
+				level = 1
+			}
+		}
+		601 = {
+			remove_building = {
+				type = arms_factory
+				level = 1
+			}
+		}
+		add_offsite_building = { type = industrial_complex level = 1 }
+		add_offsite_building = { type = arms_factory level = 2 }
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #削减中国地区工厂数量
+	id = cjc_common.2801
+	title = cjc_common.2801.t
+	desc = cjc_common.2801.d
+	picture = GFX_report_event_generic_bombers
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = GXC
+	}
+	
+	option = {
+		name = cjc_common.2801.a
+		599 = {
+			remove_building = {
+				type = arms_factory
+				level = 1
+			}
+		}
+		592 = {
+			remove_building = {
+				type = industrial_complex
+				level = 1
+			}
+		}
+		add_offsite_building = { type = industrial_complex level = 1 }
+		add_offsite_building = { type = arms_factory level = 1 }
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #中共邀请日本加入共产国际
+	id = cjc_common.29
+	title = cjc_common.29.t
+	desc = cjc_common.29.d
+	picture = GFX_report_event_generic_bombers
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.29.a
+		SOV = { add_to_faction = JAP }
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.29.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #AI海军加强
+	id = cjc_common.31
+	title = cjc_common.31.t
+	desc = cjc_common.31.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = cjc_common.31.a
+		GER = { add_ideas = idea_ai_navy_improve_3 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.b
+		GER = { add_ideas = idea_ai_navy_improve_2 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.c
+		GER = { add_ideas = idea_ai_navy_improve_1 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.e
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #AI海军加强
+	id = cjc_common.3101
+	title = cjc_common.31.t
+	desc = cjc_common.31.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = cjc_common.31.a
+		ENG = { add_ideas = idea_ai_navy_improve_3 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.b
+		ENG = { add_ideas = idea_ai_navy_improve_2 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.c
+		ENG = { add_ideas = idea_ai_navy_improve_1 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.e
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #AI海军加强
+	id = cjc_common.3102
+	title = cjc_common.31.t
+	desc = cjc_common.31.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = cjc_common.31.a
+		USA = { add_ideas = idea_ai_navy_improve_3 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.b
+		USA = { add_ideas = idea_ai_navy_improve_2 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.c
+		USA = { add_ideas = idea_ai_navy_improve_1 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.e
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #AI海军加强
+	id = cjc_common.3103
+	title = cjc_common.31.t
+	desc = cjc_common.31.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = cjc_common.31.a
+		ITA = { add_ideas = idea_ai_navy_improve_3 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.b
+		ITA = { add_ideas = idea_ai_navy_improve_2 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.c
+		ITA = { add_ideas = idea_ai_navy_improve_1 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.e
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #AI海军加强
+	id = cjc_common.3104
+	title = cjc_common.31.t
+	desc = cjc_common.31.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = cjc_common.31.a
+		FRA = { add_ideas = idea_ai_navy_improve_3 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.b
+		FRA = { add_ideas = idea_ai_navy_improve_2 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.c
+		FRA = { add_ideas = idea_ai_navy_improve_1 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.e
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #AI海军加强
+	id = cjc_common.3105
+	title = cjc_common.31.t
+	desc = cjc_common.31.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = cjc_common.31.a
+		SOV = { add_ideas = idea_ai_navy_improve_3 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.b
+		SOV = { add_ideas = idea_ai_navy_improve_2 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.c
+		SOV = { add_ideas = idea_ai_navy_improve_1 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.e
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #AI海军加强
+	id = cjc_common.3106
+	title = cjc_common.31.t
+	desc = cjc_common.31.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = cjc_common.31.a
+		JAP = { add_ideas = idea_ai_navy_improve_3 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.b
+		JAP = { add_ideas = idea_ai_navy_improve_2 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.c
+		JAP = { add_ideas = idea_ai_navy_improve_1 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = cjc_common.31.e
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #桂系参与东亚大战
+	id = cjc_common.32
+	title = cjc_common.32.t
+	desc = cjc_common.32.d
+	fire_only_once = yes
+	trigger = {
+		tag = GXC
+		is_ai = yes
+		is_subject = no
+		not = {
+			has_government = communism
+			is_in_faction_with = PRC
+			has_war_with = CHI
+			has_war_with = PRC
+		}
+		CHI = {
+			has_war_with = PRC
+			has_war_with = JAP
+			surrender_progress > 0.25
+		}
+	}
+	option = {
+		name = cjc_common.32.a
+		GXC = {
+			declare_war_on = {
+				type = annex_everything
+				target = PRC
+			}
+			declare_war_on = {
+				type = annex_everything
+				target = JAP
+			}
+		}
+		diplomatic_relation = {
+			country = CHI
+			relation = military_access
+			active = yes
+		}
+		CHI = {
+			diplomatic_relation = {
+				country = GXC
+				relation = military_access
+				active = yes
+			}
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #滇系参与东亚大战
+	id = cjc_common.3201
+	title = cjc_common.3201.t
+	desc = cjc_common.3201.d
+	fire_only_once = yes
+	trigger = {
+		tag = YUN
+		is_ai = yes
+		is_subject = no
+		not = {
+			has_government = communism
+			is_in_faction_with = PRC
+			has_war_with = CHI
+			has_war_with = PRC
+		}
+		CHI = {
+			has_war_with = PRC
+			has_war_with = JAP
+			surrender_progress > 0.25
+		}
+	}
+	option = {
+		name = cjc_common.3201.a
+		YUN = {
+			declare_war_on = {
+				type = annex_everything
+				target = PRC
+			}
+			declare_war_on = {
+				type = annex_everything
+				target = JAP
+			}
+		}
+		diplomatic_relation = {
+			country = CHI
+			relation = military_access
+			active = yes
+		}
+		CHI = {
+			diplomatic_relation = {
+				country = YUN
+				relation = military_access
+				active = yes
+			}
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #更换德国头像
+	id = cjc_common.33
+	title = cjc_common.33.t
+	desc = cjc_common.33.d
+	
+	is_triggered_only = yes
+	option = {
+		name = cjc_common.33.a
+		GER = {
+			set_country_leader_portrait = { portrait = "gfx/leaders/GER/Portrait_Germany_Adolf_Hitler2.dds" }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #立陶宛
+	id = cjc_common.34
+	title = cjc_common.34.t
+	desc = cjc_common.34.d
+	fire_only_once = yes
+	trigger = {
+		tag = LIT
+		is_in_faction = no
+		not = {
+			has_government = fascism
+		}
+		is_ai = yes
+		SOV = {
+			or = {
+				is_justifying_wargoal_against = LIT
+				has_wargoal_against = LIT
+			}
+			is_ai = yes
+		}
+	}
+	
+	option = {
+		name = cjc_common.34.a
+		SOV = {
+			annex_country = { target = LIT transfer_troops = yes }
+		}
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #拉脱维亚
+	id = cjc_common.3401
+	title = cjc_common.3401.t
+	desc = cjc_common.3401.d
+	fire_only_once = yes
+	trigger = {
+		tag = LAT
+		is_in_faction = no
+		not = {
+			has_government = fascism
+		}
+		is_ai = yes
+		SOV = {
+			or = {
+				is_justifying_wargoal_against = LAT
+				has_wargoal_against = LAT
+			}
+			is_ai = yes
+		}
+	}
+	
+	option = {
+		name = cjc_common.3401.a
+		SOV = {
+			annex_country = { target = LAT transfer_troops = yes }
+		}
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #爱沙尼亚
+	id = cjc_common.3402
+	title = cjc_common.3402.t
+	desc = cjc_common.3402.d
+	fire_only_once = yes
+	trigger = {
+		tag = EST
+		is_in_faction = no
+		not = {
+			has_government = fascism
+		}
+		is_ai = yes
+		SOV = {
+			or = {
+				is_justifying_wargoal_against = EST
+				has_wargoal_against = EST
+			}
+			is_ai = yes
+		}
+	}
+	
+	option = {
+		name = cjc_common.3402.a
+		SOV = {
+			annex_country = { target = EST transfer_troops = yes }
+		}
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #检测dlc
+	id = cjc_common.35
+	title = cjc_common.35.t
+	desc = cjc_common.35.d
+	fire_only_once = yes
+	trigger = {
+		is_ai = no
+		not = {
+			and = {
+				has_dlc = "No Step Back"
+				has_dlc = "La Resistance"
+				has_dlc = "Gotterdammerung"
+				has_dlc = "No Compromise, No Surrender"
+				has_dlc = "Arms Against Tyranny"
+				has_dlc = "By Blood Alone"
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_common.35.a
+		
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #移交阿尔萨斯洛林
+	id = cjc_common.36
+	title = cjc_common.36.t
+	desc = cjc_common.36.d
+	fire_only_once = yes
+	trigger = {
+		tag = GER
+		is_ai = yes
+		has_government = fascism
+		any_country = {
+			is_in_faction_with = GER
+			is_ai = yes
+			has_full_control_of_state = 28
+			not = {
+				tag = FRA
+				tag = GER
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_common.36.a
+		transfer_state = 28
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #移交阿尔萨斯洛林
+	id = cjc_common.3601
+	title = cjc_common.3601.t
+	desc = cjc_common.3601.d
+	fire_only_once = yes
+	trigger = {
+		tag = GER
+		is_ai = yes
+		has_government = fascism
+		any_country = {
+			is_in_faction_with = GER
+			is_ai = yes
+			has_full_control_of_state = 8
+			not = {
+				tag = GER
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_common.3601.a
+		transfer_state = 8
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #中美洲联盟内战
+	id = cjc_common.37
+	title = cjc_common.37.t
+	desc = cjc_common.37.d
+	fire_only_once = yes
+	is_triggered_only = yes # 废弃
+	#trigger = {
+	#	tag = GUA
+	#	is_puppet = no
+	#	is_in_faction = no
+	#	has_war = no
+	#	not = {
+	#		has_government = communism
+	#	}
+	#	JAP = {
+	#		has_government = communism
+	#	}
+	#	date > 1937.9.1
+	#}
+	
+	option = {
+		name = cjc_common.37.a
+		start_civil_war = {
+			ruling_party = communism
+			ideology = ROOT
+			size = 0.3
+			#only_own_territory = yes
+		}
+		set_cosmetic_tag = south_MA_union
+		add_popularity = {
+			ideology = communism
+			popularity = 0.40
+		}
+		JAP = {
+			country_event = { id = cjc_common.3702 days = 3 }
+		}
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #日本收到保障请求
+	id = cjc_common.3701
+	title = cjc_common.3701.t
+	desc = cjc_common.3701.d
+	picture = GFX_report_cjc_poster_4
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		GUA = {
+			is_puppet = no
+			is_in_faction = no
+			has_war = no
+			has_civil_war = no
+			has_government = communism
+		}
+		date > 1937.9.1
+	}
+	
+	option = {
+		name = cjc_common.3701.a
+		give_guarantee = GUA
+		add_political_power = 15
+		custom_effect_tooltip = cjc_gua_would_with_jap_tt
+		set_global_flag = cjc_gua_would_with_jap_flag
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+	
+	option = {
+		name = cjc_common.3701.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #日本援助中美洲
+	id = cjc_common.3702
+	title = cjc_common.3702.t
+	desc = cjc_common.3702.d
+	picture = GFX_report_cjc_break_chains_1
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		is_puppet = no
+		has_government = communism
+		GUA = {
+			has_civil_war = yes
+		}
+	}
+	# is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.3702.a
+		add_political_power = 10
+		army_experience = 10
+		send_equipment = {
+			target = GUA
+			equipment = infantry_equipment
+			amount = 3000
+			old_prioritised = yes
+		}
+		GUA = {
+			army_experience = 25
+		}
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+	
+	option = {
+		name = cjc_common.3702.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #日本收到加入请求
+	id = cjc_common.3703
+	title = cjc_common.3703.t
+	desc = cjc_common.3703.d
+	picture = GFX_report_cjc_lenin_1
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		has_global_flag = cjc_gua_would_with_jap_flag
+		is_in_faction = yes
+		GUA = {
+			is_puppet = no
+			is_in_faction = no
+			has_war = no
+			has_civil_war = no
+			is_ai = yes
+			has_government = communism
+		}
+		date > 1938.2.1
+	}
+	
+	option = {
+		name = cjc_common.3703.a
+		every_country = {
+			limit = {
+				has_government = communism
+				is_faction_leader = yes
+				or = {
+					is_in_faction_with = JAP
+					tag = JAP
+				}
+			}
+			if = {
+				limit = {
+					or = {
+						JAP = { is_faction_leader = yes }
+						is_ai = yes
+					}
+				}
+				add_to_faction = GUA
+				hidden_effect = {
+					add_political_power = 25
+				}
+			}
+			else = {
+				#custom_effect_tooltip = cjc_we_need_our_faction_leader_agree_tt
+				country_event = cjc_common.370301
+			}
+		}
+		add_political_power = 25
+		USA = {
+			add_war_support = 0.03
+		}
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+	
+	option = {
+		name = cjc_common.3703.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #日本所在阵营领袖收到加入请求
+	id = cjc_common.370301
+	title = cjc_common.370301.t
+	desc = cjc_common.370301.d
+	picture = GFX_report_cjc_lenin_1
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.370301.a
+		add_to_faction = GUA
+		add_political_power = 25
+		effect_tooltip = {
+			USA = {
+				add_war_support = 0.03
+			}
+		}
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+	
+	option = {
+		name = cjc_common.370301.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #日本收到正式加入通知，暂时弃用
+	id = cjc_common.370302
+	title = cjc_common.370302.t
+	desc = cjc_common.370302.d
+	picture = GFX_report_cjc_lenin_1
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.370302.a
+		add_political_power = 10
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #美国准备进攻中美洲
+	id = cjc_common.3704
+	title = cjc_common.3704.t
+	desc = cjc_common.3704.d
+	picture = GFX_report_cjc_lenin_3
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.3704.a
+		add_war_support = 0.05
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+	
+}
+
+country_event = { #美国对墨西哥施压
+	id = cjc_common.3705
+	title = cjc_common.3705.t
+	desc = cjc_common.3705.d
+	picture = GFX_report_cjc_poster_2
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.3705.a
+		GUA = {
+			every_state = {
+				limit = {
+					is_fully_controlled_by = GUA
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					GUA = {
+						has_full_control_of_state = 312
+					}
+				}
+				312 = {
+					add_building_construction = {
+						type = air_base
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = anti_air_building
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						level = 1
+						province = 12865
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					GUA = {
+						has_full_control_of_state = 314
+					}
+				}
+				314 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = naval_base
+						level = 1
+						province = 12823
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					GUA = {
+						has_full_control_of_state = 317
+					}
+				}
+				317 = {
+					add_building_construction = {
+						type = air_base
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = anti_air_building
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 3
+						province = 1988
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					GUA = {
+						has_full_control_of_state = 313
+					}
+				}
+				313 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 4
+						province = 10886
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 3
+						province = 10842
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 3
+						province = 13085
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 3
+						province = 4991
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					GUA = {
+						has_full_control_of_state = 316
+					}
+				}
+				316 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 4
+						province = 12878
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = bunker
+						level = 3
+						province = 13092
+						instant_build = yes
+					}
+				}
+			}
+		}
+		add_timed_idea = {
+			idea = JAP_idea_help_defence_construction
+			days = 90
+		}
+		
+		ai_chance = {
+			factor = 60
+		}
+	}
+	
+	option = {
+		name = cjc_common.3705.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.3705.c #战略性撤退方案
+		custom_effect_tooltip = jap_cjc_make_strategy_retreat_from_ma_plan_tt
+		unlock_decision_tooltip = JAP_cjc_strategy_retreat_from_ma_decision
+		unlock_decision_tooltip = JAP_cjc_rise_resistance_in_ma_decision
+		set_country_flag = JAP_cjc_can_rise_resistance_in_ma_flag
+		
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 2
+				or = {
+					has_war_with = GER
+					has_war_with = ENG
+				}
+			}
+		}
+	}
+	
+}
+
+country_event = { #美国ai补充装备
+	id = cjc_common.38
+	title = cjc_common.38.t
+	desc = cjc_common.38.d
+	fire_only_once = yes
+	trigger = {
+		tag = USA
+		is_ai = yes
+		date > 1937.9.1
+		not = {
+			has_global_flag = cjc_im_freshman_flag
+		}
+	}
+	
+	option = {
+		name = cjc_common.38.a
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 100 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 200 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 }
+		army_experience = 30
+		add_political_power = 20
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #中美洲收到通牒
+	id = cjc_common.39
+	title = cjc_common.39.t
+	desc = cjc_common.39.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.39.a
+		USA = {
+			set_autonomy = { target = GUA autonomy_state = autonomy_puppet }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.39.b
+		USA = {
+			#create_wargoal = {
+			#	target = GUA
+			#	type = puppet_wargoal_focus
+			#	expire = 0
+			#}
+			set_country_flag = cjc_usa_has_wargoal_to_ma_flag
+			add_war_support = 0.05
+		}
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #墨西哥收到通牒
+	id = cjc_common.3901
+	title = cjc_common.3901.t
+	desc = cjc_common.3901.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.3901.a
+		USA = {
+			set_autonomy = { target = MEX autonomy_state = autonomy_puppet }
+			# set_country_flag = cjc_usa_has_wargoal_to_ma2_flag
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				or = {
+					is_in_faction = yes
+					has_government = communism
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_common.3901.b
+		USA = {
+			create_wargoal = {
+				target = MEX
+				type = puppet_wargoal_focus
+				expire = 0
+			}
+			# set_country_flag = cjc_usa_has_wargoal_to_ma2_flag
+			add_war_support = 0.05
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				and = {
+					is_in_faction = no
+					not = { has_government = communism }
+				}
+			}
+		}
+	}
+}
+
+country_event = { #美国最后通牒
+	id = cjc_common.3902
+	title = cjc_common.3902.t
+	desc = cjc_common.3902.d
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.3902.a
+		USA = {
+			set_autonomy = { target = GUA autonomy_state = autonomy_puppet }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.3902.b
+		if = {
+			limit = {
+				is_ai = no
+			}
+			add_political_power = -80
+		}
+		USA = {
+			set_country_flag = cjc_usa_has_wargoal_to_ma3_flag
+			set_country_flag = cjc_usa_can_start_mobilization_flag
+		}
+		custom_effect_tooltip = cjc_we_delay_usa_justify_war_tt
+		custom_effect_tooltip = cjc_usa_can_start_mobilization_tt
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_common.3902.c
+		declare_war_on = {
+			type = annex_everything
+			target = USA
+		}
+		USA = {
+			set_country_flag = cjc_usa_has_wargoal_to_ma3_flag
+			set_country_flag = cjc_usa_can_start_mobilization_flag
+		}
+		custom_effect_tooltip = cjc_usa_can_start_mobilization_tt
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #日共ai不造兵bug
+	id = cjc_common.41
+	title = cjc_common.41.t
+	desc = cjc_common.41.d
+	picture = GFX_report_Alice_Casillia_cjc_1
+	
+	fire_only_once = yes
+	is_triggered_only = yes #废弃事件
+	
+	option = {
+		name = cjc_common.41.a
+		add_political_power = 2
+		
+		ai_chance = {
+		factor = 100
+		}
+	}
+}
+
+country_event = { #中美洲合邦
+	id = cjc_common.42
+	title = cjc_common.42.t
+	desc = cjc_common.42.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.42.a
+		every_state = {
+			limit = {
+				is_core_of = ROOT
+			}
+			add_core_of = FROM
+		}
+		FROM = {
+			annex_country = {
+				target = ROOT
+				transfer_troops = yes
+			}
+		}
+		FROM = {
+			set_cosmetic_tag = south_MA_union
+			hidden_effect = {
+				news_event = { id = cjc_news.18 }
+			}
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	option = {
+		name = cjc_common.42.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #法国投降
+	id = cjc_common.43
+	title = cjc_common.43.t
+	desc = cjc_common.43.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.43.a
+		add_threat = 5
+		GER = {
+			transfer_state = 8
+			transfer_state = 28
+			if = {
+				limit = {
+					670 = { is_owned_by = FRA }
+				}
+				transfer_state = 670
+			}
+			if = {
+				limit = {
+					671 = { is_owned_by = FRA }
+				}
+				transfer_state = 671
+			}
+			if = {
+				limit = {
+					741 = { is_owned_by = FRA }
+				}
+				transfer_state = 741
+			}
+			if = {
+				limit = {
+					286 = { is_owned_by = FRA }
+				}
+				transfer_state = 286
+			}
+			if = {
+				limit = {
+					1017 = { is_owned_by = FRA }
+				}
+				transfer_state = 1017
+			}
+		}
+		#ENG = {
+		#	transfer_state = 14
+		#}
+		if = {
+			limit = {
+				GER = {
+					is_in_faction_with = ITA
+				}
+			}
+			ITA = {
+				transfer_state = 735
+				transfer_state = 458
+				transfer_state = 665
+				transfer_state = 460
+				transfer_state = 513
+				transfer_state = 459
+				transfer_state = 1
+			}
+		}
+		if = {
+			limit = {
+				GER = {
+					is_in_faction_with = HUN
+					has_war_with = CZE
+				}
+				is_in_faction_with = CZE
+			}
+			HUN = {
+				transfer_state = 664
+				transfer_state = 73
+			}
+			GER = {
+				annex_country = {
+					target = CZE
+					#transfer_troops = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				GER = {
+					has_war_with = POL
+				}
+				or = {
+					is_in_faction_with = POL
+					POL = {
+						surrender_progress > 0.25
+					}
+				}
+				POL = {
+					is_ai = yes
+					not = {
+						is_in_faction_with = SOV
+					}
+				}
+			}
+			GER = {
+				annex_country = {
+					target = POL
+					#transfer_troops = yes
+				}
+			}
+		}
+		if = {
+			limit = {
+				GER = {
+					has_war_with = BEL
+				}
+				is_in_faction_with = BEL
+			}
+			if = {
+				limit = { 
+					COG = {
+						is_subject_of = BEL
+					}
+				}
+				ENG = {
+					annex_country = {
+						target = COG
+						#transfer_troops = yes
+					}
+				}
+			}
+			GER = {
+				annex_country = {
+					target = BEL
+					#transfer_troops = yes
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				not = { is_core_of = ROOT }
+				is_owned_by = ROOT
+			}
+			transfer_state_to = ENG
+		}
+		#was GER
+		ENG = {
+			annex_country = {
+				target = ROOT
+				#transfer_troops = yes
+			}
+			hidden_effect = {
+				news_event = { id = cjc_news.19 }
+			}
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	option = {
+		name = cjc_common.43.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { # 成立德属东亚
+	id = cjc_common.4301
+	title = cjc_common.4301.t
+	desc = cjc_common.4301.d
+	
+	fire_only_once = yes
+	trigger = {
+		tag = GER
+		not = {
+			has_government = communism
+		}
+		has_full_control_of_state = 670
+		has_full_control_of_state = 671
+		has_full_control_of_state = 741
+		has_full_control_of_state = 286
+		has_full_control_of_state = 1017
+	}
+	
+	option = {
+		name = cjc_common.4301.a
+		VIN = {
+			transfer_state = 670
+			transfer_state = 671
+			transfer_state = 741
+			transfer_state = 286
+			transfer_state = 1017
+			set_cosmetic_tag = VIN_reichskommissariat
+		}
+		set_autonomy = { target = VIN autonomy_state = autonomy_integrated_puppet }
+		hidden_effect = {
+			VIN = {
+				division_template = {
+					name = "National Millitia"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 1 y = 3 }
+						artillery_brigade = { x = 2 y = 0 }
+						infantry = { x = 3 y = 0 }
+					}
+					regimental_support = {
+						fire_support = { x = 0 y = 0 }
+						fire_support = { x = 1 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+					}
+				}
+				random_owned_controlled_state = {
+					prioritize = { 671 }
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = VIN
+					}
+				}
+			}
+		}
+		ai_chance = {
+		factor = 50
+		}
+	}
+	option = {
+		name = cjc_common.4301.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #法国邀请波兰
+	id = cjc_common.44
+	title = cjc_common.44.t
+	desc = cjc_common.44.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.44.a
+		FRA = { add_to_faction = POL }
+		
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				is_in_faction_with = SOV
+			}
+		}
+	}
+	option = {
+		name = cjc_common.44.b
+		
+		ai_chance = {
+			factor = 2
+			modifier = {
+				factor = 0
+				not = {
+					is_in_faction_with = SOV
+				}
+			}
+		}
+	}
+}
+
+country_event = { #德军总部黑科技
+	id = cjc_common.45
+	title = cjc_common.45.t
+	desc = cjc_common.45.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.45.a
+		GER = {
+			add_ideas = GER_idea_wolfenstein_colon_army
+			if = {
+				limit = {
+					has_global_flag = cjc_easter_egg_reinforce_flag
+				}
+				add_ideas = GER_idea_wolfenstein_individual_reinforce_armor
+				add_ideas = GER_idea_wolfenstein_production_tech_reinforced
+				add_ideas = GER_idea_wolfenstein_luftwaffe_reinforced
+				add_offsite_building = { type = industrial_complex level = 100 }
+				add_offsite_building = { type = arms_factory level = 100 }
+				add_offsite_building = { type = dockyard level = 30 }
+				add_equipment_to_stockpile = { type = small_plane_airframe amount = 10000 }
+				
+				ger_get_wolfenstein_fleet_effect = yes
+				
+				every_owned_state = {
+					limit = {
+						is_fully_controlled_by = GER
+					}
+					add_building_construction = {
+						type = air_base
+						level = 3
+						instant_build = yes
+					}
+				}
+				
+				every_owned_state = {
+					limit = {
+						or = {
+							is_core_of = GER
+							is_fully_controlled_by = GER
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = cjc_ger_wolfenstein_final_defence_line_reinforced_state
+						scope = GER
+					}
+				}
+			}
+			else = {
+				add_ideas = GER_idea_wolfenstein_individual_armor
+				add_ideas = GER_idea_wolfenstein_production_tech
+				add_ideas = GER_idea_wolfenstein_luftwaffe
+				add_offsite_building = { type = industrial_complex level = 30 }
+				add_offsite_building = { type = arms_factory level = 30 }
+				add_offsite_building = { type = dockyard level = 5 }
+				every_owned_state = {
+					limit = {
+						or = {
+							is_core_of = GER
+							is_fully_controlled_by = GER
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = cjc_ger_wolfenstein_final_defence_line_state
+						scope = GER
+					}
+				}
+			}
+			add_ideas = GER_idea_wolfenstein_energy_tech
+			add_ideas = GER_idea_wolfenstein_police_machine_dog
+			add_ideas = GER_idea_wolfenstein_marine
+			add_stability = 0.5
+			add_war_support = 0.8
+			add_political_power = 300
+			add_equipment_to_stockpile = { type = convoy amount = 800 }
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 20000 }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 20000 }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 10000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 20000 }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 90000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 20000 }
+			add_equipment_to_stockpile = { type = medium_tank_destroyer_chassis amount = 2000 }
+			if = {
+				limit = { has_tech = advanced_medium_tank_chassis }
+				add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 20000 }
+			}
+			else_if = {
+				limit = { has_tech = improved_medium_tank_chassis }
+				add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 20000 }
+			}
+		}
+		
+		ger_wolfenstein_extra_army = yes
+		if = {
+			limit = {
+				has_global_flag = cjc_easter_egg_reinforce_flag
+			}
+			#random_owned_controlled_state = {
+			#	limit = {
+			#		is_fully_controlled_by = ROOT
+			#		is_core_of = ROOT
+			#	}
+			#	prioritize = { 64 }
+			#	create_unit = {
+			#		division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 1.0" 
+			#		owner = GER
+			#		count = 48
+			#	}
+			#}
+			ger_get_gigantic_battle_unit_force_effect = yes
+		}
+		if = {
+			limit = {
+				or = {
+					has_country_flag = ger_ai_super_panzer_division_3_2_start
+					has_country_flag = ger_ai_super_panzer_division_3_start
+				}
+				
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_core_of = ROOT
+				}
+				prioritize = { 64 }
+				create_unit = {
+					division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 1.0" 
+					owner = GER
+					count = 36
+				}
+				if = {
+					limit = {
+						GER = { has_country_flag = ger_ai_super_panzer_division_3_extra_strengthen }
+					}
+					create_unit = {
+						division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 1.0"
+						owner = GER
+						count = 36
+					}
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_global_flag = cjc_easter_egg_reinforce_flag
+			}
+			every_enemy_country = {
+				add_timed_idea = {
+					idea = GER_idea_wolfstein_enemies_shocked_reinforced
+					days = 50
+				}
+			}
+		}
+		else = {
+			every_enemy_country = {
+				add_timed_idea = {
+					idea = GER_idea_wolfstein_enemies_shocked
+					days = 30
+				}
+			}
+		}
+		
+		hidden_effect = {
+			news_event = { id = cjc_news.21 days = 1 }
+		}
+		GER = {
+			set_country_leader_portrait = { portrait = "gfx/leaders/GER/Portrait_Germany_Adolf_Hitler2.dds" }
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.45.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #启用彩蛋，重返德军总部
+	id = cjc_common.46
+	title = cjc_common.46.t
+	desc = cjc_common.46.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.46.c
+		set_global_flag = cjc_easter_egg_flag
+		set_global_flag = cjc_easter_egg_reinforce_flag
+		custom_effect_tooltip = cjc_easter_egg_contents_tt
+		custom_effect_tooltip = cjc_easter_egg_reinforce_tt
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.46.a
+		set_global_flag = cjc_easter_egg_flag
+		custom_effect_tooltip = cjc_easter_egg_contents_tt
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.46.b
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+country_event = { #启用彩蛋，日本超人高中生
+	id = cjc_common.4601
+	title = cjc_common.4601.t
+	desc = cjc_common.4601.d
+	picture = GFX_report_cjc_shinsha_door
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.4601.a
+		set_global_flag = cjc_easter_egg_super_gakusei_flag
+		custom_effect_tooltip = cjc_easter_egg_gakusei_contents_tt
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_common.4601.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #启用彩蛋，日本超人高中生
+	id = cjc_common.4602
+	title = cjc_common.4602.t
+	desc = cjc_common.4602.d
+	picture = GFX_report_cjc_soviet_maid
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.4602.a
+		set_country_flag = jap_super_gakusei_flag
+		custom_effect_tooltip = cjc_get_super_gakusei_tt
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+country_event = { #德军完全控制明斯克
+	id = cjc_common.47
+	title = cjc_common.47.t
+	desc = cjc_common.47.d
+	
+	fire_only_once = yes
+	trigger = {
+		tag = GER
+		has_government = fascism
+		has_full_control_of_state = 206
+		SOV = {
+			has_government = communism
+		}
+	}
+	
+	option = {
+		name = cjc_common.47.a
+		set_global_flag = SOV_minsk_has_lost_flag
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #德军完全控制基辅
+	id = cjc_common.4701
+	title = cjc_common.4701.t
+	desc = cjc_common.4701.d
+	
+	fire_only_once = yes
+	trigger = {
+		tag = GER
+		has_government = fascism
+		has_full_control_of_state = 202
+		SOV = {
+			has_government = communism
+		}
+	}
+	
+	option = {
+		name = cjc_common.4701.a
+		set_global_flag = SOV_kiev_has_lost_flag
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #测试用
+	id = cjc_common.48
+	title = cjc_common.48.t
+	desc = cjc_common.48.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.48.a
+		create_equipment_variant = {
+			name = "机械化"
+			type = mechanized_equipment_2
+			parent_version = 0
+			upgrades = {
+				mech_cost_upgrade = 5
+				tank_reliability_upgrade = 5
+			}
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.48.b
+		custom_effect_tooltip = cjc_start_the_revolution_in_south_aisa_decision_tt
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = cjc_start_the_revolution_in_south_aisa_conditions_tt
+		if = {
+			limit = { has_global_flag = cjc_contact_india_people_flag }
+			custom_effect_tooltip = cjc_contact_india_people_flag
+		}
+		if = {
+			limit = { PRC = { has_country_flag = cjc_support_india_communist_force_flag } }
+			PRC = { custom_effect_tooltip = cjc_support_india_communist_force_flag }
+		}
+		if = {
+			limit = { JAP = { has_country_flag = cjc_support_india_communist_force_flag } }
+			JAP = { custom_effect_tooltip = cjc_support_india_communist_force_flag }
+		}
+		if = {
+			limit = {
+				not = {
+					JAP = { has_country_flag = cjc_support_india_communist_force_flag }
+					PRC = { has_country_flag = cjc_support_india_communist_force_flag }
+					has_global_flag = cjc_contact_india_people_flag
+				}
+			}
+			custom_effect_tooltip = cjc_false_tt
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		set_global_flag = cjc_start_the_revolution_in_south_aisa_flag
+		if = {
+			limit = { has_global_flag = cjc_contact_india_people_flag }
+			PAK = {
+				every_core_state = {
+					limit = { 
+						not = { is_owned_by = PAK }
+					}
+					transfer_state_to = PAK
+				}
+				set_politics = { ruling_party = communism elections_allowed = yes }
+				hidden_effect = {
+					add_ideas = CJC_common_spirit_of_revolution_idea
+					army_experience = 300
+					add_stability = 0.3
+					add_war_support = 0.3
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					cjc_ai_1937_unlock_techs_effect = yes
+					division_template = {
+						name = "National Millitia"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+						}
+					}
+					random_owned_controlled_state = {
+						prioritize = { 440 }
+						create_unit = {
+							division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+							owner = PAK
+							count = 6
+						}
+						
+					}
+				}
+				
+				every_country = {
+					limit = {
+						is_faction_leader = yes
+						or = {
+							is_in_faction_with = ROOT
+							tag = ROOT
+						}
+					}
+					add_to_faction = PAK
+				}
+			}
+			BRM = {
+				every_core_state = {
+					limit = { 
+						not = { is_owned_by = BRM }
+					}
+					transfer_state_to = BRM
+				}
+				set_politics = { ruling_party = communism elections_allowed = yes }
+				hidden_effect = {
+					add_ideas = CJC_common_spirit_of_revolution_idea
+					army_experience = 300
+					add_stability = 0.3
+					add_war_support = 0.3
+					add_offsite_building = { type = industrial_complex level = 1 }
+					add_offsite_building = { type = arms_factory level = 1 }
+					cjc_ai_1937_unlock_techs_effect = yes
+					division_template = {
+						name = "National Millitia"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+						}
+					}
+					random_owned_controlled_state = {
+						prioritize = { 640 }
+						create_unit = {
+							division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+							owner = BRM
+							count = 4
+						}
+					}
+				}
+				every_country = {
+					limit = {
+						is_faction_leader = yes
+						or = {
+							is_in_faction_with = ROOT
+							tag = ROOT
+						}
+					}
+					add_to_faction = BRM
+				}
+			}
+		}
+		
+		RAJ = {
+			hidden_effect = {
+				division_template = {
+					name = "National Millitia"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+					}
+				}
+			}
+			
+			start_civil_war = {
+				ruling_party = communism
+				ideology = neutrality
+				size = 0.5
+				#capital = 439
+				capital = 429
+				#states = { 433 437 438 435 439 441 434 432 431 }
+				states = { 982 983 984 429 425 423 424 427 426 }
+			}
+			hidden_effect = {
+				add_ideas = CJC_common_spirit_of_revolution_idea
+				army_experience = 300
+				add_stability = 0.3
+				add_war_support = 0.3
+				add_offsite_building = { type = industrial_complex level = 1 }
+				add_offsite_building = { type = arms_factory level = 1 }
+				cjc_ai_1937_unlock_techs_effect = yes
+				random_owned_controlled_state = {
+					prioritize = { 439 }
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = RAJ
+						count = 12
+					}
+				}
+			}
+			
+			every_country = {
+				limit = {
+					is_faction_leader = yes
+					or = {
+						is_in_faction_with = ROOT
+						tag = ROOT
+					}
+				}
+				add_to_faction = RAJ
+			}
+		}
+		hidden_effect = {
+			news_event = { id = cjc_news.45 }
+			random_other_country = {
+				limit = {
+					original_tag = RAJ
+					has_government = neutrality
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = 0.30
+				}
+				division_template = {
+					name = "National Millitia"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+					}
+				}
+				random_owned_controlled_state = {
+					prioritize = { 427 }
+					create_unit = {
+						division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+						owner = PREV
+						count = 4
+					}
+				}
+				every_country = {
+					limit = {
+						is_faction_leader = yes
+						or = {
+							is_in_faction_with = ENG
+							tag = ENG
+						}
+					}
+					add_to_faction = PREV
+				}
+				declare_war_on = {
+					type = annex_everything
+					target = PAK
+				}
+				declare_war_on = {
+					type = annex_everything
+					target = BRM
+				}
+			}
+		}
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.48.c
+		hidden_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = VIN
+						is_core_of = CAM
+						is_core_of = LAO
+					}
+					is_controlled_by = ROOT
+				}
+				PRC = { transfer_state = PREV }
+			}
+		}
+		release_autonomy = {
+			target = CAM
+			autonomy_state = autonomy_puppet
+			freedom_level=0.8
+		}
+		release_autonomy = {
+			target = LAO
+			autonomy_state = autonomy_puppet
+			freedom_level=0.8
+		}
+		release_autonomy = {
+			target = VIN
+			autonomy_state = autonomy_puppet
+			freedom_level=0.8
+		}
+		CAM = {
+			add_ideas = PRC_idea_help_south_east_country_develope
+			741 = {
+				add_resource = {
+					type = rubber
+					amount = 8
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		LAO = {
+			add_ideas = PRC_idea_help_south_east_country_develope
+			670 = {
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		VIN = {
+			add_ideas = PRC_idea_help_south_east_country_develope
+			286 = {
+				add_resource = {
+					type = rubber
+					amount = 12
+				}
+			}
+			671 = {
+				add_resource = {
+					type = tungsten
+					amount = 8
+				}
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		hidden_effect = {
+			VIN = {
+				set_cosmetic_tag = VIN_communism
+			}
+			CAM = {
+				kill_country_leader = yes
+			}
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #德国邀请土耳其入轴
+	id = cjc_common.49
+	title = cjc_common.49.t
+	desc = cjc_common.49.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.49.a
+		GER = {
+			add_to_faction = TUR
+		}
+		news_event = { id = cjc_news.32 }
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.49.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { # debug事件，临时调整存档
+	id = cjc_common.51
+	title = cjc_common.51.t
+	desc = cjc_common.51.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.51.a
+		SOV = {
+			set_country_flag = west_xiboliya_railway_done_flag
+			set_country_flag = middle_xiboliya_railway_done_flag
+			set_country_flag = east_xiboliya_railway_done_flag
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.51.b
+		SOV = {
+			clr_country_flag = sov_flag_difficulty_level_1
+			clr_country_flag = sov_flag_difficulty_level_2
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { # 太平洋进程测试启动事件
+	id = cjc_common.52
+	title = cjc_common.52.t
+	desc = cjc_common.52.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {  # 为日本启动进程
+		name = cjc_common.52.a
+		set_country_flag = cjc_jap_start_pacific_struggle_flag
+		add_dynamic_modifier = { modifier = cjc_jap_dmi_pacific_struggle }
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.52.b
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.52.c
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #西班牙给苏联和日共军通
+	id = cjc_common.53
+	title = cjc_common.53.t
+	desc = cjc_common.53.d
+	picture = GFX_report_event_generic_read_write
+	
+	trigger = {
+		SPR_scw_in_progress = yes
+		or = {
+			and = {
+				country_exists = SPD
+				original_tag = SPD
+				OR = {
+					has_government = democratic
+					has_government = communism
+				}
+				JAP = {
+					has_government = communism
+				}
+			}
+			and = {
+				original_tag = SPR
+				has_civil_war = yes
+				OR = {
+					has_government = democratic
+					has_government = communism
+				}
+			}
+		
+		}
+	}
+	fire_only_once = yes
+	
+	option = {
+		name = cjc_common.53.a
+		SOV = {
+			diplomatic_relation = {
+				country = ROOT
+				relation = military_access
+				active = yes
+			}
+		}
+		JAP = {
+			diplomatic_relation = {
+				country = ROOT
+				relation = military_access
+				active = yes
+			}
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #隐藏的开局事件
+	id = cjc_common.54
+	title = cjc_common.54.t
+	desc = cjc_common.54.desc
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	hidden = yes
+	
+	option = {
+		name = cjc_common.07.a
+		if = {
+			limit = {
+				has_dlc = "Together for Victory"
+				not = {
+					has_idea = RAJ_agrarian_society
+				}
+			}
+			remove_dynamic_modifier = { modifier = RAJ_agrarian_society_dynamic }
+			add_ideas = RAJ_agrarian_society
+		}
+		
+	}
+}
+
+country_event = { #取消玻璃互保
+	id = cjc_common.55
+	title = cjc_common.55.t
+	desc = cjc_common.55.d
+	picture = GFX_report_event_generic_read_write
+	
+	trigger = {
+		#is_historical_focus_on = yes
+		tag = POL
+		is_ai = yes
+		is_guaranteed_by = LIT
+		LIT = {
+			is_guaranteed_by = POL
+			is_ai = yes
+		}
+	}
+	fire_only_once = yes
+	
+	option = {
+		name = cjc_common.55.a
+		POL = {
+			diplomatic_relation = {
+				country = LIT
+				relation = guarantee
+				active = no
+			}
+		}
+		LIT = {
+			diplomatic_relation = {
+				country = POL
+				relation = guarantee
+				active = no
+			}
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #取消玻璃互保
+	id = cjc_common.5501
+	title = cjc_common.5501.t
+	desc = cjc_common.5501.d
+	picture = GFX_report_event_generic_read_write
+	
+	trigger = {
+		tag = LIT
+		is_ai = yes
+		POL = {
+			is_guaranteed_by = LIT
+			is_ai = yes
+		}
+	}
+	fire_only_once = yes
+	
+	option = {
+		name = cjc_common.5501.a
+		LIT = {
+			diplomatic_relation = {
+				country = POL
+				relation = guarantee
+				active = no
+			}
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #mod碎碎念 - 苏联
+	id = cjc_common.56
+	title = cjc_common.56.t
+	desc = cjc_common.56.d
+	#picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	#fire_only_once = yes
+	
+	option = {
+		name = cjc_common.56.a
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.56.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #mod碎碎念 - 整体
+	id = cjc_common.5601
+	title = cjc_common.5601.t
+	desc = cjc_common.5601.d
+	#picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	#fire_only_once = yes
+	
+	option = {
+		name = cjc_common.5601.a
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.5601.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #mod碎碎念 - 难度分析与推荐
+	id = cjc_common.5602
+	title = cjc_common.5602.t
+	desc = cjc_common.5602.d
+	#picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	#fire_only_once = yes
+	
+	option = {
+		name = cjc_common.5602.a
+		country_event = { id = cjc_common.560201 }
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.5602.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #mod碎碎念 - 难度分析与推荐
+	id = cjc_common.560201
+	title = cjc_common.560201.t
+	desc = cjc_common.560201.d
+	#picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	#fire_only_once = yes
+	
+	option = {
+		name = cjc_common.560201.a
+		country_event = { id = cjc_common.5602 }
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.560201.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #mod碎碎念 - 日本
+	id = cjc_common.5603
+	title = cjc_common.5603.t
+	desc = cjc_common.5603.d
+	#picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	#fire_only_once = yes
+	
+	option = {
+		name = cjc_common.5603.a
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.5603.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #mod碎碎念 - 历史背景与故事
+	id = cjc_common.5604
+	title = cjc_common.5604.t
+	desc = cjc_common.5604.d
+	#picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.5604.a
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.5604.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #mod碎碎念 - 制作说明与公告
+	id = cjc_common.5605
+	title = cjc_common.5605.t
+	desc = cjc_common.5605.d
+	#picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.5605.a
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.5605.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #mod碎碎念 - 制作说明与公告
+	id = cjc_common.5606
+	title = cjc_common.5606.t
+	desc = cjc_common.5606.d
+	#picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.5606.a
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #mod碎碎念 - 中共萌新指南
+	id = cjc_common.5607
+	title = cjc_common.5607.t
+	desc = cjc_common.5607.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.5607.a
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #mod碎碎念 - 日共萌新指南
+	id = cjc_common.5608
+	title = cjc_common.5608.t
+	desc = cjc_common.5608.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.5608.a
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #mod碎碎念 - 苏联萌新指南
+	id = cjc_common.5609
+	title = cjc_common.5609.t
+	desc = cjc_common.5609.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.5609.a
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #mod碎碎念 - 苏联萌新指南
+	id = cjc_common.56011
+	title = cjc_common.56011.t
+	desc = cjc_common.56011.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.56011.a
+		custom_effect_tooltip = cjc_mod_no_generating_wargoal_restriction_tt
+		custom_effect_tooltip = generic_skip_one_line_tt
+		add_ideas = cjc_idea_not_generating_wargoal_limit
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.56011.b
+		custom_effect_tooltip = cjc_mod_author_hopes_you_choose_this_tt
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #瓜分美国
+	id = cjc_common.57
+	title = cjc_common.57.t
+	desc = cjc_common.57.d
+	#picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	#fire_only_once = yes
+	
+	option = {
+		name = cjc_common.57.a
+		add_political_power = 100
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.57.b
+		every_country = {
+			limit = {
+				USA = { is_puppet_of = PREV }
+			}
+			set_autonomy = { target = USA autonomy_state = autonomy_free }
+		}
+		USA = {
+			every_other_country = {
+				limit = {
+					has_war_with = USA
+				}
+				white_peace = USA
+			}
+		}
+		if = {
+			limit = {
+				USA = {
+					not = {
+						is_in_faction_with = ROOT
+					}
+				}
+				any_country = {
+					is_faction_leader = yes
+					is_in_faction_with = USA
+				}
+			}
+			USA = { leave_faction = yes }
+		}
+		every_country = {
+			limit = {
+				has_government = communism
+				is_faction_leader = yes
+				or = {
+					is_in_faction_with = ROOT
+					tag = ROOT
+				}
+			}
+			add_to_faction = USA
+		}
+		
+		USA = {
+			set_politics = { ruling_party = communism elections_allowed = yes }
+			every_core_state = {
+				limit = {
+					is_on_continent = north_america
+					controller = {
+						or = {
+							tag = ROOT
+							not = { has_war_with = ROOT }
+						}
+					}
+				}
+				USA = { transfer_state = PREV }
+			}
+			add_ideas = USA_reformed_after_war_idea
+			add_offsite_building = { type = industrial_complex level = 10 }
+			add_offsite_building = { type = arms_factory level = 10 }
+			add_offsite_building = { type = dockyard level = 5 }
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.57.c
+		trigger = {
+			CAN = {
+				has_government = communism
+				not = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		
+		USA = {
+			every_core_state = {
+				limit = {
+					is_on_continent = north_america
+					controller = {
+						or = {
+							tag = ROOT
+							not = { has_war_with = ROOT }
+						}
+					}
+				}
+				CAN = { transfer_state = PREV }
+			}
+		}
+		CAN = {
+			annex_country = { target = USA transfer_troops = yes }
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #瓜分美国
+	id = cjc_common.58
+	title = cjc_common.58.t
+	desc = cjc_common.58.d
+	#picture = GFX_report_event_generic_read_write
+	
+	trigger = {
+		is_ai = no
+		has_template = "2957321_0"
+	}
+	
+	option = {
+		name = cjc_common.58.a
+		add_political_power = 1500
+		army_experience = 1000
+		air_experience = 1000
+		navy_experience = 1000
+		add_war_support = 0.1
+		add_stability = 0.1
+		add_manpower = 300000
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.58.b
+		add_equipment_to_stockpile = { type = anti_tank_equipment amount = 8000 }
+		add_equipment_to_stockpile = { type = anti_air_equipment amount = 8000 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 8000 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 10000 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 80000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 10000 }
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.58.c
+		add_offsite_building = { type = industrial_complex level = 5 }
+		add_offsite_building = { type = arms_factory level = 5 }
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_common.58.e
+		add_tech_bonus = {
+			name = touhou_shousi_wunvq
+			bonus = 2
+			uses = 3
+			ahead_reduction = 2
+			category = artillery
+		}
+		add_tech_bonus = {
+			name = touhou_shousi_wunv
+			bonus = 2
+			uses = 2
+			ahead_reduction = 2
+			category = infantry_weapons
+		}
+		add_tech_bonus = {
+			name = touhou_doll_factory
+			bonus = 2
+			uses = 2
+			ahead_reduction = 2
+			category = armor
+		}
+		add_tech_bonus = {
+			name = touhou_doll_factory
+			bonus = 2
+			uses = 3
+			ahead_reduction = 2
+			category = industry
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #德国给部分冬波兰领土以缩短战线
+	id = cjc_common.59
+	title = cjc_common.59.t
+	desc = cjc_common.59.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.59.a
+		add_state_claim = 96
+		transfer_state = 96
+		
+		if = {
+			limit = { country_exists = LIT }
+			LIT = {
+				transfer_state = 784
+			}
+		}
+		else = {
+			add_state_claim = 784
+			transfer_state = 784
+		}
+		GER = {
+			64 = {
+				add_resource = {
+					type = steel
+					amount = 6
+				}
+				add_resource = {
+					type = tungsten
+					amount = 5
+				}
+				add_resource = {
+					type = chromium
+					amount = 5
+				}
+			}
+		}
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_common.59.b
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #最近更新
+	id = cjc_common.61
+	title = cjc_common.61.t
+	desc = cjc_common.61.d
+	#picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.61.a
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #意大利找盟友要领土
+	id = cjc_common.62
+	title = cjc_common.62.t
+	desc = cjc_common.62.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.62.a
+		every_controlled_state = {
+			limit = { has_state_flag = cjc_ita_great_italy_needed_state_flag }
+			ITA = {
+				transfer_state = PREV
+			}
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.62.b
+		ITA = {
+			set_country_flag = cjc_ita_great_italy_rejected_by_allies_flag
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #从法国手里夺取印度支那控制权
+	id = cjc_common.63
+	title = cjc_common.63.t
+	desc = cjc_common.63.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.63.a
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.63.b
+		declare_war_on = {
+			type = annex_everything
+			target = FROM
+		}
+		
+		ai_chance = {
+			base = 0
+		}
+	}
+	
+}
+
+country_event = { #从法国手里夺取印度支那控制权 - 失败
+	id = cjc_common.6301
+	title = cjc_common.6301.t
+	desc = cjc_common.6301.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6301.a
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #是否支援中南半岛
+	id = cjc_common.6302
+	title = cjc_common.6302.t
+	desc = cjc_common.6302.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6302.a
+		set_global_flag = cjc_coming_problem_of_indochina_flag
+		custom_effect_tooltip = cjc_coming_problem_of_indochina_tt
+		unlock_decision_tooltip = cjc_contact_indochina_people_decision
+		unlock_decision_tooltip = cjc_support_indochina_communist_force_decision
+		unlock_decision_tooltip = cjc_get_control_of_indochina_from_france_decision
+		unlock_decision_tooltip = cjc_get_control_of_indochina_from_axis_decision
+		FROM = { country_event = cjc_common.6303 }
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.6302.b
+		
+		ai_chance = {
+			base = 0
+		}
+	}
+	
+}
+
+country_event = { #是否支援中南半岛 - 同意
+	id = cjc_common.6303
+	title = cjc_common.6303.t
+	desc = cjc_common.6303.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6303.a
+		custom_effect_tooltip = cjc_coming_problem_of_indochina_tt
+		unlock_decision_tooltip = cjc_contact_indochina_people_decision
+		unlock_decision_tooltip = cjc_support_indochina_communist_force_decision
+		unlock_decision_tooltip = cjc_get_control_of_indochina_from_france_decision
+		unlock_decision_tooltip = cjc_get_control_of_indochina_from_axis_decision
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #是否南亚独立
+	id = cjc_common.6304
+	title = cjc_common.6304.t
+	desc = cjc_common.6304.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6304.a
+		set_global_flag = cjc_contact_india_people_flag
+		custom_effect_tooltip = cjc_contact_india_people_tt
+		FROM = { country_event = cjc_common.6305 }
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.6304.b
+		
+		ai_chance = {
+			base = 0
+		}
+	}
+	
+}
+
+country_event = { #是否南亚独立 - 同意
+	id = cjc_common.6305
+	title = cjc_common.6305.t
+	desc = cjc_common.6305.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6305.a
+		custom_effect_tooltip = cjc_contact_india_people_tt
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #印度问题开启
+	id = cjc_common.6306
+	title = cjc_common.6306.t
+	desc = cjc_common.6306.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6306.a
+		custom_effect_tooltip = cjc_coming_problem_of_india_tt
+		unlock_decision_tooltip = cjc_contact_india_people_decision
+		unlock_decision_tooltip = cjc_support_india_communist_force_decision
+		unlock_decision_tooltip = cjc_start_the_revolution_in_south_aisa_decision
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #成功拿下南部印度支那
+	id = cjc_common.6307
+	title = cjc_common.6307.t
+	desc = cjc_common.6307.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6307.a
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #失败拿下南部印度支那
+	id = cjc_common.6308
+	title = cjc_common.6308.t
+	desc = cjc_common.6308.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6308.a
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.6308.b
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #对苏入侵芬兰谴责 - 是否谴责
+	id = cjc_common.64
+	title = cjc_common.64.t
+	desc = cjc_common.64.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.64.a
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.64.b
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #对苏入侵芬兰谴责 - 谴责通过
+	id = cjc_common.6401
+	title = cjc_common.6401.t
+	desc = cjc_common.6401.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6401.a
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #对苏入侵芬兰谴责 - 谴责未通过
+	id = cjc_common.6402
+	title = cjc_common.6402.t
+	desc = cjc_common.6402.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6402.a
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #对苏入侵芬兰谴责 - 苏联收到谴责
+	id = cjc_common.6403
+	title = cjc_common.6403.t
+	desc = cjc_common.6403.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6403.a
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.6403.b
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.6403.c
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #对苏入侵芬兰谴责 - 苏联的选择通知
+	id = cjc_common.6404
+	title = cjc_common.6404.t
+	desc = cjc_common.6404.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6404.a
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+}
+
+country_event = { #加入阵营——中共领袖
+	id = cjc_common.6501
+	title = cjc_common.6501.t
+	desc = cjc_common.6501.d
+	picture = GFX_report_cjc_break_chains_1
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6501.a
+		
+		PRC = { add_to_faction = ROOT }
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.6501.b
+		
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = { #加入阵营——日共领袖
+	id = cjc_common.6502
+	title = cjc_common.6502.t
+	desc = cjc_common.6502.d
+	picture = GFX_report_cjc_break_chains_1
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6502.a
+		
+		JAP = { add_to_faction = ROOT }
+		
+		ai_chance = {
+			base = 50
+		}
+	}
+	
+	option = {
+		name = cjc_common.6502.b
+		
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = { #关东军失败
+	id = cjc_common.6601
+	title = cjc_common.6601.t
+	desc = cjc_common.6601.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6601.a
+		custom_effect_tooltip = cjc_prc_jap_will_start_civilwar_soon_tt
+		if = {
+			limit = {
+				not = { has_global_flag = MAN_border_war_fin_flag }
+			}
+			set_global_flag = MAN_border_war_fin_flag
+		}
+		trigger = {
+			tag = PRC
+		}
+		
+		ai_chance = {
+			base = 5
+		}
+	}
+	
+	option = {
+		name = cjc_common.6601.b
+		custom_effect_tooltip = cjc_jap_we_will_start_civilwar_soon_tt
+		if = {
+			limit = {
+				not = { has_global_flag = MAN_border_war_fin_flag }
+			}
+			set_global_flag = MAN_border_war_fin_flag
+		}
+		hidden_effect = {
+			country_event = { id = JAP_revo.4 days = 3 }
+			country_event = { id = JAP_revo.5 days = 8 }
+			country_event = { id = cjc_mod_JAP.61 days = 12 }
+		}
+		trigger = {
+			tag = JAP
+		}
+		
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+country_event = { #关东军胜利
+	id = cjc_common.6602
+	title = cjc_common.6602.t
+	desc = cjc_common.6602.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_common.6602.a
+		custom_effect_tooltip = cjc_prc_jap_will_start_civilwar_soon_tt
+		if = {
+			limit = {
+				not = { has_global_flag = MAN_border_war_fin_flag }
+			}
+			set_global_flag = MAN_border_war_fin_flag
+		}
+		trigger = {
+			tag = PRC
+		}
+		
+		ai_chance = {
+			base = 5
+		}
+	}
+	
+	option = {
+		name = cjc_common.6602.b
+		hidden_effect = {
+			country_event = { id = JAP_revo.4 days = 3 }
+			country_event = { id = JAP_revo.6 days = 8 }
+			country_event = { id = cjc_mod_JAP.61 days = 12 }
+		}
+		if = {
+			limit = {
+				not = { has_global_flag = MAN_border_war_fin_flag }
+			}
+			set_global_flag = MAN_border_war_fin_flag
+		}
+		trigger = {
+			tag = JAP
+		}
+		
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+country_event = { #关东军边境冲突胜利结算隐藏事件
+	id = cjc_common.6603
+	title = cjc_common.6603.t
+	desc = cjc_common.6603.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	immediate = {
+	    add_to_variable = {
+			var = MAN_border_war
+			value = 1
+		}
+		add_to_variable = {
+			var = MAN_outcome_of_border_war
+			value = 1
+		}
+		
+	}
+	
+	hidden = yes
+	
+	option = {
+		name = cjc_common.6603.a
+		
+		if = {
+			limit = {
+			    check_variable = { MAN_border_war > 2 }
+				NOT = {
+				    has_global_flag = MAN_border_war_fin_flag
+				}
+			}
+			if = {
+			    limit = {
+				    check_variable = { MAN_outcome_of_border_war < 2 }
+				}
+				set_global_flag = MAN_border_war_fin_flag
+				PRC = {
+				    country_event = { id = cjc_common.6601 }
+				}
+				JAP = {
+				    country_event = { id = cjc_common.6601 }
+				}
+			}
+			else = {
+			    limit = {
+				    check_variable = { MAN_outcome_of_border_war > 1 }
+				}
+				set_global_flag = MAN_border_war_fin_flag
+				PRC = {
+				    country_event = { id = cjc_common.6602 }
+				}
+				JAP = {
+				    country_event = { id = cjc_common.6602 }
+				}
+			}
+		}
+		
+		ai_chance = {
+			base = 5
+		}
+	}
+	
+}
+
+country_event = { #关东军边境冲突失败结算隐藏事件
+	id = cjc_common.6604
+	title = cjc_common.6604.t
+	desc = cjc_common.6604.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	immediate = {
+	    add_to_variable = {
+			var = MAN_border_war
+			value = 1
+		}
+		
+	}
+	
+	hidden = yes
+	
+	option = {
+		name = cjc_common.6604.a
+		
+		if = {
+			limit = {
+			    check_variable = { MAN_border_war > 2 }
+				NOT = {
+				    has_global_flag = MAN_border_war_fin_flag
+				}
+			}
+			if = {
+			    limit = {
+				    check_variable = { MAN_outcome_of_border_war < 2 }
+				}
+				set_global_flag = MAN_border_war_fin_flag
+				PRC = {
+				    country_event = { id = cjc_common.6601 }
+				}
+				JAP = {
+				    country_event = { id = cjc_common.6601 }
+				}
+			}
+			else = {
+			    limit = {
+				    check_variable = { MAN_outcome_of_border_war > 1 }
+				}
+				set_global_flag = MAN_border_war_fin_flag
+				PRC = {
+				    country_event = { id = cjc_common.6602 }
+				}
+				JAP = {
+				    country_event = { id = cjc_common.6602 }
+				}
+			}
+		}
+		
+		ai_chance = {
+			base = 5
+		}
+	}
+	
+}

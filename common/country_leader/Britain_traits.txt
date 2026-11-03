@@ -1,0 +1,248 @@
+leader_traits = {
+
+	revolutionary = {
+		random = no
+
+		political_power_factor =0.05 #政治点数（百分比
+		war_support_weekly =0.002 #每周战争支持度增长
+		justify_war_goal_time =-0.5 #正当化战争目标所需时间
+		drift_defence_factor =1 #意识形态抵制力度
+		communism_drift =0.05 #每日共产主义新增支持率
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	Father_of_the_Red_Army = {
+		random = no
+
+		army_org_factor =0.15 #部队组织度（百分比）
+		army_morale_factor =0.15 #部队组织度恢复（百分比）
+		#terrain_penalty_reduction = 0.05 #地形惩罚
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	royalist_bulldog_1 = {
+		random = no
+		sprite = 13
+
+		neutrality_drift = 0.1 #中立主义支持率
+		weekly_casualties_war_support =0.005 #根据该国遭受的伤亡情况修改该国的每周战争支持收益。	
+        weekly_convoys_war_support =0.005 	#根据被击沉的车队数量修改该国的每周战争支援收益。	
+        weekly_bombing_war_support =0.005 #根据敌人对其国家的轰炸来修改该国的每周战争支持收益。
+		enemy_declare_war_tension =0.5 #敌国对我国宣战产生的全球紧张度
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	british_bulldog_1 = {
+		random = no
+		war_support_factor = 0.1 #战争支持度
+		war_support_weekly = 0.005 #每周战争支持度增长
+		political_power_factor = 0.15 #政治点数百分比
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	conservative_grandee_1 = {
+		random = no
+		political_power_factor = 0.05 #政治点数百分比
+		political_advisor_cost_factor = -0.33 #政治顾问花费
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	economic_organizer_1 = {
+		random = no
+		sprite = 10
+
+		stability_factor = 0.1 #稳定度
+		consumer_goods_factor = -0.05 #生活消费品
+		production_speed_buildings_factor =0.1 #建造速度
+		consumer_goods_expected_value = -0.05 #用于生产生活消费品的期望工厂数量
+		local_building_slots_factor =0.1 #地区最大工业值 #当地最大工厂数
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	economic_reformer_1 = {
+		random = no
+		trade_laws_cost_factor = -0.15 #贸易法案花费
+		economy_cost_factor = -0.15 #经济法案花费
+		consumer_goods_factor = -0.05 #生活消费品
+		production_speed_industrial_complex_factor =0.1 #民用工厂建造速度
+	}
+
+	staunch_stalinist_1 = { #Dionisio Encina
+	random = no
+	sprite = 13
+	
+	industrial_capacity_factory = 0.1 #工厂产出 
+	production_factory_max_efficiency_factor =0.05 #生产效率上限
+	drift_defence_factor = 0.15 #意识形态抵制力度
+
+	ai_will_do = {
+		factor = 1
+	}
+
+    }
+
+	chamberlain_appeaser_1 = {
+		random = no
+		war_support_factor = -0.1
+		war_support_weekly = 0.002 #每周战争支持度增长
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	rearmer_1 = {
+		random = no
+		industrial_capacity_factory = 0.1
+		production_speed_arms_factory_factor =0.1 #军用工厂建造速度
+		production_factory_efficiency_gain_factor =0.05 #生产效率增长
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	ED_VIII_1 = {
+		random = no
+		political_power_gain =0.15 #每日政治点数增长
+		stability_weekly =0.001 #每周稳定度增长
+		war_support_weekly = 0.001 #每周战争支持度增长
+		ai_desired_divisions_factor = 0.2		#这个国家计划建造的陆军师数量。
+	}
+
+	ED_VIII_2 = {
+		random = no
+		army_armor_attack_factor =0.05 #坦克攻击
+		army_armor_defence_factor =0.05 #坦克防御
+		army_speed_factor = 0.1 #陆军师速度
+		org_loss_when_moving =-0.05 #陆军移动组织度损失
+		ai_focus_aggressive_factor = 1	#人工智能专注于进攻
+		ai_strategy = {
+			type = antagonize
+			id = "SOV"
+			value = 1000
+		}
+	}
+
+	ENG_Paresy_Hobert_traits = {
+		random = no
+		sprite = 8
+		army_armor_attack_factor =0.15 #坦克攻击
+		army_armor_defence_factor =0.15 #坦克防御
+		army_speed_factor =0.05 #陆军师速度
+		#terrain_penalty_reduction =0.1 #地形惩罚降低
+	}
+
+	ED_VIII_3 = {
+		random = no
+		consumer_goods_factor =-0.03 #生活消费品系数
+		production_factory_efficiency_gain_factor =0.1 #生产效率增长
+		production_factory_max_efficiency_factor =0.05 #生产效率上限
+		supply_consumption_factor =-0.05 #补给消耗
+		ai_focus_war_production_factor = 1					#ai修正：专注战时生产
+	}
+
+	ENG_European_Communities_1 = {
+		random = no
+		#terrain_penalty_reduction =0.1 #地形惩罚
+		combat_width_factor =-0.1 #军队宽度
+		army_strength_factor = 0.1 #HP。
+	}
+
+	ENG_European_Communities_2 = {
+		random = no
+		production_factory_efficiency_gain_factor =0.1 #生产效率增长
+		production_factory_max_efficiency_factor = 0.1 #生产效率上限
+		industrial_capacity_factory =0.15 #工厂产出
+		industrial_capacity_dockyard =0.15  #海军船坞产出
+		stability_weekly =0.002 #每周稳定度增长
+		war_support_weekly =0.002 #每周战争支持度增长
+		consumer_goods_factor =-0.05 #生活消费品系数
+        consumer_goods_expected_value =-0.1 #设置预期消费品的基线百分比。
+		#ai_badass_factor = 10	#人工智能的威胁感知
+		#ai_focus_aggressive_factor =5	#人工智能专注于进攻
+		ai_focus_war_production_factor = 3	#人工智能专注于战时生产。
+		ai_desired_divisions_factor = 20		#这个国家计划建造的陆军师数量。
+		ai_join_ally_desire_factor = 200						#ai修正：参战意愿
+        ai_get_ally_desire_factor = -1000					#ai修正：加入或扩大一个阵营的意愿
+	}
+
+	RAJ_Communist_revolutionary	= {
+		random = no
+		communism_drift =0.05 #每日共产主义新增支持率
+		army_strength_factor = 0.1 #HP。
+		#terrain_penalty_reduction =0.1 #地形惩罚
+	}
+
+	Communist_revolution_supplier	= {
+		random = no
+		communism_drift =0.05 #每日共产主义新增支持率
+		production_factory_max_efficiency_factor =0.05 #生产效率上限
+		industrial_capacity_factory =0.1 #工厂产出
+		industrial_capacity_dockyard =0.15 #海军船坞产出
+	}
+
+	Home_secretary = {
+		random = no
+		sprite = 13
+		
+		compliance_gain =0.02 #每日顺从度增长
+		resistance_growth =-0.1 #抵抗增长速度
+		political_power_factor =0.1 #政治点数
+		industrial_concern_cost_factor =-0.15 #工业企业花费
+		mobilization_laws_cost_factor =-0.15 #征兵法案花费
+		trade_laws_cost_factor  =-0.15 #贸易法案花费
+		economy_cost_factor =-0.15 #经济法案花费
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	Father_of_national_welfare = {
+		random = no
+		sprite = 13
+		
+		production_speed_infrastructure_factor =0.1 #基础设施建造速度
+		production_speed_industrial_complex_factor =0.1 #民用工厂建造速度
+		local_resources_factor =0.1 #战略资源获取率
+		monthly_population =0.15 #每月人口
+
+		ai_will_do = {
+			factor = 10
+		}
+	}
+
+	foreign_mission = {
+		random = no
+		sprite = 13
+		
+		opinion_gain_monthly_factor =0.3 #改善关系评价
+		improve_relations_maintain_cost_factor = -0.5  #改善关系持续花费-100%
+		trade_opinion_factor = 0.5 #贸易协定关系修正+90.00%（原版最高0.5）
+		faction_trade_opinion_factor =0.3 #阵营贸易影响力系数
+		autonomy_gain_trade = 1	#贸易自治度增长
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+}

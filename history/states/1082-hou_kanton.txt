@@ -1,0 +1,31 @@
+state={
+	id=1082
+	name="STATE_1082"
+	manpower = 4485000
+	state_category = large_town
+	
+	history = {
+
+		owner = JAP
+		add_core_of = JAP
+
+		buildings = {
+			industrial_complex = 2
+			infrastructure = 3
+			7016 = {
+				naval_base = 3
+			}
+		}
+		
+		victory_points = {
+			7016 3
+		}
+
+	}
+	provinces={
+		993 1113 4000 4100 7016 11908 
+	}
+	
+	buildings_max_level_factor=1.000
+	local_supplies=0.000
+}

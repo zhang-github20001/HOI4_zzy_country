@@ -1,0 +1,139 @@
+MuJong_returns_to_Korea = { #武亭回朝鲜，担任领袖
+    KOR = {
+	    promote_character = KOR_mu_jong
+		
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = cjc_moe_compatibility_rule
+					option = cjc_moe_compatibility_rule_on
+				}
+			}
+			set_portraits = {
+				character = KOR_mu_jong
+				civilian = { large = "gfx/leaders/KOR/portrait_kor_moe_leader_common.png" }
+			}
+		}
+		
+		add_popularity = { ideology = communism popularity = 0.05 }
+		if = {
+			limit = { NOT = { has_tech = gw_artillery } }
+			set_technology = {
+		        gw_artillery = 1
+			}
+		}
+        if = {
+			limit = { NOT = { has_tech = tech_support } }
+			set_technology = {
+			    tech_support = 1
+			}
+		}
+		KOR_kim_il_sung = {
+			add_corps_commander_role = { 
+				traits = { harsh_leader }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 2
+			}
+		}
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 100 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 200 }
+	}
+}
+
+cjc_kor_revolution = { #朝鲜起义
+    custom_effect_tooltip = CJC_KOR_revolution_tt
+	hidden_effect = {
+	    527 = { #平壤
+			KOR = { transfer_state = PREV }		
+		}
+		KOR = {
+		    set_politics = {
+			    ruling_party = communism
+			    elections_allowed = no
+		    }
+		    add_popularity = { ideology = communism popularity = 0.3 }
+		    division_template = { #六步
+				name = "Korean Uprising Army"
+				is_locked = no
+				priority = 2
+				template_counter = 60
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+				}	
+			}				
+		    527 = { #平壤
+	 			create_unit = {
+					division = "name = \"Korean Uprising Army\" division_template = \"Korean Uprising Army\" start_experience_factor = 0.6 start_equipment_factor = 0.6 start_manpower_factor = 1"
+					owner = KOR
+					allow_spawning_on_enemy_provs = yes
+				}
+				create_unit = {
+					division = "name = \"Korean Uprising Army\" division_template = \"Korean Uprising Army\" start_experience_factor = 0.6 start_equipment_factor = 0.6 start_manpower_factor = 1"
+					owner = KOR
+					allow_spawning_on_enemy_provs = yes
+				}
+				create_unit = {
+					division = "name = \"Korean Uprising Army\" division_template = \"Korean Uprising Army\" start_experience_factor = 0.6 start_equipment_factor = 0.6 start_manpower_factor = 1"
+					owner = KOR
+					allow_spawning_on_enemy_provs = yes
+				}
+				create_unit = {
+					division = "name = \"Korean Uprising Army\" division_template = \"Korean Uprising Army\" start_experience_factor = 0.6 start_equipment_factor = 0.6 start_manpower_factor = 1"
+					owner = KOR
+					allow_spawning_on_enemy_provs = yes
+				}
+				create_unit = {
+					division = "name = \"Korean Uprising Army\" division_template = \"Korean Uprising Army\" start_experience_factor = 0.6 start_equipment_factor = 0.6 start_manpower_factor = 1"
+					owner = KOR
+					allow_spawning_on_enemy_provs = yes
+				}
+				create_unit = {
+					division = "name = \"Korean Uprising Army\" division_template = \"Korean Uprising Army\" start_experience_factor = 0.6 start_equipment_factor = 0.6 start_manpower_factor = 1"
+					owner = KOR
+					allow_spawning_on_enemy_provs = yes
+				}
+				
+				create_unit = {
+					division = "name = \"Korean Uprising Army\" division_template = \"Korean Uprising Army\" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 1"
+					owner = KOR
+					count = 4
+					allow_spawning_on_enemy_provs = yes
+				}
+	 		}
+		}
+		
+		if = {
+			limit = {
+				EZO = {
+					exists = yes
+					has_war_with = JAP
+					NOT = {
+						has_government = communism
+					}
+				}
+			}
+		
+			EZO = {
+				declare_war_on = {
+					target = KOR
+					type = topple_government
+				}
+			}
+		}
+		
+		#和中日签订军通
+		KOR = { give_military_access = PRC }
+		KOR = { give_military_access = JAP }
+		PRC = { give_military_access = KOR }
+		PRC = { give_military_access = JAP }
+		
+	}
+}

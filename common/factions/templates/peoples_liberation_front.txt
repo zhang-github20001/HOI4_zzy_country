@@ -1,0 +1,31 @@
+peoples_liberation_front = {
+	name = PRC_maoism_faction
+	icon = GFX_faction_logo_generic_9
+	manifest = faction_manifest_spread_of_communism
+	can_leader_join_other_factions = yes
+	visible = {
+		always = no  
+	}
+
+	goals = {
+		# Short term goals
+		              # Acceptable not to be empty at start.
+
+		# Medium term goals
+		
+		
+		# Long term goals
+		              #Granted/Unlocked by War Plan Orange
+	}
+
+	default_rules = {
+	    call_to_war_rule_independent_only
+		joining_rule_communist_only
+		war_declaration_rule_independent_countries_only
+		change_leader_rule_industry
+		change_leader_rule_manpower
+		change_leader_rule_manifest_below_35
+	}	
+	
+}
+

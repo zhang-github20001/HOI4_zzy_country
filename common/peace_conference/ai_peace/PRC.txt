@@ -1,0 +1,27 @@
+peace_ai_desires = {
+    # Warlords want to expand their territory in China, not create puppets- So take states even if not cores, they _can_ be in the future, right. This goes for MAN as well
+    prc_want_to_conquer_china = {
+        peace_action_type = { take_states }
+        enable = {
+			ROOT = { original_tag = PRC }
+            FROM.FROM.FROM = {
+                OR = {
+                    is_core_of = PRC
+                    is_core_of = CHI
+                }
+            }
+        }
+        ai_desire = 150
+    }
+	
+	PRC_leave_sia_to_japan = {
+        peace_action_type = { take_states puppet liberate force_government }
+        enable = {
+            is_in_faction_with = JAP
+            ROOT = { tag = PRC }
+            ROOT.FROM.FROM.FROM = { is_core_of = SIA }
+        }
+        ai_desire = -50
+    }
+
+}

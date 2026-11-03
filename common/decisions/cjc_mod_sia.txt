@@ -1,0 +1,39 @@
+political_actions = {
+	cjc_sia_communist_uprising = {
+
+		icon = generic_independence
+
+		available = {
+		    
+		}
+		visible = {
+			original_tag = SIA
+			NOT = {
+			    has_government = communism
+			}
+			any_other_country = {
+				is_faction_leader = yes
+				has_government = communism
+				is_in_faction_with = SIA
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 1
+		ai_will_do = {
+			base = 100
+		}
+		
+		modifier = {
+			
+		}
+		complete_effect = {
+		    set_politics = { ruling_party = communism elections_allowed = yes }
+		    add_popularity = { ideology = communism popularity = 0.6 }
+			add_ideas = CAN_cjc_communist_ideals
+			cjc_sia_Sriburabha_as_leader = yes
+		}
+	}
+
+	
+}

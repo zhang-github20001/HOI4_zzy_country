@@ -1,0 +1,71 @@
+# Songs from the esteemed metal band Sabaton
+# Five song to enjoy while playing Hearts of Iron IV
+
+music_station = "A_cjc_musicstation2"
+
+
+music = {
+	song = "Die_Grenzwacht_hielt_im_Osten"
+	
+	chance = {
+		factor = 1
+	}	
+}
+
+music = {
+	song = "Die_Moorsoldaten"
+	
+	chance = {
+		factor = 1
+	}	
+}
+
+music = {
+	song = "cjc_the_most_pretty_future_road"
+	chance = {
+		factor = 1	
+	}
+}
+
+music = {
+	song = "lostdream"
+	chance = {
+		factor = 1	
+	}
+}
+
+music = {
+	song = "the_glorious_road_leader"
+	chance = {
+		factor = 1	
+	}
+}
+
+music = {
+	song = "meiji_17_shanghai_alice"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "blood_type"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "vois_sur_ton_chemin"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "goebbels_speech"
+	
+	chance = {
+		factor = 0
+	}	
+}

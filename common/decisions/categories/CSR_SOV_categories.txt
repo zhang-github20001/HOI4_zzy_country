@@ -1,0 +1,36 @@
+NKVD_balance_of_power_category = {
+	icon = GFX_decision_category_power_struggle
+	
+	allowed = {
+		original_tag = SOV
+	}
+	
+	visible = {
+		#has_completed_focus = SOV_the_centre
+	}
+	
+}
+
+CSR_SOV_common_category = {
+	
+	allowed = {
+		original_tag = SOV
+	}
+	
+	visible = {
+		
+	}
+	
+}
+
+CSR_SOV_get_cores_category = {
+	
+	allowed = {
+		original_tag = SOV
+	}
+	
+	visible = {
+		
+	}
+	
+}

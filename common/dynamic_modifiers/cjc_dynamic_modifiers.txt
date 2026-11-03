@@ -1,0 +1,774 @@
+cjc_jap_centralized_industry_states = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	
+	local_factories = 0.40
+}
+
+cjc_jap_perfectly_use_industrial_space = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	
+	#state_production_speed_buildings_factor = -0.30
+	state_production_speed_industrial_complex_factor = -0.30
+	state_production_speed_arms_factory_factor = -0.30
+	state_production_speed_dockyard_factor = -0.30
+	local_factories = 0.20
+}
+
+cjc_jap_dmi_red_army = { # dmi = dynamic modifier idea
+	enable = { always = yes }
+	icon = GFX_idea_jap_idea_red_army
+	
+	conscription = cjc_jap_var_conscription
+	army_org_factor = cjc_jap_var_army_org_factor
+	experience_gain_army = cjc_jap_var_experience_gain_army
+	breakthrough_factor = cjc_jap_var_breakthrough_factor
+	supply_node_range = cjc_jap_var_supply_node_range
+	army_defence_factor = cjc_jap_var_army_defence_factor
+	army_attack_factor = cjc_jap_var_army_attack_factor
+	army_morale_factor = cjc_jap_var_army_morale_factor
+	land_reinforce_rate = cjc_jap_var_land_reinforce_rate
+	special_forces_cap = cjc_jap_var_special_forces_cap
+	special_forces_training_time_factor = cjc_jap_var_special_forces_training_time_factor
+	attrition = cjc_jap_var_attrition
+	planning_speed = cjc_jap_var_planning_speed
+	max_planning = cjc_jap_var_max_planning
+	max_command_power = cjc_jap_var_max_command_power
+	command_power_gain_mult = cjc_jap_var_command_power_gain_mult
+	no_supply_grace = cjc_jap_var_no_supply_grace
+	supply_consumption_factor = cjc_jap_var_supply_consumption_factor
+	out_of_supply_factor = cjc_jap_var_out_of_supply_factor
+	amphibious_invasion = cjc_jap_var_amphibious_invasion
+	invasion_preparation = cjc_jap_var_invasion_preparation
+	naval_invasion_capacity = cjc_jap_var_naval_invasion_capacity
+	
+	naval_invasion_prep_days = cjc_jap_var_naval_invasion_prep_days
+	naval_invasion_division_cap = cjc_jap_var_naval_invasion_division_cap
+	naval_invasion_plan_cap = cjc_jap_var_naval_invasion_plan_cap
+	
+	consumer_goods_factor = cjc_jap_var_consumer_goods_factor
+	conscription_factor = cjc_jap_var_conscription_factor
+	railway_gun_bombardment_factor = cjc_jap_var_railway_gun_bombardment_factor
+	army_artillery_defence_factor = cjc_jap_var_army_artillery_defence_factor
+	army_artillery_attack_factor = cjc_jap_var_army_artillery_attack_factor
+	coordination_bonus = cjc_jap_var_coordination_bonus
+	naval_invasion_penalty = cjc_jap_var_naval_invasion_penalty
+	amphibious_invasion_defence = cjc_jap_var_amphibious_invasion_defence
+	special_forces_attack_factor = cjc_jap_var_special_forces_attack_factor
+	special_forces_defence_factor = cjc_jap_var_special_forces_defence_factor
+	special_forces_out_of_supply_factor = cjc_jap_var_special_forces_out_of_supply_factor
+	land_night_attack = cjc_jap_var_land_night_attack
+	special_forces_no_supply_grace = cjc_jap_var_special_forces_no_supply_grace
+	army_speed_factor = cjc_jap_var_army_speed_factor
+	army_leader_cost_factor = cjc_jap_var_army_leader_cost_factor
+	unit_leader_as_advisor_cp_cost_factor = cjc_jap_var_unit_leader_as_advisor_cp_cost_factor
+	naval_invasion_planning_bonus_speed = cjc_jap_var_naval_invasion_planning_bonus_speed
+	dig_in_speed_factor = cjc_jap_var_dig_in_speed_factor
+	army_strength_factor = cjc_jap_var_army_strength_factor
+	experience_gain_factor = cjc_jap_var_experience_gain_factor
+	experience_gain_army_unit_factor = cjc_jap_var_experience_gain_army_unit_factor
+	command_abilities_cost_factor = cjc_jap_var_command_abilities_cost_factor
+	land_mastery_gain_factor = cjc_jap_var_land_mastery_gain_factor
+	
+}
+
+cjc_jap_dmi_airforce = { # dmi = dynamic modifier idea
+	enable = { always = yes }
+	icon = GFX_idea_jap_idea_people_airforce
+	
+	consumer_goods_factor = cjc_jap_air_var_consumer_goods_factor
+	air_fuel_consumption_factor = cjc_jap_air_var_air_fuel_consumption_factor
+	experience_gain_air = cjc_jap_air_var_experience_gain_air
+	air_accidents_factor = cjc_jap_air_var_air_accidents_factor
+	air_range_factor = cjc_jap_air_var_air_range_factor
+	air_weather_penalty = cjc_jap_air_var_air_weather_penalty
+	air_night_penalty = cjc_jap_air_var_air_night_penalty
+	air_ace_generation_chance_factor = cjc_jap_air_var_air_ace_generation_chance_factor
+	air_wing_xp_loss_when_killed_factor = cjc_jap_air_var_air_wing_xp_loss_when_killed_factor
+	air_cas_present_factor = cjc_jap_air_var_air_cas_present_factor
+	army_bonus_air_superiority_factor = cjc_jap_air_var_army_bonus_air_superiority_factor
+	air_superiority_detect_factor = cjc_jap_air_var_air_superiority_detect_factor
+	air_superiority_efficiency = cjc_jap_air_var_air_superiority_efficiency
+	air_intercept_efficiency = cjc_jap_air_var_air_intercept_efficiency
+	air_mission_efficiency = cjc_jap_air_var_air_mission_efficiency
+	air_agility_factor = cjc_jap_air_var_air_agility_factor
+	air_defence_factor = cjc_jap_air_var_air_defence_factor
+	air_maximum_speed_factor = cjc_jap_air_var_air_maximum_speed_factor
+	air_attack_factor = cjc_jap_air_var_air_attack_factor
+	strategic_bomb_visibility = cjc_jap_air_var_strategic_bomb_visibility
+	air_equipment_upgrade_xp_cost = cjc_jap_air_var_air_equipment_upgrade_xp_cost
+	air_chief_cost_factor = cjc_jap_air_var_air_chief_cost_factor
+	air_detection = cjc_jap_air_var_air_detection
+	experience_gain_air_factor = cjc_jap_air_var_experience_gain_air_factor
+	air_mastery_gain_factor = cjc_jap_var_air_mastery_gain_factor
+}
+
+cjc_jap_dmi_pacific_struggle = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_coastal_navy
+	
+	conscription = cjc_jap_var_ps_conscription
+	army_org_factor = cjc_jap_var_ps_army_org_factor
+	experience_gain_army = cjc_jap_var_ps_experience_gain_army
+	breakthrough_factor = cjc_jap_var_ps_breakthrough_factor
+	supply_node_range = cjc_jap_var_ps_supply_node_range
+	army_defence_factor = cjc_jap_var_ps_army_defence_factor
+	army_attack_factor = cjc_jap_var_ps_army_attack_factor
+	army_morale_factor = cjc_jap_var_ps_army_morale_factor
+	land_reinforce_rate = cjc_jap_var_ps_land_reinforce_rate
+	special_forces_cap = cjc_jap_var_ps_special_forces_cap
+	special_forces_training_time_factor = cjc_jap_var_ps_special_forces_training_time_factor
+	attrition = cjc_jap_var_ps_attrition
+	planning_speed = cjc_jap_var_ps_planning_speed
+	max_planning = cjc_jap_var_ps_max_planning
+	max_command_power = cjc_jap_var_ps_max_command_power
+	command_power_gain_mult = cjc_jap_var_ps_command_power_gain_mult
+	no_supply_grace = cjc_jap_var_ps_no_supply_grace
+	supply_consumption_factor = cjc_jap_var_ps_supply_consumption_factor
+	out_of_supply_factor = cjc_jap_var_ps_out_of_supply_factor
+	amphibious_invasion = cjc_jap_var_ps_amphibious_invasion
+	invasion_preparation = cjc_jap_var_ps_invasion_preparation
+	naval_invasion_capacity = cjc_jap_var_ps_naval_invasion_capacity
+	
+	naval_invasion_prep_days = cjc_jap_var_ps_naval_invasion_prep_days
+	naval_invasion_division_cap = cjc_jap_var_ps_naval_invasion_division_cap
+	naval_invasion_plan_cap = cjc_jap_var_ps_naval_invasion_plan_cap
+	
+	consumer_goods_factor = cjc_jap_var_ps_consumer_goods_factor
+	conscription_factor = cjc_jap_var_ps_conscription_factor
+	railway_gun_bombardment_factor = cjc_jap_var_ps_railway_gun_bombardment_factor
+	army_artillery_defence_factor = cjc_jap_var_ps_army_artillery_defence_factor
+	army_artillery_attack_factor = cjc_jap_var_ps_army_artillery_attack_factor
+	coordination_bonus = cjc_jap_var_ps_coordination_bonus
+	naval_invasion_penalty = cjc_jap_var_ps_naval_invasion_penalty
+	amphibious_invasion_defence = cjc_jap_var_ps_amphibious_invasion_defence
+	special_forces_attack_factor = cjc_jap_var_ps_special_forces_attack_factor
+	special_forces_defence_factor = cjc_jap_var_ps_special_forces_defence_factor
+	special_forces_out_of_supply_factor = cjc_jap_var_ps_special_forces_out_of_supply_factor
+	land_night_attack = cjc_jap_var_ps_land_night_attack
+	special_forces_no_supply_grace = cjc_jap_var_ps_special_forces_no_supply_grace
+	army_speed_factor = cjc_jap_var_ps_army_speed_factor
+	army_leader_cost_factor = cjc_jap_var_ps_army_leader_cost_factor
+	unit_leader_as_advisor_cp_cost_factor = cjc_jap_var_ps_unit_leader_as_advisor_cp_cost_factor
+	naval_invasion_planning_bonus_speed = cjc_jap_var_ps_naval_invasion_planning_bonus_speed
+	dig_in_speed_factor = cjc_jap_var_ps_dig_in_speed_factor
+	
+	political_power_cost = cjc_jap_var_ps_political_power_cost
+	political_power_factor = cjc_jap_var_ps_political_power_factor
+	production_speed_buildings_factor = cjc_jap_var_ps_production_speed_buildings_factor
+	industrial_capacity_factory = cjc_jap_var_ps_industrial_capacity_factory
+	industrial_capacity_dockyard = cjc_jap_var_ps_industrial_capacity_dockyard
+	local_resources_factor = cjc_jap_var_ps_local_resources_factor
+	global_building_slots_factor = cjc_jap_var_ps_global_building_slots_factor
+	production_factory_max_efficiency_factor = cjc_jap_var_ps_production_factory_max_efficiency_factor
+	production_factory_efficiency_gain_factor = cjc_jap_var_ps_production_factory_efficiency_gain_factor
+	line_change_production_efficiency_factor = cjc_jap_var_ps_line_change_production_efficiency_factor
+	navy_max_range_factor = cjc_jap_var_ps_navy_max_range_factor
+	air_range_factor = cjc_jap_var_ps_air_range_factor
+	convoy_escort_efficiency = cjc_jap_var_ps_convoy_escort_efficiency
+	navy_fuel_consumption_factor = cjc_jap_var_navy_fuel_consumption_factor
+	night_spotting_chance = cjc_jap_var_ps_night_spotting_chance
+	repair_speed_factor = cjc_jap_var_ps_repair_speed_factor
+	war_support_factor = cjc_jap_var_ps_war_support_factor
+	stability_factor = cjc_jap_var_ps_stability_factor
+	max_fuel = cjc_jap_var_ps_max_fuel
+	
+}
+
+cjc_jap_dmi_socialist_struggle = { #社会主义新日本
+	enable = { always = yes }
+	icon = GFX_idea_FRA_liberte_egalite_solidarite
+	
+	conscription = cjc_jap_var_socialist_conscription
+	political_power_cost = cjc_jap_var_socialist_political_power_cost
+	political_power_gain = cjc_jap_var_socialist_political_power_gain
+	political_power_factor = cjc_jap_var_socialist_political_power_factor
+	consumer_goods_factor = cjc_jap_var_socialist_consumer_goods_factor
+	production_speed_buildings_factor = cjc_jap_var_socialist_production_speed_buildings_factor
+	political_advisor_cost_factor = cjc_jap_var_socialist_political_advisor_cost_factor
+	trade_laws_cost_factor = cjc_jap_var_socialist_trade_laws_cost_factor
+	mobilization_laws_cost_factor = cjc_jap_var_socialist_mobilization_laws_cost_factor
+	economy_cost_factor = cjc_jap_var_socialist_economy_cost_factor
+	stability_factor = cjc_jap_var_socialist_stability_factor
+	war_support_factor = cjc_jap_var_socialist_war_support_factor
+	boost_ideology_mission_factor = cjc_jap_var_socialist_boost_ideology_mission_factor
+	send_volunteer_divisions_required = cjc_jap_var_socialist_send_volunteer_divisions_required
+	send_volunteer_size = cjc_jap_var_socialist_send_volunteer_size
+	send_volunteers_tension = cjc_jap_var_socialist_send_volunteers_tension
+	operative_slot = cjc_jap_var_socialist_operative_slot
+	agency_upgrade_time = cjc_jap_var_socialist_agency_upgrade_time
+	intel_network_gain = cjc_jap_var_socialist_intel_network_gain
+	intelligence_agency_defense = cjc_jap_var_socialist_intelligence_agency_defense
+	civilian_intel_to_others = cjc_jap_var_socialist_civilian_intel_to_others
+	enemy_operative_detection_chance = cjc_jap_var_socialist_enemy_operative_detection_chance
+	enemy_operative_capture_chance_factor = cjc_jap_var_socialist_enemy_operative_capture_chance_factor
+	army_intel_factor = cjc_jap_var_socialist_army_intel_factor
+	navy_intel_factor = cjc_jap_var_socialist_navy_intel_factor
+	airforce_intel_factor = cjc_jap_var_socialist_airforce_intel_factor
+	civilian_intel_factor = cjc_jap_var_socialist_civilian_intel_factor
+	stability_weekly = cjc_jap_var_socialist_stability_weekly
+	surrender_limit = cjc_jap_var_socialist_surrender_limit
+	mobilization_speed = cjc_jap_var_socialist_mobilization_speed
+	production_speed_infrastructure_factor = cjc_jap_var_socialist_production_speed_infrastructure_factor
+	production_speed_arms_factory_factor = cjc_jap_var_socialist_production_speed_arms_factory_factor
+	production_speed_industrial_complex_factor = cjc_jap_var_socialist_production_speed_industrial_complex_factor
+	production_speed_dockyard_factor = cjc_jap_var_socialist_production_speed_dockyard_factor
+	production_factory_max_efficiency_factor = cjc_jap_var_socialist_production_factory_max_efficiency_factor
+	production_factory_efficiency_gain_factor = cjc_jap_var_socialist_production_factory_efficiency_gain_factor
+	line_change_production_efficiency_factor = cjc_jap_var_socialist_line_change_production_efficiency_factor
+	industrial_capacity_factory = cjc_jap_var_socialist_industrial_capacity_factory
+	industrial_capacity_dockyard = cjc_jap_var_socialist_industrial_capacity_dockyard
+	local_resources_factor = cjc_jap_var_socialist_local_resources_factor
+	global_building_slots_factor = cjc_jap_var_socialist_global_building_slots_factor
+	production_lack_of_resource_penalty_factor = cjc_jap_var_socialist_production_lack_of_resource_penalty_factor
+	industry_air_damage_factor = cjc_jap_var_socialist_industry_air_damage_factor
+	research_speed_factor = cjc_jap_var_socialist_research_speed_factor
+	MONTHLY_POPULATION = cjc_jap_var_socialist_MONTHLY_POPULATION
+	conscription_factor = cjc_jap_var_socialist_conscription_factor
+	drift_defence_factor = cjc_jap_var_socialist_drift_defence_factor
+	army_org_factor = cjc_jap_var_socialist_army_org_factor
+	compliance_gain = cjc_jap_var_socialist_compliance_gain
+	resistance_target = cjc_jap_var_socialist_resistance_target
+	resistance_target_on_our_occupied_states = cjc_jap_var_socialist_resistance_target_on_our_occupied_states
+	opinion_gain_monthly_factor = cjc_jap_var_socialist_opinion_gain_monthly_factor
+	improve_relations_maintain_cost_factor = cjc_jap_var_socialist_improve_relations_maintain_cost_factor
+	propaganda_mission_factor = cjc_jap_var_socialist_propaganda_mission_factor
+	subversive_activites_upkeep = cjc_jap_var_socialist_subversive_activites_upkeep
+	control_trade_mission_factor = cjc_jap_var_socialist_control_trade_mission_factor
+	weekly_manpower = cjc_jap_var_socialist_weekly_manpower
+	industrial_concern_cost_factor = cjc_jap_var_socialist_industrial_concern_cost_factor
+	defensive_war_stability_factor = cjc_jap_var_socialist_defensive_war_stability_factor
+	communism_drift = cjc_jap_var_socialist_communism_drift
+	enemy_justify_war_goal_time = cjc_jap_var_socialist_enemy_justify_war_goal_time
+}
+
+cjc_sov_dmi_lack_officers = { # dmi = dynamic modifier idea
+	enable = { always = yes }
+	icon = GFX_idea_jap_idea_generic_army
+	
+	conscription = cjc_sov_var_lack_officers_conscription
+	army_org_factor = cjc_sov_var_lack_officers_army_org_factor
+	experience_gain_army = cjc_sov_var_lack_officers_experience_gain_army
+	experience_gain_army_unit_factor = cjc_sov_var_lack_officers_experience_gain_army_unit_factor
+	breakthrough_factor = cjc_sov_var_lack_officers_breakthrough_factor
+	supply_node_range = cjc_sov_var_lack_officers_supply_node_range
+	army_defence_factor = cjc_sov_var_lack_officers_army_defence_factor
+	army_attack_factor = cjc_sov_var_lack_officers_army_attack_factor
+	army_morale_factor = cjc_sov_var_lack_officers_army_morale_factor
+	land_reinforce_rate = cjc_sov_var_lack_officers_land_reinforce_rate
+	special_forces_cap = cjc_sov_var_lack_officers_special_forces_cap
+	special_forces_training_time_factor = cjc_sov_var_lack_officers_special_forces_training_time_factor
+	attrition = cjc_sov_var_lack_officers_attrition
+	planning_speed = cjc_sov_var_lack_officers_planning_speed
+	max_planning = cjc_sov_var_lack_officers_max_planning
+	max_command_power = cjc_sov_var_lack_officers_max_command_power
+	command_power_gain_mult = cjc_sov_var_lack_officers_command_power_gain_mult
+	no_supply_grace = cjc_sov_var_lack_officers_no_supply_grace
+	supply_consumption_factor = cjc_sov_var_lack_officers_supply_consumption_factor
+	out_of_supply_factor = cjc_sov_var_lack_officers_out_of_supply_factor
+	amphibious_invasion = cjc_sov_var_lack_officers_amphibious_invasion
+	invasion_preparation = cjc_sov_var_lack_officers_invasion_preparation
+	naval_invasion_capacity = cjc_sov_var_lack_officers_naval_invasion_capacity
+	consumer_goods_factor = cjc_sov_var_lack_officers_consumer_goods_factor
+	conscription_factor = cjc_sov_var_lack_officers_conscription_factor
+	railway_gun_bombardment_factor = cjc_sov_var_lack_officers_railway_gun_bombardment_factor
+	army_artillery_defence_factor = cjc_sov_var_lack_officers_army_artillery_defence_factor
+	army_artillery_attack_factor = cjc_sov_var_lack_officers_army_artillery_attack_factor
+	coordination_bonus = cjc_sov_var_lack_officers_coordination_bonus
+	naval_invasion_penalty = cjc_sov_var_lack_officers_naval_invasion_penalty
+	amphibious_invasion_defence = cjc_sov_var_lack_officers_amphibious_invasion_defence
+	special_forces_attack_factor = cjc_sov_var_lack_officers_special_forces_attack_factor
+	special_forces_defence_factor = cjc_sov_var_lack_officers_special_forces_defence_factor
+	special_forces_out_of_supply_factor = cjc_sov_var_lack_officers_special_forces_out_of_supply_factor
+	land_night_attack = cjc_sov_var_lack_officers_land_night_attack
+	special_forces_no_supply_grace = cjc_sov_var_lack_officers_special_forces_no_supply_grace
+	army_speed_factor = cjc_sov_var_lack_officers_army_speed_factor
+	army_leader_cost_factor = cjc_sov_var_lack_officers_army_leader_cost_factor
+	unit_leader_as_advisor_cp_cost_factor = cjc_sov_var_lack_officers_unit_leader_as_advisor_cp_cost_factor
+	experience_loss_factor = cjc_sov_var_lack_officers_experience_loss_factor
+	
+}
+
+cjc_sov_dmi_expert_officers = { # dmi = dynamic modifier idea
+	enable = { always = yes }
+	icon = GFX_idea_ETH_conservative_high_command
+	
+	conscription = cjc_sov_var_expert_officers_conscription
+	army_org_factor = cjc_sov_var_expert_officers_army_org_factor
+	experience_gain_army = cjc_sov_var_expert_officers_experience_gain_army
+	breakthrough_factor = cjc_sov_var_expert_officers_breakthrough_factor
+	supply_node_range = cjc_sov_var_expert_officers_supply_node_range
+	army_defence_factor = cjc_sov_var_expert_officers_army_defence_factor
+	army_attack_factor = cjc_sov_var_expert_officers_army_attack_factor
+	army_morale_factor = cjc_sov_var_expert_officers_army_morale_factor
+	land_reinforce_rate = cjc_sov_var_expert_officers_land_reinforce_rate
+	special_forces_cap = cjc_sov_var_expert_officers_special_forces_cap
+	special_forces_training_time_factor = cjc_sov_var_expert_officers_special_forces_training_time_factor
+	attrition = cjc_sov_var_expert_officers_attrition
+	planning_speed = cjc_sov_var_expert_officers_planning_speed
+	max_planning = cjc_sov_var_expert_officers_max_planning
+	max_command_power = cjc_sov_var_expert_officers_max_command_power
+	command_power_gain_mult = cjc_sov_var_expert_officers_command_power_gain_mult
+	no_supply_grace = cjc_sov_var_expert_officers_no_supply_grace
+	supply_consumption_factor = cjc_sov_var_expert_officers_supply_consumption_factor
+	out_of_supply_factor = cjc_sov_var_expert_officers_out_of_supply_factor
+	amphibious_invasion = cjc_sov_var_expert_officers_amphibious_invasion
+	invasion_preparation = cjc_sov_var_expert_officers_invasion_preparation
+	naval_invasion_capacity = cjc_sov_var_expert_officers_naval_invasion_capacity
+	
+	
+	naval_invasion_prep_days = cjc_sov_var_expert_officers_naval_invasion_prep_days
+	naval_invasion_division_cap = cjc_sov_var_expert_officers_naval_invasion_division_cap
+	naval_invasion_plan_cap = cjc_sov_var_expert_officers_naval_invasion_plan_cap
+	
+	consumer_goods_factor = cjc_sov_var_expert_officers_consumer_goods_factor
+	conscription_factor = cjc_sov_var_expert_officers_conscription_factor
+	railway_gun_bombardment_factor = cjc_sov_var_expert_officers_railway_gun_bombardment_factor
+	army_artillery_defence_factor = cjc_sov_var_expert_officers_army_artillery_defence_factor
+	army_artillery_attack_factor = cjc_sov_var_expert_officers_army_artillery_attack_factor
+	coordination_bonus = cjc_sov_var_expert_officers_coordination_bonus
+	naval_invasion_penalty = cjc_sov_var_expert_officers_naval_invasion_penalty
+	amphibious_invasion_defence = cjc_sov_var_expert_officers_amphibious_invasion_defence
+	special_forces_attack_factor = cjc_sov_var_expert_officers_special_forces_attack_factor
+	special_forces_defence_factor = cjc_sov_var_expert_officers_special_forces_defence_factor
+	special_forces_out_of_supply_factor = cjc_sov_var_expert_officers_special_forces_out_of_supply_factor
+	land_night_attack = cjc_sov_var_expert_officers_land_night_attack
+	special_forces_no_supply_grace = cjc_sov_var_expert_officers_special_forces_no_supply_grace
+	army_speed_factor = cjc_sov_var_expert_officers_army_speed_factor
+	army_leader_cost_factor = cjc_sov_var_expert_officers_army_leader_cost_factor
+	unit_leader_as_advisor_cp_cost_factor = cjc_sov_var_expert_officers_unit_leader_as_advisor_cp_cost_factor
+	army_armor_attack_factor = cjc_sov_var_expert_officers_army_armor_attack_factor
+	army_armor_defence_factor = cjc_sov_var_expert_officers_army_armor_defence_factor
+	army_strength_factor = cjc_sov_var_expert_officers_army_strength_factor
+	experience_loss_factor = cjc_sov_var_expert_officers_experience_loss_factor
+	army_bonus_air_superiority_factor = cjc_sov_var_expert_officers_army_bonus_air_superiority_factor
+	enemy_army_bonus_air_superiority_factor = cjc_sov_var_expert_officers_enemy_army_bonus_air_superiority_factor
+	heat_attrition_factor = cjc_sov_var_expert_officers_heat_attrition_factor
+	winter_attrition_factor = cjc_sov_var_expert_officers_winter_attrition_factor
+	acclimatization_cold_climate_gain_factor = cjc_sov_var_expert_officers_acclimatization_cold_climate_gain_factor
+	acclimatization_hot_climate_gain_factor = cjc_sov_var_expert_officers_acclimatization_hot_climate_gain_factor
+	cas_damage_reduction = cjc_sov_var_expert_officers_cas_damage_reduction
+	army_core_attack_factor = cjc_sov_var_expert_officers_army_core_attack_factor
+	air_home_defence_factor = cjc_sov_var_expert_officers_air_home_defence_factor
+	
+}
+
+cjc_prc_dmi_red_army = { #中国工农红军
+	enable = { always = yes }
+	icon = GFX_idea_SOV_war_heroes
+	
+	conscription = cjc_prc_var_redarmy_conscription
+	army_org_factor = cjc_prc_var_redarmy_army_org_factor
+	experience_gain_army = cjc_prc_var_redarmy_experience_gain_army
+	breakthrough_factor = cjc_prc_var_redarmy_breakthrough_factor
+	supply_node_range = cjc_prc_var_redarmy_supply_node_range
+	army_defence_factor = cjc_prc_var_redarmy_army_defence_factor
+	army_attack_factor = cjc_prc_var_redarmy_army_attack_factor
+	army_morale_factor = cjc_prc_var_redarmy_army_morale_factor
+	land_reinforce_rate = cjc_prc_var_redarmy_land_reinforce_rate
+	special_forces_cap = cjc_prc_var_redarmy_special_forces_cap
+	special_forces_training_time_factor = cjc_prc_var_redarmy_special_forces_training_time_factor
+	attrition = cjc_prc_var_redarmy_attrition
+	planning_speed = cjc_prc_var_redarmy_planning_speed
+	max_planning = cjc_prc_var_redarmy_max_planning
+	max_command_power = cjc_prc_var_redarmy_max_command_power
+	command_power_gain_mult = cjc_prc_var_redarmy_command_power_gain_mult
+	no_supply_grace = cjc_prc_var_redarmy_no_supply_grace
+	supply_consumption_factor = cjc_prc_var_redarmy_supply_consumption_factor
+	out_of_supply_factor = cjc_prc_var_redarmy_out_of_supply_factor
+	amphibious_invasion = cjc_prc_var_redarmy_amphibious_invasion
+	invasion_preparation = cjc_prc_var_redarmy_invasion_preparation
+	naval_invasion_capacity = cjc_prc_var_redarmy_naval_invasion_capacity
+	consumer_goods_factor = cjc_prc_var_redarmy_consumer_goods_factor
+	conscription_factor = cjc_prc_var_redarmy_conscription_factor
+	railway_gun_bombardment_factor = cjc_prc_var_redarmy_railway_gun_bombardment_factor
+	army_artillery_defence_factor = cjc_prc_var_redarmy_army_artillery_defence_factor
+	army_artillery_attack_factor = cjc_prc_var_redarmy_army_artillery_attack_factor
+	coordination_bonus = cjc_prc_var_redarmy_coordination_bonus
+	naval_invasion_penalty = cjc_prc_var_redarmy_naval_invasion_penalty
+	amphibious_invasion_defence = cjc_prc_var_redarmy_amphibious_invasion_defence
+	special_forces_attack_factor = cjc_prc_var_redarmy_special_forces_attack_factor
+	special_forces_defence_factor = cjc_prc_var_redarmy_special_forces_defence_factor
+	special_forces_out_of_supply_factor = cjc_prc_var_redarmy_special_forces_out_of_supply_factor
+	land_night_attack = cjc_prc_var_redarmy_land_night_attack
+	special_forces_no_supply_grace = cjc_prc_var_redarmy_special_forces_no_supply_grace
+	army_speed_factor = cjc_prc_var_redarmy_army_speed_factor
+	org_loss_when_moving = cjc_prc_var_redarmy_org_loss_when_moving
+	army_leader_cost_factor = cjc_prc_var_redarmy_army_leader_cost_factor
+	unit_leader_as_advisor_cp_cost_factor = cjc_prc_var_redarmy_unit_leader_as_advisor_cp_cost_factor
+	army_armor_attack_factor = cjc_prc_var_redarmy_army_armor_attack_factor
+	army_armor_defence_factor = cjc_prc_var_redarmy_army_armor_defence_factor
+	army_infantry_attack_factor = cjc_prc_var_redarmy_army_infantry_attack_factor
+	army_infantry_defence_factor = cjc_prc_var_redarmy_army_infantry_defence_factor
+	army_strength_factor = cjc_prc_var_redarmy_army_strength_factor
+	experience_loss_factor = cjc_prc_var_redarmy_experience_loss_factor
+	army_bonus_air_superiority_factor = cjc_prc_var_redarmy_army_bonus_air_superiority_factor
+	enemy_army_bonus_air_superiority_factor = cjc_prc_var_redarmy_enemy_army_bonus_air_superiority_factor
+	heat_attrition_factor = cjc_prc_var_redarmy_heat_attrition_factor
+	winter_attrition_factor = cjc_prc_var_redarmy_winter_attrition_factor
+	acclimatization_cold_climate_gain_factor = cjc_prc_var_redarmy_acclimatization_cold_climate_gain_factor
+	acclimatization_hot_climate_gain_factor = cjc_prc_var_redarmy_acclimatization_hot_climate_gain_factor
+	cas_damage_reduction = cjc_prc_var_redarmy_cas_damage_reduction
+	training_time_factor = cjc_prc_var_redarmy_training_time_factor
+	experience_gain_army_unit_factor = cjc_prc_var_redarmy_experience_gain_army_unit_factor
+	army_core_attack_factor = cjc_prc_var_redarmy_army_core_attack_factor
+	army_core_defence_factor = cjc_prc_var_redarmy_army_core_defence_factor
+	compliance_gain = cjc_prc_var_redarmy_compliance_gain
+	resistance_target = cjc_prc_var_redarmy_resistance_target
+	resistance_target_on_our_occupied_states = cjc_prc_var_redarmy_resistance_target_on_our_occupied_states
+	dig_in_speed_factor = cjc_prc_var_redarmy_dig_in_speed_factor
+	max_dig_in = cjc_prc_var_redarmy_max_dig_in
+	production_speed_bunker_factor = cjc_prc_var_redarmy_production_speed_bunker_factor
+	army_attack_against_major_factor = cjc_prc_var_redarmy_army_attack_against_major_factor
+	army_breakthrough_against_major_factor = cjc_prc_var_redarmy_army_breakthrough_against_major_factor
+	experience_gain_factor = cjc_prc_var_redarmy_experience_gain_factor
+	army_leader_start_planning_level = cjc_prc_var_redarmy_army_leader_start_planning_level
+	navy_leader_start_coordination_level = cjc_prc_var_redarmy_navy_leader_start_coordination_level
+	air_training_xp_gain_factor = cjc_prc_var_redarmy_air_training_xp_gain_factor
+	command_abilities_cost_factor = cjc_prc_var_redarmy_command_abilities_cost_factor
+}
+
+cjc_prc_dmi_industry = { #中国工业
+	enable = { always = yes }
+	icon = GFX_idea_new_economic_policy
+	
+	conscription = cjc_prc_var_industry_conscription
+	political_power_cost = cjc_prc_var_industry_political_power_cost
+	political_power_gain = cjc_prc_var_industry_political_power_gain
+	consumer_goods_factor = cjc_prc_var_industry_consumer_goods_factor
+	production_speed_buildings_factor = cjc_prc_var_industry_production_speed_buildings_factor
+	political_advisor_cost_factor = cjc_prc_var_industry_political_advisor_cost_factor
+	trade_laws_cost_factor = cjc_prc_var_industry_trade_laws_cost_factor
+	mobilization_laws_cost_factor = cjc_prc_var_industry_mobilization_laws_cost_factor
+	economy_cost_factor = cjc_prc_var_industry_economy_cost_factor
+	stability_factor = cjc_prc_var_industry_stability_factor
+	war_support_factor = cjc_prc_var_industry_war_support_factor
+	boost_ideology_mission_factor = cjc_prc_var_industry_boost_ideology_mission_factor
+	send_volunteer_divisions_required = cjc_prc_var_industry_send_volunteer_divisions_required
+	send_volunteer_size = cjc_prc_var_industry_send_volunteer_size
+	send_volunteers_tension = cjc_prc_var_industry_send_volunteers_tension
+	operative_slot = cjc_prc_var_industry_operative_slot
+	agency_upgrade_time = cjc_prc_var_industry_agency_upgrade_time
+	intel_network_gain = cjc_prc_var_industry_intel_network_gain
+	intelligence_agency_defense = cjc_prc_var_industry_intelligence_agency_defense
+	civilian_intel_to_others = cjc_prc_var_industry_civilian_intel_to_others
+	stability_weekly = cjc_prc_var_industry_stability_weekly
+	mobilization_speed = cjc_prc_var_industry_mobilization_speed
+	production_speed_infrastructure_factor = cjc_prc_var_industry_production_speed_infrastructure_factor
+	production_speed_arms_factory_factor = cjc_prc_var_industry_production_speed_arms_factory_factor
+	production_speed_industrial_complex_factor = cjc_prc_var_industry_production_speed_industrial_complex_factor
+	production_factory_max_efficiency_factor = cjc_prc_var_industry_production_factory_max_efficiency_factor
+	production_factory_efficiency_gain_factor = cjc_prc_var_industry_production_factory_efficiency_gain_factor
+	line_change_production_efficiency_factor = cjc_prc_var_industry_line_change_production_efficiency_factor
+	production_factory_start_efficiency_factor = cjc_prc_var_industry_production_factory_start_efficiency_factor
+	industrial_capacity_factory = cjc_prc_var_industry_industrial_capacity_factory
+	industrial_capacity_dockyard = cjc_prc_var_industry_industrial_capacity_dockyard
+	local_resources_factor = cjc_prc_var_industry_local_resources_factor
+	global_building_slots_factor = cjc_prc_var_industry_global_building_slots_factor
+	production_lack_of_resource_penalty_factor = cjc_prc_var_industry_production_lack_of_resource_penalty_factor
+	industry_air_damage_factor = cjc_prc_var_industry_industry_air_damage_factor
+	research_speed_factor = cjc_prc_var_industry_research_speed_factor
+	MONTHLY_POPULATION = cjc_prc_var_industry_MONTHLY_POPULATION
+	industrial_concern_cost_factor = cjc_prc_var_industry_industrial_concern_cost_factor
+	fuel_gain_factor_from_states = cjc_prc_var_industry_fuel_gain_factor_from_states
+	
+}
+
+cjc_prc_dmi_committee = { #社会主义建设
+	enable = { always = yes }
+	icon = GFX_idea_FRA_liberte_egalite_solidarite
+	
+	conscription = cjc_prc_var_committee_conscription
+	political_power_cost = cjc_prc_var_committee_political_power_cost
+	political_power_gain = cjc_prc_var_committee_political_power_gain
+	political_power_factor = cjc_prc_var_committee_political_power_factor
+	consumer_goods_factor = cjc_prc_var_committee_consumer_goods_factor
+	production_speed_buildings_factor = cjc_prc_var_committee_production_speed_buildings_factor
+	political_advisor_cost_factor = cjc_prc_var_committee_political_advisor_cost_factor
+	trade_laws_cost_factor = cjc_prc_var_committee_trade_laws_cost_factor
+	mobilization_laws_cost_factor = cjc_prc_var_committee_mobilization_laws_cost_factor
+	economy_cost_factor = cjc_prc_var_committee_economy_cost_factor
+	stability_factor = cjc_prc_var_committee_stability_factor
+	war_support_factor = cjc_prc_var_committee_war_support_factor
+	boost_ideology_mission_factor = cjc_prc_var_committee_boost_ideology_mission_factor
+	send_volunteer_divisions_required = cjc_prc_var_committee_send_volunteer_divisions_required
+	send_volunteer_size = cjc_prc_var_committee_send_volunteer_size
+	send_volunteers_tension = cjc_prc_var_committee_send_volunteers_tension
+	operative_slot = cjc_prc_var_committee_operative_slot
+	agency_upgrade_time = cjc_prc_var_committee_agency_upgrade_time
+	intel_network_gain = cjc_prc_var_committee_intel_network_gain
+	intelligence_agency_defense = cjc_prc_var_committee_intelligence_agency_defense
+	civilian_intel_to_others = cjc_prc_var_committee_civilian_intel_to_others
+	enemy_operative_detection_chance = cjc_prc_var_committee_enemy_operative_detection_chance
+	enemy_operative_capture_chance_factor = cjc_prc_var_committee_enemy_operative_capture_chance_factor
+	army_intel_factor = cjc_prc_var_committee_army_intel_factor
+	navy_intel_factor = cjc_prc_var_committee_navy_intel_factor
+	airforce_intel_factor = cjc_prc_var_committee_airforce_intel_factor
+	civilian_intel_factor = cjc_prc_var_committee_civilian_intel_factor
+	stability_weekly = cjc_prc_var_committee_stability_weekly
+	surrender_limit = cjc_prc_var_committee_surrender_limit
+	mobilization_speed = cjc_prc_var_committee_mobilization_speed
+	production_speed_infrastructure_factor = cjc_prc_var_committee_production_speed_infrastructure_factor
+	production_speed_arms_factory_factor = cjc_prc_var_committee_production_speed_arms_factory_factor
+	production_speed_industrial_complex_factor = cjc_prc_var_committee_production_speed_industrial_complex_factor
+	production_factory_max_efficiency_factor = cjc_prc_var_committee_production_factory_max_efficiency_factor
+	production_factory_efficiency_gain_factor = cjc_prc_var_committee_production_factory_efficiency_gain_factor
+	line_change_production_efficiency_factor = cjc_prc_var_committee_line_change_production_efficiency_factor
+	industrial_capacity_factory = cjc_prc_var_committee_industrial_capacity_factory
+	industrial_capacity_dockyard = cjc_prc_var_committee_industrial_capacity_dockyard
+	local_resources_factor = cjc_prc_var_committee_local_resources_factor
+	global_building_slots_factor = cjc_prc_var_committee_global_building_slots_factor
+	production_lack_of_resource_penalty_factor = cjc_prc_var_committee_production_lack_of_resource_penalty_factor
+	industry_air_damage_factor = cjc_prc_var_committee_industry_air_damage_factor
+	research_speed_factor = cjc_prc_var_committee_research_speed_factor
+	MONTHLY_POPULATION = cjc_prc_var_committee_MONTHLY_POPULATION
+	conscription_factor = cjc_prc_var_committee_conscription_factor
+	drift_defence_factor = cjc_prc_var_committee_drift_defence_factor
+	army_org_factor = cjc_prc_var_committee_army_org_factor
+	compliance_gain = cjc_prc_var_committee_compliance_gain
+	resistance_target = cjc_prc_var_committee_resistance_target
+	resistance_target_on_our_occupied_states = cjc_prc_var_committee_resistance_target_on_our_occupied_states
+	opinion_gain_monthly_factor = cjc_prc_var_committee_opinion_gain_monthly_factor
+	improve_relations_maintain_cost_factor = cjc_prc_var_committee_improve_relations_maintain_cost_factor
+	propaganda_mission_factor = cjc_prc_var_committee_propaganda_mission_factor
+	subversive_activites_upkeep = cjc_prc_var_committee_subversive_activites_upkeep
+	control_trade_mission_factor = cjc_prc_var_committee_control_trade_mission_factor
+	weekly_manpower = cjc_prc_var_committee_weekly_manpower
+	industrial_concern_cost_factor = cjc_prc_var_committee_industrial_concern_cost_factor
+	defensive_war_stability_factor = cjc_prc_var_committee_defensive_war_stability_factor
+}
+
+cjc_ger_fall_blau_state_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_military_plans
+	
+	army_attack_factor = 0.15
+    breakthrough_factor = 0.1
+	army_defence_factor = 0.1
+}
+
+cjc_ger_dnieper_offense_state_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_military_plans
+	
+	army_attack_factor = 0.15
+    breakthrough_factor = 0.1
+}
+
+cjc_prc_unindustrilized_state_modifier = { #停滞的社会
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_resistance
+	
+	state_production_speed_buildings_factor = -0.20
+	local_factories = -0.1
+	local_resources_factor = -0.1
+	recruitable_population_factor = -0.3
+}
+
+cjc_prc_centralized_industry_state_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	
+	local_factories = 0.20
+	local_building_slots_factor = 0.20
+	state_resources_factor = 0.10
+	state_production_speed_buildings_factor = 0.05
+}
+
+cjc_prc_support_resources_state_modifier = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_increased_metal_production
+
+	state_resource_aluminium = 10
+	state_resource_tungsten = 20
+	state_resource_steel = 20
+	state_resource_chromium = 10
+	state_resource_rubber = 5
+	state_resource_oil = 5
+	local_factories = 0.20
+}
+
+yellow_river_blown_cjc = { #State Modifier
+	enable = { always = yes }
+	remove_trigger = {
+		ROOT = {
+			is_controlled_by = PRC
+			PRC = {
+				has_country_flag = cjc_prc_help_people_yellow_river_flag
+			}
+		}
+	}
+
+	icon = GFX_decision_hol_inundate_water_lines
+	
+	local_supply_impact_factor = 0.5
+	disable_strategic_redeployment = 1
+	state_resources_factor = -0.25
+	local_manpower = -0.5
+	army_speed_factor_for_controller = -0.25
+}
+
+cjc_america_state_modifier_fortilized_state = { #STATE MODIFIER
+	enable = { always = yes }
+	attacker_modifier = yes
+	remove_trigger = {
+		ROOT = {
+			owner = {
+				not = { has_government = communism }
+			}
+		}
+	}
+
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	air_cas_present_factor = -0.40
+	army_attack_factor = -0.6
+	ground_attack_factor = -0.40
+	compliance_growth = -0.5
+	resistance_growth = 0.5
+	resistance_target = 0.5
+	resistance_decay = -0.6
+	resistance_damage_to_garrison = 0.5
+}
+
+cjc_defence_our_land_state = { #STATE MODIFIER
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	recruitable_population_factor = 0.25
+	army_defence_factor = 0.3
+	army_attack_factor = 0.1
+	cas_damage_reduction = 0.1
+	state_production_speed_bunker_factor = 0.6
+	state_production_speed_coastal_bunker_factor = 0.6
+	state_production_speed_air_base_factor = 0.6
+	state_production_speed_anti_air_building_factor = 0.6
+}
+
+cjc_ger_wolfenstein_final_defence_line_state = { #STATE MODIFIER
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	recruitable_population_factor = 0.2
+	army_defence_factor = 0.15
+	army_attack_factor = 0.15
+	cas_damage_reduction = 0.2
+}
+
+cjc_ger_wolfenstein_final_defence_line_reinforced_state = { #STATE MODIFIER
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	recruitable_population_factor = 0.2
+	army_defence_factor = 0.3
+	army_attack_factor = 0.3
+	cas_damage_reduction = 0.2
+}
+
+cjc_united_anti_fascists_state_modifier = { #联合反对法西斯
+	enable = { always = yes }
+	icon = GFX_modifiers_generic_resistance
+	
+	recruitable_population_factor = 0.15
+	army_attack_factor = 0.1
+    breakthrough_factor = 0.1
+	army_defence_factor = 0.1
+	cas_damage_reduction = 0.2
+}
+
+cjc_ger_capital_germania_project_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	
+	state_production_speed_buildings_factor = 0.20
+	local_factories = 0.50
+	local_building_slots_factor = 0.2
+	state_resources_factor = 0.3
+	army_core_defence_factor = 0.25
+	army_core_attack_factor = 0.25
+	cas_damage_reduction = 0.2
+	recruitable_population_factor = 0.25
+	local_supplies_for_controller = 0.1
+}
+
+PRC_xic_defence_state_modifier = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_generic_military_plans
+	
+	army_core_defence_factor = 0.1
+	army_attack_factor = 0.05
+	cas_damage_reduction = 0.1
+}
+
+JAP_sabotage_mantetsu_railways_modifier = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_bul_macedonian_revolutionaries
+	
+	local_supplies = -0.2
+	army_speed_factor = -0.1
+}
+
+cjc_prc_defend_our_coastline_state = { #STATE MODIFIER
+	enable = {
+	    ROOT = {
+	 		controller = {
+				OR = {
+				    tag = PRC
+					is_in_faction_with = PRC
+				}
+	 		}
+	 	}
+	} 
+
+	icon = GFX_modifiers_generic_defense
+	
+	army_core_defence_factor = 0.15
+	amphibious_invasion_defence = 0.5
+} 
+
+PRC_shanbei_defence_state_modifier = { #STATE MODIFIER
+	enable = { always = yes }
+	remove_trigger = {
+		ROOT = {
+			not = {
+				is_controlled_by = PRC
+			}
+		}
+	}
+	icon = GFX_modifiers_generic_defense
+	
+	cas_damage_reduction = 0.1
+	army_core_defence_factor = 0.1
+	army_core_attack_factor = 0.05
+	local_supplies_for_controller = 0.15
+}
+
+PRC_defend_against_kmt_state_modifier = { #STATE MODIFIER
+	enable = { always = yes }
+	remove_trigger = {
+		ROOT = {
+			not = {
+				is_controlled_by = PRC
+			}
+		}
+	}
+	icon = GFX_modifiers_generic_defense
+	
+	army_core_defence_factor = 0.1
+	army_attack_factor = 0.05
+	cas_damage_reduction = 0.05
+}
+
+cjc_prc_offense_plan_starts_state_modifier = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_generic_military_plans
+	
+	breakthrough_factor = 0.15
+	army_defence_factor = 0.1
+	army_attack_factor = 0.15
+}

@@ -1,0 +1,105 @@
+areas = {
+
+	cjc_indo_china_peninsula = {
+        strategic_regions = {
+            142 
+			228
+			229
+			188
+			293
+			294
+			295
+			292
+        }
+    }
+	
+	cjc_fra_homeland_defense = {
+        strategic_regions = {
+            208 # france
+            20
+            19 # Calais
+			5 #比荷卢
+        }
+    }
+	
+	cjc_india_sub_continent = {
+        strategic_regions = {
+			230
+			31
+			231
+			290
+			153
+			254
+			296
+			291
+			190
+			251 #阿里，克什米尔
+        }
+    }
+	 
+	cjc_northeast_china = { #东北（空域：北满洲、东满洲、西满洲）
+        strategic_regions = {
+			155
+			242
+			243
+        }
+    }
+	
+	cjc_north_china = { #华北（空域：察哈尔、华北、山西）
+        strategic_regions = {
+			244
+			245
+			143
+        }
+    }
+	
+	cjc_jiang_zhe_hu_china = { #江浙沪（空域：江淮、华东）
+        strategic_regions = {
+			247
+			164
+        }
+    }
+	
+	cjc_southeast_china = { #东南（空域：华东）
+        strategic_regions = {
+			164
+        }
+    }
+	
+	cjc_south_china = { #华南（空域：广西）
+        strategic_regions = {
+			248
+        }
+    }
+	
+	cjc_central_china = { #中部（空域：华中、华南）
+        strategic_regions = {
+			246
+			165
+        }
+    }
+	
+	cjc_southwest_china = { #西南（空域：云南、西康、喜马拉雅）
+        strategic_regions = {
+			249
+			250
+			146
+        }
+    }
+	
+	cjc_northwest_china = { #西北（空域：华西、青海、塔克拉玛干、天山）
+        strategic_regions = {
+			144
+			200
+			252
+			145
+        }
+    }
+	
+	cjc_border_area_china = { #边区（TG开局根据地、晋系）（空域：察哈尔、山西）
+        strategic_regions = {
+			244
+			245
+        }
+    }
+}

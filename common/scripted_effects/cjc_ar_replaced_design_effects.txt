@@ -1,0 +1,378 @@
+cjc_jap_amphibious_medium_40_design_A = {
+	if = {
+		limit = { has_completed_focus = JAP_soviet_tank }
+		create_equipment_variant = {
+			name = "Sensha Type III Amph"
+			type = medium_tank_amphibious_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_medium_cannon_2
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = easy_maintenance
+				special_type_slot_4 = amphibious_drive
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 11
+				tank_nsb_armor_upgrade = 4
+			}
+			design_team = mio:JAP_morozov_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Sensha Type III Amph"
+			type = medium_tank_amphibious_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_medium_cannon_2
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = easy_maintenance
+				special_type_slot_4 = amphibious_drive
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 11
+				tank_nsb_armor_upgrade = 4
+			}
+			design_team = mio:JAP_osaka_army_arsenal_organization
+		}
+	}
+}
+
+cjc_jap_amphibious_medium_40_design_B = {
+	if = {
+		limit = { has_completed_focus = JAP_soviet_tank }
+		create_equipment_variant = {
+			name = "Sensha Type III AmphAT"
+			type = medium_tank_amphibious_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_high_velocity_cannon_2
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = easy_maintenance
+				special_type_slot_4 = amphibious_drive
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 11
+				tank_nsb_armor_upgrade = 4
+			}
+			design_team = mio:JAP_morozov_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Sensha Type III AmphAT"
+			type = medium_tank_amphibious_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_high_velocity_cannon_2
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = easy_maintenance
+				special_type_slot_4 = amphibious_drive
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 11
+				tank_nsb_armor_upgrade = 4
+			}
+			design_team = mio:JAP_osaka_army_arsenal_organization
+		}
+	}
+}
+
+cjc_jap_amphibious_medium_43_design_A = {
+	if = {
+		limit = { has_completed_focus = JAP_soviet_tank }
+		create_equipment_variant = {
+			name = "Sensha Type IV Amph"
+			type = medium_tank_amphibious_chassis_3
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_high_velocity_cannon_2
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_3
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = easy_maintenance
+				special_type_slot_4 = amphibious_drive
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 14
+				tank_nsb_armor_upgrade = 11
+			}
+			design_team = mio:JAP_morozov_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Sensha Type IV Amph"
+			type = medium_tank_amphibious_chassis_3
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_high_velocity_cannon_2
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_3
+				special_type_slot_2 = secondary_turret_small_cannon
+				special_type_slot_3 = easy_maintenance
+				special_type_slot_4 = amphibious_drive
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 14
+				tank_nsb_armor_upgrade = 11
+			}
+			design_team = mio:JAP_osaka_army_arsenal_organization
+		}
+	}
+}
+
+cjc_jap_amphibious_heavy_40_design_A = {
+	if = {
+		limit = {
+			or = {
+				has_completed_focus = JAP_soviet_tank
+				has_completed_focus = JAP_final_decicive_weapon
+			}
+		}
+		create_equipment_variant = {
+			name = "JuSensha 40dai Amph"
+			type = heavy_tank_amphibious_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_cannon_2
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = sloped_armor
+				special_type_slot_2 = easy_maintenance
+				special_type_slot_3 = tank_radio_2
+				special_type_slot_4 = amphibious_drive
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 7
+				tank_nsb_armor_upgrade = 10
+			}
+			design_team = mio:JAP_kirov_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "JuSensha 40dai Amph"
+			type = heavy_tank_amphibious_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_cannon_2
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = sloped_armor
+				special_type_slot_2 = easy_maintenance
+				special_type_slot_3 = tank_radio_2
+				special_type_slot_4 = amphibious_drive
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 7
+				tank_nsb_armor_upgrade = 10
+			}
+			design_team = mio:JAP_morozov_organization
+		}
+	}
+}
+
+cjc_jap_amphibious_heavy_43_design_A = {
+	if = {
+		limit = {
+			or = {
+				has_completed_focus = JAP_soviet_tank
+				has_completed_focus = JAP_final_decicive_weapon
+			}
+		}
+		create_equipment_variant = {
+			name = "JuSensha 43dai Amph"
+			type = heavy_tank_amphibious_chassis_3
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_cannon_3
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = sloped_armor
+				special_type_slot_2 = easy_maintenance
+				special_type_slot_3 = tank_radio_3
+				special_type_slot_4 = amphibious_drive
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 8
+				tank_nsb_armor_upgrade = 11
+			}
+			design_team = mio:JAP_kirov_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "JuSensha 43dai Amph"
+			type = heavy_tank_amphibious_chassis_3
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_cannon_3
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = sloped_armor
+				special_type_slot_2 = easy_maintenance
+				special_type_slot_3 = tank_radio_3
+				special_type_slot_4 = amphibious_drive
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 8
+				tank_nsb_armor_upgrade = 11
+			}
+			design_team = mio:JAP_morozov_organization
+		}
+	}
+}
+
+cjc_jap_light_tank_41_design_A = {
+	create_equipment_variant = {
+		name = "41Shiki Jidou Sensha"
+		type = light_tank_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_small_cannon
+			turret_type_slot = tank_light_three_man_tank_turret
+			suspension_type_slot = tank_wheeled_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = easy_maintenance
+			special_type_slot_3 = expanded_fuel_tank
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 13
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:JAP_osaka_army_arsenal_organization
+	}
+}
+
+cjc_jap_anti_air_40_design_A = {
+	if = {
+		limit = { has_completed_focus = JAP_soviet_tank }
+		create_equipment_variant = {
+			name = "Jiso Kosha Kikanho"
+			type = medium_tank_aa_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_anti_air_cannon_2
+				turret_type_slot = tank_light_two_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = easy_maintenance
+				special_type_slot_2 = additional_machine_guns
+				special_type_slot_3 = additional_machine_guns
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 10
+				tank_nsb_armor_upgrade = 4
+			}
+			design_team = mio:JAP_morozov_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Jiso Kosha Kikanho"
+			type = medium_tank_aa_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_anti_air_cannon_2
+				turret_type_slot = tank_light_two_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = easy_maintenance
+				special_type_slot_2 = additional_machine_guns
+				special_type_slot_3 = additional_machine_guns
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 10
+				tank_nsb_armor_upgrade = 4
+			}
+			design_team = mio:JAP_osaka_army_arsenal_organization
+		}
+	}
+}
+
+cjc_jap_anti_air_40_design_B = {
+	if = {
+		limit = { has_completed_focus = JAP_soviet_tank }
+		create_equipment_variant = {
+			name = "Jiso Kosha Kikanho"
+			type = medium_tank_aa_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_anti_air_cannon_3
+				turret_type_slot = tank_medium_two_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = easy_maintenance
+				special_type_slot_2 = additional_machine_guns
+				special_type_slot_3 = additional_machine_guns
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 10
+				tank_nsb_armor_upgrade = 4
+			}
+			design_team = mio:JAP_morozov_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Jiso Kosha Kikanho"
+			type = medium_tank_aa_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_anti_air_cannon_3
+				turret_type_slot = tank_medium_two_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = easy_maintenance
+				special_type_slot_2 = additional_machine_guns
+				special_type_slot_3 = additional_machine_guns
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 10
+				tank_nsb_armor_upgrade = 4
+			}
+			design_team = mio:JAP_osaka_army_arsenal_organization
+		}
+	}
+}

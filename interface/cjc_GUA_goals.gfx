@@ -1,0 +1,27 @@
+spriteTypes = {
+	#国策图标
+	spriteType = {
+		name = cjc_GFX_focus_generic_revolution
+		textureFile = "gfx/interface/goals/革命.png"
+	}
+	spriteType = {
+		name = cjc_GFX_focus_generic_money
+		textureFile = "gfx/interface/goals/货币.png"
+	}
+	spriteType = {
+		name = cjc_GFX_focus_generic_agricultural_economy
+		textureFile = "gfx/interface/goals/农业经济.png"
+	}
+	spriteType = {
+		name = cjc_GFX_focus_generic_agricultural_economy_2
+		textureFile = "gfx/interface/goals/农业经济2.png"
+	}
+	spriteType = {
+		name = cjc_GFX_focus_generic_culture
+		textureFile = "gfx/interface/goals/文化.png"
+	}
+	spriteType = {
+		name = cjc_GFX_focus_generic_resource
+		textureFile = "gfx/interface/goals/资源.png"
+	}
+}

@@ -1,0 +1,270 @@
+
+CSR_palace_of_soviets_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	
+	compliance_growth = -0.25
+	resistance_growth = 0.2
+	resistance_target = 0.3
+	resistance_decay = -0.5
+	resistance_damage_to_garrison = 0.5
+}
+
+CSR_palace_of_soviets_2_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	
+	state_production_speed_buildings_factor = 0.10
+	local_factories = 0.20
+	state_resources_factor = 0.2
+	army_core_defence_factor = 0.5
+	army_core_attack_factor = 0.15
+	recruitable_population_factor = 0.2
+}
+
+CSR_DniproHES_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	
+	state_production_speed_buildings_factor = 0.10
+	local_factories = 0.20
+	state_resources_factor = 0.2
+	local_building_slots_factor = 0.2
+}
+
+CSR_ural_industry_development_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	
+	state_production_speed_buildings_factor = 0.10
+	local_building_slots_factor = 0.4
+}
+
+CSR_siberia_development_project_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	
+	state_production_speed_buildings_factor = 0.10
+	local_resources_factor = 0.2
+	local_factories = 0.1
+	local_building_slots_factor = 0.2
+}
+
+CSR_siberia_railway_state_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ETH_state_development
+	
+	state_production_speed_buildings_factor = 0.05
+	local_supplies_for_controller = 0.1
+}
+
+SOV_defend_moscow = { #STATE MODIFIER覆写
+	enable = { always = yes }
+	remove_trigger = {
+		ROOT = {
+			not = {
+				is_controlled_by = SOV
+			}
+		}
+	}
+	icon = GFX_modifiers_SOV_defend_moscow
+	
+	recruitable_population_factor = 0.25
+	army_core_defence_factor = 0.2
+	army_core_attack_factor = 0.1
+	local_factories = -0.1
+	local_supplies_for_controller = 0.15
+}
+
+CSR_build_second_defence_line_modifier = { #enemy_army_speed_factor和enemy_local_supplies只对非地块控制者生效
+	enable = { always = yes }
+	remove_trigger = {
+		ROOT = {
+			not = {
+				is_controlled_by = SOV
+			}
+		}
+	}
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	enemy_army_speed_factor = -0.1
+	local_supplies_for_controller = 0.05
+	enemy_local_supplies = -0.05
+}
+
+CSR_rebuld_defence_line_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	cas_damage_reduction = 0.15
+	army_defence_factor = 0.2
+	army_attack_factor = 0.05
+	#max_dig_in = 5 #待测试
+}
+
+CSR_rebuld_defence_line_strengthen_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	cas_damage_reduction = 0.20
+	army_defence_factor = 0.3
+	army_attack_factor = 0.1
+	#max_dig_in = 5 #待测试
+}
+
+CSR_build_moscow_defence_line_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	army_core_defence_factor = 0.3
+	army_attack_factor = 0.15
+	cas_damage_reduction = 0.1
+	state_production_speed_bunker_factor = 0.5
+}
+
+CSR_build_leningrad_defence_line_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	army_core_defence_factor = 0.3
+	army_attack_factor = 0.15
+	cas_damage_reduction = 0.1
+	state_production_speed_bunker_factor = 0.5
+	state_production_speed_coastal_bunker_factor = 0.5
+}
+
+CSR_build_stalingrad_defence_line_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	army_core_defence_factor = 0.3
+	army_attack_factor = 0.15
+	cas_damage_reduction = 0.1
+	state_production_speed_bunker_factor = 0.5
+}
+
+CSR_build_caucasus_mountain_defence_line_modifier = {
+	enable = { always = yes }
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	army_core_defence_factor = 0.3
+	army_attack_factor = 0.1
+	cas_damage_reduction = 0.1
+	state_production_speed_bunker_factor = 0.5
+}
+
+CSR_SOV_factory_worker_militias_raised = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_factory_worker_militias
+	
+	army_defence_factor = 0.05
+	army_attack_factor = 0.05
+	breakthrough_factor = 0.05
+	local_factories = -0.1
+}
+
+CSR_SOV_civilian_labor_in_defense_mod = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	army_defence_factor = 0.1
+	local_supplies_for_controller = 0.1
+	state_production_speed_bunker_factor = 0.6
+	state_production_speed_coastal_bunker_factor = 0.6
+	local_manpower = -0.20
+	#local_factories = -0.1
+	#local_resources_factor = -0.1
+}
+
+cjc_state_modifier_fortilized_state = { #STATE MODIFIER
+	enable = { always = yes }
+	attacker_modifier = yes
+	remove_trigger = {
+		ROOT = {
+			not = {
+				is_owned_by = SOV
+			}
+		}
+	}
+
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	air_cas_present_factor = -0.3
+	army_attack_factor = -0.5
+	ground_attack_factor = -0.3
+	army_core_defence_factor = 0.1
+}
+
+cjc_state_modifier_destroy_road_set_barricades = { #STATE MODIFIER
+	enable = { always = yes }
+	attacker_modifier = yes
+
+	icon = GFX_unplanned_offensive
+	
+	air_cas_present_factor = -0.12
+	army_attack_factor = -0.2
+	ground_attack_factor = -0.12
+	army_speed_factor = -0.10
+	local_resources_factor = -0.1
+	army_core_defence_factor = 0.05
+}
+
+CSR_SOV_offense_plan_starts_state_modifier = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_generic_military_plans
+	
+	breakthrough_factor = 0.15
+	army_defence_factor = 0.1
+	army_attack_factor = 0.15
+}
+
+CSR_SOV_offense_plan_weaker_starts_state_modifier = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_generic_military_plans
+	
+	breakthrough_factor = 0.1
+	army_defence_factor = 0.05
+	army_attack_factor = 0.1
+}
+
+cjc_state_modifier_for_test_1 = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	army_core_defence_factor = 1.0
+	local_supplies_for_controller = 0.5
+}
+
+cjc_state_modifier_for_test_2 = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	breakthrough_factor = 1.0
+	army_attack_factor = 1.0
+}
+
+cjc_state_modifier_for_test_3 = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	
+	army_defence_factor = 1.0
+}
+
+CSR_SOV_stable_defence_in_this_area_state_modifier = { #STATE MODIFIER
+	enable = { always = yes }
+
+	icon = GFX_modifiers_generic_military_plans
+	
+	breakthrough_factor = 0.05
+	army_defence_factor = 0.1
+	army_attack_factor = 0.05
+	state_production_speed_bunker_factor = 0.3
+	state_production_speed_coastal_bunker_factor = 0.3
+}

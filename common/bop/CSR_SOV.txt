@@ -1,0 +1,65 @@
+
+NKVD_power_balance = {
+	initial_value = -0.4
+	left_side = cjc_NKVD_controllable_side
+	right_side = cjc_NKVD_OFC_side
+	decision_category = NKVD_balance_of_power_category
+	range = { #部分失控
+		id = cjc_NKVD_bop_mid
+		min = -0.2
+		max = 0.2
+		modifier = {
+			stability_factor = -0.05
+			custom_modifier_tooltip = CSR_SOV_low_prob_random_purge_tt
+		}
+	}
+	side = {
+		id = cjc_NKVD_controllable_side
+		icon = GFX_idea_SOV_system_decentralization
+		range = { #轻微失控
+			id = cjc_NKVD_controllable_1
+			min = -0.6
+			max = -0.2
+			modifier = {
+				
+			}
+		}
+		
+		range = { #有序
+			id = cjc_NKVD_controllable_2
+			min = -1
+			max = -0.6
+			modifier = {
+				political_power_gain = 0.05
+				custom_modifier_tooltip = CSR_SOV_paranoia_decrease_1_unit_per_week_tt
+			}
+		}
+	}
+	side = {
+		id = cjc_NKVD_OFC_side
+		icon = GFX_idea_anti_soviet_pact
+		range = { #严重失控
+			id = cjc_NKVD_OFC_1
+			min = 0.2
+			max = 0.6
+			modifier = {
+				stability_factor = -0.1
+				political_power_cost = 0.05
+				custom_modifier_tooltip = CSR_SOV_low_medium_prob_random_purge_tt
+			}
+		}
+		
+		range = { # 完全失控
+			id = cjc_NKVD_OFC_2
+			min = 0.6
+			max = 1
+			modifier = {
+				stability_factor = -0.2
+				political_power_cost = 0.15
+				custom_modifier_tooltip = CSR_SOV_country_fall_in_chaos_tt
+			}
+		}
+	}
+	
+}
+

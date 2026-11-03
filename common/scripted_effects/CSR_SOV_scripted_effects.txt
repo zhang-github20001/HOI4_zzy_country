@@ -1,0 +1,244 @@
+#EFFECTS FROM PURGES
+SOV_paranoia_daunt_generals_small_size_effect = {
+	set_temp_variable = { temp_targets_index = 0 }
+
+	while_loop_effect = {
+		limit = {
+			check_variable = { temp_targets_index = 3 compare = less_than }
+			any_army_leader = {
+				NOT = { has_character_flag = SOV_targeted_for_purge_flag }
+				NOT = { has_trait = trait_SOV_cowed_by_stalin_army }
+			}
+		}
+		random_army_leader = {
+			limit = {
+				NOT = { has_character_flag = SOV_targeted_for_purge_flag }
+				NOT = { has_trait = trait_SOV_cowed_by_stalin_army }
+			}
+			add_unit_leader_trait = trait_SOV_cowed_by_stalin_army
+		}
+		add_to_temp_variable = { temp_targets_index = 1 }
+		#log = "LOOP ROUND [?temp_targets_index]"
+	}
+
+	custom_effect_tooltip = SOV_daunt_generals_small_tt
+}
+
+CSR_SOV_replace_industrial_designer = {
+	custom_effect_tooltip = CSR_SOV_upgrade_industrial_designer_tt
+	if = {
+		limit = {
+			has_idea = stalingrad_tractor_factory
+		}
+		swap_ideas = {
+			remove_idea = stalingrad_tractor_factory
+			add_idea = stalingrad_tractor_factory_improved
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = leningrad_polytechnical_institute
+		}
+		swap_ideas = {
+			remove_idea = leningrad_polytechnical_institute
+			add_idea = leningrad_polytechnical_institute_improved
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = SOV_soviet_railways
+		}
+		swap_ideas = {
+			remove_idea = SOV_soviet_railways
+			add_idea = SOV_soviet_railways_improved
+		}
+	}
+}
+
+CSR_SOV_replace_industrial_designer_2_effect = {
+	#custom_effect_tooltip = CSR_SOV_upgrade_industrial_designer_2_tt
+	if = {
+		limit = {
+			has_idea = stalingrad_tractor_factory_improved
+		}
+		swap_ideas = {
+			remove_idea = stalingrad_tractor_factory_improved
+			add_idea = stalingrad_tractor_factory_improved_2
+		}
+		
+	}
+	else_if = {
+		limit = {
+			has_idea = leningrad_polytechnical_institute_improved
+		}
+		swap_ideas = {
+			remove_idea = leningrad_polytechnical_institute_improved
+			add_idea = leningrad_polytechnical_institute_improved_2
+		}
+		
+	}
+	else_if = {
+		limit = {
+			has_idea = SOV_soviet_railways_improved
+		}
+		swap_ideas = {
+			remove_idea = SOV_soviet_railways_improved
+			add_idea = SOV_soviet_railways_improved_2
+		}
+		
+	}
+}
+
+SOV_CSR_great_purge_army_trial_of_the_generals_effect = { #我们不想清洗随机将领
+	
+	country_event = NSB_soviet_paranoia_system_events.29 # TRIGGER EVENT (PHASE 5)
+
+	set_variable = { SOV_last_great_purge_area = 2 } #Set area purged to prevent same area from being purged twice in a row
+	set_country_flag = SOV_last_purge_flag
+}
+
+SOV_CSR_trigger_great_purge_third_moscow_trial_effect = { #我们不想清洗随机内阁
+	
+	country_event = NSB_soviet_paranoia_system_events.19 # TRIGGER EVENT
+
+	set_variable = { SOV_last_great_purge_area = 1 } #Set area purged to prevent same area from being purged twice in a row
+	set_country_flag = SOV_last_purge_flag
+}
+
+SOV_paranoia_decrease_1_unit_effect = {
+	if = {
+		limit = {
+			has_country_flag = SOV_paranoia_system_active_flag
+		}
+		custom_effect_tooltip = SOV_paranoia_decrease_1_unit_effect_tt
+		add_to_variable = { SOV_paranoia = -1 }
+		SOV_paranoia_clamp_and_update_ui_effect = yes
+	}
+}
+
+sov_CSR_start_mobilization_effect = {
+	hidden_effect = {
+		division_template = {
+			name = "Reserved Force"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = { ROOT = { has_full_control_of_state = PREV } }
+			prioritize = { 252 }
+			create_unit = {
+				division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0" 
+				owner = SOV
+				count = 10
+			}
+			
+		}
+	}
+}
+
+cjc_move_sov_industry_complex_to_mars_3_effect = {
+	if = {
+		limit = { industrial_complex > 2 }
+		remove_building = {
+			type = industrial_complex
+			level = 3
+		}
+		SOV = {
+			add_offsite_building = { type = industrial_complex level = 3 }
+		}
+	}
+	else_if = {
+		limit = { industrial_complex > 1 }
+		remove_building = {
+			type = industrial_complex
+			level = 2
+		}
+		SOV = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+	else_if = {
+		limit = { industrial_complex > 0 }
+		remove_building = {
+			type = industrial_complex
+			level = 1
+		}
+		SOV = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+}
+
+cjc_move_sov_arms_factory_to_mars_3_effect = {
+	if = {
+		limit = { arms_factory > 2 }
+		remove_building = {
+			type = arms_factory
+			level = 3
+		}
+		SOV = {
+			add_offsite_building = { type = arms_factory level = 3 }
+		}
+	}
+	else_if = {
+		limit = { arms_factory > 1 }
+		remove_building = {
+			type = arms_factory
+			level = 2
+		}
+		SOV = {
+			add_offsite_building = { type = arms_factory level = 2 }
+		}
+	}
+	else_if = {
+		limit = { arms_factory > 0 }
+		remove_building = {
+			type = arms_factory
+			level = 1
+		}
+		SOV = {
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+}
+
+cjc_move_sov_dockyard_to_mars_3_effect = {
+	if = {
+		limit = { dockyard > 2 }
+		remove_building = {
+			type = dockyard
+			level = 3
+		}
+		SOV = {
+			add_offsite_building = { type = dockyard level = 3 }
+		}
+	}
+	else_if = {
+		limit = { dockyard > 1 }
+		remove_building = {
+			type = dockyard
+			level = 2
+		}
+		SOV = {
+			add_offsite_building = { type = dockyard level = 2 }
+		}
+	}
+	else_if = {
+		limit = { dockyard > 0 }
+		remove_building = {
+			type = dockyard
+			level = 1
+		}
+		SOV = {
+			add_offsite_building = { type = dockyard level = 1 }
+		}
+	}
+}

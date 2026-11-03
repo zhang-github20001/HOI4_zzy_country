@@ -1,0 +1,4439 @@
+Ger_babarosa_attack = {
+
+	cjc_babarosa_reinforced_to_start = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			not = {
+				has_war_with = SOV
+				has_idea = cjc_ger_idea_great_germania_victory
+			}
+		}
+
+		visible = {
+			not = { has_government = communism }
+			has_completed_focus = GER_war_with_the_ussr #GER_ussr_war_goal
+			SOV = {
+				is_neighbor_of = GER
+				not = {
+					is_in_faction_with = GER
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 0
+		days_remove = 20
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+		
+		remove_effect = {
+			if = {
+				limit = {
+					and = {
+						is_ai = yes
+						not = {
+							has_war_with = SOV
+						}
+					}
+				}
+				GER = {
+					declare_war_on = {
+						type = annex_everything
+						target = SOV
+					}
+				}
+			}
+		}	
+	}
+	
+	cjc_ger_force_to_attack_pol_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date < 1941.1.1
+			surrender_progress < 0.15
+			has_government = fascism
+			not = {
+				is_in_faction_with = POL
+			}
+			has_wargoal_against = POL
+		}
+		visible = {
+			has_government = fascism
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 30
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = {
+						has_war_with = POL
+					}
+					country_exists = POL
+					POL = {
+						has_capitulated = no
+					}
+				}
+				declare_war_on = {
+					type = annex_everything
+					target = POL
+				}
+			}
+		}
+	}
+	
+	cjc_require_ai_ita_to_join_war = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			
+		}
+
+		visible = {
+			is_in_faction_with = ITA
+			is_in_faction_with = ENG
+			has_war_with = FRA
+			
+			ITA = {
+				is_ai = yes
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 1
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+		complete_effect = {
+			add_to_war = {
+				targeted_alliance = ITA
+				enemy = FRA
+				hostility_reason = asked_to_join
+			}
+			if = {
+				limit = {
+					has_war_with = YUG
+				}
+				add_to_war = {
+					targeted_alliance = ITA
+					enemy = YUG
+					hostility_reason = asked_to_join
+				}
+			}
+		}	
+	}
+	
+	cjc_ger_get_1940_fighter_tech = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			or = {
+				date > 1940.11.1
+				has_tech = improved_small_airframe
+			}
+		}
+		visible = {
+			has_dlc = "By Blood Alone"
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = { has_tech = improved_small_airframe }
+				set_technology = { aa_hmg = 1 }
+				set_technology = { engines_3 = 1 }
+			}
+			else = {
+				set_technology = { improved_small_airframe = 1 }
+				set_technology = { aa_hmg = 1 }
+				set_technology = { engines_3 = 1 }
+			}
+			
+		}
+	}
+	
+	cjc_ger_buff_to_production_1936 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1936.2.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					cjc_german_buff_mod_is_on = no
+				}
+				add_ideas = cjc_common_idea_ai_production_buff_1
+			}
+			#add_ideas = cjc_ger_idea_ai_buff_1
+			add_ideas = cjc_common_idea_ai_attrition_buff_1
+		}
+	}
+	
+	cjc_ger_ai_division_production_0 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1936.6.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				cjc_german_buff_mod_is_on = yes
+			}
+		}
+		complete_effect = {
+			ger_ai_build_army_standard_1 = yes
+			ger_ai_build_army_standard_1D = yes #80in, 1ar
+			army_experience = 10
+			hidden_effect = {
+				division_template = {
+					name = "Infantry Type I"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+						infantry = { x = 3 y = 0 }
+						infantry = { x = 3 y = 1 }
+						infantry = { x = 3 y = 2 }
+						artillery_brigade = { x = 4 y = 0 }
+					}
+					regimental_support = {
+						fire_support = { x = 0 y = 0 }
+						fire_support = { x = 1 y = 0 }
+						fire_support = { x = 2 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						logistics_company = { x = 0 y = 2 }
+						artillery = { x = 0 y = 3 }
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"SS Type 1\" division_template = \"Infantry Type I\" start_experience_factor = 0.3" 
+						owner = GER
+					}
+				}
+				division_template = {
+					name = "Early Light Armor Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						light_armor = { x = 2 y = 0 }
+						light_armor = { x = 2 y = 1 }
+						light_armor = { x = 2 y = 2 }
+						light_armor = { x = 3 y = 0 }
+						light_armor = { x = 3 y = 1 }
+						light_armor = { x = 3 y = 2 }
+					}
+					regimental_support = {
+						anti_air_battery = { x = 0 y = 0 }
+						anti_air_battery = { x = 1 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						logistics_company = { x = 0 y = 2 }
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"SS Type 2\" division_template = \"Early Light Armor Division\" start_experience_factor = 0.3" 
+						owner = GER
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_ger_ai_division_production_0B = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1938.8.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				cjc_german_buff_mod_is_on = yes
+			}
+		}
+		complete_effect = {
+			ger_ai_build_army_standard_1B = yes #180in, 1ar
+			#set_technology = { cjc_ai_extra_production_tech_2 = 1 }
+		}
+	}
+	
+	cjc_ger_ai_division_production_0_armor = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1938.1.1
+			has_tech = basic_medium_tank_chassis
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				cjc_german_buff_mod_is_on = yes
+			}
+		}
+		complete_effect = {
+			ger_ai_build_army_standard_1E = yes #180in, 51ar
+		}	
+	}
+	
+	cjc_ger_ai_division_production_0C = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1939.8.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				cjc_german_buff_mod_is_on = yes
+			}
+		}
+		complete_effect = {
+			ger_ai_build_army_standard_1C = yes #300in, 51ar
+		}
+	}
+	
+	cjc_ger_ai_division_production_1 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1940.1.1
+			has_tech = improved_medium_tank_chassis
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				cjc_german_buff_mod_is_on = yes
+			}
+		}
+		complete_effect = {
+			ger_ai_build_army_standard_2 = yes #300in, 151ar
+			ger_ai_build_army_paratroopers_1 = yes #别造空降部队了
+		}	
+	}
+	
+	cjc_ger_ai_division_production_2 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1942.5.1
+			has_war = yes
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				cjc_german_buff_mod_is_on = yes
+			}
+		}
+		complete_effect = {
+			ger_ai_build_army_standard_3 = yes #700in, 431ar
+		}
+	}
+	
+	cjc_ger_ai_division_production_3 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1944.1.1
+			has_war = yes
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				cjc_german_buff_mod_is_on = yes
+			}
+		}
+		complete_effect = {
+			ger_ai_build_army_standard_4 = yes #1300in, 831ar
+		}
+	}
+	
+	cjc_ger_ai_standard_infantry_template_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1939.1.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			hidden_effect = {
+				cjc_ger_standard_infantry_35_template_A = yes
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"Deutsch Wehrmacht\" division_template = \"Deutsch Wehrmacht\" start_experience_factor = 0.2" 
+						owner = GER
+					}
+				}
+			}
+			add_manpower = 100000
+			
+			every_country_division = {
+				limit = {
+					division_has_majority_template = infantry
+					#is_unit_template_reserves = no
+					#division_has_battalion_in_template = artillery
+					division_has_battalion_in_template = artillery_brigade
+				}
+				change_division_template = {
+					division_template = "Deutsch Wehrmacht" 
+				}
+			}
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 200 }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 200 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 200 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 200 }
+		}
+	}
+	
+	cjc_GER_ai_standard_armor_template = { 
+
+		icon = generic_independence
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1940.5.1
+			or = {
+				has_tech = improved_medium_tank_chassis
+				date > 1940.7.1
+			}
+			
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 90
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_tech = improved_medium_tank_chassis }
+				}
+				set_technology = { improved_medium_tank_chassis = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = artillery1 }
+				}
+				set_technology = { artillery1 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = artillery2 }
+				}
+				set_technology = { artillery2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = artillery3 }
+				}
+				set_technology = { artillery3 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = antitank1 }
+				}
+				set_technology = { antitank1 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = antitank2 }
+				}
+				set_technology = { antitank2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = electronic_mechanical_engineering }
+				}
+				set_technology = { electronic_mechanical_engineering = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = radio }
+				}
+				set_technology = { radio = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = improved_radio }
+				}
+				set_technology = { improved_radio = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_logistics_company }
+				}
+				set_technology = { tech_logistics_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_maintenance_company }
+				}
+				set_technology = { tech_maintenance_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_maintenance_company2 }
+				}
+				set_technology = { tech_maintenance_company2 = 1 }
+			}
+			cjc_ger_medium_tank_40_design_A = yes
+			if = {
+				limit = {
+					has_tech = advanced_medium_tank_chassis
+				}
+				add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 500 }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 500 }
+			}
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 500 }
+			hidden_effect = {
+				cjc_ger_standard_armor_medium_35_template_A = yes
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"Deutsches Panzer Division\" division_template = \"National Panzer Division\" start_experience_factor = 0.4" 
+						owner = GER
+					}
+					create_unit = {
+						division = "name = \"Deutsches Panzer Division\" division_template = \"National Panzer Division\" start_experience_factor = 0.4" 
+						owner = GER
+					}
+				}
+			}
+		}
+		remove_effect = {
+			set_country_flag = cjc_GER_ai_can_repeat_get_standard_armor_flag
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"Deutsches Panzer Division\" division_template = \"National Panzer Division\" start_experience_factor = 0.4" 
+						owner = GER
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_GER_ai_get_standard_armor_extra_1 = { 
+		icon = generic_independence
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_country_flag = cjc_GER_ai_can_repeat_get_standard_armor_flag
+			date > 1941.3.1
+			or = {
+				has_war_with = SOV
+				date > 1941.7.1
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+			modifier = {
+				factor = 0
+				cjc_german_buff_mod_is_on = yes
+			}
+		}
+		modifier = {
+			
+		}
+		remove_effect = {
+			ger_ai_build_army_garrison_1 = yes
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"Deutsches Panzer Division\" division_template = \"National Panzer Division\" start_experience_factor = 0.4" 
+						owner = GER
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_GER_ai_repeat_get_standard_armor = { 
+
+		icon = generic_independence
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_country_flag = cjc_GER_ai_can_repeat_get_standard_armor_flag
+		}
+		visible = {
+			is_ai = yes
+			has_global_flag = cjc_debug_flag #废弃
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 360
+		ai_will_do = {
+			factor = 0
+		}
+		modifier = {
+			
+		}
+		remove_effect = {
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"Deutsches Panzer Division\" division_template = \"National Panzer Division\" start_experience_factor = 0.3" 
+						owner = GER
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_GER_ai_get_newest_armor_design = {
+
+		icon = generic_independence
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_tech = advanced_medium_tank_chassis
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 180
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			cjc_ger_medium_tank_43_design_A = yes
+		}
+		remove_effect = {
+			cjc_ger_medium_tank_43_design_A = yes
+		}
+	}
+	
+	cjc_ger_use_correct_army_spirit_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			#any_country = {
+			#	is_ai = no
+			#	num_of_factories > 100
+			#	has_war_with = GER
+			#}
+			date > 1940.6.1
+			#or = {
+			#	has_country_flag = ger_ai_super_panzer_division_3
+			#	has_country_flag = ger_ai_super_panzer_division_3_2
+			#	has_country_flag = ger_ai_super_panzer_division_2
+			#}
+		}
+
+		visible = {
+			
+		}
+
+		fire_only_once = yes
+
+		cost = 0
+		days_remove = 10
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+		remove_effect = {
+			add_ideas = quick_improvisation_spirit
+		}
+	}
+	
+	cjc_ger_use_correct_army_advisor_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_completed_focus = GER_instill_auftragstaktik
+			or = {
+				GER_ludwig_beck = {
+					is_hired_as_advisor = yes
+				}
+				GER_wilhelm_keitel = {
+					is_hired_as_advisor = yes
+				}
+				GER_walther_von_brauchitsch = {
+					is_hired_as_advisor = yes
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+
+		fire_only_once = yes
+
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					GER_ludwig_beck = { is_hired_as_advisor = yes }
+				}
+				deactivate_advisor = ludwig_beck
+			}
+			if = {
+				limit = {
+					GER_wilhelm_keitel = { is_hired_as_advisor = yes }
+				}
+				deactivate_advisor = wilhelm_keitel
+			}
+			if = {
+				limit = {
+					GER_walther_von_brauchitsch = { is_hired_as_advisor = yes }
+				}
+				deactivate_advisor = walther_von_brauchitsch
+			}
+			activate_advisor = franz_halder
+		}
+	}
+	
+	cjc_ger_mayer_is_dump_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_completed_focus = GER_expanding_the_luftwaffe
+			or = {
+				GER_hermann_goring = {
+					is_hired_as_advisor = yes
+				}
+				GER_albert_kesselring = {
+					is_hired_as_advisor = yes
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+
+		fire_only_once = yes
+
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					GER_hermann_goring = { is_hired_as_advisor = yes }
+				}
+				deactivate_advisor = GER_hermann_goring
+			}
+			if = {
+				limit = {
+					GER_albert_kesselring = { is_hired_as_advisor = yes }
+				}
+				deactivate_advisor = albert_kesselring
+			}
+			activate_advisor = ritter_von_greim
+		}
+	}
+	
+	cjc_ger_panzer_module_starts_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+				#has_war_with = GER
+			}
+			date > 1938.1.1
+		}
+
+		visible = {
+			
+		}
+
+		fire_only_once = yes
+
+		cost = 0
+		days_remove = 2
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					has_country_flag = ger_ai_super_panzer_division_3
+				}
+				country_event = cjc_common.2603
+				if = {
+					limit = {
+						not = { has_global_flag = cjc_global_panzer_strengthen_level_3_flag }
+					}
+					set_global_flag = cjc_global_panzer_strengthen_level_3_flag
+				}
+				if = {
+					limit = {
+						not = { has_country_flag = cjc_this_country_got_panzer_strengthen_flag }
+					}
+					set_country_flag = cjc_this_country_got_panzer_strengthen_flag
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = ger_ai_super_panzer_division_3_2
+				}
+				country_event = cjc_common.260302
+				if = {
+					limit = {
+						not = { has_global_flag = cjc_global_panzer_strengthen_level_2_flag }
+					}
+					set_global_flag = cjc_global_panzer_strengthen_level_2_flag
+				}
+				if = {
+					limit = {
+						not = { has_country_flag = cjc_this_country_got_panzer_strengthen_flag }
+					}
+					set_country_flag = cjc_this_country_got_panzer_strengthen_flag
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = ger_ai_super_panzer_division_2
+				}
+				country_event = cjc_common.2602
+				if = {
+					limit = {
+						not = { has_global_flag = cjc_global_panzer_strengthen_level_1_flag }
+					}
+					set_global_flag = cjc_global_panzer_strengthen_level_1_flag
+				}
+				if = {
+					limit = {
+						not = { has_country_flag = cjc_this_country_got_panzer_strengthen_flag }
+					}
+					set_country_flag = cjc_this_country_got_panzer_strengthen_flag
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = ger_ai_super_panzer_division_1
+				}
+				country_event = cjc_common.2601
+				if = {
+					limit = {
+						not = { has_global_flag = cjc_global_panzer_strengthen_level_1_flag }
+					}
+					set_global_flag = cjc_global_panzer_strengthen_level_1_flag
+				}
+				if = {
+					limit = {
+						not = { has_country_flag = cjc_this_country_got_panzer_strengthen_flag }
+					}
+					set_country_flag = cjc_this_country_got_panzer_strengthen_flag
+				}
+			}
+			
+		}
+	}
+	
+	cjc_ger_super_panzer_division_level_1 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war = yes
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+			}
+			has_country_flag = ger_ai_super_panzer_division_1_start
+			surrender_progress < 0.90
+		}
+
+		visible = {
+			
+		}
+
+		fire_only_once = no
+
+		cost = 0
+		days_remove = 120
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_tech = cjc_ai_ger_buff_tank_production_tech_1 }
+				}
+				set_technology = { cjc_ai_ger_buff_tank_production_tech_1 = 1 }
+			}
+			
+			if = {
+				limit = { date > 1943.1.1 }
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_1_1944 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_1_1944
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_1_1943 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_1_1943
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_1_1942 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_1_1942
+				}
+			}
+			else_if = {
+				limit = { date > 1942.1.1 }
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_1_1943 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_1_1943
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_1_1942 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_1_1942
+				}
+			}
+			else = {
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_1_1942 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_1_1942
+				}
+			}
+			
+			#add_manpower = 20000
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.2" 
+						owner = GER
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 120
+								surrender_progress < 0.80
+								date > 1941.8.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.2" 
+							owner = GER
+						}
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 240
+								surrender_progress < 0.60
+								date > 1942.4.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.2" 
+							owner = GER
+						}
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 360
+								surrender_progress < 0.40
+								date > 1943.1.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.2" 
+							owner = GER
+						}
+					}
+				}
+			}
+		}	
+	}
+	
+	cjc_ger_super_panzer_division_level_2 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war = yes
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+			}
+			has_country_flag = ger_ai_super_panzer_division_2_start
+			surrender_progress < 0.90
+		}
+
+		visible = {
+			
+		}
+
+		fire_only_once = no
+
+		cost = 0
+		days_remove = 120
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_tech = cjc_ai_ger_buff_tank_production_tech_2 }
+				}
+				set_technology = { cjc_ai_ger_buff_tank_production_tech_2 = 1 }
+			}
+			
+			if = {
+				limit = { date > 1943.1.1 }
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_2_1944 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_2_1944
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_2_1943 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_2_1943
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_2_1942 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_2_1942
+				}
+			}
+			else_if = {
+				limit = { date > 1942.1.1 }
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_2_1943 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_2_1943
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_2_1942 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_2_1942
+				}
+			}
+			else = {
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_2_1942 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_2_1942
+				}
+			}
+			
+			add_manpower = 10000
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.6" 
+						owner = GER
+					}
+					create_unit = {
+						division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.6" 
+						owner = GER
+					}
+					create_unit = {
+						division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.6" 
+						owner = GER
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 120
+								surrender_progress < 0.80
+								date > 1941.8.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.5" 
+							owner = GER
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.5" 
+							owner = GER
+						}
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 240
+								surrender_progress < 0.60
+								date > 1942.4.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.5" 
+							owner = GER
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.5" 
+							owner = GER
+						}
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 360
+								surrender_progress < 0.40
+								date > 1943.1.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.5" 
+							owner = GER
+						}
+					}
+				}
+			}
+		}	
+	}
+	
+	cjc_ger_super_panzer_division_level_3 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war = yes
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+			}
+			has_country_flag = ger_ai_super_panzer_division_3_start
+			surrender_progress < 0.90
+		}
+
+		visible = {
+			
+		}
+
+		fire_only_once = no
+
+		cost = 0
+		days_remove = 120
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					date > 1942.1.1
+					not = { has_country_flag = cjc_ger_special_mastery_get_1942_flag }
+				}
+				add_mastery = {
+					amount = 200
+					folder = special_forces
+				}
+				set_country_flag = cjc_ger_special_mastery_get_1942_flag
+			}
+			if = {
+				limit = {
+					date > 1943.1.1
+					not = { has_country_flag = cjc_ger_special_mastery_get_1943_flag }
+				}
+				add_mastery = {
+					amount = 250
+					folder = special_forces
+				}
+				set_country_flag = cjc_ger_special_mastery_get_1943_flag
+			}
+			if = {
+				limit = {
+					date > 1944.1.1
+					not = { has_country_flag = cjc_ger_special_mastery_get_1944_flag }
+				}
+				add_mastery = {
+					amount = 250
+					folder = special_forces
+				}
+				set_country_flag = cjc_ger_special_mastery_get_1944_flag
+			}
+			
+			if = {
+				limit = {
+					not = { has_tech = cjc_ai_ger_buff_tank_production_tech_3 }
+				}
+				set_technology = { cjc_ai_ger_buff_tank_production_tech_3 = 1 }
+			}
+			
+			if = {
+				limit = { date > 1943.1.1 }
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_4_1944 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_4_1944
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_4_1943 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_4_1943
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_4_1942 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_4_1942
+				}
+			}
+			else_if = {
+				limit = { date > 1942.1.1 }
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_4_1943 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_4_1943
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_4_1942 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_4_1942
+				}
+			}
+			else = {
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_4_1942 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_4_1942
+				}
+			}
+			
+			add_manpower = 20000
+			
+			if = {
+				limit = { has_country_flag = ger_ai_super_panzer_division_3_extra_strengthen }
+				add_manpower = 10000
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_4_extra } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_4_extra
+				}
+			}
+			#开了希望的话，后续部队将是43两栖，但第一批不是
+			if = {
+				limit = {
+					has_country_flag = ger_ai_super_panzer_division_3_extra_strengthen
+					not = { has_country_flag = ger_ai_super_panzer_division_3_extra_design_given }
+				}
+				if = {
+					limit = { not = { has_tech = antitank4 } }
+					set_technology = { antitank4 = 1 }
+				}
+				if = {
+					limit = { not = { has_tech = antitank5 } }
+					set_technology = { antitank5 = 1 }
+				}
+				if = {
+					limit = { not = { has_tech = advanced_heavy_tank_chassis } }
+					set_technology = { advanced_heavy_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = amphibious_mechanized_infantry_2 }
+					}
+					set_technology = { amphibious_mechanized_infantry_2 = 1 }
+				}
+				cjc_ger_amphibious_tigher_design_A = yes
+				set_country_flag = ger_ai_super_panzer_division_3_extra_design_given
+			}
+			
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.8" 
+						owner = GER
+						count = 3
+					}
+					if = {
+						limit = {
+							GER = { has_country_flag = ger_ai_super_panzer_division_3_extra_strengthen }
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.8"
+							owner = GER
+							count = 3
+						}
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 120
+								surrender_progress < 0.80
+								date > 1941.8.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.8" 
+							owner = GER
+							count = 2
+						}
+						if = {
+							limit = {
+								GER = { has_country_flag = ger_ai_super_panzer_division_3_extra_strengthen }
+							}
+							create_unit = {
+								division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.8"
+								owner = GER
+								count = 2
+							}
+						}
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 240
+								surrender_progress < 0.60
+								date > 1942.4.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.8" 
+							owner = GER
+							count = 2
+						}
+						if = {
+							limit = {
+								GER = { has_country_flag = ger_ai_super_panzer_division_3_extra_strengthen }
+							}
+							create_unit = {
+								division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.8"
+								owner = GER
+								count = 2
+							}
+						}
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 360
+								surrender_progress < 0.40
+								date > 1943.1.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.8" 
+							owner = GER
+							count = 2
+						}
+						if = {
+							limit = {
+								GER = { has_country_flag = ger_ai_super_panzer_division_3_extra_strengthen }
+							}
+							create_unit = {
+								division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.8"
+								owner = GER
+								count = 1
+							}
+						}
+					}
+				}
+			}
+		}	
+	}
+	
+	cjc_ger_super_panzer_division_level_3_2 = { # 新难度
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war = yes
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+			}
+			has_country_flag = ger_ai_super_panzer_division_3_2_start
+			surrender_progress < 0.90
+		}
+
+		visible = {
+			
+		}
+
+		fire_only_once = no
+
+		cost = 0
+		days_remove = 120
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					date > 1942.1.1
+					not = { has_country_flag = cjc_ger_special_mastery_get_1942_flag }
+				}
+				add_mastery = {
+					amount = 200
+					folder = special_forces
+				}
+				set_country_flag = cjc_ger_special_mastery_get_1942_flag
+			}
+			if = {
+				limit = {
+					date > 1943.1.1
+					not = { has_country_flag = cjc_ger_special_mastery_get_1943_flag }
+				}
+				add_mastery = {
+					amount = 250
+					folder = special_forces
+				}
+				set_country_flag = cjc_ger_special_mastery_get_1943_flag
+			}
+			if = {
+				limit = {
+					date > 1944.1.1
+					not = { has_country_flag = cjc_ger_special_mastery_get_1944_flag }
+				}
+				add_mastery = {
+					amount = 250
+					folder = special_forces
+				}
+				set_country_flag = cjc_ger_special_mastery_get_1944_flag
+			}
+			
+			if = {
+				limit = {
+					not = { has_tech = cjc_ai_ger_buff_tank_production_tech_3_2 }
+				}
+				set_technology = { cjc_ai_ger_buff_tank_production_tech_3_2 = 1 }
+			}
+			
+			if = {
+				limit = { date > 1943.1.1 }
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_3_1944 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_3_1944
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_3_1943 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_3_1943
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_3_1942 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_3_1942
+				}
+			}
+			else_if = {
+				limit = { date > 1942.1.1 }
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_3_1943 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_3_1943
+				}
+				if = {
+					limit = { has_idea = cjc_ger_idea_ai_superpanzer_production_3_1942 }
+					remove_ideas = cjc_ger_idea_ai_superpanzer_production_3_1942
+				}
+			}
+			else = {
+				if = {
+					limit = { not = { has_idea = cjc_ger_idea_ai_superpanzer_production_3_1942 } }
+					add_ideas = cjc_ger_idea_ai_superpanzer_production_3_1942
+				}
+			}
+			
+			add_manpower = 10000
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.6" 
+						owner = GER
+						count = 3
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 120
+								surrender_progress < 0.80
+								date > 1941.8.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.6" 
+							owner = GER
+							count = 2
+						}
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 240
+								surrender_progress < 0.60
+								date > 1942.4.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.6" 
+							owner = GER
+							count = 2
+						}
+					}
+					if = {
+						limit = {
+							GER = {
+								num_of_factories > 360
+								surrender_progress < 0.40
+								date > 1943.1.1
+							}
+						}
+						create_unit = {
+							division = "name = \"Deutsches Panzer\" division_template = \"Deutsches_Panzer_Division_00\" start_experience_factor = 0.6" 
+							owner = GER
+							count = 2
+						}
+					}
+				}
+			}
+		}	
+	}
+	
+	cjc_ger_extra__manpower_setup = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			is_ai = yes
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ger_etra_manpower_rule
+						option = cjc_ger_infinite_manpower_rule
+					}
+				}
+				set_country_flag = ger_ai_ultimate_manpower_event_flag
+			}
+			else_if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ger_etra_manpower_rule
+						option = cjc_ger_1m_per_year_etra_manpower_rule
+					}
+				}
+				add_manpower = 1000000
+				set_country_flag = cjc_ger_more_continuous_manpower_flag
+			}
+			else_if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ger_etra_manpower_rule
+						option = cjc_ger_etra_6m_manpower_rule
+					}
+				}
+				add_manpower = 2000000
+				add_manpower = 2000000
+				add_manpower = 2000000
+			}
+			else_if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ger_etra_manpower_rule
+						option = DEFAULT
+					}
+				}
+				add_manpower = 2000000
+			}
+		}	
+	}
+	
+	cjc_ger_ultimate_manpower = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_country_flag = ger_ai_ultimate_manpower_event_flag
+			has_manpower < 12000000
+		}
+
+		visible = {
+			
+		}
+
+		fire_only_once = no
+
+		cost = 0
+		days_remove = 5
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_manpower = 2000000
+		}	
+	}
+	
+	cjc_ger_continue_manpower_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_country_flag = ger_ai_continue_manpower_event_flag
+		}
+
+		visible = {
+			has_global_flag = cjc_debug_flag
+		}
+
+		fire_only_once = no
+
+		cost = 0
+		days_remove = 365
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0 #100
+		}
+		complete_effect = {
+			add_manpower = 1000000
+		}	
+	}
+	
+	cjc_ger_continue_manpower_decision_2 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+			date > 1937.1.1
+		}
+
+		visible = {
+			has_country_flag = cjc_ger_more_continuous_manpower_flag
+		}
+
+		fire_only_once = no
+
+		cost = 0
+		days_remove = 30
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_manpower = 90000
+		}
+	}
+	
+	cjc_ger_delete_tur_investment_debug = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			has_idea = TUR_investment_financing_spirit
+			date > 1940.1.1
+		}
+		visible = {
+			has_idea = TUR_investment_financing_spirit
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			remove_ideas = TUR_investment_financing_spirit
+		}	
+	}
+	
+	cjc_ger_debug_build_army_motorized = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1937.1.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				cjc_german_buff_mod_is_on = yes
+			}
+		}
+		complete_effect = {
+			ger_ai_build_army_motorized_1 = yes
+		}
+	}
+	
+	cjc_ger_debug_build_army_motorized_2 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1938.1.1
+			has_war = yes
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				cjc_german_buff_mod_is_on = yes
+			}
+		}
+		complete_effect = {
+			ger_ai_build_army_motorized_2 = yes
+		}
+	}
+	
+	cjc_ger_1939_industry_tech_1 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1939.3.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = { not = { has_tech = construction2 } }
+				set_technology = { construction2 = 1 }
+			}
+			if = {
+				limit = { not = { has_tech = construction3 } }
+				set_technology = { construction3 = 1 }
+			}
+			if = {
+				limit = { not = { has_tech = excavation2 } }
+				set_technology = { excavation2 = 1 }
+			}
+			if = {
+				limit = { not = { has_tech = excavation3 } }
+				set_technology = { excavation3 = 1 }
+			}
+			if = {
+				limit = { not = { has_tech = improved_machine_tools } }
+				set_technology = { improved_machine_tools = 1 }
+			}
+			if = {
+				limit = { not = { has_tech = advanced_machine_tools } }
+				set_technology = { advanced_machine_tools = 1 }
+			}
+		}
+	}
+	
+	cjc_ger_anti_air_tech_1 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1940.1.1
+			has_tech = interwar_antiair
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = { not = { has_tech = antiair1 } }
+				set_technology = { antiair1 = 1 }
+			}
+		}
+	}
+	
+	cjc_ger_anti_air_tech_2 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1941.1.1
+			has_tech = antiair1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = { not = { has_tech = antiair2 } }
+				set_technology = { antiair2 = 1 }
+			}
+		}	
+	}
+	
+	cjc_ger_anti_air_tech_3 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1941.9.1
+			has_tech = antiair2
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = { not = { has_tech = antiair3 } }
+				set_technology = { antiair3 = 1 }
+			}
+		}	
+	}
+	
+	cjc_ger_anti_air_tech_4 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1942.9.1
+			has_tech = antiair3
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = { not = { has_tech = antiair4 } }
+				set_technology = { antiair4 = 1 }
+			}
+		}	
+	}
+	
+	cjc_ger_support_tech_1 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1939.1.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_1 = yes
+		}	
+	}
+	
+	cjc_ger_support_tech_2 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1941.1.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_2 = yes
+		}	
+	}
+	
+	cjc_ger_support_tech_3 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1942.10.1 #比其他人早一些
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_3 = yes
+		}	
+	}
+	
+	cjc_ger_support_tech_4_a = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1944.2.1 #比其他人早一些
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_4_a = yes
+		}
+	}
+	
+	cjc_ger_air_tech_1936_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1937.1.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1936 = yes
+			cjc_ger_fighter_1936_design_effect = yes
+		}
+	}
+	
+	cjc_ger_air_tech_1940_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1940.3.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+				has_tech = advanced_small_airframe
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = no #傻逼p社会有给德国送垃圾设计的事件，德国ai会以为那个傻逼设计是最新设计就转而使用那个设计，所以这个送优秀设计的决议得每段时间更新一次。
+		cost = 0
+		days_remove = 120
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1940 = yes
+			cjc_ger_fighter_1940_design_effect = yes
+		}
+	}
+	
+	cjc_ger_air_tech_1944_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1944.3.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1944 = yes
+			cjc_ger_fighter_1944_design_effect = yes
+		}
+	}
+	
+	cjc_ger_air_tech_1945_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1945.9.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1945 = yes
+			cjc_ger_fighter_1945_design_effect = yes
+		}
+	}
+	
+	cjc_ger_eng_ally_fix = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			ENG = {
+				has_completed_focus = ENG_the_kings_party
+			}
+		}
+
+		visible = {
+			not = { has_government = communism }
+			has_completed_focus = GER_danzig_or_war
+		}
+
+		fire_only_once = yes
+
+		cost = 1
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					country_exists = POL
+					ENG = {
+						has_government = neutrality
+						is_ai = yes 
+						not = {
+							has_war_with = GER
+						}
+					}
+					
+				}
+				GER = { add_to_faction = ENG }
+				ENG = {
+					add_equipment_to_stockpile = { type = artillery_equipment amount = 600 }
+					add_equipment_to_stockpile = { type = infantry_equipment amount = 4500 }
+					add_equipment_to_stockpile = { type = support_equipment amount = 600 }
+				}
+			}
+		}	
+	}
+
+
+}
+
+Ger_cjc_functions = {
+
+	cjc_trade_with_eng_for_mefo_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GER_industrial_consumer_goods_factor_limit2_tt
+				check_variable = { GER_industrial_consumer_goods_factor > 0.3 }
+			}
+			num_of_civilian_factories_available_for_projects > 4
+			has_completed_focus = GER_the_four_year_plan
+			not = {
+				has_completed_focus = GER_autarky_achieved
+			}
+		}
+		visible = {
+			is_in_faction_with = ENG
+			has_completed_focus = GER_the_four_year_plan
+			not = {
+				has_completed_focus = GER_autarky_achieved
+			}
+		}
+		fire_only_once = no
+		cost = 50
+		days_remove = 150
+		modifier = {
+			civilian_factory_use = 5
+			consumer_goods_factor = 0.1
+		}
+		ai_will_do = {
+			factor = 100
+			
+		}
+		complete_effect = {
+			GER_modify_industrial_modifier = yes
+			add_to_variable = { 
+				GER_industrial_consumer_goods_factor = -0.2
+				tooltip = consumer_goods_factor_tt
+			}
+			ENG = {
+				add_political_power = 50
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	cjc_ger_keep_massacre_policy = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war_with = SOV
+		}
+		visible = {
+			has_government = fascism
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				date < 1941.2.1
+			}
+			modifier = {
+				factor = 0
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		complete_effect = {
+			add_ideas = GER_massacre_policy
+		}
+	}
+	
+	cjc_ger_homeland_defender = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			surrender_progress > 0.1
+		}
+		visible = {
+			has_government = fascism
+			surrender_progress > 0.05
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				has_global_flag = cjc_im_freshman_flag
+			}
+			modifier = {
+				factor = 0
+				date < 1940.6.1
+			}
+		}
+		complete_effect = {
+			add_ideas = GER_homeland_defender
+		}	
+	}
+	
+	cjc_ger_wolfenstein_trigger_decision_ai = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			surrender_progress > 0.12
+			any_enemy_country = {
+				is_ai = no
+			}
+			date > 1940.1.1
+		}
+		visible = {
+			tag = GER
+			has_government = fascism
+			has_global_flag = cjc_easter_egg_flag
+			not = { 
+				has_global_flag = cjc_wolfenstein_has_been_tiggered_flag
+			}
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = { has_global_flag = cjc_easter_egg_flag }
+			}
+		}
+		complete_effect = {
+			country_event = cjc_common.45
+			set_global_flag = cjc_wolfenstein_has_been_tiggered_flag
+		}
+	}
+	
+	cjc_ger_wolfenstein_trigger_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			surrender_progress > 0.15
+			if = {
+				limit = { is_ai = yes }
+				any_enemy_country = {
+					is_ai = no
+				}
+			}
+		}
+		visible = {
+			tag = GER
+			has_government = fascism
+			has_global_flag = cjc_easter_egg_flag
+			not = {
+				has_global_flag = cjc_wolfenstein_has_been_tiggered_flag
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = { has_global_flag = cjc_easter_egg_flag }
+			}
+		}
+		complete_effect = {
+			country_event = cjc_common.45
+			set_global_flag = cjc_wolfenstein_has_been_tiggered_flag
+		}
+	}
+	
+	cjc_ger_resources_support_from_britain = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			ENG = {
+				surrender_progress < 0.35
+			}
+		}
+		visible = {
+			#has_government = fascism
+			is_in_faction_with = ENG
+			not = {
+				has_idea = GER_idea_resources_from_britain
+			}
+			has_global_flag = cjc_debug_flag
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 0 #100
+			modifier = {
+				factor = 0
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		complete_effect = {
+			add_ideas = GER_idea_resources_from_britain
+			ENG = {
+				add_ideas = GER_idea_eng_resources_trade_with_ger
+				add_stability = 0.2
+				add_war_support = 0.1
+			}
+			add_offsite_building = { type = industrial_complex level = 5 }
+			add_offsite_building = { type = arms_factory level = 5 }
+		}	
+	}
+	
+	cjc_ger_hiter_teen_corps = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			or = {
+				and = {
+					has_manpower < 1200000
+					date > 1941.1.1
+					has_war = yes
+				}
+				date > 1941.11.1
+			}
+		}
+		visible = {
+			has_government = fascism
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		complete_effect = {
+			add_ideas = GER_hitler_teen_corps
+		}	
+	}
+	
+	cjc_ger_expand_mg42_machinegun = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			
+		}
+		visible = {
+			date > 1942.10.1
+		}
+		fire_only_once = yes
+		cost = 20
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 500
+			modifier = {
+				factor = 0
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		complete_effect = {
+			add_ideas = GER_mg42_machinegun
+		}	
+	}
+	
+	cjc_ger_mili_access_for_usa = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			not = {
+				has_war_with = USA
+			}
+		}
+		visible = {
+			has_war_with = SOV
+			USA = {
+				has_war_with = SOV
+			}
+			has_global_flag = cjc_debug_flag
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 0 #废弃
+		}
+		complete_effect = {
+			USA = {
+				diplomatic_relation = {
+					country = GER
+					relation = non_aggression_pact
+					active = yes
+				}
+				diplomatic_relation = {
+					country = GER
+					relation = military_access
+					active = yes
+				}
+			}
+			diplomatic_relation = {
+				country = USA
+				relation = military_access
+				active = yes
+			}
+		}
+	}
+	
+	cjc_ger_let_fra_surrend = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war_with = FRA
+			has_government = fascism
+			surrender_progress < 0.10
+			is_in_faction_with = ENG
+			not = {
+				has_war_with = ITA
+				has_war_with = SOV
+			}
+			FRA = {
+				surrender_progress > 0.85
+				is_faction_leader = yes
+				has_government = democratic
+			}
+		}
+		visible = {
+			has_war_with = FRA
+			is_in_faction_with = ENG
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			FRA = {
+				country_event = cjc_common.43
+			}
+		}
+	}
+	
+	cjc_axis_divide_europe_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			OR = {
+				FRA = {
+					is_in_faction_with = ROOT
+			    }
+				AND = {
+				    16 = { is_controlled_by_ROOT_or_ally = yes }
+					FRA = {
+					    exists = no
+			        }
+				}
+				AND = {
+				    16 = { is_controlled_by_ROOT_or_ally = yes }
+					FRA = {
+					    has_capitulated = yes
+			        }
+				}
+			}
+			OR = {
+				YUG = {
+					is_in_faction_with = ROOT
+			    }
+				AND = {
+				    107 = { is_controlled_by_ROOT_or_ally = yes }
+					YUG = {
+					    exists = no
+			        }
+				}
+				AND = {
+				    107 = { is_controlled_by_ROOT_or_ally = yes }
+					YUG = {
+					    has_capitulated = yes
+			        }
+				}
+			}
+            OR = {
+				HUN = {
+					is_in_faction_with = ROOT
+			    }
+				AND = {
+				    43 = { is_controlled_by_ROOT_or_ally = yes }
+					HUN = {
+					    exists = no
+			        }
+				}
+				AND = {
+				    43 = { is_controlled_by_ROOT_or_ally = yes }
+					HUN = {
+					    has_capitulated = yes
+			        }
+				}
+			}
+            OR = {
+				ROM = {
+					is_in_faction_with = ROOT
+			    }
+				AND = {
+				    46 = { is_controlled_by_ROOT_or_ally = yes }
+					ROM = {
+					    exists = no
+			        }
+				}
+				AND = {
+				    46 = { is_controlled_by_ROOT_or_ally = yes }
+					ROM = {
+					    has_capitulated = yes
+			        }
+				}
+			}
+            OR = {
+				CZE = {
+					is_in_faction_with = ROOT
+			    }
+				AND = {
+				    9 = { is_controlled_by_ROOT_or_ally = yes }
+					CZE = {
+					    exists = no
+			        }
+				}
+				AND = {
+				    9 = { is_controlled_by_ROOT_or_ally = yes }
+					CZE = {
+					    has_capitulated = yes
+			        }
+				}
+			}
+			#IRE = {
+			#    OR = {
+			#	    exists = no
+			#		has_capitulated = yes
+			#		is_in_faction_with = ROOT
+			#	}
+			#}
+			#GRE = {
+			#    OR = {
+			#	    exists = no
+			#		has_capitulated = yes
+			#		is_in_faction_with = ROOT
+			#	}
+			#}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 5
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				BUL = { is_ai = no }
+			}
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			cjc_axis_divide_europe_effect = yes
+		}
+	}
+	
+	cjc_ger_invite_tur_to_axis = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war_with = SOV
+			has_government = fascism
+			surrender_progress < 0.05
+			SOV = {
+				surrender_progress > 0.25
+			}
+			or = {
+				is_in_faction_with = ENG
+				SOV = {
+					surrender_progress > 0.35
+				}
+			}
+			not = {
+				has_war_with = TUR
+			}
+			TUR = {
+				not = {
+					has_government = communism
+				}
+				is_in_faction = no
+			}
+		}
+		visible = {
+			has_government = fascism
+		}
+		fire_only_once = yes
+		cost = 25
+		days_remove = 60
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		remove_effect = {
+			TUR = {
+				country_event = cjc_common.49
+			}
+		}
+	}
+	
+	cjc_ger_form_greater_german_reich = {
+
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = GER
+		}
+
+		available = {
+			is_subject = no
+			has_full_control_of_state = 195
+			has_full_control_of_state = 217
+			all_owned_state = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+		visible = {
+			AND = {
+				original_tag = GER
+				has_government = fascism
+				has_country_leader = { ruling_only = yes character = GER_adolf_hitler }
+			}
+			NOT = { has_global_flag = form_greater_german_reich_flag }
+			OR = {
+				AND = {
+					has_war_with = FRA
+					FRA = { has_capitulated = yes }
+				}
+				AND = {
+					owns_state = 16
+					has_full_control_of_state = 16
+				}
+				FRA = { is_in_faction_with = ROOT }
+			}
+		}
+
+		complete_effect = {
+			set_cosmetic_tag = GER_greater_german_reich
+			set_province_name = { id = 6521 name = "Germania" }
+			hidden_effect = {
+				set_global_flag = form_greater_german_reich_flag
+			}
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	cjc_ger_execute_thalmann_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war_with = SOV
+			has_government = fascism
+			controls_state = 64
+		}
+		visible = {
+			has_government = fascism
+		}
+		fire_only_once = yes
+		cost = 25
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				date < 1944.8.1
+			}
+		}
+		complete_effect = {
+			retire_character = GER_ernst_thalmann
+			add_stability = 0.02
+			hidden_effect = {
+				news_event = { id = cjc_news.26 }
+				play_song = "sing_for_spring_ddr"
+			}
+		}
+	}
+	
+	cjc_ger_finish_army_theory_building = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			#date > 1943.6.1
+			date > 1944.6.1
+			if = {
+				limit = { is_ai = no }
+				has_army_experience > 100
+			}
+			#todo 改成新学说系统的判定
+			#or = {
+			#	has_tech = modern_blitzkrieg
+			#	has_tech = werwolf_guerillas
+			#}
+		}
+		visible = {
+			has_idea = GER_lightningwar_creator
+		}
+		fire_only_once = yes
+		cost = 25
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 25
+		}
+		complete_effect = {
+			if = {
+				limit = { is_ai = no }
+				army_experience = -100
+			}
+			swap_ideas = {
+				remove_idea = GER_lightningwar_creator
+				add_idea = GER_lightningwar_creator_2
+			}
+		}
+	}
+	
+	cjc_ger_modern_german_army_task = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			if = {
+				limit = { is_ai = no }
+				has_army_experience > 100
+			}
+			has_tech = antitank5
+			has_tech = main_battle_tank_chassis
+		}
+		visible = {
+			has_idea = GER_lightningwar_creator_2
+		}
+		fire_only_once = yes
+		cost = 25
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 25
+		}
+		complete_effect = {
+			if = {
+				limit = { is_ai = no }
+				army_experience = -100
+			}
+			swap_ideas = {
+				remove_idea = GER_lightningwar_creator_2
+				add_idea = GER_lightningwar_creator_3
+			}
+		}
+	}
+	
+	cjc_ger_speer_total_war_mobilization = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war_with = SOV
+			date > 1942.2.1
+			casualties > 2000000
+			or = {
+				casualties > 4000000
+				date > 1942.8.1
+			}
+			or = {
+				not = { controls_state = 217 }
+				not = { controls_state = 219 }
+				not = { controls_state = 195 }
+			}
+		}
+		visible = {
+			not = {
+				has_idea = GER_total_war_mobilization
+			}
+		}
+		fire_only_once = yes
+		cost = 100
+		days_remove = 120
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		remove_effect = {
+			add_ideas = GER_total_war_mobilization
+			play_song = "goebbels_speech"
+			country_event = cjc_news.34
+		}
+	}
+	
+	cjc_ger_speer_total_war_mobilization_ai = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			date > 1942.9.1
+			has_war_with = SOV
+			casualties > 2000000
+			or = {
+				casualties > 4000000
+				date > 1943.2.17
+			}
+			or = {
+				not = { controls_state = 217 }
+				not = { controls_state = 219 }
+				not = { controls_state = 195 }
+			}
+		}
+		visible = {
+			not = {
+				has_idea = GER_total_war_mobilization
+			}
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			add_ideas = GER_total_war_mobilization
+			add_stability = 0.05
+			play_song = "goebbels_speech"
+			country_event = cjc_news.34
+		}
+	}
+	
+	cjc_ger_get_whole_poland = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			surrender_progress < 0.10
+			is_in_faction_with = ENG
+			has_government = fascism
+			not = {
+				has_war_with = SOV
+			}
+			or = {
+				owns_state = 10
+				owns_state = 98
+				owns_state = 87
+			}
+		}
+		visible = {
+			or = {
+				owns_state = 10
+				owns_state = 98
+				owns_state = 87
+			}
+			is_in_faction_with = ENG
+			has_government = fascism
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			every_state = {
+				limit = {
+					is_core_of = POL
+					not = { is_controlled_by = SOV }
+					not = { is_controlled_by = LIT }
+				}
+				transfer_state_to = GER
+			}
+		}
+	}
+	
+	cjc_reduce_front_line_length_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			surrender_progress < 0.10
+			has_completed_focus = GER_heed_von_neuraths_concerns
+			has_full_control_of_state = 96
+			has_full_control_of_state = 784
+			not = {
+				has_war_with = SOV
+			}
+		}
+		visible = {
+			has_government = fascism
+			has_full_control_of_state = 96
+			has_full_control_of_state = 784
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			SOV = {
+				country_event = cjc_common.59
+			}
+			custom_effect_tooltip = cjc_if_they_agree_will_have_following_effect_tt
+			effect_tooltip = {
+				64 = {
+					add_resource = {
+						type = steel
+						amount = 6
+					}
+					add_resource = {
+						type = tungsten
+						amount = 5
+					}
+					add_resource = {
+						type = chromium
+						amount = 5
+					}
+				}
+				SOV = {
+					add_state_claim = 96
+					transfer_state = 96
+				}
+				if = {
+					limit = { country_exists = LIT }
+					LIT = {
+						transfer_state = 784
+					}
+				}
+				else = {
+					SOV = {
+						add_state_claim = 784
+						transfer_state = 784
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_ai_ger_before_get_cze_prepare = {
+		icon = generic_independence
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			or = {
+				has_war = yes
+				focus_progress = {
+					focus = GER_demand_sudetenland
+					progress > 0.01
+				}
+			}
+		}
+		visible = {
+			not = { has_government = communism }
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+		complete_effect = {
+			hidden_effect = {
+				division_template = {
+					name = "SS"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 1 y = 3 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+						infantry = { x = 3 y = 0 }
+						infantry = { x = 3 y = 1 }
+						infantry = { x = 3 y = 2 }
+						artillery_brigade = { x = 4 y = 0 }
+						artillery_brigade = { x = 4 y = 1 }
+						anti_air_brigade = { x = 4 y = 2 }
+						anti_tank_brigade = { x = 4 y = 3 }
+					}
+					regimental_support = {
+						fire_support = { x = 0 y = 0 }
+						fire_support = { x = 1 y = 0 }
+						fire_support = { x = 2 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						logistics_company = { x = 0 y = 2 }
+						artillery = { x = 0 y = 3 }
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 64 }
+					create_unit = {
+						division = "name = \"SS\" division_template = \"SS\" start_experience_factor = 0.2" 
+						owner = GER
+						count = 9
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_get_cze = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war_with = CZE
+			has_completed_focus = GER_demand_sudetenland
+		}
+
+		visible = {
+			not = { has_government = communism }
+		}
+
+		fire_only_once = yes
+
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+		complete_effect = {
+			CZE = {
+				69 = {
+					damage_building = {
+						type = bunker
+						damage = 5.0
+					}
+				}
+				972 = {
+					damage_building = {
+						type = bunker
+						damage = 5.0
+					}
+				}
+				74 = {
+					damage_building = {
+						type = bunker
+						damage = 5.0
+					}
+				}
+				72 = {
+					damage_building = {
+						type = bunker
+						damage = 5.0
+					}
+				}
+				9 = {
+					damage_building = {
+						type = bunker
+						damage = 5.0
+					}
+				}
+				70 = {
+					damage_building = {
+						type = bunker
+						damage = 5.0
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 400 }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 }
+				add_equipment_to_stockpile = { type = support_equipment amount = 200 }
+				add_equipment_to_stockpile = { type = motorized_equipment amount = 400 }
+				add_equipment_to_stockpile = { type = anti_tank_equipment amount = 200 }
+				add_equipment_to_stockpile = { type = anti_air_equipment amount = 200 }
+				if = {
+					limit = {
+						has_tech = advanced_medium_tank_chassis
+					}
+					add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 100 }
+				}
+				else_if = {
+					limit = {
+						has_tech = improved_medium_tank_chassis
+					}
+					add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 100 }
+				}
+				else = {
+					add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = 100 }
+				}
+				
+			}
+			add_ideas = GER_break_sudetendland
+			
+			if = {
+				limit = {
+					country_exists = CZE
+					HUN = {
+						not = {
+							has_government = communism
+							has_government = democratic
+						}
+						is_ai = yes 
+						not = {
+							has_war_with = GER
+						}
+					}
+					
+				}
+				GER = {
+					add_to_faction = HUN
+					add_to_war = {
+						targeted_alliance = HUN
+						enemy = CZE
+						hostility_reason = asked_to_join
+					}
+				}
+				HUN = {
+					declare_war_on = {
+						type = annex_everything
+						target = CZE
+					}
+					add_war_support = 0.1
+					division_template = {
+						name = "National Denfense Force"
+						is_locked = yes
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							artillery_brigade = { x = 3 y = 0 }
+						}
+						regimental_support = {
+							fire_support = { x = 0 y = 0 }
+							fire_support = { x = 1 y = 0 }
+							field_guns = { x = 2 y = 0 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							recon = { x = 0 y = 1 }
+							artillery = { x = 0 y = 2 }
+						}
+					}
+					random_owned_controlled_state = {
+						limit = { HUN = { has_full_control_of_state = PREV } }
+						prioritize = { 43 }
+						create_unit = {
+							division = "name = \"National Denfense Force\" division_template = \"National Denfense Force\" start_experience_factor = 0.2" 
+							owner = HUN
+							count = 8
+						}
+					}
+				}
+				
+			}
+		}	
+	}
+	
+	cjc_ger_core_the_sutaide_region_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_full_control_of_state = 69
+			has_full_control_of_state = 972
+			has_full_control_of_state = 74
+		}
+		visible = {
+			or = {
+				controls_state = 69
+				controls_state = 972
+				controls_state = 74
+			}
+		}
+		fire_only_once = yes
+		cost = 30
+		days_remove = 30
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		remove_effect = {
+			69 = {
+				add_core_of = GER
+			}
+			972 = {
+				add_core_of = GER
+			}
+			74 = {
+				add_core_of = GER
+			}
+		}
+	}
+	
+	cjc_ger_recore_alsace_lorring_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			8 = {
+				compliance > 10
+			}
+			28 = {
+				compliance > 10
+			}
+		}
+		visible = {
+			has_full_control_of_state = 8
+			has_full_control_of_state = 28
+		}
+		fire_only_once = yes
+		cost = 30
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_state_core = 8
+			add_state_core = 28
+			if = {
+				limit = {
+					NOT = { owns_state = 28 }
+				}
+				transfer_state = 28
+			}
+		}
+	}
+	
+	cjc_ger_peace_treaty_with_soviet = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			surrender_progress < 0.10
+			SOV = {
+				surrender_progress > 0.80
+			}
+			217 = {
+				controller = {
+					or = {
+						tag = GER
+						is_in_faction_with = GER
+					}
+				}
+			}
+			219 = {
+				controller = {
+					or = {
+						tag = GER
+						is_in_faction_with = GER
+					}
+				}
+			}
+			195 = {
+				controller = {
+					or = {
+						tag = GER
+						is_in_faction_with = GER
+					}
+				}
+			}
+		}
+		visible = {
+			has_war_with = SOV
+			has_government = fascism
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			SOV = {
+				country_event = cjc_ger.1
+			}
+		}
+	}
+	
+	cjc_player_ger_babarosa_attack = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war_with = SOV
+			has_completed_focus = GER_war_with_the_ussr #GER_ussr_war_goal
+		}
+
+		visible = {
+			not = { has_government = communism }
+			
+		}
+
+		fire_only_once = yes
+
+		cost = 0
+		days_remove = 1
+		
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 1000
+		}
+		complete_effect = {
+			add_threat = 5
+			every_country = {
+				limit = {
+					is_in_faction_with = SOV
+					not = {
+						has_war_with = ROOT
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						target = PREV
+						type = puppet_wargoal_focus
+						expire = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					LIT = {
+						exists = yes
+						is_in_faction = no
+						is_neighbor_of = ROOT
+						not = {
+							has_war_with = ROOT
+						}
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						target = LIT
+						type = puppet_wargoal_focus
+						expire = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					LAT = {
+						exists = yes
+						is_in_faction = no
+						is_neighbor_of = SOV
+						not = {
+							has_war_with = ROOT
+						}
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						target = LAT
+						type = puppet_wargoal_focus
+						expire = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					EST = {
+						exists = yes
+						is_in_faction = no
+						is_neighbor_of = SOV
+						not = {
+							has_war_with = ROOT
+						}
+					}
+				}
+				ROOT = {
+					create_wargoal = {
+						target = EST
+						type = puppet_wargoal_focus
+						expire = 0
+					}
+				}
+			}
+			
+			
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 500 }
+			if = {
+				limit = { has_tech = advanced_medium_tank_chassis }
+				add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 500 }
+			}
+			else_if = {
+				limit = { has_tech = improved_medium_tank_chassis }
+				add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 500 }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = 500 }
+			}
+			add_offsite_building = { type = industrial_complex level = 3 }
+			add_offsite_building = { type = arms_factory level = 3 }
+			if = {
+				limit = {
+					is_ai = yes
+					SOV = { is_ai = no }
+				}
+				add_manpower = 100000
+				add_offsite_building = { type = industrial_complex level = 3 }
+				add_offsite_building = { type = arms_factory level = 3 }
+			}
+			
+			SOV = {
+				add_timed_idea = {
+					idea = SOV_suffer_barbarossa_lack_officer
+					days = 50
+				}
+			}
+			
+			# 未与英国同阵营导致的巴巴罗萨额外增益
+			if = {
+				limit = {
+					not = { is_in_faction_with = ENG }
+				}
+				army_experience = 100
+				air_experience = 100
+				add_political_power = 100
+				add_offsite_building = { type = industrial_complex level = 10 }
+				add_offsite_building = { type = arms_factory level = 10 }
+				if = {
+					limit = {
+						has_tech = advanced_medium_tank_chassis
+					}
+					add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 2000 }
+				}
+				else_if = {
+					limit = {
+						has_tech = improved_medium_tank_chassis
+					}
+					add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 2000 }
+				}
+				else = {
+					add_equipment_to_stockpile = { type = medium_tank_chassis_1 amount = 2000 }
+				}
+				if = {
+					limit = {
+						NOT = { has_dlc = "By Blood Alone" }
+					}
+					if = {
+						limit = { has_tech = fighter2 }
+						add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 2000 }
+					}
+					else_if = {
+						limit = { has_tech = fighter1 }
+						add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 2000 }
+					}
+				}
+				else_if = {
+					limit = {
+						has_dlc = "By Blood Alone"
+					}
+					cjc_ger_fighter_1940_design_effect = yes
+					add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 2000 variant_name = "Fw 190" }
+				}
+			}
+			
+			if = {
+				limit = {
+					is_in_faction_with = ENG
+					ENG = {
+						is_ai = yes
+					}
+				}
+				add_to_war = {
+					targeted_alliance = ENG
+					enemy = SOV
+					hostility_reason = asked_to_join
+				}
+			}
+			
+			# AI加强选项导致的巴巴罗萨额外增益
+			if = {
+				limit = {
+					SOV = { has_country_flag = sov_flag_difficulty_level_1 }
+				}
+				add_timed_idea = {
+					idea = GER_real_barbarossa
+					days = 180
+				}
+				add_manpower = 1000000
+			}
+			if = {
+				limit = {
+					SOV = { has_country_flag = sov_flag_difficulty_level_2 }
+				}
+				add_timed_idea = {
+					idea = GER_real_barbarossa_2
+					days = 300
+				}
+				add_manpower = 2000000
+			}
+			if = {
+				limit = {
+					SOV = {
+						or = {
+							has_country_flag = sov_flag_difficulty_level_1
+							has_country_flag = sov_flag_difficulty_level_2
+						}
+					}
+					not = { has_idea = GER_attack_player_buff_1 }
+					not = {
+						has_country_flag = ger_ai_super_panzer_division_1
+						has_country_flag = ger_ai_super_panzer_division_2
+						has_country_flag = ger_ai_super_panzer_division_3
+						has_country_flag = ger_ai_super_panzer_division_3_2
+					}
+				}
+				add_ideas = GER_attack_player_buff_1
+			}
+			
+			set_country_flag = finish_babarosa_plan
+
+			hidden_effect = {
+				every_country = {
+					limit = {
+						OR = {
+                            AND = {
+				                original_tag = PRC
+					            is_in_faction_with = JAP
+				            }
+                            AND = {
+				                original_tag = JAP
+					            is_in_faction_with = PRC
+				            }
+							AND = {
+								is_in_faction_with = JAP
+								is_in_faction_with = PRC
+							}
+						}
+						has_government = communism
+						NOT = {
+							is_in_faction_with = SOV
+						}
+					}
+					activate_mission = cjc_join_the_great_anti_fascist_war
+				}
+			}
+		}
+	}
+	
+	cjc_ger_dnieper_offense_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war_with = SOV
+			206 = {
+				controller = {
+					or = {
+						tag = GER
+						is_in_faction_with = GER
+					}
+				}
+				
+			}
+			201 = {
+				controller = {
+					or = {
+						tag = GER
+						is_in_faction_with = GER
+					}
+				}
+			}
+			198 = {
+				controller = {
+					or = {
+						tag = GER
+						is_in_faction_with = GER
+					}
+				}
+			}
+			221 = {
+				is_controlled_by = SOV
+			}
+		}
+		visible = {
+			not = {
+				is_in_faction_with = SOV
+			}
+			has_government = fascism
+			#has_global_flag = cjc_debug_flag
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 90
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			every_state = {
+				limit = {
+					or = {
+						state = 241
+						state = 193
+						state = 202
+						state = 203
+						state = 259
+						state = 226
+						state = 200
+						state = 196
+						state = 197
+						state = 192
+						state = 834
+						state = 198
+						state = 201
+						state = 194
+						state = 206
+						state = 204
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_ger_dnieper_offense_state_modifier
+					scope = GER
+				}
+			}
+		}
+		remove_effect = {
+			every_state = {
+				limit = {
+					or = {
+						state = 241
+						state = 193
+						state = 202
+						state = 203
+						state = 259
+						state = 226
+						state = 200
+						state = 196
+						state = 197
+						state = 192
+						state = 834
+						state = 198
+						state = 201
+						state = 194
+						state = 206
+						state = 204
+					}
+				}
+				remove_dynamic_modifier = { modifier = cjc_ger_dnieper_offense_state_modifier }
+			}
+		}
+	}
+	
+	cjc_ger_fall_blau_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_war_with = SOV
+			217 = {
+				is_controlled_by = SOV
+			}
+			date > 1942.6.1
+		}
+		visible = {
+			not = {
+				is_in_faction_with = SOV
+			}
+			has_government = fascism
+			#has_global_flag = cjc_debug_flag
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.05
+			max_planning = 0.05
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			every_state = {
+				limit = {
+					cjc_ger_fall_blau_target_states = yes
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_ger_fall_blau_state_modifier
+					scope = GER
+				}
+			}
+			news_event = { id = cjc_news.41 }
+		}
+		remove_effect = {
+			every_state = {
+				limit = {
+					cjc_ger_fall_blau_target_states = yes
+				}
+				remove_dynamic_modifier = { modifier = cjc_ger_fall_blau_state_modifier }
+			}
+		}
+	}
+	
+	cjc_ger_gustav_railway_gun_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			if = {
+				limit = { is_ai = no }
+				has_tech = railway_gun
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 15
+		days_remove = 90
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 200
+			modifier = {
+				factor = 0
+				date < 1940.6.1
+			}
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_tech = railway_gun }
+						is_ai = yes
+					}
+					set_technology = { railway_gun = 1 }
+				}
+			}
+			create_railway_gun = {
+				equipment = railway_gun_equipment_1
+				name = "800mm Schwerer Gustav 1st"
+			}
+			set_country_flag = cjc_ger_ai_subsequent_railway_gun_production_flag
+			set_country_flag = {
+				flag = cjc_ger_ai_is_building_railway_gun_flag
+				days = 180
+				value = 1
+			}
+		}
+	}
+	
+	cjc_ger_germania_capital_project_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			has_tech = construction5
+			or = {
+				has_tech = concentrated_industry5
+				has_tech = dispersed_industry5
+			}
+			has_completed_focus = GER_the_triumphant_will
+			has_completed_focus = GER_the_supreme_leader
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 120
+		modifier = {
+			civilian_factory_use = 10
+		}
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			64 = {
+				add_dynamic_modifier = {
+					modifier = cjc_ger_capital_germania_project_modifier
+				}
+			}
+		}
+	}
+	
+	cjc_ger_ai_subsequent_railway_gun_production_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = GER
+		}
+		available = {
+			
+		}
+		visible = {
+			is_ai = yes
+			has_country_flag = cjc_ger_ai_subsequent_railway_gun_production_flag
+			not = {
+				has_country_flag = cjc_ger_ai_is_building_railway_gun_flag
+			}
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			create_railway_gun = {
+				equipment = railway_gun_equipment_1
+				name = "800mm Schwerer Gustav"
+			}
+			set_country_flag = {
+				flag = cjc_ger_ai_is_building_railway_gun_flag
+				days = 180
+				value = 1
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+
+}
+

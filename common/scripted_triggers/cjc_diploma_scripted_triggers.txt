@@ -1,0 +1,18 @@
+DIPLOMACY_ASKSTATECONTROL_ENABLE_TRIGGER = {
+	#OR = {
+	#	is_ai = no
+	#	NOT = {
+	#		tag = SOV
+	#	}
+	#	AND = {
+	#		tag = SOV
+	#		is_ai = yes
+	#		surrender_progress < 0.05
+	#	}
+	#}
+	is_ai = no
+}
+
+DIPLOMACY_GIVESTATECONTROL_ENABLE_TRIGGER = {
+	is_ai = no
+}

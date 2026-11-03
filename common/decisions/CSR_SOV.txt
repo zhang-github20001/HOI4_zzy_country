@@ -1,0 +1,914 @@
+CSR_SOV_common_category = {
+
+	CSR_SOV_common_category_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			
+		}
+		visible = {
+			always = no
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 1
+		
+		ai_will_do = {
+			factor = 0
+		}
+		
+		modifier = {
+			
+		}
+		complete_effect = {
+			
+		}
+	}
+	
+	CSR_SOV_merge_industry_departments_stalingrad_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+		}
+		visible = {
+			has_completed_focus = SOV_national_specialists
+			not = {
+				has_country_flag = SOV_national_specialists_2_leningrad_selected_flag
+				has_country_flag = SOV_national_specialists_2_soviet_railway_selected_flag
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 90
+		
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					has_idea = stalingrad_tractor_factory_improved
+				}
+			}
+		}
+		
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			set_country_flag = SOV_national_specialists_2_stalingrad_selected_flag
+		}
+		remove_effect = {
+			custom_effect_tooltip = SOV_national_specialists_2_stalingrad_tt
+			set_country_flag = SOV_national_specialists_2_stalingrad_flag
+			if = {
+				limit = {
+					has_idea = stalingrad_tractor_factory_improved
+				}
+				swap_ideas = {
+					remove_idea = stalingrad_tractor_factory_improved
+					add_idea = stalingrad_tractor_factory_improved_2
+				}
+			}
+			
+		}
+	}
+	
+	CSR_SOV_merge_industry_departments_leningrad_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+		}
+		visible = {
+			has_completed_focus = SOV_national_specialists
+			not = {
+				has_country_flag = SOV_national_specialists_2_stalingrad_selected_flag
+				has_country_flag = SOV_national_specialists_2_soviet_railway_selected_flag
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 90
+		
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					has_idea = leningrad_polytechnical_institute_improved
+				}
+			}
+		}
+		
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			set_country_flag = SOV_national_specialists_2_leningrad_selected_flag
+		}
+		remove_effect = {
+			custom_effect_tooltip = SOV_national_specialists_2_leningrad_tt
+			set_country_flag = SOV_national_specialists_2_leningrad_flag
+			if = {
+				limit = {
+					has_idea = leningrad_polytechnical_institute_improved
+				}
+				swap_ideas = {
+					remove_idea = leningrad_polytechnical_institute_improved
+					add_idea = leningrad_polytechnical_institute_improved_2
+				}
+			}
+		}
+	}
+	
+	CSR_SOV_merge_industry_departments_railway_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+		}
+		visible = {
+			has_completed_focus = SOV_national_specialists
+			not = {
+				has_country_flag = SOV_national_specialists_2_stalingrad_selected_flag
+				has_country_flag = SOV_national_specialists_2_leningrad_selected_flag
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 90
+		
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					has_idea = SOV_soviet_railways_improved
+				}
+			}
+		}
+		
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			set_country_flag = SOV_national_specialists_2_soviet_railway_selected_flag
+		}
+		remove_effect = {
+			custom_effect_tooltip = SOV_national_specialists_2_soviet_railway_tt
+			set_country_flag = SOV_national_specialists_2_soviet_railway_flag
+			if = {
+				limit = {
+					has_idea = SOV_soviet_railways_improved
+				}
+				swap_ideas = {
+					remove_idea = SOV_soviet_railways_improved
+					add_idea = SOV_soviet_railways_improved_2
+				}
+			}
+		}
+	}
+	
+	CSR_SOV_establish_palace_of_soviets_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+			controls_state = 219
+		}
+		visible = {
+			has_country_flag = SOV_start_development_projects_flag
+		}
+		cost = 30
+		fire_only_once = yes
+		days_remove = 120
+		
+		ai_will_do = {
+			factor = 0
+		}
+		
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_popularity = {
+				ideology = communism
+				popularity = 0.1
+			}
+			219 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_palace_of_soviets_2_modifier
+					scope = SOV
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_palace_of_soviets_modifier
+				}
+			}
+			hidden_effect = {
+				country_event = CSR_SOV_events.13
+			}
+			
+		}
+	}
+	
+	CSR_SOV_DniproHES_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+			controls_state = 196
+			controls_state = 200
+			controls_state = 226
+		}
+		visible = {
+			has_country_flag = SOV_start_development_projects_flag
+		}
+		cost = 15
+		fire_only_once = yes
+		days_remove = 90
+		
+		ai_will_do = {
+			factor = 0
+		}
+		
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			196 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_DniproHES_modifier
+					scope = SOV
+				}
+			}
+			200 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_DniproHES_modifier
+					scope = SOV
+				}
+			}
+			226 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_DniproHES_modifier
+					scope = SOV
+				}
+			}
+		}
+	}
+	
+	CSR_SOV_ural_development_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+			controls_state = 582
+			controls_state = 583
+			controls_state = 572
+			controls_state = 653
+			controls_state = 651
+			controls_state = 398
+		}
+		visible = {
+			has_country_flag = SOV_start_development_projects_flag
+		}
+		cost = 15
+		fire_only_once = yes
+		days_remove = 90
+		
+		ai_will_do = {
+			factor = 0
+		}
+		
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			582 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_ural_industry_development_modifier
+					scope = SOV
+				}
+			}
+			583 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_ural_industry_development_modifier
+					scope = SOV
+				}
+			}
+			572 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_ural_industry_development_modifier
+					scope = SOV
+				}
+			}
+			653 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_ural_industry_development_modifier
+					scope = SOV
+				}
+			}
+			651 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_ural_industry_development_modifier
+					scope = SOV
+				}
+			}
+			398 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_ural_industry_development_modifier
+					scope = SOV
+				}
+			}
+		}
+	}
+	
+	CSR_SOV_siberia_railway_construction_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+		}
+		visible = {
+			has_country_flag = SOV_start_development_projects_flag
+		}
+		cost = 15
+		fire_only_once = yes
+		days_remove = 90
+		
+		ai_will_do = {
+			factor = 0
+		}
+		
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					controls_state = 586
+				}
+				586 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 1591
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					controls_state = 588
+				}
+				588 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 12594
+						instant_build = yes
+					}
+				}
+			}
+			build_railway = {
+				level = 2
+				start_state = 405
+				target_state = 586
+				build_only_on_allied = yes
+			}
+			build_railway = {
+				level = 2
+				start_state = 586
+				target_state = 588
+				build_only_on_allied = yes
+			}
+			build_railway = {
+				level = 2
+				start_state = 588
+				target_state = 570
+				build_only_on_allied = yes
+			}
+			build_railway = {
+				level = 2
+				start_state = 653
+				target_state = 570
+				build_only_on_allied = yes
+			}
+			build_railway = {
+				level = 2
+				start_state = 570
+				target_state = 408
+				build_only_on_allied = yes
+			}
+			build_railway = {
+				level = 1
+				start_province = 12189
+				target_province = 9604
+				build_only_on_allied = yes
+			}
+			every_owned_state = {
+				limit = {
+					or = {
+						cjc_is_west_siberia_railway_states = yes
+						cjc_is_middle_siberia_railway_states = yes
+						cjc_is_east_siberia_railway_states = yes
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_siberia_railway_state_modifier
+					scope = SOV
+				}
+			}
+		}
+	}
+
+	CSR_SOV_people_democratic_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			
+		}
+		visible = {
+			has_completed_focus = SOV_the_supreme_soviet_2
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 1
+		
+		ai_will_do = {
+			factor = 50
+		}
+		
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_to_variable = { SOV_the_politburo_political_power_factor = -0.05 }
+			add_to_variable = { SOV_the_politburo_good_consumer_goods_factor = -0.1 }
+			add_to_variable = { SOV_the_politburo_production_speed_buildings_factor = 0.05 }
+			add_to_variable = { SOV_the_politburo_political_advisor_cost_factor = -0.2 }
+			custom_effect_tooltip = SOV_people_democracy_ns_tt
+		}
+	}
+	
+	CSR_SOV_arts_group_in_army_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			
+		}
+		visible = {
+			has_completed_focus = SOV_advanced_soviet_arts
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 1
+		
+		ai_will_do = {
+			factor = 50
+		}
+		
+		modifier = {
+			
+		}
+		complete_effect = {
+			swap_ideas = {
+				remove_idea = CSR_SOV_advanced_arts_idea
+				add_idea = CSR_SOV_advanced_arts_2_idea
+			}
+		}
+	}
+	
+	CSR_SOV_release_bukharin_group = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			not = {
+				has_country_leader = {
+					character = SOV_iosif_stalin
+					ruling_only = yes
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = SOV_decrease_power_of_nkvd
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 1
+		
+		ai_will_do = {
+			factor = 10
+		}
+		
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = CSR_SOV_release_bukharin_group_tt
+			if = {
+				limit = {
+					has_country_flag = CSR_save_bukharin_flag
+				}
+				SOV_nikolay_bukharin = {
+					clr_character_flag = SOV_imprisoned_flag
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = CSR_save_lykov_flag
+				}
+				SOV_aleksey_rykov = {
+					clr_character_flag = SOV_imprisoned_flag
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = CSR_save_tomsky_flag
+				}
+				SOV_mikhail_tomsky = {
+					clr_character_flag = SOV_imprisoned_flag
+				}
+			}
+		}
+	}
+
+    CSR_SOV_establish_the_far_eastern_front = {
+		icon = jap_conquer_china
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			JAP = {
+			    has_government = communism
+				has_war = yes
+			}
+			PRC = {
+				has_government = communism
+				has_war = yes
+			}
+			JAP = { is_in_faction_with = PRC }
+			
+		}
+		visible = {
+			has_country_flag = CSR_SOV_establish_the_far_eastern_front_flag_0
+		}
+		cost = 10
+		fire_only_once = yes
+		days_remove = 10
+		
+		ai_will_do = {
+			base = 100
+		}
+		
+		modifier = {
+			
+		}
+		complete_effect = {
+			
+		}
+		
+		remove_effect = {
+			cjc_sov_establish_the_far_eastern_front = yes
+			custom_effect_tooltip = CSR_SOV_establish_the_far_eastern_front_tt
+			PRC = {
+			    country_event = { 
+					id = CSR_SOV_events.16 #苏联的支援
+				}
+			}
+			JAP = {
+			    country_event = { 
+					id = CSR_SOV_events.16 #苏联的支援
+				}
+			}
+			hidden_effect = {
+				news_event = { id = cjc_news.51 days = 1 }
+			}
+		}
+	}
+	
+	CSR_SOV_revoke_the_far_eastern_front = {
+        icon = generic_military
+
+        fire_only_once = yes
+
+        available = {
+            country_exists = FER
+            not = {
+                country_exists = CHI
+            }
+			not = {
+                country_exists = EZO
+            }
+        }
+		
+		visible = {
+			has_country_flag = CSR_SOV_establish_the_far_eastern_front_flag_0
+		}
+
+        cost = 0
+		
+		days_remove = 30
+
+        ai_will_do = {
+            base = 100
+        }
+
+        complete_effect={
+            add_political_power = 50
+			army_experience = 50
+			air_experience = 30
+			add_mastery = {
+				amount = 30
+				folder = land
+			}
+            
+            PRC = {
+			    country_event = { 
+					id = CSR_SOV_events.17 #远东红军回国
+				}
+			}
+			JAP = {
+			    country_event = { 
+					id = CSR_SOV_events.17 #远东红军回国
+				}
+			}
+        }
+		
+		remove_effect = {
+			#SOV_vasily_blyukher = {
+            #    set_nationality = SOV
+            #}
+			
+			hidden_effect = {
+                FER = {
+			        every_owned_state = {
+				        limit = {
+					        is_core_of = FER
+					    }
+					    add_core_of = SOV
+				    }
+			    }
+            }
+            
+			annex_country = { target = FER transfer_troops = no }
+			408 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			409 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			hidden_effect = {
+                division_template = {
+					name = "Far Eastern Front"
+					is_locked = no
+					priority = 2
+					template_counter = 69
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+						artillery_brigade = { x = 3 y = 0 }
+						artillery_brigade = { x = 3 y = 1 }
+					}
+					regimental_support = {
+						fire_support = { x = 0 y = 0 }
+						fire_support = { x = 1 y = 0 }
+						fire_support = { x = 2 y = 0 }
+					}
+                	support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						artillery = { x = 0 y = 2 }
+			    	}				
+				
+				}
+				408 = {
+				    create_unit = {
+					    division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					    owner = ROOT
+				    }
+					create_unit = {
+					    division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					    owner = ROOT
+				    }
+					create_unit = {
+					    division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					    owner = ROOT
+				    }
+					create_unit = {
+					    division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					    owner = ROOT
+				    }
+				}
+				409 = {
+				    create_unit = {
+					    division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					    owner = ROOT
+				    }
+					create_unit = {
+					    division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					    owner = ROOT
+				    }
+					create_unit = {
+					    division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					    owner = ROOT
+				    }
+					create_unit = {
+					    division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.4 start_equipment_factor = 1 start_manpower_factor = 1"
+					    owner = ROOT
+				    }
+				}
+            }
+		    custom_effect_tooltip = CSR_SOV_revoke_the_far_eastern_front_tt
+		}
+    }
+}
+
+
+CSR_SOV_get_cores_category = {
+
+	CSR_recover_old_cores_decision = {
+		#cost = 30
+		ai_hint_pp_cost = 0
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = yes }
+				has_political_power > 0
+			}
+			else = {
+				has_political_power > 30
+			}
+		}
+		custom_cost_text = decision_cost_pp_30
+		days_remove = 10
+		available = {
+			FROM = {
+				if = {
+					limit = {
+						OR = {
+							state = 96
+							state = 91
+							state = 93
+							state = 94
+							state = 95
+							state = 96
+							state = 784
+						}
+					}
+					compliance > 30
+				}
+				else = {
+					compliance > 50
+				}
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_only
+		#targets = {  }
+		target_array = controlled_states
+		
+		target_trigger = {
+			from = {
+				NOT = {
+					is_core_of = ROOT
+				}
+				is_controlled_by = ROOT
+				has_state_flag = CSR_SOV_can_core_this_state_flag
+			}
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { is_ai = no }
+					add_political_power = -30
+				}
+				
+			}
+		}
+		remove_effect = {
+			FROM = {
+				add_core_of = ROOT
+			}
+			transfer_state = FROM
+		}
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+}

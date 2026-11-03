@@ -1,0 +1,30 @@
+technology_sharing_group = {
+
+	id = commonwealth_research
+	name = commonwealth_research_name
+	desc = commonwealth_research_desc
+	picture = GFX_commonwealth_research
+    
+	research_sharing_per_country_bonus = 0.1	#在技术共享时，改变每个国家的研究速度加成。	
+
+    available = {
+        is_in_faction_with = ENG
+        compare_autonomy_state > autonomy_puppet
+    }
+
+}
+
+technology_sharing_group = {
+
+	id = Anglo_German_cooperation_agreement_tech_sharing
+	name = Anglo_German_cooperation_agreement_tech_sharing_name
+	desc = commonwealth_research_desc
+	picture = GFX_commonwealth_research 
+
+	research_sharing_per_country_bonus = 0.15	#在技术共享时，改变每个国家的研究速度加成。	
+
+    available = {
+        is_in_faction_with = ENG
+    }
+
+}

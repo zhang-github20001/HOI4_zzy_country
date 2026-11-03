@@ -1,0 +1,6 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_FOCUS_FILTER_CJC_IMPORTANT"
+        texturefile = "gfx/interface/focusview/filter/cjc_important_focus.dds"
+    }
+}

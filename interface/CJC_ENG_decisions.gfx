@@ -1,0 +1,28 @@
+spriteTypes = {	
+
+	spriteType = {
+		name = "GFX_decision_ENG_Great_Britain"
+		texturefile = "gfx/interface/decisions/ENG_Great_Britain.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_ENG_Imperial_Federation"
+		texturefile = "gfx/interface/decisions/ENG_Imperial_Federation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_ENG_Anjou_empire"
+		texturefile = "gfx/interface/decisions/ENG_Anjou_empire.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_ENG_Victory"
+		texturefile = "gfx/interface/decisions/ENG_Victory.dds"
+	}
+
+	spriteType = {
+		name = "GFX_decision_ENG_Treaty_of_Versailles"
+		texturefile = "gfx/interface/decisions/ENG_Treaty_of_Versailles.dds"
+	}
+
+}

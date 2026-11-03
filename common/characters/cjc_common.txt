@@ -1,0 +1,14 @@
+characters={
+	CAN_leader_supreme_soviet={
+		name=CAN_leader_supreme_soviet
+		portraits={
+			army={
+				large="gfx/leaders/CAN/cjc_canadian_soviet.png"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+	}
+	
+}

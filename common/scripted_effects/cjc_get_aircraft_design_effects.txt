@@ -1,0 +1,1300 @@
+cjc_ger_fighter_1936_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		mio:GER_messerschmitt_organization = {
+			complete_mio_trait = generic_mio_trait_liquid_cooled_engines
+			complete_mio_trait = generic_mio_trait_advanced_aerodynamics
+			complete_mio_trait = generic_mio_trait_ongoing_developmental_upgrades
+		}
+		create_equipment_variant = {
+			name = "BF 109 E"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = empty
+			}
+			design_team = mio:GER_messerschmitt_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "BF 109 E"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = empty
+			}
+		}
+	}
+	
+}
+
+cjc_ger_fighter_1940_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:GER_messerschmitt_organization = {
+						has_mio_trait = generic_mio_trait_expanded_production_facilities
+					}
+				}
+			}
+			mio:GER_messerschmitt_organization = {
+				complete_mio_trait = generic_mio_trait_expanded_production_facilities
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:GER_messerschmitt_organization = {
+						has_mio_trait = generic_mio_trait_fixed_tailwheels
+					}
+				}
+			}
+			mio:GER_messerschmitt_organization = {
+				complete_mio_trait = generic_mio_trait_fixed_tailwheels
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:GER_messerschmitt_organization = {
+						has_mio_trait = generic_mio_trait_removable_wings
+					}
+				}
+			}
+			mio:GER_messerschmitt_organization = {
+				complete_mio_trait = generic_mio_trait_removable_wings
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:GER_messerschmitt_organization = {
+						has_mio_trait = generic_mio_trait_maritime_duties
+					}
+				}
+			}
+			mio:GER_messerschmitt_organization = {
+				complete_mio_trait = generic_mio_trait_maritime_duties
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:GER_messerschmitt_organization = {
+						has_mio_trait = generic_mio_trait_fuselage_ordinance_rack
+					}
+				}
+			}
+			mio:GER_messerschmitt_organization = {
+				complete_mio_trait = generic_mio_trait_fuselage_ordinance_rack
+			}
+		}
+		create_equipment_variant = {
+			name = "Fw 190"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:GER_messerschmitt_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Fw 190"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_ger_fighter_1944_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "Ta 152"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:GER_messerschmitt_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ta 152"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_ger_fighter_1945_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "Me 262"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+			design_team = mio:GER_messerschmitt_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Me 262"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_eng_fighter_1936_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ENG_supermarine_organization = {
+						has_mio_trait = generic_mio_trait_metal_skin
+					}
+				}
+			}
+			mio:ENG_supermarine_organization = {
+				complete_mio_trait = generic_mio_trait_metal_skin
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ENG_supermarine_organization = {
+						has_mio_trait = generic_mio_trait_cantilever_wing_structure
+					}
+				}
+			}
+			mio:ENG_supermarine_organization = {
+				complete_mio_trait = generic_mio_trait_cantilever_wing_structure
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ENG_supermarine_organization = {
+						has_mio_trait = generic_mio_trait_minimum_weapon_requirements
+					}
+				}
+			}
+			mio:ENG_supermarine_organization = {
+				complete_mio_trait = generic_mio_trait_minimum_weapon_requirements
+			}
+		}
+		create_equipment_variant = {
+			name = "hurricane"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small	
+			}
+			design_team = mio:ENG_supermarine_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "hurricane"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small	
+			}
+		}
+	}
+	
+}
+
+cjc_eng_fighter_1940_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ENG_supermarine_organization = {
+						has_mio_trait = generic_mio_trait_shortened_wings
+					}
+				}
+			}
+			mio:ENG_supermarine_organization = {
+				complete_mio_trait = generic_mio_trait_shortened_wings
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ENG_supermarine_organization = {
+						has_mio_trait = generic_mio_trait_interceptor
+					}
+				}
+			}
+			mio:ENG_supermarine_organization = {
+				complete_mio_trait = generic_mio_trait_interceptor
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ENG_supermarine_organization = {
+						has_mio_trait = generic_mio_trait_stiffened_wings
+					}
+				}
+			}
+			mio:ENG_supermarine_organization = {
+				complete_mio_trait = generic_mio_trait_stiffened_wings
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ENG_supermarine_organization = {
+						has_mio_trait = generic_mio_trait_fighter_interceptors
+					}
+				}
+			}
+			mio:ENG_supermarine_organization = {
+				complete_mio_trait = generic_mio_trait_fighter_interceptors
+			}
+		}
+		create_equipment_variant = {
+			name = "Spitfire"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:ENG_supermarine_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Spitfire"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_eng_fighter_1944_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "Spiteful"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:ENG_supermarine_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Spiteful"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_eng_fighter_1945_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "Gloster Meteor"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+			design_team = mio:ENG_supermarine_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Gloster Meteor"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_usa_fighter_1936_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:USA_north_american_aviation_organization = {
+						has_mio_trait = generic_mio_trait_high_capacity_ammunition
+					}
+				}
+			}
+			mio:USA_north_american_aviation_organization = {
+				complete_mio_trait = generic_mio_trait_high_capacity_ammunition
+			}
+		}
+		create_equipment_variant = {
+			name = "P-36 Hawk"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small	
+			}
+			design_team = mio:USA_north_american_aviation_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "P-36 Hawk"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small	
+			}
+		}
+	}
+	
+}
+
+cjc_usa_fighter_1940_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "P-40 Warhawk"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:USA_north_american_aviation_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "P-40 Warhawk"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_usa_fighter_1944_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "P-51 Mustang"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:USA_north_american_aviation_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "P-51 Mustang"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_usa_fighter_1945_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "P-59 Airacomet"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+			design_team = mio:USA_north_american_aviation_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "P-59 Airacomet"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_jap_fighter_1936_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:JAP_mitsubishi_organization = {
+						has_mio_trait = generic_mio_trait_metal_skin
+					}
+				}
+			}
+			mio:JAP_mitsubishi_organization = {
+				complete_mio_trait = generic_mio_trait_metal_skin
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:JAP_mitsubishi_organization = {
+						has_mio_trait = generic_mio_trait_minimum_weapon_requirements
+					}
+				}
+			}
+			mio:JAP_mitsubishi_organization = {
+				complete_mio_trait = generic_mio_trait_minimum_weapon_requirements
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:JAP_mitsubishi_organization = {
+						has_mio_trait = generic_mio_trait_cantilever_wing_structure
+					}
+				}
+			}
+			mio:JAP_mitsubishi_organization = {
+				complete_mio_trait = generic_mio_trait_cantilever_wing_structure
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:JAP_mitsubishi_organization = {
+						has_mio_trait = generic_mio_trait_shortened_wings
+					}
+				}
+			}
+			mio:JAP_mitsubishi_organization = {
+				complete_mio_trait = generic_mio_trait_shortened_wings
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:JAP_mitsubishi_organization = {
+						has_mio_trait = generic_mio_trait_interceptor
+					}
+				}
+			}
+			mio:JAP_mitsubishi_organization = {
+				complete_mio_trait = generic_mio_trait_interceptor
+			}
+		}
+		create_equipment_variant = {
+			name = "Ki-27"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = empty
+			}
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-27"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = empty
+			}
+		}
+	}
+	
+}
+
+cjc_jap_fighter_1940_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:JAP_mitsubishi_organization = {
+						has_mio_trait = generic_mio_trait_stiffened_wings
+					}
+				}
+			}
+			mio:JAP_mitsubishi_organization = {
+				complete_mio_trait = generic_mio_trait_stiffened_wings
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:JAP_mitsubishi_organization = {
+						has_mio_trait = generic_mio_trait_fighter_interceptors
+					}
+				}
+			}
+			mio:JAP_mitsubishi_organization = {
+				complete_mio_trait = generic_mio_trait_fighter_interceptors
+			}
+		}
+		create_equipment_variant = {
+			name = "Ki-43"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-43"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_jap_fighter_1944_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "Ki-84"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-84"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_jap_fighter_1945_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "Kikka"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Kikka"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_sov_fighter_1936_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:SOV_mig_design_bureau_organization = {
+						has_mio_trait = generic_mio_trait_liquid_cooled_engines
+					}
+				}
+			}
+			mio:SOV_mig_design_bureau_organization = {
+				complete_mio_trait = generic_mio_trait_liquid_cooled_engines
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:SOV_mig_design_bureau_organization = {
+						has_mio_trait = generic_mio_trait_advanced_aerodynamics
+					}
+				}
+			}
+			mio:SOV_mig_design_bureau_organization = {
+				complete_mio_trait = generic_mio_trait_advanced_aerodynamics
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:SOV_mig_design_bureau_organization = {
+						has_mio_trait = generic_mio_trait_ongoing_developmental_upgrades
+					}
+				}
+			}
+			mio:SOV_mig_design_bureau_organization = {
+				complete_mio_trait = generic_mio_trait_ongoing_developmental_upgrades
+			}
+		}
+		create_equipment_variant = {
+			name = "I-16"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = empty
+			}
+			design_team = mio:SOV_mig_design_bureau_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "I-16"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = empty
+			}
+		}
+	}
+	
+}
+
+cjc_sov_fighter_1940_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:SOV_mig_design_bureau_organization = {
+						has_mio_trait = generic_mio_trait_expanded_production_facilities
+					}
+				}
+			}
+			mio:SOV_mig_design_bureau_organization = {
+				complete_mio_trait = generic_mio_trait_expanded_production_facilities
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:SOV_mig_design_bureau_organization = {
+						has_mio_trait = generic_mio_trait_fixed_tailwheels
+					}
+				}
+			}
+			mio:SOV_mig_design_bureau_organization = {
+				complete_mio_trait = generic_mio_trait_fixed_tailwheels
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:SOV_mig_design_bureau_organization = {
+						has_mio_trait = generic_mio_trait_removable_wings
+					}
+				}
+			}
+			mio:SOV_mig_design_bureau_organization = {
+				complete_mio_trait = generic_mio_trait_removable_wings
+			}
+		}
+		create_equipment_variant = {
+			name = "Yak-1B"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:SOV_mig_design_bureau_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Yak-1B"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_sov_fighter_1944_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "Yak-9U"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:SOV_mig_design_bureau_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Yak-9U"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_sov_fighter_1945_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "Yak-15"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+			design_team = mio:SOV_mig_design_bureau_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Yak-15"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_ita_fighter_1936_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ITA_savoia_marchetti_organization = {
+						has_mio_trait = generic_mio_trait_armored_cockpit
+					}
+				}
+			}
+			mio:ITA_savoia_marchetti_organization = {
+				complete_mio_trait = generic_mio_trait_armored_cockpit
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ITA_savoia_marchetti_organization = {
+						has_mio_trait = generic_mio_trait_escort_designs
+					}
+				}
+			}
+			mio:ITA_savoia_marchetti_organization = {
+				complete_mio_trait = generic_mio_trait_escort_designs
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ITA_savoia_marchetti_organization = {
+						has_mio_trait = generic_mio_trait_light_airframe
+					}
+				}
+			}
+			mio:ITA_savoia_marchetti_organization = {
+				complete_mio_trait = generic_mio_trait_light_airframe
+			}
+		}
+		create_equipment_variant = {
+			name = "C-200 Thunder"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = empty
+			}
+			design_team = mio:ITA_savoia_marchetti_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "C-200 Thunder"
+			type = small_plane_airframe_1
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = light_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = empty
+			}
+		}
+	}
+	
+}
+
+cjc_ita_fighter_1940_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ITA_savoia_marchetti_organization = {
+						has_mio_trait = generic_mio_trait_hardened_frames
+					}
+				}
+			}
+			mio:ITA_savoia_marchetti_organization = {
+				complete_mio_trait = generic_mio_trait_hardened_frames
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ITA_savoia_marchetti_organization = {
+						has_mio_trait = generic_mio_trait_upgraded_engines
+					}
+				}
+			}
+			mio:ITA_savoia_marchetti_organization = {
+				complete_mio_trait = generic_mio_trait_upgraded_engines
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					mio:ITA_savoia_marchetti_organization = {
+						has_mio_trait = generic_mio_trait_not_enough_guns_never_enough_guns
+					}
+				}
+			}
+			mio:ITA_savoia_marchetti_organization = {
+				complete_mio_trait = generic_mio_trait_not_enough_guns_never_enough_guns
+			}
+		}
+		create_equipment_variant = {
+			name = "C-202 Thunder II"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:ITA_savoia_marchetti_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "C-202 Thunder II"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_ita_fighter_1944_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "G-55 Centaurus"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			design_team = mio:ITA_savoia_marchetti_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "G-55 Centaurus"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+		}
+	}
+	
+}
+
+cjc_ita_fighter_1945_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "Modern G Centaurus"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+			design_team = mio:ITA_savoia_marchetti_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Modern G Centaurus"
+			type = small_plane_airframe_4
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+		}
+	}
+	
+}

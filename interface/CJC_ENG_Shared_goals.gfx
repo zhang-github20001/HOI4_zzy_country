@@ -1,0 +1,43 @@
+spriteTypes = {	
+#######################################联合国策树##########################################
+    SpriteType = {
+	name = "GFX_ENG_BC_goals_BC"
+	texturefile = "gfx/interface/goals/ENG_BC_goals_BC.dds"			
+	}
+
+	SpriteType = {
+	name = "GFX_ENG_BC_goals_Air"
+	texturefile = "gfx/interface/goals/ENG_BC_goals_Air.dds"			
+	}	
+
+	SpriteType = {
+	name = "GFX_ENG_BC_goals_Army"
+	texturefile = "gfx/interface/goals/ENG_BC_goals_Army.dds"			
+	}	
+
+	SpriteType = {
+	name = "GFX_ENG_BC_goals_Conductor"
+	texturefile = "gfx/interface/goals/ENG_BC_goals_Conductor.dds"			
+	}	
+
+	SpriteType = {
+	name = "GFX_ENG_BC_goals_Icl"
+	texturefile = "gfx/interface/goals/ENG_BC_goals_Icl.dds"			
+	}	
+
+	SpriteType = {
+	name = "GFX_ENG_BC_goals_Industry1"
+	texturefile = "gfx/interface/goals/ENG_BC_goals_Industry1.dds"			
+	}	
+
+	SpriteType = {
+	name = "GFX_ENG_BC_goals_Military"
+	texturefile = "gfx/interface/goals/ENG_BC_goals_Military.dds"			
+	}	
+
+	SpriteType = {
+	name = "GFX_ENG_BC_goals_Navy"
+	texturefile = "gfx/interface/goals/ENG_BC_goals_Navy.dds"			
+	}	
+	
+}

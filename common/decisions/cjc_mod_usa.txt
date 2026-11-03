@@ -1,0 +1,2501 @@
+USA_cjc_functions = {
+	usa_decision_support_kmt = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+			or = {
+				JAP = {
+					has_war_with = CHI
+					#is_in_faction_with = PRC
+				}
+				PRC = {
+					has_war_with = CHI
+					#is_in_faction_with = JAP
+				}
+			}
+		}
+		visible = {
+			or = {
+				JAP = {
+					has_war_with = CHI
+					#is_in_faction_with = PRC
+				}
+				PRC = {
+					has_war_with = CHI
+					#is_in_faction_with = JAP
+				}
+			}
+			has_global_flag = cjc_debug_flag #废弃
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 0 #200
+		}
+		complete_effect = {
+			country_event = { id = cjc_common.8 }
+			army_experience = 10
+		}
+	}
+	
+	usa_initial_exp_for_ai_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			date > 1937.1.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			army_experience = 100
+		}
+	}
+	
+	usa_decision_ai_emergant_divisions = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			if = {
+				limit = {
+					is_ai = yes
+					not = { has_government = communism }
+				}
+				any_country = {
+					is_ai = no
+					has_war_with = USA
+				}
+			}
+			any_core_state = {
+				is_owned_by = USA
+				not = {
+					is_fully_controlled_by = USA
+				}
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 200
+			modifier = {
+				factor = 0
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		complete_effect = {
+			add_political_power = 80
+			add_war_support = 0.05
+			add_ideas = USA_cjc_idea_emergent_mobilization
+			set_country_flag = usa_cjc_emergent_divisions_triggered_1_flag
+			hidden_effect = {
+				division_template = {
+					name = "Emergent National Guard"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+						infantry = { x = 3 y = 0 }
+						infantry = { x = 3 y = 1 }
+						infantry = { x = 3 y = 2 }
+						artillery_brigade = { x = 4 y = 0 }
+						anti_air_brigade = { x = 4 y = 1 }
+						anti_tank_brigade = { x = 4 y = 2 }
+					}
+					regimental_support = {
+						fire_support = { x = 0 y = 0 }
+						fire_support = { x = 1 y = 0 }
+						fire_support = { x = 2 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						logistics_company = { x = 0 y = 2 }
+						field_hospital = { x = 0 y = 3 }
+						artillery = { x = 0 y = 4 }
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 369 }
+					create_unit = {
+						division = "name = \"National Guard 1\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 2\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 3\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 4\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 5\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 6\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 7\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 8\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 9\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 10\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 11\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 12\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 13\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 14\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 15\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 16\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 17\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 18\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+				}
+			}
+		}
+	}
+	
+	usa_decision_homeland_protect = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			any_country = {
+				has_war_with = USA
+			}
+			surrender_progress > 0.06
+		}
+		visible = {
+			has_country_flag = usa_cjc_emergent_divisions_triggered_1_flag
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			add_ideas = USA_cjc_idea_homeland_defence
+			army_experience = 60
+			air_experience = 50
+			navy_experience = 50
+			add_war_support = 0.05
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 369 }
+					create_unit = {
+						division = "name = \"National Guard 19\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 20\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 21\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 22\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 23\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 24\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 25\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 26\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 27\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 28\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 29\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 30\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 31\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+					create_unit = {
+						division = "name = \"National Guard 32\" division_template = \"Emergent National Guard\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+				}
+			}
+		}
+	}
+	
+	usa_decision_ai_home_land_protect = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			any_country = {
+				is_ai = no
+				has_war_with = USA
+			}
+			surrender_progress > 0.10
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			or = {
+				is_ai = yes
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			add_political_power = 80
+			if = {
+				limit = { has_war_support < 0.60 }
+				add_war_support = 0.05
+			}
+			set_country_flag = cjc_usa_homeland_denfece_1_flag
+			hidden_effect = {
+				cjc_final_defense_force_infantry_template_A = yes
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 369 }
+					if = {
+						limit = {
+							any_country = {
+								is_ai = no
+								is_major = yes
+								has_war_with = USA
+								not = {
+									tag = CAN
+								}
+							}
+						}
+						create_unit = {
+							division = "name = \"Final National Guard\" division_template = \"Final Defence Force\" start_experience_factor = 0.2" 
+							owner = USA
+							count = 4
+						}
+					}
+					if = {
+						limit = { date > 1937.1.1 }
+						create_unit = {
+							division = "name = \"Final National Guard\" division_template = \"Final Defence Force\" start_experience_factor = 0.2" 
+							owner = USA
+							count = 4
+						}
+						
+					}
+					if = {
+						limit = { date > 1938.1.1 }
+						create_unit = {
+							division = "name = \"Final National Guard\" division_template = \"Final Defence Force\" start_experience_factor = 0.2" 
+							owner = USA
+							count = 4
+						}
+						
+					}
+					if = {
+						limit = { date > 1939.1.1 }
+						create_unit = {
+							division = "name = \"Final National Guard\" division_template = \"Final Defence Force\" start_experience_factor = 0.2" 
+							owner = USA
+							count = 4
+						}
+						
+					}
+					if = {
+						limit = { date > 1940.1.1 }
+						create_unit = {
+							division = "name = \"Final National Guard\" division_template = \"Final Defence Force\" start_experience_factor = 0.2" 
+							owner = USA
+							count = 3
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	usa_decision_ai_home_land_protect_2 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			any_country = {
+				is_ai = no
+				has_war_with = USA
+			}
+			surrender_progress > 0.20
+			has_country_flag = cjc_usa_homeland_denfece_1_flag
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			or = {
+				is_ai = yes
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 369 }
+					if = {
+						limit = {
+							any_country = {
+								is_ai = no
+								is_major = yes
+								has_war_with = USA
+								not = {
+									tag = CAN
+								}
+							}
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 21\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 22\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 23\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 24\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+					}
+					if = {
+						limit = { date > 1937.1.1 }
+						create_unit = {
+							division = "name = \"Final National Guard 25\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 26\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 27\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 28\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						
+					}
+					if = {
+						limit = { date > 1938.1.1 }
+						create_unit = {
+							division = "name = \"Final National Guard 29\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 30\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 31\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 32\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 33\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						
+					}
+					if = {
+						limit = { date > 1939.1.1 }
+						create_unit = {
+							division = "name = \"Final National Guard 34\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 35\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 36\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 37\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 38\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						
+					}
+					if = {
+						limit = { date > 1940.1.1 }
+						create_unit = {
+							division = "name = \"Final National Guard 39\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 40\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 41\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 42\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+						create_unit = {
+							division = "name = \"Final National Guard 43\" division_template = \"Final National Guard\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_usa_support_tech_1 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			date > 1939.1.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_1 = yes
+		}	
+	}
+	
+	cjc_usa_support_tech_2 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			date > 1941.1.1
+			or = {
+				surrender_progress > 0.10
+				date > 1942.6.1
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_2 = yes
+		}	
+	}
+	
+	cjc_usa_support_tech_3 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			date > 1944.1.1
+			or = {
+				surrender_progress > 0.15
+				date > 1945.6.1
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_3 = yes
+		}	
+	}
+	
+	usa_clear_communism_from_middle_america = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+		}
+		visible = {
+			not = {
+				has_government = communism
+			}
+			GUA = {
+				has_government = communism
+				is_in_faction_with = JAP
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 40
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				date < 1940.5.1
+			}
+			modifier = {
+				factor = 0
+				country_exists = CHI
+			}
+		}
+		complete_effect = {
+			add_threat = 3
+			JAP = {
+				country_event = { id = cjc_common.3704 }
+				set_country_flag = {
+					flag = cjc_usa_will_attack_us_flag
+					days = 300
+					value = 1
+				}
+			}
+		}
+		remove_effect = {
+			GUA = {
+				country_event = { id = cjc_common.39 }
+			}
+		}
+	}
+	
+	usa_start_super_marine_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+				#has_war_with = ROOT
+			}
+			date > 1938.1.1
+		}
+		visible = {
+			or = {
+				is_ai = yes
+				has_global_flag = cjc_debug_flag
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			base = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_usa_panzer_buff_rule
+						option = cjc_usa_panzer_buff_2_on_rule
+					}
+				}
+				if = {
+					limit = {
+						not = { has_global_flag = cjc_global_panzer_strengthen_level_3_flag }
+					}
+					set_global_flag = cjc_global_panzer_strengthen_level_3_flag
+				}
+				if = {
+					limit = {
+						not = { has_country_flag = cjc_this_country_got_panzer_strengthen_flag }
+					}
+					set_country_flag = cjc_this_country_got_panzer_strengthen_flag
+				}
+				set_country_flag = usa_ai_super_panzer_division_2_start_flag
+				add_ideas = USA_cjc_idea_super_marine_2
+				army_experience = 100
+				if = {
+					limit = {
+						not = { has_tech = basic_medium_tank_chassis }
+					}
+					set_technology = { basic_medium_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = improved_medium_tank_chassis }
+					}
+					set_technology = { improved_medium_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = basic_heavy_tank_chassis }
+					}
+					set_technology = { basic_heavy_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = mechanised_infantry }
+					}
+					set_technology = { mechanised_infantry = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = amphibious_mechanized_infantry }
+					}
+					set_technology = { amphibious_mechanized_infantry = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = amphibious_mechanized_infantry_2 }
+					}
+					set_technology = { amphibious_mechanized_infantry_2 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = antitank1 }
+					}
+					set_technology = { antitank1 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = antitank2 }
+					}
+					set_technology = { antitank2 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = antitank3 }
+					}
+					set_technology = { antitank3 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = tech_logistics_company }
+					}
+					set_technology = { tech_logistics_company = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = tech_maintenance_company }
+					}
+					set_technology = { tech_maintenance_company = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = improved_heavy_tank_chassis }
+					}
+					set_technology = { improved_heavy_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = amphibious_drive }
+					}
+					set_technology = { amphibious_drive = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = tech_engineers2 }
+					}
+					set_technology = { tech_engineers2 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = armor_tech_1 }
+					}
+					set_technology = { armor_tech_1 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = armor_tech_2 }
+					}
+					set_technology = { armor_tech_2 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = armor_tech_3 }
+					}
+					set_technology = { armor_tech_3 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = engine_tech_1 }
+					}
+					set_technology = { engine_tech_1 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = engine_tech_2 }
+					}
+					set_technology = { engine_tech_2 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = engine_tech_3 }
+					}
+					set_technology = { engine_tech_3 = 1 }
+				}
+				create_equipment_variant = {
+					name = "USA Flame Tank"
+					type = medium_tank_flame_chassis_1
+					parent_version = 0
+					modules = {
+						main_armament_slot = flamethrower
+						turret_type_slot = tank_light_one_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_riveted_armor
+						engine_type_slot = tank_gasoline_engine
+						special_type_slot_1 = easy_maintenance
+						special_type_slot_2 = expanded_fuel_tank
+						special_type_slot_3 = expanded_fuel_tank
+						special_type_slot_4 = expanded_fuel_tank
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 5
+						tank_nsb_armor_upgrade = 0
+					}
+				}
+				cjc_usa_amphibious_heavy_tank_design_1940 = yes
+				cjc_usa_amphibious_armor_35_template_A = yes
+				add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = 300 }
+				add_equipment_to_stockpile = { type = heavy_tank_amphibious_chassis amount = 3000 }
+				add_equipment_to_stockpile = { type = amphibious_mechanized_equipment amount = 6000 }
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 361 }
+					create_unit = {
+						division = "name = \"USA Super Armored Marine\" division_template = \"USA Amphibious Armored Marine\" start_experience_factor = 0.6" 
+						owner = USA
+						count = 24
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_usa_panzer_buff_rule
+						option = cjc_usa_panzer_buff_1_on_rule
+					}
+				}
+				if = {
+					limit = {
+						not = { has_global_flag = cjc_global_panzer_strengthen_level_2_flag }
+					}
+					set_global_flag = cjc_global_panzer_strengthen_level_2_flag
+				}
+				if = {
+					limit = {
+						not = { has_country_flag = cjc_this_country_got_panzer_strengthen_flag }
+					}
+					set_country_flag = cjc_this_country_got_panzer_strengthen_flag
+				}
+				set_country_flag = usa_ai_super_panzer_division_1_start_flag
+				add_ideas = USA_cjc_idea_super_marine_1
+				army_experience = 100
+				if = {
+					limit = {
+						not = { has_tech = basic_medium_tank_chassis }
+					}
+					set_technology = { basic_medium_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = improved_medium_tank_chassis }
+					}
+					set_technology = { improved_medium_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = basic_heavy_tank_chassis }
+					}
+					set_technology = { basic_heavy_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = mechanised_infantry }
+					}
+					set_technology = { mechanised_infantry = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = amphibious_mechanized_infantry }
+					}
+					set_technology = { amphibious_mechanized_infantry = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = amphibious_mechanized_infantry_2 }
+					}
+					set_technology = { amphibious_mechanized_infantry_2 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = antitank1 }
+					}
+					set_technology = { antitank1 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = antitank2 }
+					}
+					set_technology = { antitank2 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = antitank3 }
+					}
+					set_technology = { antitank3 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = tech_logistics_company }
+					}
+					set_technology = { tech_logistics_company = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = tech_maintenance_company }
+					}
+					set_technology = { tech_maintenance_company = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = improved_heavy_tank_chassis }
+					}
+					set_technology = { improved_heavy_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = amphibious_drive }
+					}
+					set_technology = { amphibious_drive = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = tech_engineers2 }
+					}
+					set_technology = { tech_engineers2 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = armor_tech_1 }
+					}
+					set_technology = { armor_tech_1 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = armor_tech_2 }
+					}
+					set_technology = { armor_tech_2 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = armor_tech_3 }
+					}
+					set_technology = { armor_tech_3 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = engine_tech_1 }
+					}
+					set_technology = { engine_tech_1 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = engine_tech_2 }
+					}
+					set_technology = { engine_tech_2 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = engine_tech_3 }
+					}
+					set_technology = { engine_tech_3 = 1 }
+				}
+				create_equipment_variant = {
+					name = "USA Flame Tank"
+					type = medium_tank_flame_chassis_1
+					parent_version = 0
+					modules = {
+						main_armament_slot = flamethrower
+						turret_type_slot = tank_light_one_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_riveted_armor
+						engine_type_slot = tank_gasoline_engine
+						special_type_slot_1 = easy_maintenance
+						special_type_slot_2 = expanded_fuel_tank
+						special_type_slot_3 = expanded_fuel_tank
+						special_type_slot_4 = expanded_fuel_tank
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 6
+						tank_nsb_armor_upgrade = 0
+					}
+				}
+				cjc_usa_amphibious_heavy_tank_design_1940 = yes
+				cjc_usa_amphibious_armor_35_template_A = yes
+				add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = 200 }
+				add_equipment_to_stockpile = { type = heavy_tank_amphibious_chassis amount = 2000 }
+				add_equipment_to_stockpile = { type = amphibious_mechanized_equipment amount = 4000 }
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 361 }
+					create_unit = {
+						division = "name = \"USA Super Armored Marine\" division_template = \"USA Amphibious Armored Marine\" start_experience_factor = 0.6" 
+						owner = USA
+						count = 12
+					}
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	usa_repeat_super_marine_1_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			has_war = yes
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+			}
+			has_country_flag = usa_ai_super_panzer_division_1_start_flag
+			surrender_progress < 0.90
+		}
+		visible = {
+			or = {
+				is_ai = yes
+				has_global_flag = cjc_debug_flag
+			}
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 120
+		modifier = {
+			
+		}
+		ai_will_do = {
+			base = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					date > 1942.4.1
+					not = { has_country_flag = usa_ai_super_panzer_advanced_flag }
+				}
+				if = {
+					limit = {
+						not = { has_tech = advanced_heavy_tank_chassis }
+					}
+					set_technology = { advanced_heavy_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = antitank4 }
+					}
+					set_technology = { antitank4 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = antitank5 }
+					}
+					set_technology = { antitank5 = 1 }
+				}
+				cjc_usa_amphibious_heavy_tank_design_A = yes
+				set_country_flag = usa_ai_super_panzer_advanced_flag
+			}
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 1200 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 1200 }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 8000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 1000 }
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 250 }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 250 }
+			add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = 200 }
+			add_equipment_to_stockpile = { type = heavy_tank_amphibious_chassis amount = 2000 }
+			add_equipment_to_stockpile = { type = amphibious_mechanized_equipment amount = 2000 }
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 361 }
+				create_unit = {
+					division = "name = \"USA Super Armored Marine\" division_template = \"USA Amphibious Armored Marine\" start_experience_factor = 0.6" 
+					owner = USA
+					count = 3
+				}
+				if = {
+					limit = {
+						USA = {
+							num_of_factories > 180
+							surrender_progress < 0.60
+						}
+					}
+					create_unit = {
+						division = "name = \"USA Super Armored Marine\" division_template = \"USA Amphibious Armored Marine\" start_experience_factor = 0.6" 
+						owner = USA
+						count = 3
+					}
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	usa_repeat_super_marine_2_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			has_war = yes
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+			}
+			has_country_flag = usa_ai_super_panzer_division_2_start_flag
+			surrender_progress < 0.90
+		}
+		visible = {
+			or = {
+				is_ai = yes
+				has_global_flag = cjc_debug_flag
+			}
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 120
+		modifier = {
+			
+		}
+		ai_will_do = {
+			base = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					date > 1942.4.1
+					not = { has_country_flag = usa_ai_super_panzer_advanced_flag }
+				}
+				if = {
+					limit = {
+						not = { has_tech = advanced_heavy_tank_chassis }
+					}
+					set_technology = { advanced_heavy_tank_chassis = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = antitank4 }
+					}
+					set_technology = { antitank4 = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = antitank5 }
+					}
+					set_technology = { antitank5 = 1 }
+				}
+				cjc_usa_amphibious_heavy_tank_design_A = yes
+				set_country_flag = usa_ai_super_panzer_advanced_flag
+			}
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 2000 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 2000 }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 15000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 3000 }
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = 300 }
+			add_equipment_to_stockpile = { type = heavy_tank_amphibious_chassis amount = 4000 }
+			add_equipment_to_stockpile = { type = amphibious_mechanized_equipment amount = 4000 }
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 361 }
+				create_unit = {
+					division = "name = \"USA Super Armored Marine\" division_template = \"USA Amphibious Armored Marine\" start_experience_factor = 0.8" 
+					owner = USA
+					count = 6
+				}
+				if = {
+					limit = {
+						USA = {
+							num_of_factories > 180
+							surrender_progress < 0.60
+						}
+					}
+					create_unit = {
+						division = "name = \"USA Super Armored Marine\" division_template = \"USA Amphibious Armored Marine\" start_experience_factor = 0.8" 
+						owner = USA
+						count = 6
+					}
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	usa_form_own_faction = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			is_puppet = no
+		}
+		visible = {
+			is_in_faction = no
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 50
+				or = {
+					has_game_rule = {
+						rule = USA_cjc_join_eng_allies_rule
+						option = USA_cjc_form_own_faction_rule
+					}
+					and = {
+						has_game_rule = {
+							rule = USA_cjc_join_eng_allies_rule
+							option = DEFAULT
+						}
+						ENG = {
+							is_in_faction_with = GER
+						}
+					}
+				}
+				or = {
+					has_war = yes
+					date > 1939.10.1
+					has_country_flag = cjc_usa_wants_join_faction_flag
+				}
+			}
+		}
+		complete_effect = {
+			create_faction = NA_defence_treat
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	usa_awake_our_industry_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			or = {
+				and = {
+					GUA = {
+						has_government = communism
+						is_in_faction_with = JAP
+					}
+					JAP = {
+						has_government = communism
+					}
+					has_country_flag = cjc_usa_can_start_mobilization_flag
+					has_war_support > 0.35
+				}
+				and = {
+					GUA = {
+						has_government = communism
+						has_war_with = MEX
+					}
+					has_war_support > 0.35
+				}
+				and = {
+					CAN = {
+						has_government = communism
+					}
+					has_country_flag = cjc_can_usa_can_start_mobilization_flag
+					has_war_support > 0.30
+				}
+				and = {
+					has_defensive_war = yes
+					any_enemy_country = {
+						is_major = yes
+					}
+					has_war_support > 0.30
+				}
+				and = {
+					has_war = yes
+					any_enemy_country = {
+						is_major = yes
+					}
+					has_war_support > 0.50
+				}
+				and = {
+					has_war = yes
+					has_war_support > 0.60
+				}
+				and = {
+					threat > 0.90
+					has_war_support > 0.75
+				}
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			add_war_support = 0.05
+			add_political_power = 100
+			USA_great_depression_level_down = yes
+			add_ideas = USA_cjc_idea_mili_industrial_complex
+			every_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					is_in_home_area = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			if = {
+				limit = {
+					has_idea = cjc_idea_ai_dislike_factions
+				}
+				remove_ideas = cjc_idea_ai_dislike_factions
+			}
+			if = {
+				limit = {
+					not = {
+						is_in_faction = yes
+					}
+				}
+				set_country_flag = cjc_usa_wants_join_faction_flag
+			}
+			if = {
+				limit = {
+					has_idea = undisturbed_isolation
+				}
+				swap_ideas = {
+					remove_idea = undisturbed_isolation
+					add_idea = low_economic_mobilisation
+				}
+			}
+			if = {
+				limit = {
+					has_idea = isolation
+				}
+				swap_ideas = {
+					remove_idea = isolation
+					add_idea = low_economic_mobilisation
+				}
+			}
+			if = {
+				limit = {
+					has_idea = civilian_economy
+				}
+				swap_ideas = {
+					remove_idea = civilian_economy
+					add_idea = low_economic_mobilisation
+				}
+			}
+			if = {
+				limit = {
+					has_idea = disarmed_nation
+				}
+				swap_ideas = {
+					remove_idea = disarmed_nation
+					add_idea = limited_conscription
+				}
+			}
+			if = {
+				limit = {
+					has_idea = volunteer_only
+				}
+				swap_ideas = {
+					remove_idea = volunteer_only
+					add_idea = limited_conscription
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_usa_production_buff_rule
+						option = cjc_usa_production_buff_1
+					}
+				}
+				every_owned_state = {
+					limit = {
+						is_controlled_by = ROOT
+						is_core_of = ROOT
+						is_in_home_area = yes
+					}
+					add_extra_state_shared_building_slots = 2
+				}
+				add_offsite_building = { type = industrial_complex level = -15 }
+				add_offsite_building = { type = arms_factory level = 20 }
+				add_offsite_building = { type = dockyard level = 10 }
+				add_political_power = 100
+				army_experience = 50
+				air_experience = 50
+				navy_experience = 50
+				add_ideas = cjc_usa_idea_great_production_1
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					army_experience = 200
+					air_experience = 80
+					navy_experience = 80
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_usa_production_buff_rule
+						option = cjc_usa_production_buff_2
+					}
+				}
+				every_owned_state = {
+					limit = {
+						is_controlled_by = ROOT
+						is_core_of = ROOT
+						is_in_home_area = yes
+					}
+					add_extra_state_shared_building_slots = 3
+				}
+				add_offsite_building = { type = industrial_complex level = -30 }
+				add_offsite_building = { type = arms_factory level = 40 }
+				add_offsite_building = { type = dockyard level = 20 }
+				add_political_power = 200
+				army_experience = 100
+				air_experience = 100
+				navy_experience = 100
+				add_ideas = cjc_usa_idea_great_production_2
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					army_experience = 350
+					air_experience = 150
+					navy_experience = 150
+				}
+			}
+			hidden_effect = {
+				news_event = { id = cjc_news.27 days = 1 random_days = 1 }
+				if = {
+					limit = {
+						is_ai = yes
+						not = { has_country_flag = cjc_usa_got_infantry_template_flag }
+					}
+					set_country_flag = cjc_usa_got_infantry_template_flag
+					army_experience = 20
+					if = {
+						limit = {
+							not = { has_tech = tech_maintenance_company }
+						}
+						set_technology = { tech_maintenance_company = 1 }
+					}
+					cjc_US_standard_infantry_35_template_A = yes
+					random_owned_controlled_state = {
+						limit = { ROOT = { has_full_control_of_state = PREV } }
+						prioritize = { 816 }
+						create_unit = {
+							division = "name = \"US Infantry\" division_template = \"US Infantry\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+					}
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	usa_ai_build_army_0_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			or = {
+				has_tech = basic_medium_tank_chassis
+				date > 1939.6.1
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_tech = basic_medium_tank_chassis }
+				}
+				set_technology = { basic_medium_tank_chassis = 1 }
+			}
+			usa_ai_build_army_standard_0 = yes
+		}
+	}
+	
+	usa_ai_get_armor_template_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			or = {
+				has_tech = improved_medium_tank_chassis
+				date > 1940.10.1
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_tech = basic_medium_tank_chassis }
+				}
+				set_technology = { basic_medium_tank_chassis = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = improved_medium_tank_chassis }
+				}
+				set_technology = { improved_medium_tank_chassis = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = artillery1 }
+				}
+				set_technology = { artillery1 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = artillery2 }
+				}
+				set_technology = { artillery2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = artillery3 }
+				}
+				set_technology = { artillery3 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = antitank1 }
+				}
+				set_technology = { antitank1 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = antitank2 }
+				}
+				set_technology = { antitank2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = electronic_mechanical_engineering }
+				}
+				set_technology = { electronic_mechanical_engineering = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = radio }
+				}
+				set_technology = { radio = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = improved_radio }
+				}
+				set_technology = { improved_radio = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_logistics_company }
+				}
+				set_technology = { tech_logistics_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_maintenance_company }
+				}
+				set_technology = { tech_maintenance_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_maintenance_company2 }
+				}
+				set_technology = { tech_maintenance_company2 = 1 }
+			}
+			cjc_usa_medium_tank_40_design_A = yes
+			if = {
+				limit = {
+					has_tech = advanced_medium_tank_chassis
+				}
+				add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 20 }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 20 }
+			}
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 50 }
+			hidden_effect = {
+				division_template = {
+					name = "USA Armor Dvision"
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						medium_armor = { x = 0 y = 1 }
+						medium_armor = { x = 0 y = 2 }
+						medium_armor = { x = 0 y = 3 }
+						medium_armor = { x = 1 y = 0 }
+						medium_armor = { x = 1 y = 1 }
+						medium_armor = { x = 1 y = 2 }
+						medium_armor = { x = 1 y = 3 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+						infantry = { x = 2 y = 3 }
+						infantry = { x = 3 y = 0 }
+						infantry = { x = 3 y = 1 }
+						infantry = { x = 3 y = 2 }
+						infantry = { x = 4 y = 0 }
+						infantry = { x = 4 y = 1 }
+						infantry = { x = 4 y = 2 }
+					}
+					regimental_support = {
+						medium_tank_destroyer_support = { x = 0 y = 0 }
+						medium_tank_destroyer_support = { x = 1 y = 0 }
+						anti_air_battery = { x = 2 y = 0 }
+						anti_air_battery = { x = 3 y = 0 }
+						anti_air_battery = { x = 4 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						field_hospital = { x = 0 y = 2 }
+						logistics_company = { x = 0 y = 3 }
+						maintenance_company = { x = 0 y = 4 }
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 816 }
+					create_unit = {
+						division = "name = \"USA Armor Dvision\" division_template = \"USA Armor Dvision\" start_experience_factor = 0.2" 
+						owner = USA
+					}
+				}
+				if = {
+					limit = {
+						not = { has_country_flag = cjc_usa_got_infantry_template_flag }
+					}
+					set_country_flag = cjc_usa_got_infantry_template_flag
+					army_experience = 20
+					if = {
+						limit = {
+							not = { has_tech = tech_maintenance_company }
+						}
+						set_technology = { tech_maintenance_company = 1 }
+					}
+					cjc_US_standard_infantry_35_template_A = yes
+					random_owned_controlled_state = {
+						limit = { ROOT = { has_full_control_of_state = PREV } }
+						prioritize = { 816 }
+						create_unit = {
+							division = "name = \"US Infantry\" division_template = \"US Infantry\" start_experience_factor = 0.2" 
+							owner = USA
+						}
+					}
+				}
+			}
+			usa_ai_build_army_standard_1 = yes
+		}
+	}
+	
+	usa_ai_build_army_2_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			or = {
+				has_tech = advanced_medium_tank_chassis
+				date > 1943.6.1
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			usa_ai_build_army_standard_2 = yes
+		}
+	}
+	
+	usa_ai_build_army_3_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			has_tech = advanced_medium_tank_chassis
+			or = {
+				num_of_factories > 350
+				date > 1943.1.1
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 0 #50 废弃
+		}
+		complete_effect = {
+			usa_ai_build_army_standard_3 = yes
+		}
+	}
+	
+	usa_give_pressure_to_mexico = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			MEX = {
+				not = {
+					has_war_with = USA
+				}
+			}
+		}
+		visible = {
+			has_country_flag = cjc_usa_has_wargoal_to_ma_flag
+		}
+		fire_only_once = yes
+		cost = 15
+		days_remove = 10
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 35
+		}
+		complete_effect = {
+			JAP = {
+				country_event = { id = cjc_common.3705 }
+			}
+		}
+		remove_effect = {
+			set_country_flag = cjc_usa_has_wargoal_to_ma2_flag
+			if = {
+				limit = {
+					MEX = { is_in_faction_with = USA }
+				}
+				add_political_power = 25
+			}
+			else = {
+				MEX = {
+					country_event = { id = cjc_common.3901 }
+				}
+			}
+		}
+	}
+	
+	usa_give_pressure_to_pan = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+			PAN = {
+				is_puppet = no
+				is_in_faction = no
+				has_war = no
+				has_civil_war = no
+				is_ai = yes
+				not = {
+					has_government = communism
+				}
+			}
+		}
+		visible = {
+			has_country_flag = cjc_usa_has_wargoal_to_ma_flag
+		}
+		fire_only_once = yes
+		cost = 15
+		days_remove = 10
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 30
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			set_autonomy = { target = PAN autonomy_state = autonomy_puppet }
+		}
+	}
+	
+	usa_give_pressure_to_JAP = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+			JAP = {
+				is_puppet = no
+				is_in_faction_with = GUA
+				not = {
+					is_in_faction_with = USA
+				}
+			}
+		}
+		visible = {
+			has_country_flag = cjc_usa_has_wargoal_to_ma2_flag
+		}
+		fire_only_once = yes
+		cost = 10
+		days_remove = 40
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 35
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			add_threat = 3
+			JAP = { country_event = { id = cjc_common.3902 } }
+		}
+	}
+	
+	usa_delcare_war_to_ma = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+		}
+		visible = {
+			has_country_flag = cjc_usa_has_wargoal_to_ma3_flag
+			not = {
+				has_war_with = GUA
+			}
+		}
+		fire_only_once = yes
+		cost = 10
+		days_remove = 80
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 35
+			modifier = {
+				factor = 0
+				JAP = {
+					not = {
+						has_war_with = GER
+						has_war_with = ENG
+						has_war_with = USA
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = {
+					rule = USA_request_middle_america_rule
+					option = USA_request_but_cautious_to_declare_war_rule
+				}
+			}
+			modifier = {
+				factor = 2
+				JAP = {
+					or = {
+						has_war_with = USA
+						has_war_with = GER
+					}
+				}
+			}
+		}
+		complete_effect = {
+			create_wargoal = {
+				target = GUA
+				type = puppet_wargoal_focus
+				expire = 0
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					not = { has_war_with = GUA }
+				}
+				declare_war_on = {
+					type = annex_everything
+					target = GUA
+				}
+			}
+		}
+	}
+	
+	usa_give_penelty_to_canada = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+			CAN = {
+				has_idea = can_cjc_idea_the_usa_communists_rise
+			}
+		}
+		visible = {
+			CAN = {
+				has_government = communism
+				has_idea = can_cjc_idea_the_usa_communists_rise
+				has_war_with = ROOT
+			}
+		}
+		fire_only_once = yes
+		cost = 5
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 25
+		}
+		complete_effect = {
+			CAN = {
+				add_timed_idea = { idea = can_cjc_idea_rebel_called_by_usa days = 180 }
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	usa_delcare_war_to_canada = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+			has_country_flag = cjc_can_usa_can_start_mobilization_flag
+		}
+		visible = {
+			CAN = {
+				has_government = communism
+				not = {
+					is_in_faction_with = ROOT
+					has_war_with = ROOT
+				}
+			}
+		}
+		fire_only_once = yes
+		cost = 15
+		days_remove = 60
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				has_war_support < 0.60
+			}
+			modifier = {
+				factor = 0
+				date < 1941.1.1
+			}
+			modifier = {
+				factor = 4
+				date > 1941.10.1
+			}
+			modifier = {
+				factor = 3
+				date > 1942.3.1
+			}
+		}
+		complete_effect = {
+			CAN = {
+				country_event = cjc_canada.13
+			}
+		}
+		remove_effect = {
+			create_wargoal = {
+				target = CAN
+				type = puppet_wargoal_focus
+				expire = 0
+			}
+		}
+	}
+
+}
+
+usa_ai_common_functions = {
+	cjc_usa_must_join_allies = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1941.12.5
+			ENG = {
+				is_ai = yes
+				has_government = democratic
+				is_faction_leader = yes
+				has_war_with = GER
+			}
+			GER = {
+				has_war_with = SOV
+				is_faction_leader = yes
+			}
+			has_government = democratic
+			is_faction_leader = no
+			not = {
+				has_war_with = ENG
+			}
+			has_game_rule = {
+				rule = USA_cjc_join_eng_allies_rule
+				option = USA_cjc_must_join_eng_allies_rule
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			ENG = { add_to_faction = USA }
+		}	
+	}
+	
+	cjc_usa_air_tech_1936_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			date > 1937.1.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1936 = yes
+			cjc_usa_fighter_1936_design_effect = yes
+		}
+	}
+	
+	cjc_usa_air_tech_1940_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			date > 1940.5.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1940 = yes
+			cjc_usa_fighter_1940_design_effect = yes
+		}
+	}
+	
+	cjc_usa_air_tech_1944_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			date > 1944.5.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1944 = yes
+			cjc_usa_fighter_1944_design_effect = yes
+		}
+	}
+	
+	cjc_usa_air_tech_1945_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = USA
+		}
+		available = {
+			date > 1946.5.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1945 = yes
+			cjc_usa_fighter_1945_design_effect = yes
+		}
+	}
+	
+	cjc_usa_buff_to_player_jap = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			has_war_with = JAP
+			JAP = {
+				is_ai = no
+			}
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			has_country_flag = cjc_debug_flag
+		}
+		fire_only_once = yes
+		cost = 1
+		days_remove = -1
+		targeted_modifier = {
+			tag = JAP
+			# attack_bonus_against = 0.05
+			defense_bonus_against = 0.05
+		}
+		modifier = {
+			industrial_capacity_factory = 0.05
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			
+		}	
+	}
+	
+	cjc_usa_buff_to_player_prc = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			has_war_with = PRC
+			PRC = {
+				is_ai = no
+			}
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			has_country_flag = cjc_debug_flag
+		}
+		fire_only_once = yes
+		cost = 1
+		days_remove = -1
+		targeted_modifier = {
+			tag = PRC
+			# attack_bonus_against = 0.05
+			defense_bonus_against = 0.05
+		}
+		modifier = {
+			industrial_capacity_factory = 0.05
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			
+		}	
+	}
+	
+	cjc_usa_buff_to_player_sov = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			has_war_with = SOV
+			SOV = {
+				is_ai = no
+			}
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			has_country_flag = cjc_debug_flag
+		}
+		fire_only_once = yes
+		cost = 1
+		days_remove = -1
+		targeted_modifier = {
+			tag = SOV
+			# attack_bonus_against = 0.05
+			defense_bonus_against = 0.05
+		}
+		modifier = {
+			weekly_manpower = 1000
+			industrial_capacity_factory = 0.05
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			
+		}	
+	}
+
+}

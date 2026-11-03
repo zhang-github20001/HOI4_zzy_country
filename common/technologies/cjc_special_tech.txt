@@ -1,0 +1,779 @@
+technologies = {
+	eng_engineer_tank_force_tech = {
+
+		light_armor = {
+			amphibious = {
+				attack = 0.05
+			}
+			forest = {
+				attack = 0.05
+			}
+			jungle = {
+				attack = 0.05
+			}
+			river = {
+				attack = 0.05
+			}
+			fort = {
+				attack = 0.05
+			}
+		}
+		medium_armor = {
+			amphibious = {
+				attack = 0.05
+			}
+			forest = {
+				attack = 0.05
+			}
+			jungle = {
+				attack = 0.05
+			}
+			river = {
+				attack = 0.05
+			}
+			fort = {
+				attack = 0.05
+			}
+		}
+		heavy_armor = {
+			amphibious = {
+				attack = 0.05
+			}
+			forest = {
+				attack = 0.05
+			}
+			jungle = {
+				attack = 0.05
+			}
+			river = {
+				attack = 0.05
+			}
+			fort = {
+				attack = 0.05
+			}
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_bicycle_reinforce_tech = {
+
+		bicycle_battalion = {
+			max_organisation = 15
+			default_morale = 0.2
+			breakthrough = 0.20
+			forest = {
+				attack = 0.05
+				defence = 0.10
+				movement = 0.1
+			}
+			hills = {
+				attack = 0.05
+				defence = 0.10
+				movement = 0.1
+			}
+			mountain = {
+				attack = 0.05
+				defence = 0.10
+				movement = 0.1
+			}
+			marsh = {
+				attack = 0.05
+				defence = 0.10
+				movement = 0.1
+			}
+			plains = {
+				attack = 0.05
+				defence = 0.10
+				movement = 0.1
+			}
+			urban = {
+				attack = 0.05
+				defence = 0.10
+				movement = 0.1
+			}
+			desert = {
+				attack = 0.05
+				defence = 0.10
+				movement = 0.1
+			}
+			river = {
+				attack = 0.05
+				defence = 0.10
+				movement = 0.1
+			}
+			amphibious = {
+				attack = 0.05
+				defence = 0.10
+				movement = 0.1
+			}
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	engineers_landing_reinforce = {
+
+		engineer = {
+			amphibious = {
+				attack = 0.20
+			}
+		}
+		assault_engineer = {
+			amphibious = {
+				attack = 0.15
+			}
+		}
+		armored_engineer = {
+			amphibious = {
+				attack = 0.15
+			}
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	engineers_cross_river_reinforce = {
+
+		engineer = {
+			river = {
+				attack = 0.10
+			}
+		}
+		assault_engineer = {
+			river = {
+				attack = 0.05
+			}
+		}
+		armored_engineer = {
+			river = {
+				attack = 0.05
+			}
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	gua_engineers_adapter_tech = {
+
+		engineer = {
+			forest = {
+				defence = 0.20
+				attack = 0.20
+				movement = 0.10
+			}
+			jungle = {
+				defence = 0.20
+				attack = 0.20
+				movement = 0.10
+			}
+			mountain = {
+				defence = 0.20
+				attack = 0.20
+				movement = 0.10
+			}
+			hills = {
+				defence = 0.10
+				attack = 0.10
+				movement = 0.10
+			}
+		}
+		assault_engineer = {
+			forest = {
+				defence = 0.10
+				attack = 0.10
+				movement = 0.10
+			}
+			jungle = {
+				defence = 0.10
+				attack = 0.10
+				movement = 0.10
+			}
+			mountain = {
+				defence = 0.10
+				attack = 0.10
+				movement = 0.10
+			}
+			hills = {
+				defence = 0.10
+				attack = 0.10
+				movement = 0.10
+			}
+		}
+		armored_engineer = {
+			forest = {
+				defence = 0.10
+				attack = 0.10
+				movement = 0.10
+			}
+			jungle = {
+				defence = 0.10
+				attack = 0.10
+				movement = 0.10
+			}
+			mountain = {
+				defence = 0.10
+				attack = 0.10
+				movement = 0.10
+			}
+			hills = {
+				defence = 0.10
+				attack = 0.10
+				movement = 0.10
+			}
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	engineers_maintain_equipments_tech = {
+
+		engineer = {
+			reliability_factor = 0.05
+			equipment_capture_factor = 0.05
+		}
+		assault_engineer = {
+			reliability_factor = 0.05
+			equipment_capture_factor = 0.05
+		}
+		armored_engineer = {
+			reliability_factor = 0.05
+			equipment_capture_factor = 0.05
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	engineers_landing_reinforce_ai = {
+
+		engineer = {
+			river = {
+				attack = 0.1
+			}
+			amphibious = {
+				attack = 0.90
+			}
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	engineers_save_manpower_ai = {
+
+		engineer = {
+			casualty_trickleback = 0.10
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_bethune_field_hospitcal = {
+
+		field_hospital = {
+			casualty_trickleback = 0.1
+			experience_loss_factor = -0.10
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	infantry_add_width_ai = {
+
+		infantry = {
+			combat_width = 0.4
+		}
+		category_army = {
+			breakthrough = 0.10
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_decryption_recon_tech = {
+				
+		research_cost = 1.5
+		start_year = 1944
+
+		allow = {
+			always = no
+		}
+		decryption_power = 10
+		category_recon = {
+			recon = 1
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	cjc_cas_restriction_1 = {
+
+		air_cas_efficiency = -0.20
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_cas_restriction_2 = {
+
+		category_cas = {
+			air_ground_attack = -5
+		}
+		
+		category_tac_bomber = {
+			air_ground_attack = -5
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_ai_extra_production_tech_1 = {
+
+		production_factory_max_efficiency_factor = 0.05
+		production_factory_efficiency_gain_factor = 0.05
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_ai_extra_production_tech_2 = {
+
+		production_factory_max_efficiency_factor = 0.05
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_ai_ger_buff_tank_production_tech_1 = {
+
+		#industrial_capacity_factory = 0.05
+		production_factory_efficiency_gain_factor = 0.05
+		#local_resources_factor = 0.1
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_ai_ger_buff_tank_production_tech_2 = {
+
+		#industrial_capacity_factory = 0.10
+		production_factory_efficiency_gain_factor = 0.1
+		#local_resources_factor = 0.2
+		#attrition = -0.03
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_ai_ger_buff_tank_production_tech_3_2 = { # 新难度
+
+		#industrial_capacity_factory = 0.20
+		production_factory_efficiency_gain_factor = 0.15
+		experience_loss_factor = -0.05
+		#local_resources_factor = 0.4
+		#attrition = -0.05
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_ai_ger_buff_tank_production_tech_3 = {
+
+		#industrial_capacity_factory = 0.30
+		production_factory_efficiency_gain_factor = 0.2
+		experience_loss_factor = -0.10
+		#local_resources_factor = 0.5
+		#attrition = -0.05
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_ai_ger_buff_production_tech_1942 = {
+
+		industrial_capacity_factory = 0.05
+		experience_loss_factor = -0.05
+		attrition = -0.05
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_ai_ger_buff_production_tech_1943 = {
+
+		industrial_capacity_factory = 0.05
+		supply_consumption_factor = -0.05
+		#experience_loss_factor = -0.05
+		attrition = -0.03
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_ai_ger_buff_production_tech_1944 = {
+
+		industrial_capacity_factory = 0.05
+		
+		category_all_infantry = {
+			defense = 0.05
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_ai_ger_higher_sp_1 = {
+
+		anti_tank = {
+			ap_attack = 0.1
+		}
+		anti_tank_brigade = {
+			ap_attack = 0.1
+		}
+		mot_anti_tank_brigade = {
+			ap_attack = 0.1
+		}
+		light_tank_destroyer_brigade = {
+			ap_attack = 0.1
+		}
+		medium_tank_destroyer_brigade = {
+			ap_attack = 0.1
+		}
+		heavy_tank_destroyer_brigade = {
+			ap_attack = 0.1
+		}
+		super_heavy_tank_destroyer_brigade = {
+			ap_attack = 0.1
+		}
+		modern_tank_destroyer_brigade = {
+			ap_attack = 0.1
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	cjc_prc_enable_guerrilla_tactic_tech = {
+
+		enable_tactic = tactic_guerrilla_tactics
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+		
+	}
+	
+	mobile_warfare_ultimate_tech_left = { #机动左 - 本土防御
+		
+		supply_consumption_factor = -0.10 #补给消耗-10%
+		army_fuel_consumption_factor = -0.10 #陆军燃油消耗-10%
+		max_dig_in = 4 #堑壕上限+4
+		dig_in_speed_factor = 0.5 #堑壕速度+50%
+		
+		category_all_infantry = { #所有步兵与机动步兵+10%防御
+			defense = 0.10
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	
+	mobile_warfare_ultimate_tech_left_2 = { #机动左 - 本土防御 - 左左线额外
+		
+		field_hospital = { #医院额外5%伤兵恢复，并为所有步兵与机动步兵+5%HP
+			casualty_trickleback = 0.05
+
+			battalion_mult = {
+				category = category_all_infantry
+				max_strength = 0.05
+			}
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	
+	mobile_warfare_ultimate_tech_right = { #机动右 - 合成装甲营
+		
+		category_tanks = { #所有坦克单位组织度+1，组织度恢复+0.1
+			max_organisation = 1
+			default_morale = 0.1
+		}
+		category_all_armor = { #所有装甲单位+10%软攻硬攻
+			hard_attack = 0.10
+			soft_attack = 0.10
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	
+	superior_firepower_ultimate_tech_left = { #优火左 - 信息化作战
+		
+		coordination_bonus = 0.05 #协同性+5%
+		land_reinforce_rate = 0.05 #增员率+5%
+		army_speed_factor = 0.05 #陆军师速度+5%
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	
+	superior_firepower_ultimate_tech_right = { #优火右 - 持续火力覆盖
+		
+		category_army = { #陆军突破+10%
+			breakthrough = 0.10
+		}
+		
+		category_artillery = { #所有火炮单位+10%软攻与硬攻
+			soft_attack = 0.1
+			hard_attack = 0.1
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	
+	trench_warfare_ultimate_tech_left = { #决战左 - 联合攻势
+		
+		army_bonus_air_superiority_factor = 0.15 #空优+15%
+		amphibious_invasion_defence = 0.3 #登陆防护+30%
+		naval_invasion_penalty = -0.3 #登陆惩罚-30%
+		max_command_power = 30 #指挥点上限+30
+		max_planning = 0.05 #计划上限+5%
+		coordination_bonus = 0.03 #协同性+3%
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	
+	trench_warfare_ultimate_tech_right = { #决战右 - 渐进防御
+		
+		pocket_penalty = -0.3 #包围惩罚-30%
+		dig_in_speed_factor = 0.30 #堑壕速度+30%
+		land_reinforce_rate = 0.03 #增员率+3%
+		
+		category_all_infantry = { #所有步兵与机动步兵+10%防御，+0.2组织度恢复
+			defense = 0.10
+			default_morale = 0.2
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	
+	mass_assault_ultimate_tech_left = { #人海左 - 纵深装甲群
+		
+		category_tanks = { #所有坦克单位+1组织度，+10%突破，+5%软攻与硬攻，+10%最大速度
+			max_organisation = 1
+			breakthrough = 0.10
+			hard_attack = 0.05
+			soft_attack = 0.05
+			maximum_speed = 0.1
+		}
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	
+	mass_assault_ultimate_tech_right = { #人海右 - 极速渗透
+		
+		no_supply_grace = 24 #携行补给+24小时
+		land_night_attack = 0.10 #夜间攻击+10%
+		army_speed_factor = 0.20 #陆军师速度+20%
+		org_loss_when_moving = -0.15 #移动中组织度损失-15%
+		
+		category_all_infantry = { #所有步兵与机动步兵+10%
+			breakthrough = 0.10
+		}
+		
+		category_recon = { #所有侦查营+100%侦查
+			recon = 1
+		}
+		
+		enable_tactic = tactic_breakthrough #解锁战术卡：突破
+		enable_tactic = tactic_infantry_charge #解锁战术卡：渗透突击
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+	
+	JAP_develope_new_spirit_technology = {  #日共野战医院科技（人道即未来）
+		allow = {
+			always = no
+		}
+		research_cost = 1
+		start_year = 1936
+		field_hospital = {
+			casualty_trickleback = 0.1
+			experience_loss_factor = -0.1
+			
+			battalion_mult = {
+			    category = category_all_infantry
+			    max_strength = 0.05
+		    }
+		}
+	}
+	
+	
+}

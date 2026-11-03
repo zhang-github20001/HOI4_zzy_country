@@ -1,0 +1,9 @@
+on_actions = {
+
+	on_startup = {
+		effect = {
+			set_global_flag = cjc_jap_states_mod_identity_flag
+		}
+	}
+
+}

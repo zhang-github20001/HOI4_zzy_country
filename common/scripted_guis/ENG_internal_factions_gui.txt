@@ -1,0 +1,84 @@
+scripted_gui = {
+	GBR_internal_factions_decision_ui = {
+		context_type = decision_category
+		window_name = "GBR_internal_factions_decision_ui_window"
+		visible = {
+			tag = ENG
+		}
+		properties = {
+			GBR_lords_icon = {
+				frame = GBR_lords_icon_frame
+			}
+			GBR_commons_icon = {
+				frame = GBR_commons_icon_frame
+			}
+		}
+		triggers = {
+			GBR_BAN_LOGO_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_Parliament_BAN
+				}
+			}
+			GBR_wls_name_text_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_wls
+				}
+			}
+			GBR_wls_loyalty_status_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_wls
+				}
+			}
+			GBR_wls_popularity_status_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_wls
+				}
+			}
+			GBR_sco_name_text_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_sco
+				}
+			}
+			GBR_sco_loyalty_status_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_sco
+				}
+			}
+			GBR_sco_popularity_status_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_sco
+				}
+			}
+			GBR_nir_name_text_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_nir
+				}
+			}
+			GBR_nir_loyalty_status_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_nir
+				}
+			}
+			GBR_nir_popularity_status_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_nir
+				}
+			}
+			GBR_ire_name_text_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_ire
+				}
+			}
+			GBR_ire_loyalty_status_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_ire
+				}
+			}
+			GBR_ire_popularity_status_visible = {
+				hidden_trigger = {
+					has_country_flag = GBR_union_ire
+				}
+			}
+		}
+	}
+}

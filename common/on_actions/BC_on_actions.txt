@@ -1,0 +1,27 @@
+on_actions = {
+
+	on_startup = {
+		effect = {
+			set_global_flag = British_Commonwealth.flag #英联邦重置标签
+			#ENG = { activate_decision = ENG_industrial_expansion_1 }
+			ENG = {
+					country_event = { id = Britain_BC_One.46 hours = 1 }
+					add_dynamic_modifier = {
+						modifier = ENG_Industry
+					}
+				}
+			ENG = { add_ideas = Commonwealth_Integration_of_the_Civil_Economy_economy }
+			CAN = { add_ideas = Commonwealth_Integration_of_the_Civil_Economy_economy }
+			SAF = { add_ideas = Commonwealth_Integration_of_the_Civil_Economy_economy }
+			RAJ = { add_ideas = Commonwealth_Integration_of_the_Civil_Economy_economy }
+			MAL = { add_ideas = Commonwealth_Integration_of_the_Civil_Economy_economy }
+			AST = { add_ideas = Commonwealth_Integration_of_the_Civil_Economy_economy }
+			NZL = { add_ideas = Commonwealth_Integration_of_the_Civil_Economy_economy }
+			
+			if = {
+				limit = { ENG = { is_ai = no } }
+				ENG = { country_event = { id = Britain_BC_One.59 } }			
+			}	
+		}
+	}
+}

@@ -1,0 +1,2194 @@
+on_actions = {
+
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					date > 1936.04.29
+					NOT = { has_global_flag = flag_show_the_51_song }
+				}
+				news_event = { id = cjc_news.11 days = 0 }
+				#play_song = "Workers_of_all_countries"
+				set_global_flag = flag_show_the_51_song
+			}
+		}
+		effect = {
+			every_country = {
+				limit = {
+					is_ai = yes
+				}
+				if = {
+					limit = {
+						not = { has_idea = cjc_idea_build_naval_base_quickly_plz }
+					}
+					add_ideas = cjc_idea_build_naval_base_quickly_plz
+				}
+				if = {
+					limit = {
+						not = { has_idea = cjc_idea_submarine_is_too_powerfull }
+					}
+					add_ideas = cjc_idea_submarine_is_too_powerfull #潜艇全局可见度修正
+				}
+				if = {
+					limit = {
+						not = { has_idea = cjc_idea_ai_common_modiffier_1 }
+					}
+					add_ideas = cjc_idea_ai_common_modiffier_1
+				}
+			}
+			
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ai_late_game_buff_rule
+						option = cjc_ai_late_game_buff_level_1_rule
+					}
+					not = {
+						has_global_flag = cjc_debug_stop_late_game_buff_update_flag
+					}
+				}
+				every_country = {
+					limit = {
+						is_ai = yes
+						exists = yes
+						or = {
+							is_major = yes
+							num_of_factories > 99
+							original_tag = JAP
+							original_tag = SOV
+							original_tag = PRC
+							original_tag = GER
+							original_tag = ITA
+							original_tag = FRA
+							original_tag = ENG
+							original_tag = USA
+							original_tag = GUA
+							original_tag = RAJ
+							original_tag = SPR
+							and = {
+								original_tag = CAN
+								has_government = communism
+							}
+						}
+						#any_enemy_country = {
+						#	is_ai = no
+						#}
+					}
+					
+					if = {
+						limit = {
+							date > 1945.11.1
+						}
+						if = {
+							limit = {
+								not = { has_idea = cjc_common_strengthen_level_5_idea }
+							}
+							add_ideas = cjc_common_strengthen_level_5_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_4_idea }
+							remove_ideas = cjc_common_strengthen_level_4_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_3_idea }
+							remove_ideas = cjc_common_strengthen_level_3_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_2_idea }
+							remove_ideas = cjc_common_strengthen_level_2_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_1_idea }
+							remove_ideas = cjc_common_strengthen_level_1_idea
+						}
+					}
+					else_if = {
+						limit = {
+							date > 1944.11.1
+						}
+						if = {
+							limit = {
+								not = { has_idea = cjc_common_strengthen_level_4_idea }
+							}
+							add_ideas = cjc_common_strengthen_level_4_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_5_idea }
+							remove_ideas = cjc_common_strengthen_level_5_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_3_idea }
+							remove_ideas = cjc_common_strengthen_level_3_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_2_idea }
+							remove_ideas = cjc_common_strengthen_level_2_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_1_idea }
+							remove_ideas = cjc_common_strengthen_level_1_idea
+						}
+					}
+					else_if = {
+						limit = {
+							date > 1943.11.1
+						}
+						if = {
+							limit = {
+								not = { has_idea = cjc_common_strengthen_level_3_idea }
+							}
+							add_ideas = cjc_common_strengthen_level_3_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_5_idea }
+							remove_ideas = cjc_common_strengthen_level_5_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_4_idea }
+							remove_ideas = cjc_common_strengthen_level_4_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_2_idea }
+							remove_ideas = cjc_common_strengthen_level_2_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_1_idea }
+							remove_ideas = cjc_common_strengthen_level_1_idea
+						}
+					}
+					else_if = {
+						limit = {
+							date > 1942.11.1
+						}
+						if = {
+							limit = {
+								not = { has_idea = cjc_common_strengthen_level_2_idea }
+							}
+							add_ideas = cjc_common_strengthen_level_2_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_5_idea }
+							remove_ideas = cjc_common_strengthen_level_5_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_4_idea }
+							remove_ideas = cjc_common_strengthen_level_4_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_3_idea }
+							remove_ideas = cjc_common_strengthen_level_3_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_1_idea }
+							remove_ideas = cjc_common_strengthen_level_1_idea
+						}
+					}
+					else_if = {
+						limit = {
+							date > 1941.11.1
+						}
+						if = {
+							limit = {
+								not = { has_idea = cjc_common_strengthen_level_1_idea }
+							}
+							add_ideas = cjc_common_strengthen_level_1_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_5_idea }
+							remove_ideas = cjc_common_strengthen_level_5_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_4_idea }
+							remove_ideas = cjc_common_strengthen_level_4_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_3_idea }
+							remove_ideas = cjc_common_strengthen_level_3_idea
+						}
+						if = {
+							limit = { has_idea = cjc_common_strengthen_level_2_idea }
+							remove_ideas = cjc_common_strengthen_level_2_idea
+						}
+					}
+				}
+			}
+			
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ai_airforce_buff_rule
+						option = cjc_ai_airforce_buff_level_1_rule
+					}
+				}
+				every_country = {
+					limit = {
+						is_ai = yes
+						is_major = yes
+						any_country = {
+							is_ai = no
+							has_war_with = PREV # ROOT?
+						}
+						not = {
+							has_idea = idea_ai_airforce_improve_1
+						}
+					}
+					add_ideas = idea_ai_airforce_improve_1
+				}
+			}
+			else_if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ai_airforce_buff_rule
+						option = cjc_ai_airforce_buff_level_2_rule
+					}
+				}
+				every_country = {
+					limit = {
+						is_ai = yes
+						is_major = yes
+						any_country = {
+							is_ai = no
+							has_war_with = PREV # ROOT?
+						}
+						not = {
+							has_idea = idea_ai_airforce_improve_2
+						}
+					}
+					add_ideas = idea_ai_airforce_improve_2
+				}
+			}
+			else_if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ai_airforce_buff_rule
+						option = cjc_ai_airforce_buff_level_3_rule
+					}
+				}
+				every_country = {
+					limit = {
+						is_ai = yes
+						is_major = yes
+						any_country = {
+							is_ai = no
+							has_war_with = PREV # ROOT?
+						}
+						not = {
+							has_idea = idea_ai_airforce_improve_3
+						}
+					}
+					add_ideas = idea_ai_airforce_improve_3
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					PRC = {
+					    has_completed_focus = PRC_three_reformation_finished
+						check_variable = { prc_socialist_reform_1_var > 44 }
+					}
+					NOT = {
+					    has_global_flag = PRC_three_reformation_finished_global_flag
+					}
+				}
+				every_state = {
+				    limit = {
+					    is_core_of = PRC
+						has_dynamic_modifier = { modifier = cjc_prc_unindustrilized_state_modifier }
+					}
+					remove_dynamic_modifier = {
+					    modifier = cjc_prc_unindustrilized_state_modifier
+				    }
+				}
+				set_global_flag = PRC_three_reformation_finished_global_flag
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = cjc_jap_civilwar_started_flag
+					not = {
+						has_global_flag = cjc_jap_civilwar_ended_flag
+					}
+					JAP = {
+						has_government = communism
+						not = { has_war_with = EZO }
+						or = {
+							has_full_control_of_state = 262
+							date > 1937.1.1
+						}
+					}
+				}
+				JAP = { country_event = cjc_mod_JAP.38 }
+			}
+		}
+		effect = { #苏联定期损坏工厂
+			if = {
+				limit = {
+					#has_global_flag = cjc_debug_flag
+					SOV = {
+						NOT = {
+							has_country_flag = SOV_random_factory_damage_flag #开关flag
+						}
+						NOT = {
+							has_country_flag = SOV_random_factory_damage_1_flag #计时flag
+						}
+					}
+				}
+				SOV = {
+					set_country_flag = { flag = SOV_random_factory_damage_1_flag value = 1 days = 165 }
+					random_owned_controlled_state = {
+						limit = {
+						    OR = {
+								industrial_complex > 0
+								arms_factory > 0
+							}
+						}
+						save_global_event_target_as = SOV_random_factory_damage_state
+						state_event = { id = CSR_SOV_events.18 trigger_for = controller } #XX地方工厂受损
+					}
+				}
+			}
+		}
+		effect = { #欧洲两个主要国家发生了战争
+			if = {
+				limit = {
+					not = {
+						has_global_flag = cjc_war_between_majors_in_eu_flag
+					}
+					or = {
+						ENG = {
+							any_enemy_country = { is_major = yes }
+						}
+						GER = {
+							any_enemy_country = { is_major = yes }
+						}
+						FRA = {
+							any_enemy_country = { is_major = yes }
+						}
+						ITA = {
+							any_enemy_country = { is_major = yes }
+						}
+					}
+				}
+				set_global_flag = cjc_war_between_majors_in_eu_flag
+			}
+		}
+		effect = { #苏联动态buff
+			SOV = {
+				if = {
+					limit = {
+						has_completed_focus = SOV_liberate_our_territory
+						has_country_flag = SOV_liberate_our_territory_1_flag
+						date > 1946.1.1
+					}
+					add_to_variable = { cjc_sov_var_expert_officers_army_core_attack_factor = 0.05 }
+					clr_country_flag = SOV_liberate_our_territory_1_flag
+				}
+				if = {
+					limit = {
+						has_completed_focus = SOV_liberate_our_territory
+						has_country_flag = SOV_liberate_our_territory_2_flag
+						date > 1945.1.1
+					}
+					add_to_variable = { cjc_sov_var_expert_officers_army_core_attack_factor = 0.05 }
+					clr_country_flag = SOV_liberate_our_territory_2_flag
+				}
+				if = {
+					limit = {
+						has_completed_focus = SOV_liberate_our_territory
+						has_country_flag = SOV_liberate_our_territory_3_flag
+						date > 1944.1.1
+					}
+					add_to_variable = { cjc_sov_var_expert_officers_army_core_attack_factor = 0.05 }
+					clr_country_flag = SOV_liberate_our_territory_3_flag
+				}
+			}
+		}
+		effect = { #AI补全hq编制
+			if = {
+				limit = {
+					has_dlc = "Thunder at Our Gates"
+					date > 1938.6.1
+					not = { has_global_flag = cjc_ai_hq_template_has_been_given_flag }
+				}
+				SOV = {
+					if = {
+						limit = { is_ai = yes }
+						add_units_to_division_template = {
+							template_name = "Shtab Armii"
+							regiments = {
+								hq_motorized = 0
+							}
+							support = {
+								hq_maintenance = 0
+								hq_field_hospital = 0
+								hq_logistics = 0
+							}
+						}
+					}
+				}
+				GER = {
+					if = {
+						limit = { is_ai = yes }
+						add_units_to_division_template = {
+							template_name = "AOK"
+							regiments = {
+								hq_motorized = 0
+							}
+							support = {
+								hq_maintenance = 0
+								hq_field_hospital = 0
+								hq_logistics = 0
+							}
+						}
+					}
+				}
+				ENG = {
+					if = {
+						limit = { is_ai = yes }
+						add_units_to_division_template = {
+							template_name = "Army Headquarters"
+							regiments = {
+								hq_motorized = 0
+							}
+							support = {
+								hq_maintenance = 0
+								hq_field_hospital = 0
+								hq_logistics = 0
+							}
+						}
+					}
+				}
+				FRA = {
+					if = {
+						limit = { is_ai = yes }
+						add_units_to_division_template = {
+							template_name = "Quartier General d'Armee"
+							regiments = {
+								hq_motorized = 0
+							}
+							support = {
+								hq_maintenance = 0
+								hq_field_hospital = 0
+								hq_logistics = 0
+							}
+						}
+					}
+				}
+				USA = {
+					if = {
+						limit = { is_ai = yes }
+						add_units_to_division_template = {
+							template_name = "Field Army Headquarters"
+							regiments = {
+								hq_motorized = 0
+							}
+							support = {
+								hq_maintenance = 0
+								hq_field_hospital = 0
+								hq_logistics = 0
+							}
+						}
+					}
+				}
+				JAP = {
+					if = {
+						limit = { is_ai = yes }
+						add_units_to_division_template = {
+							template_name = "Gun Shireibu"
+							regiments = {
+								hq_motorized = 0
+							}
+							support = {
+								hq_maintenance = 0
+								hq_field_hospital = 0
+								hq_logistics = 0
+							}
+						}
+					}
+				}
+				ITA = {
+					if = {
+						limit = { is_ai = yes }
+						add_units_to_division_template = {
+							template_name = "Army HQ"
+							regiments = {
+								hq_motorized = 0
+							}
+							support = {
+								hq_maintenance = 0
+								hq_field_hospital = 0
+								hq_logistics = 0
+							}
+						}
+					}
+				}
+				PRC = {
+					if = {
+						limit = { is_ai = yes }
+						add_units_to_division_template = {
+							template_name = "Army HQ"
+							regiments = {
+								hq_motorized = 0
+							}
+							support = {
+								hq_maintenance = 0
+								hq_field_hospital = 0
+								hq_logistics = 0
+							}
+						}
+					}
+				}
+				CAN = {
+					if = {
+						limit = { is_ai = yes }
+						add_units_to_division_template = {
+							template_name = "Army HQ"
+							regiments = {
+								hq_motorized = 0
+							}
+							support = {
+								hq_maintenance = 0
+								hq_field_hospital = 0
+								hq_logistics = 0
+							}
+						}
+					}
+				}
+				GUA = {
+					if = {
+						limit = { is_ai = yes }
+						add_units_to_division_template = {
+							template_name = "Army HQ"
+							regiments = {
+								hq_motorized = 0
+							}
+							support = {
+								hq_maintenance = 0
+								hq_field_hospital = 0
+								hq_logistics = 0
+							}
+						}
+					}
+				}
+				set_global_flag = cjc_ai_hq_template_has_been_given_flag
+			}
+		}
+	}
+	
+	on_weekly = {
+		effect = {
+			JAP = {
+				if = {
+					limit = {
+						has_country_flag = cjc_jap_start_pacific_struggle_flag
+					}
+					JAP_ps_lose_control_of_owned_island_effect = yes
+					JAP_ps_control_south_sea_and_at_least_one_island_effect = yes
+					JAP_ps_control_hawaii_bonus_effect = yes
+					JAP_ps_control_638_bonus_effect = yes
+					JAP_ps_control_phi_bonus_effect = yes
+					JAP_ps_control_632_bonus_effect = yes
+					JAP_ps_control_631_bonus_effect = yes
+					JAP_ps_control_727_bonus_effect = yes
+					JAP_ps_control_642_bonus_effect = yes
+					JAP_ps_control_639_bonus_effect = yes
+					JAP_ps_control_725_bonus_effect = yes
+					JAP_ps_control_643_bonus_effect = yes
+					JAP_ps_control_650_bonus_effect = yes
+					JAP_ps_control_630_bonus_effect = yes
+					JAP_ps_control_649_bonus_effect = yes
+					JAP_ps_control_734_bonus_effect = yes
+					JAP_ps_control_635_bonus_effect = yes
+					JAP_ps_control_636_bonus_effect = yes
+					JAP_ps_control_726_bonus_effect = yes
+					JAP_ps_control_641_bonus_effect = yes
+					JAP_ps_control_270_bonus_effect = yes
+					JAP_ps_control_all_phi_bonus_effect = yes
+					JAP_ps_control_all_south_islands_bonus_effect = yes
+					JAP_ps_control_owned_islands_for_supply_bonus_effect = yes
+					JAP_ps_control_ast_arrounded_islands_bonus_effect = yes
+				}
+				if = {
+					limit = {
+						has_war_with = EZO
+						EZO = {
+							surrender_progress > 0.6
+						}
+						not = {
+							has_country_flag = cjc_jap_civilwar_navy_returned_flag
+						}
+					}
+					country_event = cjc_mod_JAP.62
+					set_country_flag = cjc_jap_civilwar_navy_returned_flag
+				}
+			}
+			PRC = {
+				if = {
+					limit = {
+						has_global_flag = cjc_asian_communist_solidarity_ready_flag
+					}
+					if = {
+						limit = {
+							has_full_control_of_state = 745
+							not = { owns_state = 745 }
+						}
+						set_state_owner = 745
+					}
+					if = {
+						limit = {
+							has_full_control_of_state = 716
+							not = { owns_state = 716 }
+						}
+						set_state_owner = 716
+					}
+					if = {
+						limit = {
+							has_full_control_of_state = 328
+							not = { owns_state = 328 }
+						}
+						set_state_owner = 328
+					}
+					if = {
+						limit = {
+							has_full_control_of_state = 317
+							not = { owns_state = 317 }
+						}
+						set_state_owner = 317
+					}
+					if = {
+						limit = {
+							has_full_control_of_state = 717
+							not = { owns_state = 717 }
+						}
+						set_state_owner = 717
+					}
+				}
+			}
+			KOR = {
+				if = {
+					limit = {
+						has_global_flag = cjc_asian_communist_solidarity_ready_flag
+						has_government = communism
+					}
+					every_controlled_state = {
+						limit = {
+							is_fully_controlled_by = KOR
+							is_core_of = KOR
+							not = {
+								is_owned_by = KOR
+							}
+						}
+						KOR = { set_state_owner = PREV }
+					}
+				}
+			}
+			SWE = {
+				if = {
+					limit = {
+						has_idea = cjc_idea_absolute_neutrality
+						or = {
+							date > 1941.1.1
+							has_war = yes
+						}
+					}
+					remove_ideas = cjc_idea_absolute_neutrality
+				}
+			}
+			NOR = {
+				if = {
+					limit = {
+						has_idea = cjc_idea_absolute_neutrality
+						or = {
+							date > 1941.1.1
+							has_war = yes
+						}
+					}
+					remove_ideas = cjc_idea_absolute_neutrality
+				}
+			}
+		}
+	}
+	
+	on_annex = {
+		effect = {
+			CAN = {
+				if = {
+					limit = {
+						has_government = communism
+						not = {
+							has_cosmetic_tag = cjc_SUNA
+						}
+						has_completed_focus = CAN_socialist_union_of_north_america
+					}
+					set_cosmetic_tag = cjc_SUNA
+				}
+			}
+		}
+	}
+	
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					is_ai = no
+				}
+				country_event = { id = cjc_common.9 }
+				#country_event = { id = cjc_common.905 } #测试版更新说明
+				#country_event = { id = cjc_common.903 }
+				add_ideas = cjc_idea_submarine_is_too_powerfull #潜艇全局可见度修正
+			}
+			every_country = {
+				limit = {
+					is_ai = yes
+				}
+				add_ideas = cjc_idea_submarine_is_too_powerfull #潜艇全局可见度修正
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_ban_ai_submarine_rule
+						option = cjc_ban_ai_submarine_rule_on
+					}
+				}
+				every_country = {
+					limit = {
+						is_ai = yes
+					}
+					cjc_ai_produce_lesser_submarines = yes
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_restrict_ai_late_aircraft_production_rule
+						option = cjc_restrict_ai_late_aircraft_production_rule_on
+					}
+				}
+				set_global_flag = cjc_limit_ai_arcraft_production_flag
+			}
+			
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_eng_panzer_buff_rule
+						option = cjc_eng_panzer_buff_1_on_rule
+					}
+				}
+				ENG = {
+					set_country_flag = cjc_eng_ai_armor_strengthen_flag
+				}
+			}
+			else_if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_eng_panzer_buff_rule
+						option = cjc_eng_panzer_buff_2_on_rule
+					}
+				}
+				ENG = {
+					set_country_flag = cjc_eng_ai_armor_strengthen_flag
+					set_country_flag = cjc_eng_ai_armor_strengthen_extra_1_flag
+				}
+			}
+			else_if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_eng_panzer_buff_rule
+						option = cjc_eng_panzer_buff_3_on_rule
+					}
+				}
+				ENG = {
+					set_country_flag = cjc_eng_ai_armor_strengthen_flag
+					set_country_flag = cjc_eng_ai_armor_strengthen_extra_1_flag
+					set_country_flag = cjc_eng_ai_armor_strengthen_extra_2_flag
+				}
+			}
+			
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_comintern_panzer_buff_rule
+						option = cjc_comintern_panzer_buff_1_on_rule
+					}
+				}
+				SOV = {
+					set_country_flag = cjc_sov_ai_armor_strengthen_flag
+				}
+				PRC = {
+					set_country_flag = cjc_prc_ai_armor_strengthen_flag
+				}
+				JAP = {
+					set_country_flag = cjc_jap_ai_armor_strengthen_flag
+				}
+			}
+			else_if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_comintern_panzer_buff_rule
+						option = cjc_comintern_panzer_buff_2_on_rule
+					}
+				}
+				
+				SOV = {
+					set_country_flag = cjc_sov_ai_armor_strengthen_flag
+					set_country_flag = cjc_sov_ai_armor_strengthen_extra_1_flag
+				}
+				PRC = {
+					set_country_flag = cjc_prc_ai_armor_strengthen_flag
+					set_country_flag = cjc_prc_ai_armor_strengthen_extra_1_flag
+				}
+				JAP = {
+					set_country_flag = cjc_jap_ai_armor_strengthen_flag
+					set_country_flag = cjc_jap_ai_armor_strengthen_extra_1_flag
+				}
+			}
+			else_if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_comintern_panzer_buff_rule
+						option = cjc_comintern_panzer_buff_3_on_rule
+					}
+				}
+				
+				SOV = {
+					set_country_flag = cjc_sov_ai_armor_strengthen_flag
+					set_country_flag = cjc_sov_ai_armor_strengthen_extra_1_flag
+					set_country_flag = cjc_sov_ai_armor_strengthen_extra_2_flag
+				}
+				PRC = {
+					set_country_flag = cjc_prc_ai_armor_strengthen_flag
+					set_country_flag = cjc_prc_ai_armor_strengthen_extra_1_flag
+					set_country_flag = cjc_prc_ai_armor_strengthen_extra_2_flag
+				}
+				JAP = {
+					set_country_flag = cjc_jap_ai_armor_strengthen_flag
+					set_country_flag = cjc_jap_ai_armor_strengthen_extra_1_flag
+					set_country_flag = cjc_jap_ai_armor_strengthen_extra_2_flag
+				}
+			}
+			
+			if = {
+				limit = {
+					and = {
+						has_game_rule = { #新轴心世界线判定
+							rule = cjc_new_axis_rule
+							option = cjc_new_axis_established_rule
+						}
+						has_game_rule = {
+							rule = ENG_ai_behavior
+							option = DEFAULT
+						}
+					}
+				}
+				ENG = {
+					set_add_unaligned_game_weight_large = yes
+					set_country_flag = ENG_AI_RANDOM_NEUTRALITY
+				}
+			}
+			set_global_flag = cjc_this_is_cjc_mod_identity_flag #日共重置mod识别flag
+			set_global_flag = fall_of_singapore
+			set_global_flag = fall_of_pearl_harbor
+			set_global_flag = fall_of_sydney
+			set_global_flag = fall_of_los_angeles
+			set_global_flag = fall_of_nanjing
+			set_global_flag = fall_of_vladivostok
+			set_global_flag = fall_of_hong_kong
+			set_global_flag = fall_of_manila
+			set_global_flag = fall_of_calcutta
+			set_global_flag = fall_of_new_delhi
+			set_global_flag = fall_of_panama
+			#set_global_flag = cjc_english_version_flag
+			add_victory_points = {
+				province = 8049
+				value = 7
+			}
+			524 = {
+				remove_building = {
+					type = infrastructure
+					level = 1
+				}
+			}
+			1 = {
+				set_state_flag = cjc_ita_great_italy_needed_state_flag
+			}
+			846 = {
+				set_state_flag = cjc_ita_great_italy_needed_state_flag
+			}
+			735 = {
+				set_state_flag = cjc_ita_great_italy_needed_state_flag
+			}
+			163 = {
+				set_state_flag = cjc_ita_great_italy_needed_state_flag
+			}
+			103 = {
+				set_state_flag = cjc_ita_great_italy_needed_state_flag
+			}
+			853 = {
+				set_state_flag = cjc_ita_great_italy_needed_state_flag
+			}
+			116 = {
+				set_state_flag = cjc_ita_great_italy_needed_state_flag
+			}
+			182 = {
+				set_state_flag = cjc_ita_great_italy_needed_state_flag
+			}
+			164 = {
+				set_state_flag = cjc_ita_great_italy_needed_state_flag
+			}
+			322 = { add_core_of = PRC }
+			757 = { add_core_of = PRC }
+			758 = { add_core_of = PRC }
+			434 = { add_core_of = PRC }
+			760 = {
+				remove_dynamic_modifier = {
+					modifier = SIK_state_autonomous_prefecture
+				}
+			}
+			every_state = {
+				limit = {
+					or = {
+						is_core_of = HON
+						is_core_of = ELS
+						is_core_of = NIC
+						is_core_of = COS
+					}
+				}
+				add_core_of = GUA
+			}
+			every_state = {
+				limit = {
+					or = {
+						is_core_of = PRC
+						is_core_of = CHI
+						is_core_of = TIB
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_unindustrilized_state_modifier
+				}
+			}
+			#GUA = {
+			#	annex_country = { target = HON transfer_troops = yes }
+			#	annex_country = { target = ELS transfer_troops = yes }
+			#	annex_country = { target = NIC transfer_troops = yes }
+			#	annex_country = { target = COS transfer_troops = yes }
+			#	set_cosmetic_tag = north_MA_union
+			#	add_popularity = {
+			#		ideology = communism
+			#		popularity = 0.40
+			#	}
+			#}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_merge_countries_rule
+						option = cjc_merge_countries_rule_on
+					}
+				}
+				every_state = {
+					limit = {
+						or = {
+							is_core_of = HAI
+							is_core_of = DOM
+						}
+					}
+					add_core_of = CUB
+				}
+				CUB = {
+					annex_country = { target = HAI }
+					annex_country = { target = DOM }
+				}
+				every_state = {
+					limit = {
+						or = {
+							is_core_of = COL
+							is_core_of = ECU
+						}
+					}
+					add_core_of = VEN
+				}
+				VEN = {
+					annex_country = { target = COL }
+					annex_country = { target = ECU }
+					
+				}
+				every_state = {
+					limit = {
+						is_core_of = PRU
+					}
+					add_core_of = CHL
+				}
+				CHL = {
+					annex_country = { target = PRU }
+				}
+				every_state = {
+					limit = {
+						is_core_of = URG
+					}
+					add_core_of = BRA
+				}
+				BRA = {
+					annex_country = { target = URG }
+				}
+				every_state = {
+					limit = {
+						or = {
+							is_core_of = BOL
+							is_core_of = PAR
+						}
+					}
+					add_core_of = ARG
+				}
+				ARG = {
+					annex_country = { target = BOL }
+					annex_country = { target = PAR }
+				}
+				every_state = {
+					limit = {
+						or = {
+							is_core_of = YEM
+							is_core_of = OMA
+						}
+					}
+					add_core_of = SAU
+				}
+				SAU = {
+					annex_country = { target = YEM }
+					annex_country = { target = OMA }
+				}
+			}
+			VEN = {
+				add_ideas = cjc_idea_ai_dislike_factions
+			}
+			PRC = {
+				annex_country = { target = MEN }
+				#country_event = cjc_common.902
+				set_country_flag = cjc_prc_recruit_extra_generals_flag
+				
+				set_variable = {
+					var = cjc_prc_moving_points
+					value = 0
+				}
+				set_variable = {
+					var = prc_socialist_reform_var
+					value = 0
+				}
+				set_variable = {
+					var = prc_socialist_reform_1_var
+					value = 0
+				}
+				set_variable = {
+					var = cjc_prc_affairs_of_northeast_var
+					value = 0
+				}
+				if = {
+					limit = {
+						not = { has_country_flag = another_china }
+					}
+					add_dynamic_modifier = { modifier = cjc_prc_dmi_red_army }
+					#add_to_variable = { cjc_prc_var_redarmy_army_morale_factor = -0.05 }
+					#add_to_variable = { cjc_prc_var_redarmy_army_armor_attack_factor = -0.1 }
+					#add_to_variable = { cjc_prc_var_redarmy_army_armor_defence_factor = -0.1 }
+					#add_to_variable = { cjc_prc_var_redarmy_army_leader_cost_factor = -0.2 }
+					#add_to_variable = { cjc_prc_var_redarmy_land_night_attack = 0.05 }
+					
+					add_dynamic_modifier = { modifier = cjc_prc_dmi_industry }
+					#add_to_variable = { cjc_prc_var_industry_consumer_goods_factor = 0.15 }
+					#add_to_variable = { cjc_prc_var_industry_production_speed_buildings_factor = -0.2 }
+					#add_to_variable = { cjc_prc_var_industry_production_factory_max_efficiency_factor = -0.1 }
+					#add_to_variable = { cjc_prc_var_industry_local_resources_factor = -0.1 }
+					#add_to_variable = { cjc_prc_var_industry_production_lack_of_resource_penalty_factor = -0.1 }
+					
+					add_dynamic_modifier = { modifier = cjc_prc_dmi_committee }
+					#add_to_variable = { cjc_prc_var_committee_political_advisor_cost_factor = 0.25 }
+					#add_to_variable = { cjc_prc_var_committee_trade_laws_cost_factor = 0.25 }
+					#add_to_variable = { cjc_prc_var_committee_mobilization_laws_cost_factor = 0.25 }
+					#add_to_variable = { cjc_prc_var_committee_economy_cost_factor = 0.25 }
+					#add_to_variable = { cjc_prc_var_committee_stability_factor = 0.05 }
+					
+					add_ideas = PRC_get_enemies_equipment
+					add_ideas = PRC_no_research_abillity_1
+					#add_ideas = PRC_no_industry_base
+					add_country_leader_trait = great_stratagy_thought
+					add_ideas = PRC_army_on_the_road
+				}
+				build_railway = {
+					level = 1
+					start_state = PRC.capital
+					target_state = SHX.capital
+				}
+				#build_railway = {
+				#	level = 1
+				#	start_state = PRC.capital
+				#	target_state = XSM.capital
+				#}
+				build_railway = {
+					level = 1
+					start_province = 4801
+					target_province = 7803
+				}
+				#build_railway = {
+				#	level = 1
+				#	start_province = 7803
+				#	target_province = 5025
+				#}
+				build_railway = { #三马蒙古边境 - 西宁
+					level = 1
+					start_province = 7803
+					target_province = 12732
+				}
+				build_railway = {
+					level = 1
+					path = { 12732 1630 2022 556 5025 517 8049 } #西宁 - 兰州 - 延安
+				}
+				build_railway = { #西宁 - 三马首都补给点
+					level = 1
+					start_province = 12732
+					target_province = 7940
+				}
+				build_railway = {
+					level = 1
+					path = { 4801 10554 4766 }
+				}
+				build_railway = {
+					level = 1
+					path = { 8049 12356 7314 3427 4960 2087 12609 1723 4856 12612 7749 7752 4801 }
+				}
+				build_railway = {
+					level = 1
+					path = { 11752 4612 12331 12609 }
+				}
+			}
+			JAP = {
+				country_lock_all_division_template = yes
+				every_owned_state = {
+					limit = {
+						or = {
+							is_core_of = JAP
+							is_core_of = KOR
+						}
+						not = { has_state_flag = cjc_jap_civilwar_empire_state_flag }
+						not = { state = 531 }
+					}
+					set_state_flag = cjc_jap_civilwar_empire_state_flag
+				}
+				country_event = { id = JAP_revo.14 days = 2 }
+				country_event = { id = JAP_revo.15 days = 56 }
+				add_popularity = {
+					ideology = communism
+					popularity = 0.2
+				}
+				add_popularity = {
+					ideology = democratic
+					popularity = 0.05
+				}
+				add_war_support = -0.10
+				build_railway = {
+					level = 2
+					path = { 6944 11879 957 }
+				}
+			}
+			SOV = {
+				#add_country_leader_trait = iron_comrade
+				add_ideas = sov_idea_planned_economy_peace_1
+				set_country_flag = SOV_barbarossa_scorched_earth_delay #永久禁止苏联焦土
+				253 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 280
+						instant_build = yes
+					}
+				}
+				255 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 6329
+						instant_build = yes
+					}
+				}
+				214 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 6075
+						instant_build = yes
+					}
+				}
+				397 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 108
+						instant_build = yes
+					}
+				}
+				398 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 12587
+						instant_build = yes
+					}
+				}
+				351 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 9200
+						instant_build = yes
+					}
+				}
+				252 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 3349
+						instant_build = yes
+					}
+				}
+				250 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 3276
+						instant_build = yes
+					}
+				}
+				401 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 6502
+						instant_build = yes
+					}
+				}
+				407 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 11457
+						instant_build = yes
+					}
+				}
+				407 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 6588
+						instant_build = yes
+					}
+				}
+				407 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 9462
+						instant_build = yes
+					}
+				}
+				406 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 3618
+						instant_build = yes
+					}
+				}
+				652 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 3265
+						instant_build = yes
+					}
+				}
+				582 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 7281
+						instant_build = yes
+					}
+				}
+				215 = {
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						province = 94
+						instant_build = yes
+					}
+				}
+				213 = {
+					add_building_construction = {
+						type = naval_base
+						level = 2
+						province = 6181
+						instant_build = yes
+					}
+				}
+				build_railway = {
+					level = 2
+					path = { 11262 3371 9324 6329 }
+				}
+				build_railway = {
+					level = 2
+					start_province = 9202
+					target_province = 3079
+				}
+				build_railway = {
+					level = 2
+					start_province = 3079
+					target_province = 108
+				}
+				build_railway = {
+					level = 2
+					start_province = 108
+					target_province = 12587
+				}
+				build_railway = {
+					level = 2
+					start_province = 12587
+					target_province = 4874
+				}
+				build_railway = {
+					level = 2
+					start_province = 4874
+					target_province = 9553
+				}
+				build_railway = {
+					level = 2
+					path = { 6075 72 9202 9110 11095 2996 }
+				}
+				build_railway = {
+					level = 2
+					path = { 108 6202 9155 9114 6171 6124 }
+				}
+				build_railway = {
+					level = 2
+					path = { 11348 9391 9337 6339 6502 }
+				}
+				build_railway = {
+					level = 2
+					start_province = 11457
+					target_province = 6588
+				}
+				build_railway = {
+					level = 2
+					start_province = 6588
+					target_province = 9462
+				}
+				build_railway = {
+					level = 2
+					start_province = 470
+					target_province = 11523
+				}
+				build_railway = {
+					level = 2
+					path = { 11523 3578 }
+				}
+				build_railway = {
+					level = 2
+					path = { 11457 9455 }
+				}
+				build_railway = {
+					level = 2
+					path = { 9462 3502 3563 }
+				}
+				build_railway = {
+					level = 2
+					path = { 6588 470 }
+				}
+				build_railway = {
+					level = 2
+					path = { 10253 4254 1247 12235 11591 9453 3618 }
+				}
+				build_railway = {
+					level = 2
+					start_province = 3349
+					target_province = 11387
+				}
+				build_railway = {
+					level = 2
+					path = { 11387 6338 }
+				}
+				build_railway = {
+					level = 2
+					path = { 6502 6339 9337 9391 11348 }
+				}
+				build_railway = {
+					level = 2
+					path = { 10253 4394 7313 10224 7281 4411 7401 12157 }
+				}
+			}
+			MEN = {
+				add_country_leader_trait = AI_correction_no_need_help_traits
+			}
+			MAN = {
+				add_country_leader_trait = AI_correction_no_need_help_traits
+			}
+			SIK = {
+				add_country_leader_trait = AI_correction_no_need_help_traits
+				add_ideas = cjc_idea_ai_dislike_factions
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.25
+				}
+				set_politics = {
+					ruling_party = neutrality
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = 0.7
+				}
+				IF = {
+					limit = {
+						SIK_sheng_shicai = {
+							has_ideology = despotism
+						}
+					}
+					promote_character = {
+						character = SIK_sheng_shicai
+						ideology = despotism
+					}
+					SIK_sheng_shicai = {
+						add_country_leader_trait = {
+							ideology = despotism
+							trait = SIK_the_king_of_sinkiang
+						}
+					}
+				}
+				SIK_sheng_shicai = {
+					add_country_leader_role = {
+						character = SIK_sheng_shicai
+						country_leader = {
+							expire = "1965.1.1"
+							ideology = despotism
+							traits = {
+								SIK_the_king_of_sinkiang
+							}
+						}
+						promote_leader = yes
+					}
+				}
+			}
+			GSM = {
+				transfer_state = 283
+			}
+			XIC = {
+				transfer_state = 609
+				transfer_state = 610
+				transfer_state = 715
+				transfer_state = 714
+				transfer_state = 761
+				609 = {
+					add_core_of = XIC
+				}
+				610 = {
+					add_core_of = XIC
+				}
+				715 = {
+					add_core_of = XIC
+				}
+				714 = {
+					add_core_of = XIC
+				}
+				761 = {
+					add_core_of = XIC
+				}
+				716 = {
+					add_core_of = XIC
+				}
+				328 = {
+					add_core_of = XIC
+				}
+				717 = {
+					add_core_of = XIC
+				}
+				745 = {
+					add_core_of = XIC
+				}
+			}
+			CHI = {
+				annex_country = { target = HBC transfer_troops = yes }
+				transfer_state = 744
+				transfer_state = 1032
+				
+				add_country_leader_trait = AI_correction_no_need_help_traits
+				division_template = {
+					name = "Central Force"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+					}
+					support = {
+						artillery = { x = 0 y = 0 }
+					}
+				}
+				613 = {
+					create_unit = {
+						division = "name = \"Central Force\" division_template = \"Central Force\" start_experience_factor = 0.2" 
+						owner = CHI
+						count = 4
+					}
+				}
+			}
+			GXC = {
+				add_country_leader_trait = AI_correction_no_need_help_traits
+			}
+			YUN = {
+				add_country_leader_trait = AI_correction_no_need_help_traits
+			}
+			SIA = {
+				add_country_leader_trait = AI_correction_no_need_help_traits
+				724 = {
+					add_building_construction = {
+						type = naval_base
+						level = 1
+						province = 7236
+						instant_build = yes
+					}
+				}
+				868 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 12431
+						instant_build = yes
+					}
+				}
+				build_railway = {
+					level = 1
+					path = { 10250 12195 10438 12431 }
+				}
+				build_railway = {
+					level = 1
+					start_province = 10250
+					target_province = 1464
+				}
+			}
+			XSM = {
+				#add_ideas = cjc_warlord_army_spirit
+				add_ideas = cjc_idea_ai_dislike_factions
+				division_template = {
+					name = "Local Clique Force"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+					}
+					support = {
+						
+					}
+				}
+				754 = {
+					create_unit = {
+						division = "name = \"Local Clique Force\" division_template = \"Local Clique Force\" start_experience_factor = 0.1" 
+						owner = XSM
+						count = 1
+					}
+				}
+			}
+			SHX = {
+				#add_ideas = cjc_warlord_army_spirit
+				add_ideas = cjc_idea_ai_dislike_factions
+				division_template = {
+					name = "Local Clique Force"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+					}
+					support = {
+						
+					}
+				}
+				615 = {
+					create_unit = {
+						division = "name = \"Local Clique Force\" division_template = \"Local Clique Force\" start_experience_factor = 0.1" 
+						owner = SHX
+						count = 1
+					}
+				}
+			}
+			FIN = {
+				add_ideas = cjc_idea_ai_dislike_factions
+			}
+			TIB = {
+				add_ideas = cjc_idea_ai_dislike_factions
+			}
+			EST = {
+				add_ideas = cjc_idea_ai_dislike_factions
+			}
+			LAT = {
+				add_ideas = cjc_idea_ai_dislike_factions
+			}
+			LIT = {
+				add_ideas = cjc_idea_ai_dislike_factions
+			}
+			USA = {
+				add_ideas = cjc_idea_ai_dislike_factions
+				add_offsite_building = { type = industrial_complex level = 20 }
+				add_offsite_building = { type = arms_factory level = 16 }
+				659 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 4736
+						instant_build = yes
+					}
+				}
+				378 = {
+					add_building_construction = {
+						type = naval_base
+						level = 1
+						province = 6881
+						instant_build = yes
+					}
+				}
+				if = {
+					limit = {
+						has_game_rule = {
+							rule = cjc_usa_production_buff_rule
+							option = cjc_usa_production_buff_1
+						}
+					}
+					add_offsite_building = { type = industrial_complex level = 50 }
+					add_offsite_building = { type = arms_factory level = 5 }
+					add_offsite_building = { type = dockyard level = 4 }
+				}
+				if = {
+					limit = {
+						has_game_rule = {
+							rule = cjc_usa_production_buff_rule
+							option = cjc_usa_production_buff_2
+						}
+					}
+					add_offsite_building = { type = industrial_complex level = 105 }
+					add_offsite_building = { type = arms_factory level = 15 }
+					add_offsite_building = { type = dockyard level = 10 }
+				}
+			}
+			ENG = {
+				add_stability = -0.20
+				add_war_support = -0.05
+			}
+			GER = {
+				add_offsite_building = { type = industrial_complex level = 2 }
+				add_offsite_building = { type = arms_factory level = 1 }
+				add_manpower = 20000
+				#add_ideas = GER_idea_cjc_luftwaffe
+				add_ideas = GER_professional_officer_corps
+				add_to_variable = { GER_military_air_ace_generation_chance_factor = 0.10 }
+				add_to_variable = { GER_military_air_accidents_factor = -0.05 }
+				add_to_variable = { GER_military_supply_consumption_factor = -0.05 }
+				set_grand_doctrine = special_forces_quality
+			}
+			RAJ = {
+				add_popularity = {
+					ideology = communism
+					popularity = 0.10
+				}
+			}
+			FRA = {
+				if = {
+					limit = {
+						has_game_rule = { #新轴心世界线判定
+							rule = cjc_new_axis_rule
+							option = cjc_new_axis_established_rule
+						}
+						has_game_rule = {
+							rule = FRA_ai_behavior
+							option = DEFAULT
+						}
+					}
+					set_country_flag = FRA_AI_DEMOCRATIC_ALTERNATE
+				}
+				build_railway = {
+					level = 1
+					path = { 10162 4405 4334 1300 4255 10137 10309 }
+				}
+				670 = {
+					add_building_construction = {
+						type = supply_node
+						level = 1
+						province = 1464
+						instant_build = yes
+					}
+				}
+				671 = {
+					add_building_construction = {
+						type = naval_base
+						level = 1
+						province = 7280
+						instant_build = yes
+					}
+				}
+			}
+			EZO = {
+				set_cosmetic_tag = EZO_cjc_eoj #日本帝国政府
+			}
+			SWE = {
+				add_ideas = cjc_idea_absolute_neutrality
+			}
+			NOR = {
+				add_ideas = cjc_idea_absolute_neutrality
+			}
+			every_state = { #西欧
+			    limit = {
+				    OR = {
+					    is_core_of = GER
+						is_core_of = ITA
+						is_core_of = AUS
+						is_core_of = CZE
+						is_core_of = HOL
+						is_core_of = BEL
+						is_core_of = LUX
+						is_core_of = FRA
+						is_core_of = ENG
+						is_core_of = IRE
+						is_core_of = SPR
+						is_core_of = POR
+						is_core_of = SWI
+						state = 118
+						state = 116
+					}
+					NOT = {
+					    is_core_of = SLO
+					    state = 5
+						state = 763
+					}
+				}
+				set_state_flag = cjc_state_west_europe_flag
+			}
+			every_state = { #北欧
+			    limit = {
+				    OR = {
+					    is_core_of = FIN
+						is_core_of = SWE
+						is_core_of = NOR
+						is_core_of = DEN
+						is_core_of = ICE
+					}
+					NOT = {
+						state = 101
+					}
+				}
+				set_state_flag = cjc_state_north_europe_flag
+			}
+			every_state = { #东欧
+			    limit = {
+				    is_on_continent = europe
+				    OR = {
+					    is_core_of = SOV
+						is_core_of = POL
+						is_core_of = LIT
+						is_core_of = LAT
+						is_core_of = EST
+						is_core_of = SLO
+						state = 5
+						state = 763
+					}
+				}
+				set_state_flag = cjc_state_east_europe_flag
+			}
+			every_state = { #巴尔干
+			    limit = {
+				    OR = {
+					    is_core_of = HUN
+						is_core_of = YUG
+						is_core_of = ROM
+						is_core_of = BUL
+						is_core_of = ALB
+						is_core_of = GRE
+						state = 341
+						state = 797
+					}
+				}
+				set_state_flag = cjc_state_balkans_flag
+			}
+			every_state = { #中亚
+			    limit = {
+				    OR = {
+					    is_core_of = KAZ
+						is_core_of = UZB
+						is_core_of = TMS
+						is_core_of = KYR
+						is_core_of = TAJ
+						is_core_of = AFG
+					}
+				}
+				set_state_flag = cjc_state_central_asia_flag
+			}
+			every_state = { #西伯利亚
+			    limit = {
+				    is_core_of = SOV
+				    is_on_continent = asia
+					NOT = {
+					    is_core_of = KAZ
+						is_core_of = UZB
+						is_core_of = TMS
+						is_core_of = KYR
+						is_core_of = TAJ
+					}
+				}
+				set_state_flag = cjc_state_siberia_flag
+			}
+			every_state = { #东亚
+			    limit = {
+				    OR = {
+					    is_core_of = PRC
+						is_core_of = JAP
+						is_core_of = MON
+						is_core_of = KOR
+					}
+				}
+				set_state_flag = cjc_state_east_asia_flag
+			}
+			every_state = { #南亚及东南亚
+			    limit = {
+				    OR = {
+					    is_core_of = RAJ
+						is_core_of = PAK
+						is_core_of = PJP
+						is_core_of = WIS
+						is_core_of = CIP
+						is_core_of = HYD
+						is_core_of = KOL
+						is_core_of = MYS
+						is_core_of = RAS
+						is_core_of = NEP
+						is_core_of = BHU
+						is_core_of = MPU
+						is_core_of = SRL
+						is_core_of = BRM
+						is_core_of = SIA
+						is_core_of = LAO
+						is_core_of = VIN
+						is_core_of = CAM
+						is_core_of = MAL
+						is_core_of = INS
+						is_core_of = PHI
+						state = 433
+						state = 989
+						state = 441
+					}
+					NOT = {
+					    state = 669
+					}
+				}
+				set_state_flag = cjc_state_south_and_southeast_asia_flag
+			}
+		}
+	}
+
+	#ROOT is new controller #FROM is old controller #FROM.FROM is state ID
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					tag = PRC
+					FROM = {
+						tag = CHI
+					}
+					FROM.FROM = { 
+						state = 608
+					}
+					NOT = { has_global_flag = prc_peking_is_liberated_flag }
+				}
+				set_global_flag = prc_peking_is_liberated_flag
+				news_event = { id = cjc_news.12 days = 1 }
+			}
+			#if = {
+			#	limit = {
+			#		tag = PRC
+			#		FROM = {
+			#			tag = CHI
+			#		}
+			#		FROM.FROM = { 
+			#			state = 613
+			#		}
+			#		NOT = { has_global_flag = prc_shanghai_is_liberated_flag }
+			#	}
+			#	set_global_flag = prc_shanghai_is_liberated_flag
+			#	news_event = { id = cjc_news.13 days = 1 }
+			#}
+			
+			if = {
+				limit = { #解放明斯克
+					has_global_flag = SOV_minsk_has_lost_flag
+					tag = SOV
+					SOV = {
+						or = {
+							not = {
+								has_country_flag = SOV_glorious_peace_treat_write_flag
+							}
+							has_country_flag = cjc_sov_start_to_prepare_for_back_flag
+						}
+					}
+					FROM = {
+						or = {
+							tag = GER
+							tag = RKO
+						}
+					}
+					FROM.FROM = { 
+						state = 206
+					}
+					NOT = { has_global_flag = SOV_minsk_is_liberated_flag }
+				}
+				set_global_flag = SOV_minsk_is_liberated_flag
+				news_event = { id = cjc_news.22 days = 1 } #todo
+			}
+			
+			if = {
+				limit = { #解放基辅
+					has_global_flag = SOV_kiev_has_lost_flag
+					tag = SOV
+					SOV = {
+						or = {
+							not = {
+								has_country_flag = SOV_glorious_peace_treat_write_flag
+							}
+							has_country_flag = cjc_sov_start_to_prepare_for_back_flag
+						}
+					}
+					FROM = {
+						or = {
+							tag = GER
+							tag = RKU
+						}
+					}
+					FROM.FROM = { 
+						state = 202
+					}
+					NOT = { has_global_flag = SOV_kiev_is_liberated_flag }
+				}
+				set_global_flag = SOV_kiev_is_liberated_flag
+				news_event = { id = cjc_news.23 days = 1 } #todo
+			}
+			
+			if = {
+				limit = { #解放奥斯维辛集中营
+					has_government = communism
+					FROM = {
+						or = {
+							tag = GER
+							tag = GEN
+						}
+					}
+					FROM.FROM = { 
+						state = 88 #奥斯维辛
+					}
+					NOT = { has_global_flag = POL_auschwitz_is_liberated_flag }
+				}
+				set_global_flag = POL_auschwitz_is_liberated_flag
+				news_event = { id = cjc_news.24 days = 1 } #todo
+			}
+			
+			if = {
+				limit = { #关岛战役
+					tag = JAP
+					FROM = {
+						tag = USA
+					}
+					FROM.FROM = { 
+						state = 638 #关岛
+					}
+				}
+				news_event = { id = cjc_news.37 }
+			}
+			
+			if = {
+				limit = { #中途岛战役
+					tag = JAP
+					FROM = {
+						tag = USA
+					}
+					FROM.FROM = { 
+						state = 631 #中途岛
+					}
+				}
+				news_event = { id = cjc_news.38 }
+			}
+			
+			if = {
+				limit = { #明斯克陷落
+					tag = GER
+					FROM = {
+						tag = SOV
+					}
+					FROM.FROM = { 
+						state = 206 #明斯克
+					}
+				}
+				news_event = { id = cjc_news.53 }
+			}
+			
+		}
+		effect = {
+			if = {
+				limit = { #斯大林诺陷落
+					#tag = GER
+					has_war_with = SOV
+					FROM = {
+						tag = SOV
+						has_completed_focus = SOV_increase_state_reserves
+					}
+					FROM.FROM = { 
+						state = 227 #斯大林诺
+					}
+					NOT = { has_global_flag = SOV_stalino_is_lost_flag }
+				}
+				572 = { #车里雅宾斯克
+					add_resource = {
+						type = coal
+						amount = 36
+					}
+				}
+				set_global_flag = SOV_stalino_is_lost_flag
+			}
+			if = {
+				limit = { #奥缪尔诺陷落
+					#tag = GER
+					has_war_with = SOV
+					FROM = {
+						tag = SOV
+						has_completed_focus = SOV_increase_state_reserves
+					}
+					FROM.FROM = { 
+						state = 222 #奥缪尔
+					}
+					NOT = { has_global_flag = SOV_omiur_is_lost_flag }
+				}
+				651 = { #乌法
+					add_resource = {
+						type = steel
+						amount = 18
+					}
+				}
+				set_global_flag = SOV_omiur_is_lost_flag
+			}
+			if = {
+				limit = { #哈尔科夫陷落
+					#tag = GER
+					has_war_with = SOV
+					FROM = {
+						tag = SOV
+						has_completed_focus = SOV_increase_state_reserves
+					}
+					FROM.FROM = { 
+						state = 221 #哈尔科夫
+					}
+					NOT = { has_global_flag = SOV_kharkov_is_lost_flag }
+				}
+				582 = { #马格尼托格尔斯克
+					add_resource = {
+						type = steel
+						amount = 18
+					}
+				}
+				set_global_flag = SOV_kharkov_is_lost_flag
+			}
+			if = {
+				limit = { #克拉斯诺达尔陷落
+					#tag = GER
+					has_war_with = SOV
+					FROM = {
+						tag = SOV
+						has_completed_focus = SOV_increase_state_reserves
+					}
+					FROM.FROM = { 
+						state = 234 #克拉斯诺达尔
+					}
+					NOT = { has_global_flag = SOV_krasnodar_is_lost_flag }
+				}
+				572 = { #车里雅宾斯克
+					add_resource = {
+						type = tungsten
+						amount = 12
+					}
+				}
+				set_global_flag = SOV_krasnodar_is_lost_flag
+			}
+		}
+	}
+	
+	#ROOT is capitulated country, FROM is winner.
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = { tag = EZO }
+					JAP = { has_government = communism }
+					not = { has_global_flag = cjc_jap_civilwar_ended_flag }
+				}
+				JAP = {
+					add_political_power = 50
+					add_timed_idea = { idea = JAP_chaos_country_2 days = 120 }
+					add_ideas = JAP_idea_government_chaos
+					add_power_balance_value = {
+						id = JAP_power_balance
+						value = 0.05
+					}
+					unlock_decision_tooltip = JAP_bop_reconstruction_peace_proj
+					delete_unit_template_and_units = { division_template = "Internationale Volunteer Dvision" }
+					delete_unit_template_and_units = { division_template = "Internationale Volunteer Bridge" }
+					hidden_effect = {
+						JAP = { country_event = { id = JAP_revo.13 days = 3 } }
+						SOV  = { country_event = { id = SOV_mod.14 days = 2 } }
+					}
+					
+					EZO = {
+						transfer_units_fraction= { #转移部队与装备
+							target = JAP
+							target_organization = 1
+							source_organization = 1
+							size = 0
+							stockpile_ratio = 1
+							army_ratio = 0
+							navy_ratio = 0.5
+							air_ratio = 0.5
+							keep_unit_leaders_trigger = { #什么样的将领保留在原来势力
+								always = yes 
+							}
+						}
+					}
+					
+					annex_country = {
+						target = EZO
+						transfer_troops = no
+					}
+					KOR = {
+						transfer_state = 1028
+						transfer_state = 525
+						transfer_state = 1029
+						transfer_state = 1030
+						transfer_state = 1031
+					}
+					
+					set_country_flag = JAP_finish_revo
+					set_global_flag = cjc_jap_civilwar_ended_flag
+					
+					country_event = cjc_mod_JAP.38
+				}
+			}
+		}
+	
+	}
+
+}

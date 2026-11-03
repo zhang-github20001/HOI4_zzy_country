@@ -1,0 +1,1611 @@
+JAP_cjc_ai_fix_cat = {
+	
+	JAP_AI_generate_enough_generals_decision = {
+		icon = generic_independence
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			has_government = communism
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			create_corps_commander = {
+				name = "Kwagi Shitomie"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { desert_fox swamp_fox adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Raiden Shogun"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { trait_mountaineer hill_fighter adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Izayoii Sakuya"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { trait_mountaineer hill_fighter adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Gin Tama"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { trait_mountaineer urban_assault_specialist adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Genshin Paimon"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { hill_fighter jungle_rat adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Sutando Paowa"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { hill_fighter ranger adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Kuujo Jotero"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { jungle_rat ranger adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Kuujo Joterou"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { jungle_rat ranger adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Naruto Sasuke"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { ranger urban_assault_specialist adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Naruto Sasukee"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { ranger urban_assault_specialist adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Konni Chiha"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { ranger swamp_fox adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Konni Chihaa"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { ranger swamp_fox adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Madoka Chan"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { trait_mountaineer swamp_fox adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Homura Chan"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { jungle_rat desert_fox adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Madoka Chann"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { trait_mountaineer swamp_fox adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+			
+			create_corps_commander = {
+				name = "Homura Chann"
+				#picture = "Portrait_Soviet_Joseph_Stalin.dds"
+				traits = { jungle_rat desert_fox adaptable }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	
+	JAP_AI_industry_strengthen_decision = {
+		icon = generic_independence
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			has_government = communism
+			#date > 1937.1.1
+		}
+		visible = {
+			is_ai = yes
+			#date > 1937.1.1
+			not = {
+				has_country_flag = cjc_jap_ai_industry_strengthen_ongoing_flag
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 1
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_offsite_building = { type = dockyard level = 1 }
+			add_equipment_to_stockpile = { type = convoy amount = 20 }
+			set_country_flag = {
+				flag = cjc_jap_ai_industry_strengthen_ongoing_flag
+				days = 180
+				value = 1
+			}
+		}
+	}
+	
+	cjc_jap_ai_ensure_army_officer_spirit_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			date > 1940.6.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_ideas = logistical_focus_spirit
+		}
+	}
+	
+	JAP_AI_navy_production_decision = {
+
+		icon = generic_independence
+		
+		allowed = {
+			original_tag = JAP
+		}
+
+		available = {
+			not = {
+				has_idea = cjc_jap_idea_main_ai_buff
+			}
+		}
+		visible = {
+			is_ai = yes
+			not = {
+				has_idea = cjc_jap_idea_main_ai_buff
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 1
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_ideas = cjc_jap_idea_main_ai_buff
+		}
+	}
+	
+	JAP_AI_bop_poverty_balance = {
+
+		icon = generic_independence
+		
+		allowed = {
+			original_tag = JAP
+		}
+
+		available = {
+			not = {
+				has_idea = cjc_idea_jap_bop_poverty_decrease
+			}
+		}
+		visible = {
+			is_ai = yes
+			not = {
+				has_idea = cjc_idea_jap_bop_poverty_decrease
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 1
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_ideas = cjc_idea_jap_bop_poverty_decrease
+		}
+	}
+	
+	
+	
+	JAP_AI_buff_to_attack_manchu_and_chi = {
+
+		icon = generic_independence
+		
+		allowed = {
+			original_tag = JAP
+		}
+
+		available = {
+			or = {
+				has_war_with = MAN
+				has_war_with = CHI
+			}
+			has_government = communism
+			not = {
+				any_country = {
+					is_ai = no
+					has_war_with = JAP
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+			or = {
+				has_war_with = MAN
+				has_war_with = CHI
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 90
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			army_defence_factor = 0.05
+			#breakthrough_factor = 0.05
+			training_time_army_factor = -0.10
+		}
+		complete_effect = {
+			add_manpower = 300000
+			army_experience = 50
+			air_experience = 50
+			navy_experience = 50
+			add_political_power = 120
+			add_stability = 0.1
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 300 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 800 }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 800 }
+		}
+		remove_effect = {
+			set_country_flag = jap_ai_buff_to_attack_manchu_done_flag
+		}
+	}
+	
+	JAP_AI_keep_stability = {
+
+		icon = generic_independence
+		
+		allowed = {
+			original_tag = JAP
+		}
+
+		available = {
+			has_stability < 0.50
+			date > 1944.1.1
+			has_government = communism
+		}
+		visible = {
+			is_ai = yes
+			or = {
+				date > 1944.1.1
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_stability = 0.05
+			add_war_support = 0.03
+		}
+	}
+	
+	JAP_AI_keep_convoy = {
+
+		icon = generic_independence
+		
+		allowed = {
+			original_tag = JAP
+		}
+
+		available = {
+			date > 1941.1.1
+			has_government = communism
+			has_equipment = { convoy < 500 }
+			not = {
+				any_country = {
+					is_ai = no
+					has_war_with = JAP
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+			or = {
+				date > 1941.1.1
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 20
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = convoy amount = 50 }
+		}
+	}
+	
+	JAP_AI_get_standard_infantry_template = {
+		icon = generic_independence
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			has_completed_focus = JAP_red_flag
+		}
+
+		visible = {
+			is_ai = yes
+			or = {
+				has_completed_focus = JAP_red_flag
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = jap_got_decision_infantry_template_flag
+				cjc_japan_standard_infantry_35_template_A = yes
+			}
+		}
+		
+	}
+	
+	JAP_repeat_get_army_1 = {
+		icon = generic_independence
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			has_equipment = { infantry_equipment > 59999 }
+			has_equipment = { artillery_equipment > 499 }
+			has_country_flag = jap_got_decision_infantry_template_flag
+		}
+
+		visible = {
+			is_ai = yes
+			or = {
+				has_country_flag = jap_got_decision_infantry_template_flag
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+
+		days_remove = 60
+
+		fire_only_once = no
+
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+
+		}
+		cost = 0
+		complete_effect = {
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 282 }
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"Peoples Red Army of Japan\" start_experience_factor = 0.3 start_equipment_factor = 0.2" 
+						owner = JAP
+					}
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"Peoples Red Army of Japan\" start_experience_factor = 0.3 start_equipment_factor = 0.2" 
+						owner = JAP
+					}
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"Peoples Red Army of Japan\" start_experience_factor = 0.3 start_equipment_factor = 0.2" 
+						owner = JAP
+					}
+				}
+			}
+		}
+		
+	}
+	
+	cjc_jap_super_panzer_division_start = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			has_country_flag = cjc_jap_ai_armor_strengthen_flag
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+			}
+			date > 1939.1.1
+		}
+
+		visible = {
+			is_ai = yes
+		}
+
+		fire_only_once = yes
+
+		cost = 0
+		days_remove = 120
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+		
+			if = {
+				limit = {
+					not = { has_tech = improved_medium_tank_chassis }
+				}
+				set_technology = { improved_medium_tank_chassis = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = antitank1 }
+				}
+				set_technology = { antitank1 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = antitank2 }
+				}
+				set_technology = { antitank2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = antitank3 }
+				}
+				set_technology = { antitank3 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = armor_tech_1 }
+				}
+				set_technology = { armor_tech_1 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = engine_tech_1 }
+				}
+				set_technology = { engine_tech_1 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = armor_tech_2 }
+				}
+				set_technology = { armor_tech_2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = engine_tech_2 }
+				}
+				set_technology = { engine_tech_2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = electronic_mechanical_engineering }
+				}
+				set_technology = { electronic_mechanical_engineering = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = radio }
+				}
+				set_technology = { radio = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = improved_radio }
+				}
+				set_technology = { improved_radio = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_logistics_company }
+				}
+				set_technology = { tech_logistics_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_maintenance_company }
+				}
+				set_technology = { tech_maintenance_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_maintenance_company2 }
+				}
+				set_technology = { tech_maintenance_company2 = 1 }
+			}
+			
+			#打标签
+			if = {
+				limit = {
+					not = { has_global_flag = cjc_global_panzer_strengthen_level_1_flag }
+				}
+				set_global_flag = cjc_global_panzer_strengthen_level_1_flag
+			}
+			
+			if = {
+				limit = {
+					not = { has_country_flag = cjc_jap_ai_armor_strengthen_starts_flag }
+				}
+				set_country_flag = cjc_jap_ai_armor_strengthen_starts_flag
+			}
+			
+			if = {
+				limit = {
+					not = { has_country_flag = cjc_this_country_got_panzer_strengthen_flag }
+				}
+				set_country_flag = cjc_this_country_got_panzer_strengthen_flag
+			}
+			
+			#上buff
+			if = {
+				limit = {
+					has_country_flag = cjc_jap_ai_armor_strengthen_extra_2_flag
+				}
+				if = {
+					limit = { has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag }
+					add_ideas = CJC_idea_common_armor_strengthen_3_ar
+				}
+				else = {
+					add_ideas = CJC_idea_common_armor_strengthen_3
+				}
+				add_offsite_building = { type = industrial_complex level = 20 }
+				add_offsite_building = { type = arms_factory level = 20 }
+				add_manpower = 1500000
+				if = {
+					limit = {
+						not = { has_tech = mechanised_infantry }
+					}
+					set_technology = { mechanised_infantry = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = mechanised_infantry2 }
+					}
+					set_technology = { mechanised_infantry2 = 1 }
+				}
+				create_equipment_variant = {
+					name = "Mechanized Type 1942"
+					type = mechanized_equipment_2
+					parent_version = 0
+					upgrades = {
+						mech_cost_upgrade = 5
+						tank_reliability_upgrade = 4
+					}
+				}
+				add_equipment_to_stockpile = { type = mechanized_equipment amount = 1000 }
+				if = {
+					limit = {
+						not = { has_global_flag = cjc_global_panzer_strengthen_level_2_flag }
+					}
+					set_global_flag = cjc_global_panzer_strengthen_level_2_flag
+				}
+				
+				navy_experience = 200
+				add_mastery = {
+					amount = 400
+					folder = naval
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = cjc_jap_ai_armor_strengthen_extra_1_flag
+				}
+				if = {
+					limit = { has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag }
+					add_ideas = CJC_idea_common_armor_strengthen_2_ar
+				}
+				else = {
+					add_ideas = CJC_idea_common_armor_strengthen_2
+				}
+				add_offsite_building = { type = industrial_complex level = 20 }
+				add_offsite_building = { type = arms_factory level = 20 }
+				add_manpower = 1500000
+				
+				navy_experience = 150
+				add_mastery = {
+					amount = 300
+					folder = naval
+				}
+			}
+			else = {
+				if = {
+					limit = { has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag }
+					add_ideas = CJC_idea_common_armor_strengthen_1_ar
+				}
+				else = {
+					add_ideas = CJC_idea_common_armor_strengthen_1
+				}
+				add_offsite_building = { type = industrial_complex level = 10 }
+				add_offsite_building = { type = arms_factory level = 10 }
+				add_manpower = 1000000
+				
+				navy_experience = 100
+				add_mastery = {
+					amount = 200
+					folder = naval
+				}
+			}
+			
+			#给中喷火
+			create_equipment_variant = {
+				name = "Flame Tank Type I"
+				type = medium_tank_flame_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = flamethrower
+					turret_type_slot = tank_light_one_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = easy_maintenance
+					special_type_slot_2 = expanded_fuel_tank
+					special_type_slot_3 = expanded_fuel_tank
+					special_type_slot_4 = expanded_fuel_tank
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 6
+					tank_nsb_armor_upgrade = 0
+				}
+			}
+			add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = 300 }
+			
+			#设计和部队
+			cjc_jap_medium_tank_40_design_A = yes
+			set_country_flag = cjc_jap_40_medium_design_given_flag
+			
+			if = {
+				limit = {
+					has_country_flag = cjc_jap_ai_armor_strengthen_extra_2_flag
+				}
+				division_template = {
+					name = "Red_Armor_Battle_Group"
+					is_locked = yes
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						medium_armor = { x = 0 y = 1 }
+						medium_armor = { x = 0 y = 2 }
+						medium_armor = { x = 0 y = 3 }
+						medium_armor = { x = 1 y = 0 }
+						medium_armor = { x = 1 y = 1 }
+						medium_armor = { x = 1 y = 2 }
+						medium_armor = { x = 1 y = 3 }
+						mechanized = { x = 2 y = 0 }
+						mechanized = { x = 2 y = 1 }
+						mechanized = { x = 2 y = 2 }
+						mechanized = { x = 2 y = 3 }
+						mechanized = { x = 3 y = 0 }
+						mechanized = { x = 3 y = 1 }
+						mechanized = { x = 3 y = 2 }
+						mechanized = { x = 4 y = 0 }
+						mechanized = { x = 4 y = 1 }
+						mechanized = { x = 4 y = 2 }
+					}
+					regimental_support = {
+						medium_tank_destroyer_support = { x = 0 y = 0 }
+						medium_tank_destroyer_support = { x = 1 y = 0 }
+						anti_air_battery = { x = 2 y = 0 }
+						anti_air_battery = { x = 3 y = 0 }
+						anti_air_battery = { x = 4 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						field_hospital = { x = 0 y = 2 }
+						logistics_company = { x = 0 y = 3 }
+						medium_flame_tank = { x = 0 y = 4 }
+					}
+				}
+			}
+			else = {
+				division_template = {
+					name = "Red_Armor_Battle_Group"
+					is_locked = yes
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						medium_armor = { x = 0 y = 1 }
+						medium_armor = { x = 0 y = 2 }
+						medium_armor = { x = 0 y = 3 }
+						medium_armor = { x = 1 y = 0 }
+						medium_armor = { x = 1 y = 1 }
+						medium_armor = { x = 1 y = 2 }
+						medium_armor = { x = 1 y = 3 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+						infantry = { x = 2 y = 3 }
+						infantry = { x = 3 y = 0 }
+						infantry = { x = 3 y = 1 }
+						infantry = { x = 3 y = 2 }
+						infantry = { x = 4 y = 0 }
+						infantry = { x = 4 y = 1 }
+						infantry = { x = 4 y = 2 }
+					}
+					regimental_support = {
+						medium_tank_destroyer_support = { x = 0 y = 0 }
+						medium_tank_destroyer_support = { x = 1 y = 0 }
+						anti_air_battery = { x = 2 y = 0 }
+						anti_air_battery = { x = 3 y = 0 }
+						anti_air_battery = { x = 4 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						field_hospital = { x = 0 y = 2 }
+						logistics_company = { x = 0 y = 3 }
+						medium_flame_tank = { x = 0 y = 4 }
+					}
+				}
+			}
+			
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 282 }
+					create_unit = {
+						division = "name = \"Red_Armor_Battle_Group\" division_template = \"Red_Armor_Battle_Group\" start_experience_factor = 0.3"
+						owner = JAP
+						count = 12
+					}
+					if = {
+						limit = {
+							JAP = {
+								has_country_flag = cjc_jap_ai_armor_strengthen_extra_1_flag
+							}
+						}
+						create_unit = {
+							division = "name = \"Red_Armor_Battle_Group\" division_template = \"Red_Armor_Battle_Group\" start_experience_factor = 0.8"
+							owner = JAP
+							count = 12
+						}
+					}
+				}
+			}
+			
+		}
+	}
+	
+	cjc_jap_ai_armor_strengthen_repeat_decision = {
+
+		icon = generic_independence
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			has_war = yes
+			surrender_progress < 0.90
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+			}
+			has_country_flag = cjc_jap_ai_armor_strengthen_starts_flag
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 30
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			production_factory_efficiency_gain_factor = 0.3
+			production_factory_start_efficiency_factor = 0.1
+			line_change_production_efficiency_factor = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		complete_effect = {
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 282 }
+					create_unit = {
+						division = "name = \"Red_Armor_Battle_Group\" division_template = \"Red_Armor_Battle_Group\" start_experience_factor = 0.3"
+						owner = JAP
+					}
+					if = {
+						limit = {
+							JAP = {
+								has_country_flag = cjc_jap_ai_armor_strengthen_extra_1_flag
+							}
+						}
+						create_unit = {
+							division = "name = \"Red_Armor_Battle_Group\" division_template = \"Red_Armor_Battle_Group\" start_experience_factor = 0.8"
+							owner = JAP
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_jap_ai_armor_strength_get_43_armor_decision = {
+
+		icon = generic_independence
+
+		available = {
+			has_country_flag = cjc_jap_ai_armor_strengthen_starts_flag
+			or = {
+				has_tech = advanced_medium_tank_chassis
+				date > 1943.1.1
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_tech = sp_armored_advanced_flamethrower_tech }
+				}
+				set_technology = { sp_armored_advanced_flamethrower_tech = 1 }
+			}
+			if = {
+				limit = { not = { has_tech = advanced_medium_tank_chassis } }
+				set_technology = { advanced_medium_tank_chassis = 1 }
+			}
+			if = {
+				limit = {
+					has_country_flag = cjc_jap_ai_armor_strengthen_extra_2_flag
+				}
+				if = {
+					limit = { not = { has_tech = mechanised_infantry3 } }
+					set_technology = { mechanised_infantry3 = 1 }
+				}
+				create_equipment_variant = {
+					name = "Mechanized Type 1944"
+					type = mechanized_equipment_3
+					parent_version = 0
+					upgrades = {
+						mech_cost_upgrade = 5
+						tank_reliability_upgrade = 4
+					}
+				}
+			}
+			cjc_jap_medium_tank_43_design_A = yes
+		}
+	}
+	
+	JAP_ai_civilwar_reinforce = {
+
+		icon = generic_independence
+		
+		allowed = {
+			original_tag = JAP
+		}
+
+		available = {
+			has_war_with = EZO
+			has_government = communism
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 210
+		ai_will_do = {
+			factor = 200
+		}
+		targeted_modifier = {
+			tag = EZO
+			attack_bonus_against = 0.05
+		}
+		modifier = {
+			#army_org_factor = 0.05
+			training_time_army_factor = -0.1
+			breakthrough_factor = 0.05
+		}
+		complete_effect = {
+			add_manpower = 1000000
+			army_experience = 80
+			air_experience = 50
+			navy_experience = 50
+			add_political_power = 200
+			add_war_support = 0.1
+			add_stability = 0.05
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 1000 }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 800 }
+			add_tech_bonus = {
+				name = touhou_secret_weapons
+				bonus = 1.0
+				uses = 2
+				category = electronics
+				category = rocketry
+			}
+			add_tech_bonus = {
+				name = touhou_RAB_with_kap
+				bonus = 2.0
+				uses = 2
+				category = industry
+			}
+		}
+		remove_effect = {
+			set_country_flag = JAP_ai_civilwar_reinforce_1_flag
+		}
+	}
+	
+	JAP_ai_civilwar_reinforce_2 = {
+
+		icon = generic_independence
+		
+		allowed = {
+			original_tag = JAP
+		}
+
+		available = {
+			has_war_with = EZO
+			has_government = communism
+			date > 1937.2.1
+		}
+		visible = {
+			is_ai = yes
+			has_war_with = EZO
+			has_country_flag = JAP_ai_civilwar_reinforce_1_flag
+			or = {
+				date > 1937.1.1
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 30
+		ai_will_do = {
+			factor = 100
+		}
+		targeted_modifier = {
+			tag = EZO
+			attack_bonus_against = 0.10
+			defense_bonus_against = 0.10
+		}
+		modifier = {
+			army_org_factor = 0.1
+			army_morale_factor = 0.10
+			org_loss_when_moving = -0.2
+			army_speed_factor = 0.10
+			breakthrough_factor = 0.20
+			supply_consumption_factor = -0.10
+			attrition = -0.20
+			production_factory_efficiency_gain_factor = 0.1
+			line_change_production_efficiency_factor = 0.1
+			industrial_capacity_factory = 0.2
+		}
+		complete_effect = {
+			add_political_power = 15
+		}
+	}
+	
+	JAP_ai_east_asia_war_reinforce_1 = {
+
+		icon = generic_independence
+		
+		allowed = {
+			original_tag = JAP
+		}
+
+		available = {
+			or = {
+				and = {
+					JAP = {
+						or = {
+							and = {
+								has_war_with = CHI
+								CHI = { surrender_progress < 0.95 }
+							}
+							and = {
+								has_war_with = GXC
+								GXC = { surrender_progress < 0.95 }
+							}
+							and = {
+								has_war_with = MAN
+								MAN = { surrender_progress < 0.95 }
+							}
+						}
+					}
+					date > 1939.8.1
+				}
+				and = {
+					JAP = {
+						or = {
+							and = {
+								has_war_with = CHI
+								CHI = { surrender_progress < 0.15 }
+							}
+							and = {
+								has_war_with = MAN
+								MAN = { surrender_progress < 0.30 }
+							}
+						}
+					}
+					date > 1939.2.1
+				}
+			}
+			not = {
+				any_country = {
+					is_ai = no
+					has_war_with = JAP
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+			or = {
+				date > 1939.2.1
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 30
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			army_attack_factor = 0.15
+			army_defence_factor = 0.10
+			army_org_factor = 0.08
+			army_morale_factor = 0.15
+			org_loss_when_moving = -0.2
+			army_speed_factor = 0.05
+			breakthrough_factor = 0.10
+			supply_consumption_factor = -0.10
+			attrition = -0.20
+			production_factory_efficiency_gain_factor = 0.1
+			line_change_production_efficiency_factor = 0.1
+			industrial_capacity_factory = 0.1
+		}
+		complete_effect = {
+		
+		}
+	}
+	
+	JAP_ai_usa_war_reinforce = {
+
+		icon = generic_independence
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			has_government = communism
+			has_war_with = USA
+			USA = {
+				is_ai = yes
+			}
+		}
+		visible = {
+			is_ai = yes
+			or = {
+				has_war_with = USA
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 150
+		ai_will_do = {
+			factor = 200
+		}
+		targeted_modifier = {
+			tag = USA
+			attack_bonus_against = 0.10
+			defense_bonus_against = 0.10
+			breakthrough_bonus_against = 0.10
+		}
+		targeted_modifier = {
+			tag = MEX
+			attack_bonus_against = 0.10
+			defense_bonus_against = 0.10
+			breakthrough_bonus_against = 0.10
+		}
+		modifier = {
+			army_org_factor = 0.05
+			army_morale_factor = 0.10
+			no_supply_grace = 48
+			land_reinforce_rate = 0.03
+			cas_damage_reduction = 0.3
+			enemy_army_bonus_air_superiority_factor = -0.10
+			training_time_army_factor = -0.1
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 1000 }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 9000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 900 }
+			
+		}
+	}
+	
+	cjc_jap_support_tech_1 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			date > 1939.1.1
+		}
+		visible = {
+			is_ai = yes
+			or = {
+				date > 1939.1.1
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_1 = yes
+			if = {
+				limit = { NOT = { has_tech = marines2 } }
+				set_technology = {
+					marines2 = 1
+				}
+			}
+			if = {
+				limit = { NOT = { has_tech = electronic_mechanical_engineering } }
+				set_technology = {
+					electronic_mechanical_engineering = 1
+				}
+			}
+			if = {
+				limit = { NOT = { has_tech = radio } }
+				set_technology = {
+					radio = 1
+				}
+			}
+		}	
+	}
+	
+	cjc_jap_support_tech_2 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			date > 1941.1.1
+		}
+		visible = {
+			is_ai = yes
+			or = {
+				date > 1941.1.1
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_2 = yes
+			if = {
+				limit = { NOT = { has_tech = marines3 } }
+				set_technology = {
+					marines3 = 1
+				}
+			}
+			if = {
+				limit = { NOT = { has_tech = radio_detection } }
+				set_technology = {
+					radio_detection = 1
+				}
+			}
+			if = {
+				limit = { NOT = { has_tech = cavity_magnatron } }
+				set_technology = {
+					cavity_magnatron = 1
+				}
+			}
+		}	
+	}
+	
+	cjc_jap_support_tech_3 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			date > 1943.1.1
+		}
+		visible = {
+			is_ai = yes
+			or = {
+				date > 1943.1.1
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_3 = yes
+			#if = {
+			#	limit = { NOT = { has_tech = improved_decimetric_radar } }
+			#	set_technology = {
+			#		improved_decimetric_radar = 1
+			#	}
+			#}
+		}	
+	}
+	
+	cjc_jap_ai_get_aircraft_design_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			date > 1937.1.1
+			has_government = communism
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 120
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					date > 1945.1.1
+				}
+				cjc_ai_get_standard_air_tech_1945 = yes
+				cjc_jap_fighter_1945_design_effect = yes
+			}
+			else_if = {
+				limit = {
+					date > 1944.1.1
+				}
+				cjc_ai_get_standard_air_tech_1944 = yes
+				cjc_jap_fighter_1944_design_effect = yes
+			}
+			else_if = {
+				limit = {
+					date > 1940.1.1
+				}
+				cjc_ai_get_standard_air_tech_1940 = yes
+				cjc_jap_fighter_1940_design_effect = yes
+			}
+			else = {
+				cjc_ai_get_standard_air_tech_1936 = yes
+				cjc_jap_fighter_1936_design_effect = yes
+			}
+			
+			if = {
+				limit = {
+					date > 1940.1.1
+				}
+				if = {
+					limit = {
+						not = { has_idea = air_crew_surveys_spirit }
+					}
+					add_ideas = air_crew_surveys_spirit
+				}
+				if = {
+					limit = {
+						not = { has_idea = centralized_control_spirit }
+					}
+					add_ideas = centralized_control_spirit
+				}
+			}
+			
+		}
+	}
+	
+	JAP_AI_strengthen_decision = {
+
+		icon = generic_independence
+
+		available = {
+			date > 1941.1.1
+			not = {
+				any_country = {
+					is_ai = no
+					has_war_with = JAP
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+			has_global_flag = cjc_debug_flag #废弃
+			or = {
+				date > 1941.1.1
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = -1
+		ai_will_do = {
+			factor = 0 #200
+		}
+		modifier = {
+			army_attack_factor = 0.05
+			army_defence_factor = 0.05
+			army_strength_factor = 0.1
+		}
+		complete_effect = {
+		
+		}
+	}
+	
+	JAP_ai_research_project_pay_decision = {
+
+		icon = generic_independence
+
+		available = {
+			date > 1939.1.1
+		}
+		visible = {
+			is_ai = yes
+			or = {
+				date > 1939.1.1
+				has_country_flag = cjc_show_ai_cheat_flag
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_tech_bonus = {
+				name = cjc_armor_card
+				bonus = 1.0
+				uses = 2
+				category = armor
+				category = motorized_equipment
+			}
+			add_tech_bonus = {
+				name = cjc_jet_card
+				bonus = 1.0
+				uses = 2
+				category = air_equipment
+			}
+			add_tech_bonus = {
+				name = cjc_industry_card
+				bonus = 1.0
+				uses = 2
+				category = industry
+				category = synth_resources	
+			}
+			add_tech_bonus = {
+				name = cjc_infantry_card
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+				category = artillery
+			}
+			add_tech_bonus = {
+				name = cjc_ship_card
+				bonus = 1.0
+				uses = 3
+				category = naval_equipment
+			}
+			add_tech_bonus = {
+				name = cjc_electro_card
+				bonus = 1.0
+				uses = 2
+				category = electronics	
+				category = rocketry
+			}
+			add_tech_bonus = {
+				name = cjc_support_card
+				bonus = 1.0
+				uses = 2
+				category = support_tech
+			}
+		}
+	}
+
+
+}

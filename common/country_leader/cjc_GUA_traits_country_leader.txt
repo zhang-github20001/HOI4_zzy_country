@@ -1,0 +1,12 @@
+@tier1 = 30
+@tier2 = 20
+@tier3 = 10
+leader_traits = {
+	cjc_GUA_trait_Central_American_revolutionaries = { #中美洲革命家
+		random = no
+		sprite = 13
+		political_power_gain = 0.05 #政治点
+		special_forces_cap = 0.08 #特种部队上限乘数
+		terrain_penalty_reduction = 0.1 #地形惩罚降低
+	}
+}

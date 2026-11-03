@@ -1,0 +1,102 @@
+
+on_actions = {
+	on_startup = {
+		effect = {
+			ENG = {
+				add_dynamic_modifier = {
+					modifier = GBR_parliament_dynamic_modifier
+				}
+				set_country_flag = GBR_union_wls
+				set_country_flag = GBR_union_sco
+				set_country_flag = GBR_union_nir
+				every_owned_state = {
+					if = {
+						limit = {
+							is_fully_controlled_by = ENG
+							is_core_of = WLS
+						}
+						add_dynamic_modifier = {
+							modifier = GBR_wls_decentralization_dynamic_modifier
+							scope = ENG
+						}
+					}
+				}
+				every_owned_state = {
+					if = {
+						limit = {
+							is_fully_controlled_by = ENG
+							is_core_of = SCO
+						}
+						add_dynamic_modifier = {
+							modifier = GBR_sco_decentralization_dynamic_modifier
+							scope = ENG
+						}
+					}
+				}
+				every_owned_state = {
+					if = {
+						limit = {
+							is_fully_controlled_by = ENG
+							is_core_of = NIR
+						}
+						add_dynamic_modifier = {
+							modifier = GBR_nir_decentralization_dynamic_modifier
+							scope = ENG
+						}
+					}
+				}
+				set_variable = {
+					var = GBR_lords_total
+					value = 720
+				}
+				set_variable = {
+					var = GBR_lords_support
+					value = 360
+				}
+				set_variable = {
+					var = GBR_commons_total
+					value = 650
+				}
+				set_variable = {
+					var = GBR_commons_support
+					value = 320
+				}
+				GBR_Parliament_icon_frames = yes
+				set_variable = {
+					var = GBR_eng_loyalty
+					value = 0.9
+				}
+				set_variable = {
+					var = GBR_eng_popularity
+					value = 0.25
+				}
+				set_variable = {
+					var = GBR_wls_loyalty
+					value = 0.75
+				}
+				set_variable = {
+					var = GBR_wls_popularity
+					value = 0.25
+				}
+				set_variable = {
+					var = GBR_sco_loyalty
+					value = 0.6
+				}
+				set_variable = {
+					var = GBR_sco_popularity
+					value = 0.25
+				}
+				set_variable = {
+					var = GBR_nir_loyalty
+					value = 0.4
+				}
+				set_variable = {
+					var = GBR_nir_popularity
+					value = 0.25
+				}
+				GBR_Parliament_dynamic_loyalty_frames = yes
+				GBR_Parliament_dynamic_popularity_all = yes
+			}
+		}
+	}
+}

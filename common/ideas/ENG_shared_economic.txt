@@ -1,0 +1,136 @@
+ideas = {
+
+	economy = {
+		law = yes
+		use_list_view = yes
+
+		Commonwealth_Integration_of_the_Civil_Economy_economy = {
+
+			picture = GFX_idea_Commonwealth_Integration_of_the_Civil_Economy_economy
+			cost = 150
+			removal_cost = -1
+			level = 9
+
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				OR = {
+					if = {
+						limit = { NOT = { original_tag = ENG } }
+						NOT = { is_in_faction_with = ENG }
+					}
+					else = {
+						always = no
+					}
+					has_war = yes
+				}
+			}
+
+			modifier = {
+				consumer_goods_expected_value =0.3 #用于生产生活消费品的期望工厂数量
+				production_speed_infrastructure_factor =0.05 #基础设施建造速度
+				production_speed_arms_factory_factor = -0.1 #军用工厂建造速度
+				production_speed_industrial_complex_factor = -0.05
+				research_speed_factor =0.1 #科研速度
+				custom_modifier_tooltip = Commonwealth_Integration_of_the_Civil_Economy_economy_tt
+			}
+
+			cancel_if_invalid = no
+		}
+
+		Commonwealth_Integration_of_the_Wartime_Economy_economy = {
+
+			picture = GFX_idea_Commonwealth_Integration_of_the_Wartime_Economy_economy
+			cost = 150
+			removal_cost = -1
+			level = 9
+
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				always = no
+			}
+
+			modifier = {
+				consumer_goods_expected_value =0.18 #用于生产生活消费品的期望工厂数量
+				industrial_capacity_factory =0.05 #工厂产出
+		        industrial_capacity_dockyard =0.05 #海军船坞产出
+				production_speed_arms_factory_factor = 0.2 #军用工厂建造速度
+				production_speed_buildings_factor =0.05 #建造速度
+				conversion_cost_civ_to_mil_factor = -0.2
+				conversion_cost_mil_to_civ_factor = -0.2
+				custom_modifier_tooltip = Commonwealth_Integration_of_the_Wartime_Economy_economy_tt
+			}
+
+			cancel_if_invalid = no
+		}
+	}
+
+	trade_laws = {
+		law = yes
+		use_list_view = yes
+
+		Commonwealth_trading_system_trade_laws_1 = {
+	
+			picture = Commonwealth_trading_system_trade_laws
+			cost = 150
+			removal_cost = -1
+			level = 9
+
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				always = no
+			}
+	
+			modifier = {
+				min_export = 0.40 #出口资源
+				production_speed_buildings_factor =0.10 #建造速度
+				industrial_capacity_factory =0.15 #工厂产出
+		        industrial_capacity_dockyard =0.15 #海军船坞产出
+				research_speed_factor =0.1 #科研速度
+				faction_trade_opinion_factor = 0.5 #阵营贸易影响力系数
+				local_resources_factor = 0.1 #战略资源获取率
+				custom_modifier_tooltip = Commonwealth_trading_system_trade_laws_tt
+			}
+			
+			cancel_if_invalid = no
+		}
+	
+		Commonwealth_trading_system_trade_laws_2 = {
+	
+			picture = Commonwealth_trading_system_trade_laws
+			cost = 150
+			removal_cost = -1
+			level = 9
+
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				always = no
+			}
+	
+			modifier = {
+				min_export = 0.20 #出口资源
+				production_speed_buildings_factor =0.05 #建造速度
+				industrial_capacity_factory =0.08 #工厂产出
+		        industrial_capacity_dockyard =0.08 #海军船坞产出
+				research_speed_factor =0.05 #科研速度
+				faction_trade_opinion_factor = 0.5 #阵营贸易影响力系数
+				custom_modifier_tooltip = Commonwealth_trading_system_trade_laws_tt
+			}
+
+			targeted_modifier = {
+				tag = ENG
+				trade_cost_for_target_factor = -0.5
+			}
+
+			
+			cancel_if_invalid = no
+		}
+	}
+}

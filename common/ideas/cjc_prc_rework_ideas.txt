@@ -1,0 +1,724 @@
+ideas = {
+
+	country= {
+
+		PRC_idea_156_project= {
+				
+			allowed = {
+				original_tag = PRC
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = prc_156
+				
+			removal_cost = -1
+				
+			modifier = {
+				political_power_cost = 0.15
+				production_speed_buildings_factor = 0.1
+			}
+		}
+
+		PRC_idea_five_year_plan= {
+				
+			allowed = {
+				original_tag = PRC
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = prc_five_year_plan
+				
+			removal_cost = -1
+				
+			modifier = {
+				political_power_cost = 0.3
+				consumer_goods_factor = 0.05
+				production_speed_buildings_factor = 0.2
+			}
+		}
+		PRC_idea_mechanic_department= {
+				
+			allowed = {
+				original_tag = PRC
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = prc_five_year_plan
+				
+			removal_cost = -1
+				
+			modifier = {
+				political_power_cost = 0.5
+				consumer_goods_factor = 0.05
+				production_speed_buildings_factor = 0.4
+			}
+		}
+		PRC_idea_resource_department_1= {
+				
+			allowed = {
+				original_tag = PRC
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_agrarian_society
+				
+			removal_cost = -1
+				
+			modifier = {
+				local_resources_factor = 0.1
+			}
+		}
+		PRC_idea_resource_department_2= {
+				
+			allowed = {
+				original_tag = PRC
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_agrarian_society
+				
+			removal_cost = -1
+				
+			modifier = {
+				local_resources_factor = 0.2
+			}
+		}
+		PRC_idea_resource_department_3= {
+				
+			allowed = {
+				original_tag = PRC
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_agrarian_society
+				
+			removal_cost = -1
+				
+			modifier = {
+				local_resources_factor = 0.1
+				fuel_gain_factor_from_states = 0.05
+				production_oil_factor = 0.05
+			}
+		}
+		PRC_idea_resource_department_4= {
+				
+			allowed = {
+				original_tag = PRC
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_agrarian_society
+				
+			removal_cost = -1
+				
+			modifier = {
+				local_resources_factor = 0.2
+				fuel_gain_factor_from_states = 0.05
+				production_oil_factor = 0.05
+			}
+		}		
+
+		PRC_idea_five_year_plan_complete= {
+				
+			allowed = {
+				original_tag = PRC
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = prc_five_year_plan
+				
+			removal_cost = -1
+				
+			modifier = {
+				consumer_goods_factor = -0.05
+				political_power_cost = 0.25
+				global_building_slots_factor = 0.2
+				industrial_capacity_factory = 0.4
+			}
+		}
+
+		PRC_idea_rapid_militarize = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_rapid_militarize
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = -0.1
+				production_speed_arms_factory_factor = 0.05
+			}
+		}
+		PRC_idea_tighten_belt = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_tighten_belt
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.10
+				stability_factor = -0.2
+				production_speed_arms_factory_factor = 0.10
+			}
+		}
+		PRC_idea_light_weapon_produce = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_light_weapon_produce
+
+			removal_cost = -1
+			modifier = {
+			}
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				support_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+		PRC_idea_light_weapon_produce_2 = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_light_weapon_produce
+
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+			}
+			equipment_bonus = {
+				train_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				support_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				armor = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+		PRC_idea_heavy_weapon_produce = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_heavy_weapon_produce
+
+			removal_cost = -1
+			modifier = {
+			}
+			equipment_bonus = {
+				artillery_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+		PRC_idea_heavy_weapon_produce_2 = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_heavy_weapon_produce
+
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+			}
+			equipment_bonus = {
+				train_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				infantry_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				support_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.15
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.15
+					instant = yes
+				}
+				armor = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+		PRC_idea_armor_produce = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_armor_produce
+
+			removal_cost = -1
+			modifier = {
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+		PRC_idea_armor_produce_2 = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_armor_produce
+
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+			}
+			equipment_bonus = {
+				train_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				infantry_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				support_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+				armor = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+		PRC_idea_metal_shortage = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_metal_shortage
+
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.30
+
+			}
+		}
+		PRC_idea_metal_shortage_1 = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_metal_shortage_1
+
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.15
+			}
+		}
+		PRC_idea_military_produce = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_military_produce
+
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				consumer_goods_factor = -0.10
+				conscription_factor = -0.15
+				stability_factor = -0.3
+				production_speed_arms_factory_factor = 0.20
+			}
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				support_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				artillery_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			
+		}
+
+		PRC_idea_military_produce_1 = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_military_produce
+
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.10
+				industrial_capacity_factory = 0.10
+				consumer_goods_factor = -0.10
+				conscription_factor = -0.3
+				stability_factor = -0.3
+				production_speed_arms_factory_factor = 0.20
+				production_factory_efficiency_gain_factor = 0.15
+			}
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				support_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				artillery_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+		PRC_idea_military_produce_2 = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_military_produce
+
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = 0.10
+				industrial_capacity_factory = 0.10
+				consumer_goods_factor = -0.10
+				conscription_factor = -0.3
+				stability_factor = -0.2
+				production_speed_arms_factory_factor = 0.30
+				production_factory_efficiency_gain_factor = 0.30
+			}
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				support_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				artillery_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+		PRC_idea_moderate_industrialization = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_moderate_industrialization
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+			}
+
+		}
+		PRC_idea_realism_industrialization = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_realism_industrialization
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = 0.05
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_infrastructure_factor = 0.10  
+			}
+
+		}
+		PRC_idea_heavy_industry_fundation = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_heavy_industry_fundation
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = 0.05
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_infrastructure_factor = 0.10  
+				global_building_slots_factor = 0.2
+			}
+
+		}	   
+		PRC_idea_inward_economy = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_inward_economy
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = 0.1
+				production_speed_industrial_complex_factor = 0.20
+				production_speed_infrastructure_factor = 0.20
+				stability_factor = 0.05
+				war_support_factor = 0.05  
+				global_building_slots_factor = 0.2
+			}
+		}
+
+		PRC_idea_industrial_complementarity = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_industrial_complementarity
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = 0.05
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_infrastructure_factor = 0.15
+				global_building_slots_factor = 0.4
+				stability_factor = 0.05
+				war_support_factor = 0.05  
+			}
+		}
+		PRC_idea_chemical_plant = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_chemical_plant
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.03
+				line_change_production_efficiency_factor = 0.1
+
+			}
+		}
+		PRC_idea_medicine_complex = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_medicine_complex
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = 0.05
+				production_factory_max_efficiency_factor  = 0.1
+
+			}
+		}
+		PRC_idea_crop_center = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = generic_agrarian_society
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.02
+				production_factory_efficiency_gain_factor   = 0.1
+
+			}
+		}
+		PRC_idea_help_people_yellow_river = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = cjc_poor
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = 0.15
+			}
+		}
+		PRC_idea_meet_domestic_demand = {
+			allowed = {
+				original_tag = prc
+			}
+			picture = prc_inward_economy
+
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = 0.1
+				consumer_goods_factor = -0.05
+				production_factory_max_efficiency_factor  = 0.1
+				line_change_production_efficiency_factor = 0.1
+				production_factory_efficiency_gain_factor   = 0.1
+			}
+		}
+
+	}
+	
+}

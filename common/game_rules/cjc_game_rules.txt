@@ -1,0 +1,344 @@
+#cjc_new_axis_rule = {
+#	name = "cjc_new_axis_rule"
+#	group = "RULE_GROUP_CJC_SETUP"
+#	default = {
+#		name = DEFAULT
+#		text = "RULE_OPTION_NO"
+#		desc = "cjc_new_axis_rule_default_desc"
+#	}
+#	option = {
+#		name = cjc_new_axis_established_rule
+#		text = "cjc_new_axis_established_rule_t"
+#		desc = "cjc_new_axis_established_rule_desc"
+#	}
+#}
+
+cjc_new_axis_rule = {
+	name = "cjc_new_axis_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = cjc_new_axis_established_rule
+		text = "cjc_new_axis_established_rule_t"
+		desc = "cjc_new_axis_established_rule_desc"
+	}
+	option = {
+		name = DEFAULT
+		text = "RULE_OPTION_NO"
+		desc = "cjc_new_axis_rule_default_desc"
+	}
+}
+
+USA_request_middle_america_rule = {
+	name = "USA_request_middle_america_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "USA_request_middle_america_rule_default_desc"
+	}
+	option = {
+		name = USA_request_but_cautious_to_declare_war_rule
+		text = "USA_request_but_cautious_to_declare_war_rule_t"
+		desc = "USA_request_but_cautious_to_declare_war_rule_desc"
+	}
+}
+
+USA_cjc_join_eng_allies_rule = {
+	name = "USA_cjc_join_eng_allies_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "USA_cjc_join_eng_allies_rule_default_desc"
+	}
+	option = {
+		name = USA_cjc_must_join_eng_allies_rule
+		text = "USA_cjc_must_join_eng_allies_rule_t"
+		desc = "USA_cjc_must_join_eng_allies_rule_desc"
+	}
+	option = {
+		name = USA_cjc_form_own_faction_rule
+		text = "USA_cjc_form_own_faction_rule_t"
+		desc = "USA_cjc_form_own_faction_rule_desc"
+	}
+}
+
+cjc_ger_etra_manpower_rule = {
+	name = "cjc_ger_etra_manpower_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_ger_etra_2m_manpower_rule_desc"
+	}
+	option = {
+		name = cjc_ger_etra_6m_manpower_rule
+		text = "cjc_ger_etra_6m_manpower_rule_t"
+		desc = "cjc_ger_etra_6m_manpower_rule_desc"
+	}
+	option = {
+		name = cjc_ger_no_etra_manpower_rule
+		text = "cjc_ger_no_etra_manpower_rule_t"
+		desc = "cjc_ger_no_etra_manpower_rule_desc"
+	}
+	option = {
+		name = cjc_ger_1m_per_year_etra_manpower_rule
+		text = "cjc_ger_1m_per_year_etra_manpower_rule_t"
+		desc = "cjc_ger_1m_per_year_etra_manpower_rule_desc"
+	}
+	option = {
+		name = cjc_ger_infinite_manpower_rule
+		text = "cjc_ger_infinite_manpower_rule_t"
+		desc = "cjc_ger_infinite_manpower_rule_desc"
+	}
+}
+
+cjc_ger_panzer_buff_rule = {
+	name = "cjc_ger_panzer_buff_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_ger_panzer_buff_rule_default_desc"
+	}
+	option = {
+		name = cjc_ger_panzer_buff_on_rule
+		text = "cjc_ger_panzer_buff_on_rule_t"
+		desc = "cjc_ger_panzer_buff_on_rule_desc"
+	}
+}
+
+cjc_usa_panzer_buff_rule = {
+	name = "cjc_usa_panzer_buff_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_usa_panzer_buff_rule_default_desc"
+	}
+	option = {
+		name = cjc_usa_panzer_buff_1_on_rule
+		text = "cjc_usa_panzer_buff_1_on_rule_t"
+		desc = "cjc_usa_panzer_buff_1_on_rule_desc"
+	}
+	option = {
+		name = cjc_usa_panzer_buff_2_on_rule
+		text = "cjc_usa_panzer_buff_2_on_rule_t"
+		desc = "cjc_usa_panzer_buff_2_on_rule_desc"
+	}
+}
+
+cjc_usa_production_buff_rule = {
+	name = "cjc_usa_production_buff_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_usa_production_buff_rule_default_desc"
+	}
+	option = {
+		name = cjc_usa_production_buff_1
+		text = "cjc_usa_production_buff_1_t"
+		desc = "cjc_usa_production_buff_1_desc"
+	}
+	option = {
+		name = cjc_usa_production_buff_2
+		text = "cjc_usa_production_buff_2_t"
+		desc = "cjc_usa_production_buff_2_desc"
+	}
+}
+
+cjc_eng_panzer_buff_rule = {
+	name = "cjc_eng_panzer_buff_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_eng_panzer_buff_rule_default_desc"
+	}
+	option = {
+		name = cjc_eng_panzer_buff_1_on_rule
+		text = "cjc_eng_panzer_buff_1_on_rule_t"
+		desc = "cjc_eng_panzer_buff_1_on_rule_desc"
+	}
+	option = {
+		name = cjc_eng_panzer_buff_2_on_rule
+		text = "cjc_eng_panzer_buff_2_on_rule_t"
+		desc = "cjc_eng_panzer_buff_2_on_rule_desc"
+	}
+	option = {
+		name = cjc_eng_panzer_buff_3_on_rule
+		text = "cjc_eng_panzer_buff_3_on_rule_t"
+		desc = "cjc_eng_panzer_buff_3_on_rule_desc"
+	}
+}
+
+cjc_comintern_panzer_buff_rule = {
+	name = "cjc_comintern_panzer_buff_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_comintern_panzer_buff_rule_default_desc"
+	}
+	option = {
+		name = cjc_comintern_panzer_buff_1_on_rule
+		text = "cjc_comintern_panzer_buff_1_on_rule_t"
+		desc = "cjc_comintern_panzer_buff_1_on_rule_desc"
+	}
+	option = {
+		name = cjc_comintern_panzer_buff_2_on_rule
+		text = "cjc_comintern_panzer_buff_2_on_rule_t"
+		desc = "cjc_comintern_panzer_buff_2_on_rule_desc"
+	}
+	option = {
+		name = cjc_comintern_panzer_buff_3_on_rule
+		text = "cjc_comintern_panzer_buff_3_on_rule_t"
+		desc = "cjc_comintern_panzer_buff_3_on_rule_desc"
+	}
+}
+
+#cjc_sov_officer_lack_rule = {
+#	name = "cjc_sov_officer_lack_rule"
+#	group = "RULE_GROUP_CJC_SETUP"
+#	default = {
+#		name = DEFAULT
+#		text = "cjc_sov_officer_lack_on_rule_t"
+#		desc = "cjc_sov_officer_lack_on_rule_desc"
+#	}
+#	option = {
+#		name = cjc_sov_officer_lack_off_rule # cjc_sov_officer_lack_on_rule
+#		text = "RULE_OPTION_NO_2"
+#		desc = "cjc_sov_officer_lack_rule_default_desc"
+#	}
+#}
+
+cjc_ai_airforce_buff_rule = {
+	name = "cjc_ai_airforce_buff_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_ai_airforce_buff_rule_default_desc"
+	}
+	option = {
+		name = cjc_ai_airforce_buff_level_1_rule
+		text = "cjc_ai_airforce_buff_level_1_rule_t"
+		desc = "cjc_ai_airforce_buff_level_1_rule_desc"
+	}
+	option = {
+		name = cjc_ai_airforce_buff_level_2_rule
+		text = "cjc_ai_airforce_buff_level_2_rule_t"
+		desc = "cjc_ai_airforce_buff_level_2_rule_desc"
+	}
+	option = {
+		name = cjc_ai_airforce_buff_level_3_rule
+		text = "cjc_ai_airforce_buff_level_3_rule_t"
+		desc = "cjc_ai_airforce_buff_level_3_rule_desc"
+	}
+}
+
+cjc_ai_late_game_buff_rule = {
+	name = "cjc_ai_late_game_buff_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_ai_late_game_buff_rule_default_desc"
+	}
+	option = {
+		name = cjc_ai_late_game_buff_level_1_rule
+		text = "cjc_ai_late_game_buff_level_1_rule_t"
+		desc = "cjc_ai_late_game_buff_level_1_rule_desc"
+	}
+}
+
+cjc_ban_ai_submarine_rule = {
+	name = "cjc_ban_ai_submarine_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_ban_ai_submarine_rule_off_desc"
+	}
+	option = {
+		name = cjc_ban_ai_submarine_rule_on
+		text = "cjc_ban_ai_submarine_rule_on_t"
+		desc = "cjc_ban_ai_submarine_rule_on_desc"
+	}
+}
+
+cjc_restrict_ai_late_aircraft_production_rule = {
+	name = "cjc_restrict_ai_late_aircraft_production_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_restrict_ai_late_aircraft_production_rule_off_desc"
+	}
+	option = {
+		name = cjc_restrict_ai_late_aircraft_production_rule_on
+		text = "cjc_restrict_ai_late_aircraft_production_rule_on_t"
+		desc = "cjc_restrict_ai_late_aircraft_production_rule_on_desc"
+	}
+}
+
+cjc_merge_countries_rule = {
+	name = "cjc_merge_countries_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_merge_countries_rule_off_desc"
+	}
+	option = {
+		name = cjc_merge_countries_rule_on
+		text = "cjc_merge_countries_rule_on_t"
+		desc = "cjc_merge_countries_rule_on_desc"
+	}
+}
+
+cjc_moe_compatibility_rule = {
+	name = "cjc_moe_compatibility_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_moe_compatibility_rule_off_desc"
+	}
+	option = {
+		name = cjc_moe_compatibility_rule_on
+		text = "cjc_moe_compatibility_rule_on_t"
+		desc = "cjc_moe_compatibility_rule_on_desc"
+	}
+}
+
+cjc_easter_egg_rule = {
+	name = "cjc_easter_egg_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_easter_egg_rule_off_desc"
+	}
+	option = {
+		name = cjc_easter_egg_rule_on
+		text = "cjc_easter_egg_rule_on_t"
+		desc = "cjc_easter_egg_rule_on_desc"
+	}
+}
+
+cjc_sov_change_color_rule = {
+	name = "cjc_sov_change_color_rule"
+	group = "RULE_GROUP_CJC_SETUP"
+	default = {
+		name = DEFAULT
+		text = "RULE_OPTION_DEFAULT"
+		desc = "cjc_sov_change_color_rule_off_desc"
+	}
+	option = {
+		name = cjc_sov_change_color_rule_on
+		text = "cjc_sov_change_color_rule_on_t"
+		desc = "cjc_sov_change_color_rule_on_desc"
+	}
+}

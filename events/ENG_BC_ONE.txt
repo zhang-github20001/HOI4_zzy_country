@@ -1,0 +1,1655 @@
+
+add_namespace = Britain_BC_One
+
+country_event = {
+	id = Britain_BC_One.1
+	title = Britain_BC_One.1.title
+	desc = Britain_BC_One.1.desc
+	
+	picture = GFX_report_event_communists_cheer
+
+	is_triggered_only = yes
+
+
+	option = {
+		name = Britain_BC_One.1.a # We aren't Stalin's puppets, let him stay
+
+		SOV = {
+			country_event = {
+				id = Britain_BC_One.51
+			}
+		}
+
+		USA = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = mexico_snubbed_stalin
+			}
+		}
+
+		set_country_flag = Britain_BC_One.1.flag
+		
+		ai_chance = {
+			factor = 1
+			
+			modifier = {
+				add = 100
+				OR = {
+					has_government = communism
+				}
+			}
+		}
+	}
+	
+	option = {
+		trigger = {
+			SOV = {
+				has_country_leader = { character = SOV_iosif_stalin }
+			}
+			NOT = {
+				has_war_with = SOV
+			}
+		}
+		
+		name = Britain_BC_One.1.b # Send him to Stalin to face trial for his crimes
+				
+		if = {
+			limit = {
+				SOV = {
+					has_country_leader = { character = SOV_iosif_stalin }
+				}
+				NOT = {
+					has_country_leader = {
+						character = MEX_hernan_laborde
+						ruling_only = yes
+					}
+				}
+			}
+			SOV = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = mexico_extradited_trotsky
+				}
+				country_event = {
+					id = Britain_BC_One.2
+					days = 1
+				}
+			}
+		}
+		USA = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = mexico_communist_menace
+			}
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = Britain_BC_One.1.c # Invite him to join the government
+		
+		trigger = {
+			has_government = communism
+			has_dlc = "Man the Guns"
+		}
+		
+		create_country_leader = {
+			name = "列夫·托洛茨基"
+			picture = GFX_portrait_MEX_leon_trotsky
+			expire = "1965.1.1"
+			ideology = anarchist_communism
+			traits = {
+				revolutionary Father_of_the_Red_Army
+			} #has_character = SOV_lev_trotsky
+		}
+
+		SOV = {
+			country_event = {
+				id = Britain_BC_One.51
+			}
+		}
+
+		USA = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = mexico_communist_menace
+			}
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.2
+	title = Britain_BC_One.2.title
+	desc = Britain_BC_One.2.desc
+	
+	picture = GFX_report_event_stalin_propaganda
+	
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = {
+			has_global_flag = flag_trotsky_dead
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					tag = SOV
+				}
+				SOV_kill_trotsky_effect = yes
+			}
+		}
+	}
+	
+	option = {
+		name =  Britain_BC_One.2.a
+
+		effect_tooltip = {
+			retire_character = SOV_lev_trotsky
+		}
+
+		SOV = {
+			if = {
+				limit = { 
+					NOT = { has_completed_focus = SOV_behead_the_snake  }
+				}
+				complete_national_focus = SOV_behead_the_snake
+			}
+		}
+		SOV = {
+			swap_ideas = {
+				remove_idea = trotskyite_plot_nsb
+				add_idea = trotskyite_plot_purged
+			}
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.3
+	title = Britain_BC_One.3.title
+	desc = Britain_BC_One.3.desc
+	
+	picture = GFX_report_event_china_ledo_road
+	
+	is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.3.a
+
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1000
+		}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 500
+		}
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 500
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.4
+	title = Britain_BC_One.4.title
+	desc = Britain_BC_One.4.desc
+	
+	picture = GFX_report_event_baltic_entente_one
+	
+	is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.4.a
+
+		ENG = { country_event = Britain_BC_One.5 }
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.4.b
+
+		ENG = { country_event = Britain_BC_One.6 }
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.5
+	title = Britain_BC_One.5.title
+	desc = Britain_BC_One.5.desc
+	
+	picture = GFX_report_event_chinese_soldiers_02
+	
+	is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.5.a
+
+		ai_chance = {
+			factor = 100
+		}
+		division_template = {
+			name = "中国远征军"			
+			division_names_group = CHI_INF_01
+		
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+		
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+		
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+		
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				light_tank_recon = { x = 0 y = 2 }
+			}
+			priority = 10
+		}			
+		640 = {
+			create_unit = { 
+				division = "name = \"1. 中国远征军\" division_template = \"中国远征军\" start_experience_factor = 0.9" 
+				owner = ENG
+			}
+			create_unit = { 
+				division = "name = \"2. 中国远征军\" division_template = \"中国远征军\" start_experience_factor = 0.9" 
+			    owner = ENG
+			}
+			create_unit = { 
+				division = "name = \"3. 中国远征军\" division_template = \"中国远征军\" start_experience_factor = 0.9" 
+				owner = ENG
+			}
+			create_unit = { 
+				division = "name = \"4. 中国远征军\" division_template = \"中国远征军\" start_experience_factor = 0.9" 
+				owner = ENG
+			}
+			create_unit = { 
+				division = "name = \"5. 中国远征军\" division_template = \"中国远征军\" start_experience_factor = 0.9" 
+				owner = ENG
+			}
+			create_unit = { 
+				division = "name = \"6. 中国远征军\" division_template = \"中国远征军\" start_experience_factor = 0.9" 
+				owner = ENG
+			}
+			create_unit = { 
+				division = "name = \"7. 中国远征军\" division_template = \"中国远征军\" start_experience_factor = 0.9" 
+				owner = ENG
+			}
+			create_unit = { 
+				division = "name = \"8. 中国远征军\" division_template = \"中国远征军\" start_experience_factor = 0.9" 
+				owner = ENG
+			}
+			create_unit = { 
+				division = "name = \"9. 中国远征军\" division_template = \"中国远征军\" start_experience_factor = 0.9" 
+				owner = ENG
+			}
+		}
+		
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.6
+	title = Britain_BC_One.6.title
+	desc = Britain_BC_One.6.desc
+	
+	picture = GFX_report_event_baltic_entente_one
+	
+	is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.6.a
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.10
+	title = Britain_BC_One.10.title
+	desc = Britain_BC_One.10.desc
+	
+	picture = GFX_report_event_generic_conference
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.10.a
+
+		CHI = { country_event = { id = Britain_BC_One.12 hours = 1} }
+		ENG = { country_event = { id = Britain_BC_One.13 hours = 1} }
+		white_peace = CHI
+		MEN = { white_peace = CHI }
+		MAN = { white_peace = CHI }
+		white_peace = PRC
+		MEN = { white_peace = PRC }
+		MAN = { white_peace = PRC }
+		white_peace = SHX
+		MEN = { white_peace = SHX }
+		MAN = { white_peace = SHX }
+		white_peace = XSM
+		MEN = { white_peace = XSM }
+		MAN = { white_peace = XSM }
+		white_peace = GXC
+		MEN = { white_peace = GXC }
+		MAN = { white_peace = GXC }
+		white_peace = YUN
+		MEN = { white_peace = YUN }
+		MAN = { white_peace = YUN }
+		white_peace = SIK
+		MEN = { white_peace = SIK }
+		MAN = { white_peace = SIK }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.10.b
+
+		CHI = { country_event = { id = Britain_BC_One.14 hours = 1} }
+		ENG = { country_event = { id = Britain_BC_One.15 hours = 1} }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.11
+	title = Britain_BC_One.11.title
+	desc = Britain_BC_One.11.desc
+	
+	picture = GFX_report_event_FDR_speech
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.11.a
+
+
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.12
+	title = Britain_BC_One.12.title
+	desc = Britain_BC_One.12.desc
+	
+	picture = GFX_report_event_communist_leader
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.12.a
+
+
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.13
+	title = Britain_BC_One.13.title
+	desc = Britain_BC_One.13.desc
+	
+	picture = GFX_report_event_chinese_japanese_handshake
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.13.a
+
+
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.14
+	title = Britain_BC_One.14.title
+	desc = Britain_BC_One.14.desc
+	
+	picture = GFX_report_event_japanese_officers
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.14.a
+
+
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.15
+	title = Britain_BC_One.15.title
+	desc = Britain_BC_One.15.desc
+	
+	picture = GFX_report_event_japanese_reply
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.15.a
+
+
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.15.b
+
+		JAP = { country_event = { id = Britain_BC_One.16 hours = 1} }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.16
+	title = Britain_BC_One.16.title
+	desc = Britain_BC_One.16.desc
+	
+	picture = GFX_report_event_molotov_signing_pact
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.16.a
+
+		ENG = { country_event = { id = Britain_BC_One.17 hours = 1} }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.16.b
+
+		ENG = { country_event = { id = Britain_BC_One.18 hours = 1} }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.17
+	title = Britain_BC_One.17.title
+	desc = Britain_BC_One.17.desc
+	
+	picture = GFX_report_event_japanese_siam_politicians
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.17.a
+
+
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.18
+	title = Britain_BC_One.18.title
+	desc = Britain_BC_One.18.desc
+	
+	picture = GFX_report_event_japanese_soldiers_03
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.18.a
+
+
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.18.b
+
+		create_wargoal = {
+			type = topple_government
+			target = JAP
+			expire = 0
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.19
+	title = Britain_BC_One.19.title
+	desc = Britain_BC_One.19.desc
+	
+	picture = GFX_report_event_baltic_entente_one
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.19.a
+
+		ENG = { country_event = { id = Britain_BC_One.20 hours = 6} }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				tag = FRA
+				factor = 100
+			}
+			modifier = {
+				tag = USA
+				factor = 50
+			}
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.19.b
+
+		ENG = { country_event = { id = Britain_BC_One.21 hours = 6} }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				tag = ITA
+				factor = 100
+			}
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.20
+	title = Britain_BC_One.20.title
+	desc = Britain_BC_One.20.desc
+	
+	picture = GFX_report_event_communist_leader
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.20.a
+
+		add_to_faction = FROM
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.21
+	title = Britain_BC_One.21.title
+	desc = Britain_BC_One.21.desc
+	
+	picture = GFX_report_event_DEN_danish_politics
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.21.a
+
+		
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.22
+	title = Britain_BC_One.22.title
+	desc = Britain_BC_One.22.desc
+	
+	picture = GFX_report_event_generic_sign_treaty3
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.22.a
+
+		ENG = { country_event = { id = Britain_BC_One.23 hours = 6} }
+				add_timed_idea = {
+			idea = ENG_The_expansion_of_the_army_was_blocked
+			days = 365
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.22.b
+
+		ENG = { country_event = { id = Britain_BC_One.24 hours = 6} }
+		add_timed_idea = {
+			idea = ENG_Diplomatic_pressure_from_the_allies
+			days = 180
+		}
+		ai_chance = {
+			factor = 90
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.23
+	title = Britain_BC_One.23.title
+	desc = Britain_BC_One.23.desc
+	
+	picture = GFX_report_event_generic_sign_treaty2
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.23.a
+
+		
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.24
+	title = Britain_BC_One.24.title
+	desc = Britain_BC_One.24.desc
+	
+	picture = GFX_report_event_generic_sign_treaty1
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.24.a
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.25
+	title = Britain_BC_One.25.title
+	desc = Britain_BC_One.25.desc
+	
+	picture = GFX_report_event_german_troops
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.25.a
+
+		ENG = { country_event = { id = Britain_BC_One.27 hours = 6} }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.25.b
+
+		51 = { set_demilitarized_zone = yes }
+		42 = { set_demilitarized_zone = yes }
+		ENG = { country_event = { id = Britain_BC_One.26 hours = 6} }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.26
+	title = Britain_BC_One.26.title
+	desc = Britain_BC_One.26.desc
+	
+	picture = GFX_report_event_poland_funeral
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.26.a
+
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.27
+	title = Britain_BC_One.27.title
+	desc = Britain_BC_One.27.desc
+	
+	picture = GFX_report_event_german_troops_paris
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.27.a
+
+		create_wargoal = {
+			type = topple_government
+			target = GER
+			expire = 0
+		} 
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.28
+	title = Britain_BC_One.28.title
+	desc = Britain_BC_One.28.desc
+	
+	picture = GFX_report_event_generic_truck
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.28.a
+		add_timed_idea = {
+			idea = ENG_Pay_war_reparations
+			days = 180
+		}
+		ENG = { country_event = { id = Britain_BC_One.29 hours = 6} }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.28.b
+
+		ENG = { country_event = { id = Britain_BC_One.30 hours = 6} }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.29
+	title = Britain_BC_One.29.title
+	desc = Britain_BC_One.29.desc
+	
+	picture = GFX_report_event_communist_leader
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.29.a
+
+		ENG = {
+			add_timed_idea = {
+				idea = ENG_Germany_pays_war_reparations
+				days = 180
+			}
+		}
+		FRA = {
+			add_timed_idea = {
+				idea = ENG_Germany_pays_war_reparations
+				days = 180
+			}
+		}
+		USA = {
+			add_timed_idea = {
+				idea = ENG_Germany_pays_war_reparations
+				days = 180
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+}
+
+
+country_event = {
+	id = Britain_BC_One.30
+	title = Britain_BC_One.30.title
+	desc = Britain_BC_One.30.desc
+	
+	picture = GFX_report_event_fascist_gathering
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.30.a
+
+		create_wargoal = {
+			type = topple_government
+			target = GER
+			expire = 0
+		} 
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.31
+	title = Britain_BC_One.31.title
+	desc = Britain_BC_One.31.desc
+	
+	picture = GFX_report_event_germany_politician_handshake
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.31.a
+		add_ideas = ENG_Abide_by_the_Versailles_contract
+		ENG = { country_event = { id = Britain_BC_One.32 hours = 6} }
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = Britain_BC_One.31.b
+
+		ENG = { country_event = { id = Britain_BC_One.33 hours = 6} }
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.32
+	title = Britain_BC_One.32.title
+	desc = Britain_BC_One.32.desc
+	
+	picture = GFX_report_event_gre_allied_diplomacy_military
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.32.a
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.33
+	title = Britain_BC_One.33.title
+	desc = Britain_BC_One.33.desc
+	
+	picture = GFX_report_event_hungarian_soldiers
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.33.a
+
+		create_wargoal = {
+			type = topple_government
+			target = GER
+			expire = 0
+		} 
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.34
+	title = Britain_BC_One.34.title
+	desc = Britain_BC_One.34.desc
+	
+	picture = GFX_report_event_generic_research_lab
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.34.a
+
+		add_to_tech_sharing_group = commonwealth_research
+		modify_tech_sharing_bonus = {
+		    id = commonwealth_research
+			bonus = 0.2
+		}
+		ENG = { country_event = { id = Britain_BC_One.35 hours = 6 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.34.b
+
+		ENG = { country_event = { id = Britain_BC_One.36 hours = 6 } }
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.35
+	title = Britain_BC_One.35.title
+	desc = Britain_BC_One.35.desc
+	
+	picture = GFX_report_event_generic_sign_treaty2
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.35.a
+
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = {
+	id = Britain_BC_One.36
+	title = Britain_BC_One.36.title
+	desc = Britain_BC_One.36.desc
+	
+	picture = GFX_report_event_generic_sign_treaty1
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.36.a
+
+		ai_chance = {
+			factor = 0
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.37
+	title = Britain_BC_One.37.title
+	desc = Britain_BC_One.37.desc
+	
+	picture = GFX_report_event_tur_industry
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.37.a
+
+		add_offsite_building = {
+			type = industrial_complex
+			level = 1
+		}
+		if = {
+			limit = { has_idea = Commonwealth_Integration_of_the_Civil_Economy_economy }
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+		}
+		if = {
+			limit = { 
+				OR = {  
+					has_idea = Commonwealth_trading_system_trade_laws_1
+					has_idea = Commonwealth_trading_system_trade_laws_2
+				}
+			}
+			add_offsite_building = {
+				type = industrial_complex
+				level = 3
+			}
+		}
+		ai_chance = {
+			factor = 34
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.37.b
+
+		add_offsite_building = {
+			type = arms_factory
+			level = 1
+		}
+		if = {
+			limit = { has_idea = Commonwealth_Integration_of_the_Wartime_Economy_economy }
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+		}
+		if = {
+			limit = { 
+				OR = {  
+					has_idea = Commonwealth_trading_system_trade_laws_1
+					has_idea = Commonwealth_trading_system_trade_laws_2
+				}
+			}
+			add_offsite_building = {
+				type = arms_factory
+				level = 3
+			}
+		}
+		ai_chance = {
+			factor = 34
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.37.c
+
+		add_offsite_building = {
+			type = dockyard
+			level = 1
+		}
+		if = {
+			limit = { has_idea = Commonwealth_Integration_of_the_Wartime_Economy_economy }
+			add_offsite_building = {
+				type = dockyard
+				level = 2
+			}
+		}
+		if = {
+			limit = { 
+				OR = {  
+					has_idea = Commonwealth_trading_system_trade_laws_1
+					has_idea = Commonwealth_trading_system_trade_laws_2
+				}
+			}
+			add_offsite_building = {
+				type = dockyard
+				level = 3
+			}
+		}
+		ai_chance = {
+			factor = 32
+		}
+	}
+
+}
+
+# country_event = {
+# 	id = Britain_BC_One.38
+# 	title = Britain_BC_One.38.title
+# 	desc = Britain_BC_One.38.desc
+	
+# 	picture = GFX_report_event_usa_heavy_cruiser
+
+#     is_triggered_only = yes
+
+# 	option = {
+# 		name =  Britain_BC_One.38.a
+
+# 		trigger = {
+# 			NOT = { has_tech = fleet_in_being }
+# 		}
+# 		set_technology = { fleet_in_being = 1 } 
+# 		ai_chance = {
+# 			factor = 100
+# 		}
+# 	}
+
+# 	option = {
+# 		name =  Britain_BC_One.38.b
+
+# 		trigger = {
+# 			NOT = { has_tech = trade_interdiction }
+# 		}
+# 		set_technology = { trade_interdiction = 1 } 
+# 		ai_chance = {
+# 			factor = 0
+# 		}
+# 	}
+
+# 	option = {
+# 		name =  Britain_BC_One.38.c
+
+# 		trigger = {
+# 			NOT = { has_tech = base_strike }
+# 		}
+# 		set_technology = { base_strike = 1 } 
+# 		ai_chance = {
+# 			factor = 100
+# 		}
+# 	}
+
+# }
+
+# country_event = {
+# 	id = Britain_BC_One.39
+# 	title = Britain_BC_One.39.title
+# 	desc = Britain_BC_One.39.desc
+	
+# 	picture = GFX_report_event_SOV_purge_aircraft_2
+
+#     is_triggered_only = yes
+
+# 	option = {
+# 		name =  Britain_BC_One.39.a
+
+# 		trigger = {
+# 			NOT = { has_tech = air_superiority }
+# 		}
+# 		set_technology = { air_superiority = 1 } 
+# 		ai_chance = {
+# 			factor = 0
+# 		}
+# 	}
+
+# 	option = {
+# 		name =  Britain_BC_One.39.b
+
+# 		trigger = {
+# 			NOT = { has_tech = formation_flying }
+# 		}
+# 		set_technology = { formation_flying = 1 } 
+# 		ai_chance = {
+# 			factor = 100
+# 		}
+# 	}
+
+# 	option = {
+# 		name =  Britain_BC_One.39.c
+
+# 		trigger = {
+# 			NOT = { has_tech = force_rotation  }
+# 		}
+# 		set_technology = { force_rotation  = 1 } 
+# 		ai_chance = {
+# 			factor = 100
+# 		}
+# 	}
+
+# }
+
+country_event = {
+	id = Britain_BC_One.40
+	title = Britain_BC_One.40.title
+	desc = Britain_BC_One.40.desc
+	
+	picture = GFX_report_event_generic_read_write
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.40.a
+
+		add_ideas = Commonwealth_trading_system_trade_laws_2
+		ENG = { country_event = { id = Britain_BC_One.41 hours = 6 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.40.b
+
+		ENG = { country_event = { id = Britain_BC_One.42 hours = 6 } }
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.41
+	title = Britain_BC_One.41.title
+	desc = Britain_BC_One.41.desc
+	
+	picture = GFX_report_event_generic_handshake
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.41.a
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+	
+}
+
+country_event = {
+	id =  Britain_BC_One.42
+	title = Britain_BC_One.42.title
+	desc =  Britain_BC_One.42.desc
+	
+	picture = GFX_report_event_generic_sign_treaty3
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.42.a
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.43
+	title = Britain_BC_One.43.title
+	desc = Britain_BC_One.43.desc
+	
+	picture = GFX_report_event_generic_read_write
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.43.a
+
+		add_ideas = Commonwealth_Mobilization_Act_manpower
+		ENG = { country_event = { id = Britain_BC_One.44 hours = 6 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.43.b
+
+		ENG = { country_event = { id = Britain_BC_One.45 hours = 6 } }
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.44
+	title = Britain_BC_One.44.title
+	desc = Britain_BC_One.44.desc
+	
+	picture = GFX_report_event_generic_handshake
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.44.a
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+	
+}
+
+country_event = {
+	id = Britain_BC_One.45
+	title = Britain_BC_One.45.title
+	desc = Britain_BC_One.45.desc
+	
+	picture = GFX_report_event_generic_sign_treaty3
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.45.a
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.46
+	Hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			35 = { 
+				country_event = { id = Britain_BC_One.4601 days = 25 random_days = 6 }
+			}
+			15 = { 
+				country_event = { id = Britain_BC_One.47 days = 20 random_days = 6 }
+			} 
+			20 = {
+				country_event = { id = Britain_BC_One.48 days = 25 random_days = 6 }
+			} 
+			20 = { 
+				country_event = { id = Britain_BC_One.49 days = 30 random_days = 10 } 
+			} 
+			20 = { 
+				country_event = { id = Britain_BC_One.50 days = 35 random_days = 15 } 
+			} 
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.4601
+	title = Britain_BC_One.4601.title
+	desc =  Britain_BC_One.4601.desc
+	
+	picture = GFX_report_event_generic_sign_treaty3
+
+    is_triggered_only = yes
+
+	trigger = {
+		tag = ENG
+		NOT = {
+			has_country_flag = GBR_internal_factions_categoires_Adjourn.flag
+		}
+	}
+
+	option = {
+		name = Britain_BC_One.4601.a
+		add_to_variable = { GBR_lords_support = 20 } #上议院支持者
+		add_to_variable = { GBR_commons_support = 20 } #下议院支持者
+		GBR_Parliament_icon_frames = yes
+		custom_effect_tooltip = ENG_support_lords_tt_4
+		hidden_effect = {
+			country_event = { id = Britain_BC_One.46 days = 30 }
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.47
+	title = Britain_BC_One.47.title
+	desc =  Britain_BC_One.47.desc
+	
+	picture = GFX_report_event_generic_sign_treaty3
+
+    is_triggered_only = yes
+
+	trigger = {
+		tag = ENG
+		NOT = {
+			has_country_flag = GBR_internal_factions_categoires_Adjourn.flag
+		}
+	}
+
+	option = {
+		name = Britain_BC_One.47.a
+		add_to_variable = { GBR_lords_support = -15 } #上议院支持者
+		add_to_variable = { GBR_commons_support = -15 } #下议院支持者
+		GBR_Parliament_icon_frames = yes
+		custom_effect_tooltip = ENG_against_lords_tt_3
+		hidden_effect = {
+			country_event = { id = Britain_BC_One.46 days = 30 }
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.48
+	title = Britain_BC_One.48.title
+	desc =  Britain_BC_One.48.desc
+	
+	picture = GFX_report_event_generic_sign_treaty3
+
+    is_triggered_only = yes
+
+	trigger = {
+		tag = ENG
+		NOT = {
+			has_country_flag = GBR_internal_factions_categoires_Adjourn.flag
+		}
+	}
+
+	option = {
+		name = Britain_BC_One.48.a
+		add_to_variable = { GBR_lords_support = -20 } #上议院支持者
+		add_to_variable = { GBR_commons_support = -20 } #下议院支持者
+		GBR_Parliament_icon_frames = yes
+		custom_effect_tooltip = ENG_against_lords_tt_4
+		hidden_effect = {
+			country_event = { id = Britain_BC_One.46 days = 30 }
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.49
+	title = Britain_BC_One.49.title
+	desc =  Britain_BC_One.49.desc
+	
+	picture = GFX_report_event_generic_sign_treaty3
+
+    is_triggered_only = yes
+
+	trigger = {
+		tag = ENG
+		NOT = {
+			has_country_flag = GBR_internal_factions_categoires_Adjourn.flag
+		}
+	}
+
+	option = {
+		name = Britain_BC_One.49.a
+		add_to_variable = { GBR_lords_support = -25 } #上议院支持者
+		add_to_variable = { GBR_commons_support = -25 } #下议院支持者
+		GBR_Parliament_icon_frames = yes
+		custom_effect_tooltip = ENG_against_lords_tt_5
+		hidden_effect = {
+			country_event = { id = Britain_BC_One.46 days = 30 }
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.50
+	title = Britain_BC_One.50.title
+	desc =  Britain_BC_One.50.desc
+	
+	picture = GFX_report_event_generic_sign_treaty3
+
+    is_triggered_only = yes
+
+	trigger = {
+		tag = ENG
+		NOT = {
+			has_country_flag = GBR_internal_factions_categoires_Adjourn.flag
+		}
+	}
+
+	option = {
+		name = Britain_BC_One.49.a
+		add_to_variable = { GBR_lords_support = -30 } #上议院支持者
+		add_to_variable = { GBR_commons_support = -30 } #下议院支持者
+		GBR_Parliament_icon_frames = yes
+		custom_effect_tooltip = ENG_against_lords_tt_6
+		hidden_effect = {
+			country_event = { id = Britain_BC_One.46 days = 30 }
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.51
+	title = Britain_BC_One.51.title
+	desc =  Britain_BC_One.51.desc
+	
+	picture = GFX_report_event_stalin_propaganda
+
+    is_triggered_only = yes
+
+	option = {
+		name = Britain_BC_One.51.a
+		
+		if = {
+			limit = {     
+				NOT = { has_completed_focus = SOV_behead_the_snake  }
+			}
+			complete_national_focus = SOV_behead_the_snake
+		}
+		swap_ideas = {
+			remove_idea = trotskyite_plot_nsb
+			add_idea = trotskyite_plot_purged
+		}
+		if = {
+			limit = {
+				SOV = {
+					has_country_leader = { character = SOV_iosif_stalin } #领袖是斯大林
+				}
+			}
+			SOV = { #托派分子搅局
+				add_opinion_modifier = {
+					target = ENG
+					modifier = mexico_trotskyite_wreckers
+				}
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.56
+	title = Britain_BC_One.56.title
+	desc = Britain_BC_One.56.desc
+	
+	picture = GFX_report_event_generic_factory
+
+    is_triggered_only = yes
+
+	option = {
+		name =  Britain_BC_One.56.a
+
+		add_ideas = Commonwealth_Integration_of_the_Wartime_Economy_economy
+		ENG = { country_event = { id = Britain_BC_One.57 hours = 6 } }
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name =  Britain_BC_One.56.b
+
+		ENG = { country_event = { id = Britain_BC_One.58 hours = 6 } }
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = Britain_BC_One.57
+	title = Britain_BC_One.57.title
+	desc = Britain_BC_One.57.desc
+	
+	picture = GFX_report_event_generic_lend_lease
+
+    is_triggered_only = yes
+
+	option = {
+		name = Britain_BC_One.57.a
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+	
+}
+
+country_event = {
+	id = Britain_BC_One.58
+	title = Britain_BC_One.58.title
+	desc = Britain_BC_One.58.desc
+	
+	picture = GFX_report_event_gathering_protest
+
+    is_triggered_only = yes
+
+	option = {
+		name = Britain_BC_One.58.a
+
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+}
+
+country_event = {
+	id = Britain_BC_One.59
+	title = Britain_BC_One.59.t
+	desc = Britain_BC_One.59.desc
+	picture = GFX_report_event_ITA_grand_council
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = Britain_BC_One.59.a
+		set_country_flag = ENG_Shared_Imperial_route_1.flag
+	}
+
+	option = {
+		name = Britain_BC_One.59.b
+		set_country_flag = ENG_Shared_Imperial_route_2.flag
+	}
+}

@@ -1,0 +1,326 @@
+# Songs from the esteemed metal band Sabaton
+# Five song to enjoy while playing Hearts of Iron IV
+
+music_station = "A_cjc_musicstation"
+
+music = {
+	song = "call_of_comintern"
+	chance = {
+		factor = 1
+		modifier = {
+			factor = 1.5
+			tag = SOV
+		}
+	}
+}
+
+music = {
+	song = "caoyuanacaoyuan"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "partisans_song"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "pooryushuka_gakusei"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "banner_of_marx_lenin"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "Oktobersong"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "canada_death_to_the_traitors"
+	chance = {
+		modifier = {
+			factor = 0.2
+		}
+		modifier = {
+			factor = 5
+			tag = CAN
+		}
+	}
+}
+
+music = {
+	song = "the_party_is_most_precious_thing"
+	chance = {
+		modifier = {
+			factor = 0.2
+		}
+		modifier = {
+			factor = 5
+			tag = CAN
+		}
+	}
+}
+
+music = {
+	song = "canada_Salute_to_CYUC_ML"
+	chance = {
+		modifier = {
+			factor = 0.2
+		}
+		modifier = {
+			factor = 5
+			tag = CAN
+		}
+	}
+}
+
+music = {
+	song = "canada_Inevitable_Struggle_Has_Broken_Out"
+	chance = {
+		modifier = {
+			factor = 0.2
+		}
+		modifier = {
+			factor = 5
+			tag = CAN
+		}
+	}
+}
+
+music = {
+	song = "norman_bethune"
+	chance = {
+		modifier = {
+			factor = 0.2
+		}
+		modifier = {
+			factor = 5
+			tag = CAN
+		}
+	}
+}
+
+music = {
+	song = "soviet_submarine"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "cjc_battleisgoing"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "internationale_japanese"
+	chance = {
+		factor = 0.5
+	}
+}
+
+music = {
+	song = "pooryushuka_japanese"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "katyusha_japanese"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "red_army_strongest_japanese"
+	chance = {
+		factor = 0.5
+	}
+}
+
+music = {
+	song = "song_of_hope"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "Komsomol_Song_PRC"
+	chance = {
+		factor = 1	
+	}
+}
+
+music = {
+	song = "liberating_war_destroy_enemies"
+	chance = {
+		factor = 0.5
+	}
+}
+
+music = {
+	song = "The_East_is_Red"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "singing_for_youngs_chinese"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "tokyo_beijing_1965"
+	chance = {
+		factor = 0.5
+	}
+}
+
+music = {
+	song = "warsaw_song_japanese"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "unitedfront"
+	chance = {
+		factor = 1	
+	}
+}
+
+music = {
+	song = "cjc_unstablespring"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "jap_singthespring"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "sing_for_spring_ddr"
+	chance = {
+		factor = 0.5
+	}
+}
+
+music = {
+	song = "There_far_beyond_the_river"
+	chance = {
+		factor = 1
+		modifier = {
+			factor = 1.5
+			tag = SOV
+		}
+	}
+}
+
+music = {
+	song = "A_new_day"
+	chance = {
+		factor = 1
+		modifier = {
+			factor = 1.5
+			tag = SOV
+		}
+	}
+}
+
+music = {
+	song = "cjc_defenders_of_moscow"
+	chance = {
+		factor = 1
+		modifier = {
+			factor = 1.5
+			tag = SOV
+		}
+	}
+}
+
+music = {
+	song = "stalin_artillerist_song"
+	chance = {
+		factor = 0.5
+		modifier = {
+			factor = 2
+			tag = SOV
+		}
+	}
+}
+
+music = {
+	song = "moscowbeijing"
+	chance = {
+		factor = 1
+	}
+}
+
+music = {
+	song = "Workers_of_all_countries"
+	
+	chance = {
+		factor = 0.5
+	}	
+}
+
+music = {
+	song = "reburn_pacific"
+	
+	chance = {
+		factor = 1
+	}	
+}
+
+
+
+music = {
+	song = "kominternlied_orchestral_vorbis"
+	chance = {
+		modifier = {
+			factor = 1
+		}
+		modifier = {
+			factor = 2
+			tag = SOV
+		}
+		modifier = {
+			factor = 2
+			tag = PRC
+		}
+		modifier = {
+			factor = 2
+			tag = JAP
+		}
+	}
+}
+
+

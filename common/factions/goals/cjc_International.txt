@@ -1,0 +1,42 @@
+cjc_faction_manifest_world_revolution = {
+	name = cjc_faction_manifest_world_revolution_name
+	description = cjc_faction_manifest_world_revolution_desc
+	is_manifest = yes
+	ratio_progress = {
+		total_amount_collection = game:all_countries
+		completed_amount_collection = collection:world_communist_countries
+
+		scale = {
+			army_attack_against_major_factor = 0.05
+			land_reinforce_rate = 0.05
+			war_support_factor = 0.1
+			consumer_goods_factor = -0.10
+			non_core_manpower = 0.05
+			communism_drift_from_guarantees = 0.10
+			
+			#conscription_factor = 0.1
+		}
+
+		progress_sections = {
+			manifest_fulfilled = {
+				min = 0
+				max = 0.5
+
+				modifier = {
+					conscription_factor = 0.05
+					party_popularity_stability_factor = 0.05
+					#army_core_defence_factor = 0.05
+				}
+			}
+			manifest_fulfilled = {
+				min = 0.5
+				max = 1
+
+				modifier = {
+					conscription_factor = 0.1
+					party_popularity_stability_factor = 0.1
+				}
+			}
+		}
+	}
+}

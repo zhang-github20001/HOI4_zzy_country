@@ -1,0 +1,273 @@
+
+guiTypes = {
+
+	containerWindowType = {
+		name = "GBR_internal_factions_decision_ui_window"
+		position = {
+			x = 0
+			y = 0
+		}
+		size = {
+			width = 100%
+			height= 360
+		}
+		iconType = {
+			name ="GBR_lords_icon"
+			spriteType = GFX_decision_category_usa_congress_senate_ui
+			pdx_tooltip = GBR_lords_tt
+			position = {
+				x = 70
+				y = -10
+			}
+		}
+		instantTextBoxType = {
+			name ="GBR_lords_support_amount"
+			position = {
+				x = 16
+				y = 52
+			}
+			font = "hoi_18mbs"
+			text = GBR_lords_support_amount
+			pdx_tooltip = GBR_lords_amount_tt
+			format = center
+		}
+		iconType = {
+			name ="GBR_commons_icon"
+			spriteType = GFX_decision_category_usa_congress_house_ui
+			pdx_tooltip = GBR_commons_tt
+			position = {
+				x = 262
+				y = -32
+			}
+		}
+		instantTextBoxType = {
+			name ="GBR_commons_support_amount"
+			position = {
+				x = 186
+				y = 52
+			}
+			font = "hoi_18mbs"
+			text = GBR_commons_support_amount
+			pdx_tooltip = GBR_commons_amount_tt
+			format = center
+			fixedsize = yes
+			maxWidth = 280
+		}
+		instantTextBoxType = {
+			name ="GBR_eng_name_text"
+			position = {
+				x = 80
+				y = 160
+			}
+			font = "hoi_18mbs"
+			text = GBR_eng_name_text
+			pdx_tooltip = GBR_eng_tt
+			format = left
+			maxHeight = 24
+		}
+		instantTextBoxType = {
+			name ="GBR_eng_loyalty_status"
+			position = {
+				x = 220
+				y = 160
+			}
+			font = "hoi_18mbs"
+			text = GBR_eng_loyalty_status
+			pdx_tooltip = GBR_eng_loyalty_tt
+			format = center
+			maxwidth = 110
+		}
+		instantTextBoxType = {
+			name ="GBR_eng_popularity_status"
+			position = {
+				x = 320
+				y = 160
+			}
+			font = "hoi_18mbs"
+			text = GBR_eng_popularity_status
+			pdx_tooltip = GBR_eng_popularity_tt
+			format = center
+			maxwidth = 120
+		}
+		instantTextBoxType = {
+			name ="GBR_wls_name_text"
+			position = {
+				x = 80
+				y = 200
+			}
+			font = "hoi_18mbs"
+			text = GBR_wls_name_text
+			pdx_tooltip = GBR_wls_tt
+			format = left
+			maxHeight = 24
+		}
+		instantTextBoxType = {
+			name ="GBR_wls_loyalty_status"
+			position = {
+				x = 220
+				y = 200
+			}
+			font = "hoi_18mbs"
+			text = GBR_wls_loyalty_status
+			pdx_tooltip = GBR_wls_loyalty_tt
+			format = center
+			maxwidth = 110
+		}
+		instantTextBoxType = {
+			name ="GBR_wls_popularity_status"
+			position = {
+				x = 320
+				y = 200
+			}
+			font = "hoi_18mbs"
+			text = GBR_wls_popularity_status
+			pdx_tooltip = GBR_wls_popularity_tt
+			format = center
+			maxwidth = 120
+		}
+		instantTextBoxType = {
+			name ="GBR_sco_name_text"
+			position = {
+				x = 80
+				y = 240
+			}
+			font = "hoi_18mbs"
+			text = GBR_sco_name_text
+			pdx_tooltip = GBR_sco_tt
+			format = left
+			maxHeight = 24
+		}
+		instantTextBoxType = {
+			name ="GBR_sco_loyalty_status"
+			position = {
+				x = 220
+				y = 240
+			}
+			font = "hoi_18mbs"
+			text = GBR_sco_loyalty_status
+			pdx_tooltip = GBR_sco_loyalty_tt
+			format = center
+			maxwidth = 110
+		}
+		instantTextBoxType = {
+			name ="GBR_sco_popularity_status"
+			position = {
+				x = 320
+				y = 240
+			}
+			font = "hoi_18mbs"
+			text = GBR_sco_popularity_status
+			pdx_tooltip = GBR_sco_popularity_tt
+			format = center
+			maxwidth = 120
+		}
+		instantTextBoxType = {
+			name ="GBR_nir_name_text"
+			position = {
+				x = 80
+				y = 280
+			}
+			font = "hoi_18mbs"
+			text = GBR_nir_name_text
+			pdx_tooltip = GBR_nir_tt
+			format = left
+			maxHeight = 24
+		}
+		instantTextBoxType = {
+			name ="GBR_nir_loyalty_status"
+			position = {
+				x = 220
+				y = 280
+			}
+			font = "hoi_18mbs"
+			text = GBR_nir_loyalty_status
+			pdx_tooltip = GBR_nir_loyalty_tt
+			format = center
+			maxwidth = 110
+		}
+		instantTextBoxType = {
+			name ="GBR_nir_popularity_status"
+			position = {
+				x = 320
+				y = 280
+			}
+			font = "hoi_18mbs"
+			text = GBR_nir_popularity_status
+			pdx_tooltip = GBR_nir_popularity_tt
+			format = center
+			maxwidth = 120
+		}
+		instantTextBoxType = {
+			name ="GBR_ire_name_text"
+			position = {
+				x = 80
+				y = 320
+			}
+			font = "hoi_18mbs"
+			text = GBR_ire_name_text
+			pdx_tooltip = GBR_ire_tt
+			format = left
+			maxHeight = 24
+		}
+		instantTextBoxType = {
+			name ="GBR_ire_loyalty_status"
+			position = {
+				x = 220
+				y = 320
+			}
+			font = "hoi_18mbs"
+			text = GBR_ire_loyalty_status
+			pdx_tooltip = GBR_ire_loyalty_tt
+			format = center
+			maxwidth = 110
+		}
+		instantTextBoxType = {
+			name ="GBR_ire_popularity_status"
+			position = {
+				x = 320
+				y = 320
+			}
+			font = "hoi_18mbs"
+			text = GBR_ire_popularity_status
+			pdx_tooltip = GBR_ire_popularity_tt
+			format = center
+			maxwidth = 120
+		}
+		instantTextBoxType = {
+			name ="GBR_loyalty_header"
+			position = {
+				x = 220
+				y = 120
+			}
+			font = "hoi_18mbs"
+			text = GBR_ui_loyalty_header
+			pdx_tooltip = GBR_loyalty_tt
+			format = center
+			maxHeight = 24
+			maxwidth = 110
+		}
+		instantTextBoxType = {
+			name ="GBR_popularity_header"
+			position = {
+				x = 320
+				y = 120
+			}
+			font = "hoi_18mbs"
+			text = GBR_ui_popularity_header
+			pdx_tooltip = GBR_popularity_tt
+			format = center
+			maxHeight = 24
+			maxwidth = 120
+		}
+		iconType = {
+			name = "GBR_BAN_LOGO"
+			position = {
+				x = 0
+				y = -120
+			}
+			spriteType = GFX_ENG_BAN_logo
+			pdx_tooltip = GBR_BAN_tt
+		}
+
+	}
+}

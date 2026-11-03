@@ -1,0 +1,154 @@
+JAP_prepare_for_revolution_cat = {
+	priority = 1500
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_completed_focus = JAP_before_the_dawn
+		not = {
+			has_global_flag = cjc_jap_civilwar_started_flag #cjc_jap_civilwar_ended_flag
+		}
+	}
+}
+
+JAP_return_territory = {
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_government = communism
+	}
+}
+
+JAP_pacific_struggle_cat = {
+	picture = GFX_decision_cat_picture_naval_treaties
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_country_flag = cjc_jap_start_pacific_struggle_flag
+	}
+}
+
+JAP_equipment_design_cat = {
+	#picture = GFX_decision_cat_picture_naval_treaties
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		#has_completed_focus = JAP_special_land_euqipment_design
+	}
+}
+
+JAP_war_plan_cat = {
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_country_flag = cjc_jap_start_war_plan_flag
+	}
+}
+
+JAP_cjc_ai_fix_cat = {
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_government = communism
+	}
+}
+
+JAP_release_tokuda_decision_cat = {
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_completed_focus = JAP_the_unthinkable_option
+	}
+}
+
+JAP_mine_resources = {
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_government = communism
+	}
+}
+
+JAP_unit_old_colonies = {
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_government = communism
+	}
+}
+
+JAP_industrial_great_project = {
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_government = communism
+	}
+}
+
+JAP_asia_communist_union = {
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_government = communism
+		JAP = {
+			is_in_faction_with = PRC
+		}
+		or = {
+			JAP = { has_completed_focus = JAP_prc_together }
+			PRC = { has_completed_focus = PRC_eastasia_communistunion }
+		}
+	}
+}
+
+JAP_diverse_fighter_development_cat = {
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		# has_government = communism
+		has_country_flag = cjc_jap_can_do_diverse_fighter_research_flag
+	}
+}
+
+JAP_trade_treaty_cat = {
+	allowed = {
+		original_tag = JAP
+	}
+	visible = {
+		has_government = communism
+		has_completed_focus = JAP_trade_pressure
+	}
+}
+
+JAP_affairs_of_northeast = {
+    icon = GFX_decision_category_border_war
+	allowed = {
+		original_tag = JAP
+	}
+	priority = 2000
+	visible = {
+		tag = JAP
+	}
+}
+
+ai_navy_improve_decisions = {
+	allowed = {
+		tag = JAP
+	}
+	visible = {
+		is_ai = no
+		not = {
+			has_country_flag = dont_show_ai_navy_improve_flag
+		}
+	}
+}

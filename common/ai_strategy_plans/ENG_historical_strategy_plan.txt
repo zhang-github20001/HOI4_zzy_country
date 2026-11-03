@@ -1,0 +1,129 @@
+ENG_historical_plan = {
+	name = "United Kingdom historical plan"
+	desc = "Historical behavior for United Kingdom"
+
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				OR = {
+					not = { has_dlc = "Man the Guns" }
+					has_game_rule = { 
+						rule = ENG_ai_behavior 
+						option = DEFAULT
+					}
+				}
+			}
+			has_country_flag = ENG_AI_DEMOCRATIC_HISTORICAL
+			has_game_rule = {
+				rule = ENG_ai_behavior 
+				option = DEMOCRATIC_HISTORICAL
+			}
+		}
+		has_game_rule = { #新轴心世界线判定
+			rule = cjc_new_axis_rule
+			option = DEFAULT
+		}
+	}
+	abort = {
+		GER = {
+			has_completed_focus = GER_oppose_hitler
+		}
+	}
+
+	ai_national_focuses = {
+		#Consolidate_the_Commonwealth #巩固英联邦
+		ENG_The_legacy_of_the_Industrial_Revolution #工业革命的遗产
+		ENG_Keynesian_economic_theory #凯恩斯经济理论
+		ENG_University_College_London #伦敦大学学院
+		ENG_Research_Funds #为科学研究拨款
+		#uk_extra_tech_slot #增加科研槽
+		ENG_National_Scientific_Research_Center #国家科研中心
+		ENG_Government_intervention #政府干预
+		ENG_steady_as_she_goes #平稳航行
+		ENG_Attach_importance_to_economy #重视经济
+		ENG_Army_Reform #陆军改革
+		ENG_Flying_over_the_Empire_Route #飞跃帝国航线
+		ENG_Centennial_Navy #百年海军
+		ENG_Resource_Migration #资源迁移
+		ENG_Electronics #电子学
+		ENG_expand_the_secret_intelligence_service_focus #扩张秘密情报局
+		radar_focus #雷达
+		ENG_prepare_for_the_inevitable #准备不可避免之战
+		ENG_Increase_the_defense_budget #修改国防预算
+		limited_rearmament_focus #有限的军备重整
+		shadow_scheme_focus #影子计划
+		royal_ordinance_focus #皇家兵工厂
+		general_rearmament_focus #常规的军备重整
+		ENG_Defense_contractor #国防承包商
+		ENG_Increase_military_spending #增加军费开支
+		ENG_Atomics #原子学
+		ENG_vickers_experimental_facility_focus #维克斯实验设施
+		air_rearmament_focus #重整空军军备
+		fighter_command_focus #战斗机司令部
+		aircraft_production_focus #飞机生产集团
+		ENG_issue_gasmasks #防毒面具提案
+		ENG_Homeland_Defense_Proposal #本土防卫提案
+		ENG_military_training_act #军事训练法案
+		ENG_Integration_of_the_wartime_economy_in_the_Commonwealth #英联邦整合战时经济
+		ENG_Alloy_Pipe_Program #合金管计划
+		ENG_Rocket_Experiment #火箭实验
+		UK_secret_focus #秘密武器
+		ENG_War_Mobilization_Act #战争动员法案
+		ENG_Heavy_industry #重工业
+		ENG_We_will_never_surrender #我们决不投降
+		ENG_The_old_school #守旧派
+		ENG_tank_focus #皇家坦克团
+		uk_small_arms_focus #伯明翰轻武器公司
+		ENG_Federal_Army #联邦军队
+		ENG_Increase_military_expenditure_on_aviation #增加航空军费开支
+		ENG_Formation_Operation #编队飞行
+		ENG_Royal_Air_Force_College_Cromwell #克伦威尔皇家空军学院
+		ENG_Fighter_Escort #战斗机护航
+		ENG_Air_Detection #雷达
+		ENG_King_of_the_Sky #天空之王
+		ENG_secure_the_imperial_shipping_routes #确保帝国航线
+		uk_waves_focus #不列颠统治海洋
+		ENG_Concentrated_use_of_fleet #舰队集中运用
+		ENG_Greenwich_Naval_Academy #格林威治皇家海军学院
+		ENG_Naval_Reform #海军改革
+		ENG_Army_Air_Force #陆军航空队
+		ENG_special_air_service #特种空勤团
+		ENG_Military_mobilization
+		ENG_Royal_Military_College_Sandhurst #桑赫斯特皇家军事学院
+		ENG_Contact_the_Polish_Resistance #为波兰抵抗组织提供武器
+		ENG_Working_with_the_French_Resistance #与法国抵抗组织合作
+		ENG_Imperial_Mobilization #帝国动员
+		ENG_Admission_of_foreign_refugees #接纳国外难民
+		ENG_Prepare_for_a_counterattack #战时内阁
+		ENG_Technology_Sharing #科技共享
+		ENG_Sheltering_exiled_scientists #庇护流亡科学家
+		ENG_North_African_Campaign #北非战役
+		ENG_Sicily_Landing #西西里登陆战
+		ENG_The_Normandy_invasion #诺曼底登陆战
+		ENG_March_to_victory #向胜利前进
+		ENG_Southeast_Asia_counterattack #东南亚大反攻
+
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+		home_defence_spirit = 1
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

@@ -1,0 +1,25 @@
+add_namespace = cjc_mod_basic
+
+country_event = {
+	id = cjc_mod_basic.1
+	title = cjc_mod_basic.1.t
+	desc = cjc_mod_basic.1.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+
+	fire_only_once = yes
+	
+	trigger = {
+		is_ai = no
+		has_global_flag = RGCZ_Adapts_with_other_mods
+	}
+	
+	option = {
+		name = cjc_mod_basic.1.a
+		custom_effect_tooltip = cjc_please_close_mod_and_restart_play_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}

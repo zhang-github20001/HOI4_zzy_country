@@ -1,0 +1,143 @@
+raj_ai_common_functions = {
+	
+	raj_cjc_ai_fix_buff = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = RAJ
+		}
+		available = {
+			
+		}
+		visible = {
+			
+		}
+
+		fire_only_once = yes
+
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0 #100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					tag = RAJ
+					has_dlc = "Together for Victory"
+					not = {
+						has_idea = RAJ_agrarian_society
+					}
+				}
+				RAJ = {
+					remove_dynamic_modifier = { modifier = RAJ_agrarian_society_dynamic }
+					add_ideas = RAJ_agrarian_society
+				}
+			}
+		}	
+	}
+}
+
+raj_common_functions_cat = {
+	
+	raj_cjc_ai_fix_buff_2 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = RAJ
+		}
+		available = {
+			has_civil_war = yes
+			any_country = {
+				not = {
+					has_government = communism
+				}
+				original_tag = RAJ
+				has_war_with = ROOT
+				has_capitulated = yes
+			}
+		}
+		visible = {
+			has_civil_war = yes
+			has_government = communism
+			#has_completed_focus = RAJ_all_power_for_soviet
+		}
+
+		fire_only_once = yes
+
+		cost = 30
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			every_country = {
+				limit = {
+					not = {
+						has_government = communism
+					}
+					original_tag = RAJ
+					has_war_with = ROOT
+					has_capitulated = yes
+				}
+				ROOT = {
+					annex_country = {
+						target = PREV
+					}
+				}
+			}
+			
+		}	
+	}
+	
+	raj_reform_our_sociaty = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = RAJ
+		}
+		available = {
+			#has_idea = RAJ_agrarian_society_better
+		}
+		visible = {
+			always = no
+			has_government = communism
+			#has_completed_focus = RAJ_Ban_The_Caste_system
+		}
+
+		fire_only_once = yes
+
+		cost = 100
+		days_remove = 180
+
+		modifier = {
+			consumer_goods_factor = 0.20
+		}
+
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			add_stability = -0.08
+		}
+		remove_effect = {
+			#remove_ideas = RAJ_agrarian_society_better
+			add_stability = 0.10
+			add_war_support = 0.05
+		}
+	}
+
+}

@@ -1,0 +1,54 @@
+
+music = {
+	name = "Die_Grenzwacht_hielt_im_Osten"
+	file = "Die_Grenzwacht_hielt_im_Osten.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "Die_Moorsoldaten"
+	file = "Die_Moorsoldaten.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "cjc_the_most_pretty_future_road"
+	file = "cjc_the_most_pretty_future_road.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "lostdream"
+	file = "lostdream.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "the_glorious_road_leader"
+	file = "the_glorious_road_leader.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "meiji_17_shanghai_alice"
+	file = "meiji_17_shanghai_alice.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "blood_type"
+	file = "blood_type.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "vois_sur_ton_chemin"
+	file = "vois_sur_ton_chemin.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "goebbels_speech"
+	file = "goebbels_speech.ogg"
+	volume = 0.65
+}

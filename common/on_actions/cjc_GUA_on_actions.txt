@@ -1,0 +1,91 @@
+on_actions = {	
+	on_startup = {
+		effect = {
+			GUA = {
+				# set_cosmetic_tag = north_MA_union #中美洲联邦共和国
+				# country_event = { id = cjc_GUA_event.0 hours = 1 } #开局
+				country_event = { id = cjc_GUA_event.20 days = 5 } #国中之国
+				country_event = { id = cjc_GUA_event.1 days = 15 } #触发围剿
+				add_ideas = cjc_idea_ai_dislike_factions
+				build_railway = { #危地马拉-洪都拉斯
+					level = 1
+					start_state = 313
+					target_state = 312
+				}
+				build_railway = { #尼加拉瓜-哥斯达黎加
+					level = 1
+					start_state = 317
+					target_state = 316
+				}
+			}
+			#初始
+			add_to_array = { global.cjc_GUA_arr_Central_America = 311.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 312.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 313.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 314.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 316.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 317.id } #中美洲
+			#墨西哥
+			add_to_array = { global.cjc_GUA_arr_Central_America = 277.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 474.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 475.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 476.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 477.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 478.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 479.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 480.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 481.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 482.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 483.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 484.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 485.id } #中美洲
+			#巴拿马
+			add_to_array = { global.cjc_GUA_arr_Central_America = 304.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 685.id } #中美洲
+			#哥伦比亚
+			add_to_array = { global.cjc_GUA_arr_Central_America = 306.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 486.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 493.id } #中美洲
+			#委内瑞拉
+			add_to_array = { global.cjc_GUA_arr_Central_America = 307.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 488.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 489.id } #中美洲
+			#岛国
+			add_to_array = { global.cjc_GUA_arr_Central_America = 315.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 690.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 693.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 689.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 318.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 319.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 686.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 694.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 308.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 692.id } #中美洲
+			add_to_array = { global.cjc_GUA_arr_Central_America = 691.id } #中美洲
+			# cjc_GUA_eff_arr_Central_America = yes #中美洲地区数组 #为啥莫得用呢
+			add_to_array = { global.cjc_GUA_arr_north = 313.id } #北方
+			add_to_array = { global.cjc_GUA_arr_north = 312.id } #北方
+			add_to_array = { global.cjc_GUA_arr_north = 311.id } #北方
+			add_to_array = { global.cjc_GUA_arr_south = 317.id } #南方
+			add_to_array = { global.cjc_GUA_arr_south = 316.id } #南方
+			add_to_array = { global.cjc_GUA_arr_south = 314.id } #南方
+		}
+	}
+	on_peaceconference_ended = { 
+		effect = { #
+			if = {
+				limit = {
+					has_global_flag = cjc_GUA_foc_Civil_war_begins_flag #中美洲内战已经开始
+					not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+					original_tag = GUA
+					not = {
+						any_country = {
+							has_country_flag = cjc_GUA_foc_Civil_war_government_troops_flag #政府军
+						}
+					}
+				}
+				set_global_flag = cjc_GUA_foc_Civil_war_ended_flag #中美洲内战已经结束
+			}
+		}
+	}
+}

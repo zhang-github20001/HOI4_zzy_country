@@ -1,0 +1,556 @@
+add_namespace = cjc_ENG
+
+country_event = {
+	id = cjc_ENG.1
+	title = cjc_ENG.1.t
+	desc = cjc_ENG.1.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = ENG
+		date > 1939.1.1
+		has_government = communism
+	}
+	
+	option = {
+		name = cjc_ENG.1.a
+		modify_building_resources = {
+			building = synthetic_refinery
+			resource = rubber
+			amount = 2
+        }
+		
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_ENG.2
+	title = cjc_ENG.2.t
+	desc = cjc_ENG.2.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.2.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.2.b
+		if = {
+			limit = {
+				INS = {
+					#is_puppet_of = HOL
+					has_idea = idea_INS_netherlands_most_precious_jewel
+					is_ai = yes
+					
+					or = {
+						has_capitulated = no
+						and = {
+							has_capitulated = yes
+							all_enemy_country = {
+								is_in_faction_with = ENG
+							}
+						}
+					}
+				}
+			}
+			ENG = {
+				annex_country = { target = INS }
+			}
+		}
+		ENG = {
+			set_autonomy = { target = HOL autonomy_state = autonomy_puppet }
+		}
+		news_event = { id = cjc_news.39 days = 1 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { #寻求商议
+	id = cjc_ENG.3
+	title = cjc_ENG.3.t
+	desc = cjc_ENG.3.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.3.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.3.b
+		add_political_power = -50
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { #寻求商议 - 目标
+	id = cjc_ENG.301
+	title = cjc_ENG.301.t
+	desc = cjc_ENG.301.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.301.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.301.b
+		
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { #寻求商议 - 接受
+	id = cjc_ENG.302
+	title = cjc_ENG.302.t
+	desc = cjc_ENG.302.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.302.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #寻求商议 - 拒绝
+	id = cjc_ENG.303
+	title = cjc_ENG.303.t
+	desc = cjc_ENG.303.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.303.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #政策让步
+	id = cjc_ENG.4
+	title = cjc_ENG.4.t
+	desc = cjc_ENG.4.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.4.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.4.b
+		add_political_power = -50
+		
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.4.c
+		add_political_power = -100
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { #政策让步 - 目标
+	id = cjc_ENG.401
+	title = cjc_ENG.401.t
+	desc = cjc_ENG.401.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.401.a
+		
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.401.b
+		
+		
+		ai_chance = {
+			factor = 90
+		}
+	}
+	
+}
+
+country_event = { #政策让步 - 目标
+	id = cjc_ENG.40101
+	title = cjc_ENG.40101.t
+	desc = cjc_ENG.401.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.401.a
+		
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.401.b
+		
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { #政策让步 - 目标
+	id = cjc_ENG.40102
+	title = cjc_ENG.40102.t
+	desc = cjc_ENG.401.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.401.a
+		
+		
+		ai_chance = {
+			factor = 90
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.401.b
+		
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+}
+
+
+
+country_event = { #政策让步 - 接受
+	id = cjc_ENG.402
+	title = cjc_ENG.402.t
+	desc = cjc_ENG.402.d
+	picture = GFX_report_event_generic_read_write
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.402.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #政策让步 - 拒绝
+	id = cjc_ENG.403
+	title = cjc_ENG.403.t
+	desc = cjc_ENG.403.d
+	picture = GFX_report_event_generic_read_write
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.403.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #最终谈判
+	id = cjc_ENG.5
+	title = cjc_ENG.5.t
+	desc = cjc_ENG.5.d
+	picture = GFX_report_event_generic_read_write
+	
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.5.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.5.b
+		add_political_power = -50
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { #最终谈判 - 目标
+	id = cjc_ENG.501
+	title = cjc_ENG.501.t
+	desc = cjc_ENG.501.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.501.a
+		FROM = {
+			country_event = cjc_ENG.502
+		}
+		
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 5
+				has_country_flag = CJC_eng_ensure_social_welfare_of_member_flag
+			}
+			modifier = {
+				add = 5
+				has_country_flag = CJC_eng_concession_with_member_flag
+			}
+			modifier = {
+				add = 5
+				has_country_flag = CJC_eng_econ_diploma_synchronization_member_flag
+			}
+			modifier = {
+				add = 10
+				has_country_flag = CJC_eng_control_army_of_member_flag
+			}
+			modifier = {
+				add = 20
+				and = {
+					has_country_flag = CJC_eng_ensure_social_welfare_of_member_flag
+					has_country_flag = CJC_eng_concession_with_member_flag
+					has_country_flag = CJC_eng_econ_diploma_synchronization_member_flag
+					has_country_flag = CJC_eng_control_army_of_member_flag
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.501.b
+		FROM = {
+			country_event = cjc_ENG.503
+		}
+		
+		ai_chance = {
+			base = 10
+			
+		}
+	}
+	
+}
+
+country_event = { #最终谈判 - 接受
+	id = cjc_ENG.502
+	title = cjc_ENG.502.t
+	desc = cjc_ENG.502.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.502.a
+		FROM = {
+			every_unit_leader = {
+				set_nationality = ROOT
+			}
+			set_country_flag = cjc_eng_integrated_this_nation_flag
+		}
+		annex_country = {
+			target = FROM
+			transfer_troops = yes
+		}
+		every_state = {
+			limit = {
+				is_core_of = FROM
+			}
+			add_core_of = ROOT
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { #最终谈判 - 拒绝
+	id = cjc_ENG.503
+	title = cjc_ENG.503.t
+	desc = cjc_ENG.503.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.503.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_ENG.6
+	title = cjc_ENG.6.t
+	desc = cjc_ENG.6.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.6.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.6.b
+		ENG = {
+			annex_country = { target = COG }
+			if = {
+				limit = { country_exists = RWA }
+				annex_country = { target = RWA }
+			}
+			if = {
+				limit = { country_exists = BRD }
+				annex_country = { target = BRD }
+			}
+		}
+			
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_ENG.7
+	title = cjc_ENG.7.t
+	desc = cjc_ENG.7.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ENG.7.a
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_ENG.7.b
+		leave_faction = yes
+		ENG = {
+			add_to_faction = ITA
+		}
+			
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}

@@ -1,0 +1,45 @@
+
+state = {
+	id = 531
+	name = "STATE_53102" # Kansai
+	manpower = 6609000
+	state_category = metropolis
+	resources = {
+		aluminium = 3 # was: 6
+	}
+
+	history = {
+
+		owner = JAP
+		add_core_of = JAP
+
+		buildings = {
+			infrastructure = 4 #was: 8
+			arms_factory = 2
+			industrial_complex = 4
+			dockyard = 2
+			7072 = {
+				naval_base = 3
+			}
+
+		}
+
+		victory_points = {
+			7072 40 # Osaka
+		}
+
+		1939.1.1 = {
+			buildings = {
+				arms_factory = 3
+				industrial_complex = 5
+			}
+		}
+
+	}
+
+	provinces = {
+		1051 1133 7072 7113 
+	}
+
+	local_supplies = 9.0 
+}

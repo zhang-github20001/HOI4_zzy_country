@@ -1,0 +1,177 @@
+
+JAP_morozov_organization = {
+	include = generic_mobile_tank_organization
+	icon = GFX_idea_morozov_design_bureau
+	allowed = {	
+		tag = JAP
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		FROM = {
+			or = {
+				has_completed_focus = JAP_soviet_tank
+				has_completed_focus = JAP_our_own_battle_field
+			}
+			NOT = { has_war_with = SOV }
+		}
+	}
+	add_trait = {
+		token = JAP_mio_trait_foreign_research_and_development_cooperation
+		name = JAP_mio_trait_foreign_research_and_development_cooperation
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x = 2 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = JAP }
+		}
+
+		available = {
+			FROM = {
+				#has_completed_focus = JAP_foreign_tank_modernization_cooperation
+				has_completed_focus = JAP_soviet_tank
+				NOT = { has_country_flag = JAP_mio_trait_foreign_research_and_development_cooperation_taken_flag }
+			}
+		}
+
+		on_complete = {
+			custom_effect_tooltip = generic_trait_will_not_be_available_in_other_organizations
+			FROM = {
+				set_country_flag = JAP_mio_trait_foreign_research_and_development_cooperation_taken_flag
+			}
+		}
+
+		organization_modifier = {
+		    military_industrial_organization_research_bonus = 0.15
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+}
+
+JAP_kirov_organization = {
+	include = generic_heavy_tank_organization
+	icon = GFX_idea_SOV_kirov
+	allowed = {	
+		tag = JAP
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		FROM = {
+			or = {
+				has_completed_focus = JAP_soviet_tank
+				has_completed_focus = JAP_final_decicive_weapon
+			}
+			NOT = { has_war_with = SOV }
+		}
+	}
+	add_trait = {
+		token = JAP_mio_trait_foreign_research_and_development_cooperation
+		name = JAP_mio_trait_foreign_research_and_development_cooperation
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x = 2 y = 0 }  
+		
+		visible = {
+			FROM = { original_tag = JAP }
+		}
+
+		available = {
+			FROM = {
+				#has_completed_focus = JAP_foreign_tank_modernization_cooperation
+				has_completed_focus = JAP_soviet_tank
+				NOT = { has_country_flag = JAP_mio_trait_foreign_research_and_development_cooperation_taken_flag }
+			}
+		}
+
+		on_complete = {
+			custom_effect_tooltip = generic_trait_will_not_be_available_in_other_organizations
+			FROM = {
+				set_country_flag = JAP_mio_trait_foreign_research_and_development_cooperation_taken_flag
+			}
+		}
+
+		organization_modifier = {
+		    military_industrial_organization_research_bonus = 0.15
+		}
+
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+}
+
+#JAP_okmo_organization = {
+#	include = generic_infantry_tank_organization
+#	icon = GFX_idea_okmo
+#	allowed = {	
+#		tag = JAP
+#		has_dlc = "Arms Against Tyranny"
+#	}
+#	available = {
+#		FROM = {
+#			or = {
+#				has_completed_focus = JAP_soviet_tank
+#			}
+#			NOT = { has_war_with = SOV }
+#		}
+#	}
+#}
+
+#JAP_mitsubishi_tank_organization = {
+#	include = generic_medium_tank_organization
+#	icon = GFX_idea_mitsubishi
+#	allowed = {	
+#		tag = JAP
+#		has_dlc = "Arms Against Tyranny"
+#	}
+#}
+
+#JAP_kawanishi_organization = {
+#	include = generic_light_aircraft_organization
+#	icon = GFX_idea_cjc_kawanishi
+#	allowed = {	
+#		tag = JAP
+#		has_dlc = "Arms Against Tyranny"
+#	}
+#	available = {
+#		FROM = {
+#			has_completed_focus = JAP_diverse_air_research
+#		}
+#	}
+#}
+
+#JAP_kawasaki_air_organization = {
+#	include = generic_medium_aircraft_organization
+#	icon = GFX_idea_kawasaki
+#	allowed = {	
+#		tag = JAP
+#		has_dlc = "Arms Against Tyranny"
+#	}
+#	available = {
+#		FROM = {
+#			has_completed_focus = JAP_diverse_air_research
+#		}
+#	}
+#}
+
+JAP_sumitomo_support_organization = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_sumitomo
+	allowed = {	
+		tag = JAP
+		has_dlc = "Arms Against Tyranny"
+	}
+}

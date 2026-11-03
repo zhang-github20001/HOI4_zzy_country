@@ -1,0 +1,863 @@
+ideas = {
+	country = {
+	
+		CJC_idea_common_armor_strengthen_1 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			modifier = {
+				army_strength_factor = 0.05
+				attrition = -0.15
+				land_reinforce_rate = 0.02
+				enemy_army_bonus_air_superiority_factor = -0.10
+				supply_consumption_factor = -0.05
+				army_fuel_consumption_factor = -0.12
+				air_fuel_consumption_factor = -0.12
+				navy_fuel_consumption_factor = -0.12
+				industrial_capacity_factory = 0.2
+				production_factory_max_efficiency_factor = 0.1
+				local_resources_factor = 0.2
+			}
+		}
+		
+		CJC_idea_common_armor_strengthen_1_ar = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.50
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+			modifier = {
+				army_strength_factor = 0.05
+				attrition = -0.15
+				land_reinforce_rate = 0.02
+				enemy_army_bonus_air_superiority_factor = -0.10
+				supply_consumption_factor = -0.05
+				army_fuel_consumption_factor = -0.12
+				air_fuel_consumption_factor = -0.12
+				navy_fuel_consumption_factor = -0.12
+				industrial_capacity_factory = 0.3
+				production_factory_max_efficiency_factor = 0.1
+				local_resources_factor = 0.2
+			}
+		}
+		
+		CJC_idea_common_armor_strengthen_2 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.45
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.45
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+			}
+			modifier = {
+				army_strength_factor = 0.1
+				attrition = -0.20
+				land_reinforce_rate = 0.03
+				enemy_army_bonus_air_superiority_factor = -0.10
+				supply_consumption_factor = -0.10
+				experience_gain_army_unit_factor = 0.1
+				army_fuel_consumption_factor = -0.20
+				air_fuel_consumption_factor = -0.20
+				navy_fuel_consumption_factor = -0.20
+				industrial_capacity_factory = 0.5
+				production_factory_max_efficiency_factor = 0.1
+				local_resources_factor = 0.4
+			}
+		}
+		
+		CJC_idea_common_armor_strengthen_2_ar = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.60
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.50
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+			}
+			modifier = {
+				army_strength_factor = 0.1
+				attrition = -0.20
+				land_reinforce_rate = 0.03
+				enemy_army_bonus_air_superiority_factor = -0.10
+				supply_consumption_factor = -0.10
+				experience_gain_army_unit_factor = 0.1
+				army_fuel_consumption_factor = -0.20
+				air_fuel_consumption_factor = -0.20
+				navy_fuel_consumption_factor = -0.20
+				industrial_capacity_factory = 0.6
+				production_factory_max_efficiency_factor = 0.1
+				local_resources_factor = 0.4
+			}
+		}
+		
+		CJC_idea_common_armor_strengthen_3 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.45
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.45
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.45
+					instant = yes
+				}
+			}
+			modifier = {
+				army_strength_factor = 0.1
+				attrition = -0.25
+				land_reinforce_rate = 0.05
+				enemy_army_bonus_air_superiority_factor = -0.10
+				supply_consumption_factor = -0.12
+				experience_gain_army_unit_factor = 0.2
+				army_fuel_consumption_factor = -0.20
+				air_fuel_consumption_factor = -0.20
+				navy_fuel_consumption_factor = -0.20
+				industrial_capacity_factory = 0.6
+				production_factory_max_efficiency_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.2
+				local_resources_factor = 0.6
+			}
+		}
+		
+		CJC_idea_common_armor_strengthen_3_ar = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.45
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.45
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.45
+					instant = yes
+				}
+			}
+			modifier = {
+				army_strength_factor = 0.1
+				attrition = -0.25
+				land_reinforce_rate = 0.05
+				enemy_army_bonus_air_superiority_factor = -0.10
+				supply_consumption_factor = -0.12
+				experience_gain_army_unit_factor = 0.2
+				army_fuel_consumption_factor = -0.20
+				air_fuel_consumption_factor = -0.20
+				navy_fuel_consumption_factor = -0.20
+				industrial_capacity_factory = 0.7
+				production_factory_max_efficiency_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.2
+				local_resources_factor = 0.6
+			}
+		}
+		
+		
+		GER_strengthen_for_player_2 = { #步坦协同
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+
+			modifier = {
+				attrition = -0.15
+				supply_consumption_factor = -0.05
+				army_fuel_consumption_factor = -0.10
+				air_fuel_consumption_factor = -0.10
+				navy_fuel_consumption_factor = -0.10
+				production_lack_of_resource_penalty_factor = -0.2
+				industrial_capacity_factory = 0.2
+				production_factory_efficiency_gain_factor = 0.3
+				local_resources_factor = 0.1
+			}
+
+		}
+		
+		GER_strengthen_for_player_2_ar = { #步坦协同
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.4
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+
+			modifier = {
+				attrition = -0.15
+				supply_consumption_factor = -0.05
+				army_fuel_consumption_factor = -0.10
+				air_fuel_consumption_factor = -0.10
+				navy_fuel_consumption_factor = -0.10
+				production_lack_of_resource_penalty_factor = -0.2
+				industrial_capacity_factory = 0.2
+				production_factory_efficiency_gain_factor = 0.3
+				local_resources_factor = 0.1
+			}
+		}
+		
+		GER_strengthen_for_player = { #闪电战
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.45
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+			}
+
+			modifier = {
+				attrition = -0.20
+				land_reinforce_rate = 0.03
+				supply_consumption_factor = -0.08
+				army_fuel_consumption_factor = -0.15
+				air_fuel_consumption_factor = -0.15
+				navy_fuel_consumption_factor = -0.15
+				industrial_capacity_factory = 0.5
+				production_lack_of_resource_penalty_factor = -0.3
+				production_factory_efficiency_gain_factor = 0.5
+				local_resources_factor = 0.2
+			}
+
+		}
+		
+		GER_strengthen_for_player_ar = { #闪电战
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					build_cost_ic = -0.6
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+			}
+
+			modifier = {
+				attrition = -0.20
+				land_reinforce_rate = 0.03
+				supply_consumption_factor = -0.08
+				army_fuel_consumption_factor = -0.15
+				air_fuel_consumption_factor = -0.15
+				navy_fuel_consumption_factor = -0.15
+				industrial_capacity_factory = 0.5
+				production_lack_of_resource_penalty_factor = -0.3
+				production_factory_efficiency_gain_factor = 0.5
+				local_resources_factor = 0.2
+			}
+		}
+		
+		GER_strengthen_for_player_heavy_2 = { # 新难度
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					reliability = 0.20
+					build_cost_ic = -0.45
+					instant = yes
+				}
+				heavy_tank_amphibious_chassis = {
+					reliability = 0.30
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+			}
+		
+			modifier = {
+				army_strength_factor = 0.05
+				army_org_factor = 0.05
+				attrition = -0.25
+				land_reinforce_rate = 0.03
+				enemy_army_bonus_air_superiority_factor = -0.10
+				supply_consumption_factor = -0.10
+				experience_gain_army_unit_factor = 0.2
+				army_fuel_consumption_factor = -0.20
+				air_fuel_consumption_factor = -0.20
+				navy_fuel_consumption_factor = -0.20
+				industrial_capacity_factory = 0.8
+				production_lack_of_resource_penalty_factor = -0.4
+				production_factory_efficiency_gain_factor = 0.6
+				local_resources_factor = 0.4
+			}
+
+		}
+		
+		GER_strengthen_for_player_heavy_2_ar = { # 新难度
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					reliability = 0.40
+					build_cost_ic = -0.60
+					instant = yes
+				}
+				heavy_tank_amphibious_chassis = {
+					reliability = 0.60
+					build_cost_ic = -0.15
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.30
+					instant = yes
+				}
+			}
+		
+			modifier = {
+				army_strength_factor = 0.05
+				army_org_factor = 0.05
+				attrition = -0.25
+				land_reinforce_rate = 0.03
+				enemy_army_bonus_air_superiority_factor = -0.10
+				supply_consumption_factor = -0.10
+				experience_gain_army_unit_factor = 0.2
+				army_fuel_consumption_factor = -0.20
+				air_fuel_consumption_factor = -0.20
+				navy_fuel_consumption_factor = -0.20
+				industrial_capacity_factory = 0.8
+				production_lack_of_resource_penalty_factor = -0.4
+				production_factory_efficiency_gain_factor = 0.6
+				local_resources_factor = 0.4
+			}
+		}
+		
+		GER_strengthen_for_player_heavy = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					reliability = 0.20
+					build_cost_ic = -0.45
+					instant = yes
+				}
+				heavy_tank_amphibious_chassis = {
+					reliability = 0.30
+					build_cost_ic = -0.25
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.4
+					instant = yes
+				}
+			}
+		
+			modifier = {
+				army_strength_factor = 0.05
+				army_org_factor = 0.05
+				attrition = -0.25
+				land_reinforce_rate = 0.05
+				enemy_army_bonus_air_superiority_factor = -0.15
+				supply_consumption_factor = -0.12
+				experience_gain_army_unit_factor = 0.2
+				army_fuel_consumption_factor = -0.20
+				air_fuel_consumption_factor = -0.20
+				navy_fuel_consumption_factor = -0.20
+				industrial_capacity_factory = 1.1
+				production_lack_of_resource_penalty_factor = -0.4
+				production_factory_efficiency_gain_factor = 0.8
+				local_resources_factor = 0.5
+			}
+
+		}
+		
+		GER_strengthen_for_player_heavy_ar = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_infantry_bonus
+			
+			equipment_bonus = {
+				armor = {
+					reliability = 0.40
+					build_cost_ic = -0.60
+					instant = yes
+				}
+				heavy_tank_amphibious_chassis = {
+					reliability = 0.60
+					build_cost_ic = -0.2
+					instant = yes
+				}
+				
+				infantry_equipment = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				artillery_equipment = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				motorized = {
+					build_cost_ic = -0.35
+					instant = yes
+				}
+				mechanized = {
+					build_cost_ic = -0.4
+					instant = yes
+				}
+			}
+		
+			modifier = {
+				army_strength_factor = 0.05
+				army_org_factor = 0.05
+				attrition = -0.25
+				land_reinforce_rate = 0.05
+				enemy_army_bonus_air_superiority_factor = -0.15
+				supply_consumption_factor = -0.12
+				experience_gain_army_unit_factor = 0.2
+				army_fuel_consumption_factor = -0.20
+				air_fuel_consumption_factor = -0.20
+				navy_fuel_consumption_factor = -0.20
+				industrial_capacity_factory = 1.1
+				production_lack_of_resource_penalty_factor = -0.4
+				production_factory_efficiency_gain_factor = 0.8
+				local_resources_factor = 0.5
+			}
+		}
+		
+	}
+	
+}

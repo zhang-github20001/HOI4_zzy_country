@@ -1,0 +1,80 @@
+add_namespace = cjc_ger
+
+
+country_event = {
+	id = cjc_ger.1
+	title = cjc_ger.1.t
+	desc = cjc_ger.1.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_ger.1.a
+		add_stability = -0.3
+		add_war_support = -0.2
+		leave_faction = yes
+		custom_effect_tooltip = SOV_peace_treat_written_tt
+		set_country_flag = SOV_glorious_peace_treat_write_flag
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					has_war_with = SOV
+				}
+				white_peace = ROOT
+			}
+			every_other_country = {
+				limit = {
+					is_subject_of = ROOT
+				}
+				GER = {
+					set_autonomy = { target = PREV autonomy_state = autonomy_satellite }
+				}
+			}
+			every_owned_state = {
+				limit = {
+					is_on_continent = europe
+					not = {
+						state = 214
+						state = 880
+					}
+				}
+				GER = {
+					transfer_state = PREV
+				}
+			}
+			GER = {
+				transfer_state = 236
+				transfer_state = 829
+				transfer_state = 239
+				transfer_state = 255
+				transfer_state = 252
+				transfer_state = 351
+				# transfer_state = 880
+				transfer_state = 826
+				transfer_state = 231
+				transfer_state = 230
+				transfer_state = 229
+			}
+		}
+		GER = {
+			add_ideas = cjc_ger_idea_great_germania_victory
+		}
+		custom_effect_tooltip = SOV_we_will_remain_wartime_production_tt
+		set_country_flag = SOV_fourth_five_year_plan_available_flag
+		clr_country_flag = SOV_great_patriotic_war_flag
+		complete_national_focus = SOV_restoration_and_development
+		unlock_decision_tooltip = SOV_prepare_to_back
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_ger.1.b
+		ai_chance = {
+			factor = 100
+		}
+	}
+	
+}

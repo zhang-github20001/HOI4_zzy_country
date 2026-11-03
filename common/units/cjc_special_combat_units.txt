@@ -1,0 +1,101 @@
+sub_units = {
+
+	ger_gigantic_battle_unit = {
+		sprite = land_cruiser
+		map_icon_category = armored
+
+		priority = 603
+		ai_priority = 200
+		active = no
+
+		type = {
+			mechanized
+		}
+		
+		group = mobile
+		
+		categories = {
+			category_front_line
+			category_all_infantry
+			category_army
+			category_infantry_and_bicycle
+			category_vehicle_infantry
+			category_mobile_and_mobile_combat_sup
+		}
+		
+		combat_width = 4
+		
+		#Size Definitions
+		max_strength = 100
+		max_organisation = 100
+		default_morale = 0.6
+		maximum_speed = 0.1
+		manpower = 500
+
+		#Misc Abilities
+		training_time = 90
+		suppression = 3.0
+		weight = 0.80
+		
+		supply_consumption = 0.01
+		
+		soft_attack = 6.0
+		hard_attack = 40.0
+		defense = 1.5
+		breakthrough = 6.0
+		recon = 2
+		ap_attack = 5.0
+		air_attack = 8.0
+		armor_value = 10.0
+		hardness = 0.5
+		
+		transport = mechanized_equipment
+	
+		need = {
+			infantry_equipment = 100
+			support_equipment = 20
+			mechanized_equipment = 40
+		}
+		
+		plains = {
+			attack = 0.2
+			movement = 0.1
+		}
+		forest = {
+			defence = 0.1
+			movement = 0.1
+		}
+		mountain = {
+			defence = 0.1
+			movement = 0.1
+		}
+		hills = {
+			attack = 0.1
+			defence = 0.1
+			movement = 0.1
+		}
+		jungle = {
+			defence = 0.1
+			movement = 0.1
+		}
+		marsh = {
+			attack = 0.1
+			defence = 0.1
+		}
+		urban = {
+			attack = 0.1
+			defence = 0.1
+		}
+		fort = {
+			attack = 0.2
+			defence = 0.1
+		}
+		river = {
+			defence = 0.1
+		}
+		amphibious = {
+			defence = 0.1
+		}
+		
+	}
+}

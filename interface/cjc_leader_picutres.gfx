@@ -1,0 +1,47 @@
+spriteTypes = {	
+	
+	spriteType = {
+			name = "GFX_portrait_nakanishi"
+			texturefile = "gfx/leaders/PRJ/cjc_jap_nakanishi.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_portrait_sorge"
+			texturefile = "gfx/leaders/PRJ/cjc_jap_sorge.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_cjc_jap_moe_mikasa"
+		texturefile = "gfx/leaders/PRJ/cjc_jap_moe_mikasa.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_SOV_mihayier_keliqi_keshijin"
+		texturefile = "gfx/leaders/CSR_SOV/SOV_mihayier_keliqi_keshijin.png"
+	}
+	
+	spriteType = {
+		name = "GFX_Portrait_CAN_WilliamZFoster"
+		texturefile = "gfx/leaders/CAN/CAN_WilliamZFoster.dds"
+	}
+    
+	spriteType = {
+		name = "GFX_portrait_cjc_japan_temporary_committee"
+		texturefile = "gfx/leaders/PRJ/cjc_japan_temporary_committee.dds"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_kor_moe_leader_common"
+		texturefile = "gfx/leaders/KOR/portrait_kor_moe_leader_common.png"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_cjc_sia_Sriburabha"
+		texturefile = "gfx/leaders/SIA/cjc_sia_Sriburabha.png"
+	}
+	
+	spriteType = {
+		name = "GFX_portrait_SIA_moe_1"
+		texturefile = "gfx/leaders/SIA/portrait_SIA_moe_1.dds"
+	}
+}

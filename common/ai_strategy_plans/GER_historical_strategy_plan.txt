@@ -1,0 +1,368 @@
+German_historical = {
+	name = "German historical plan"
+	desc = "Essentially historical behaviour for Germany"
+
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				OR = {
+					NOT = { has_dlc = "Waking the Tiger" }
+					has_game_rule = {
+						rule = GER_ai_behavior
+						option = DEFAULT
+					}
+				}	
+			}
+			has_country_flag = GER_AI_RANDOM_FASCIST
+			has_game_rule = {
+				rule = GER_ai_behavior
+				option = FASCIST
+			}
+			has_game_rule = { #新轴心世界线判定
+				rule = cjc_new_axis_rule
+				option = cjc_new_axis_established_rule
+			}
+		}
+	}
+	abort = {
+		OR = {
+			SWE = {
+				has_government = communism #prio 1, crush Sweden
+			}
+			SOV = {
+				NOT = {
+					has_government = communism
+				}
+			}
+			ENG = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+			any_country_with_original_tag = {
+				original_tag_to_check = HUN
+				has_completed_focus = HUN_invite_the_habsburg_prince
+			}
+			any_country_with_original_tag = {
+				original_tag_to_check = FRA
+				OR = {
+					has_completed_focus = FRA_utilize_the_leagues
+					has_completed_focus = FRA_invite_communist_ministers
+					has_completed_focus = FRA_leftist_rhetoric
+					has_completed_focus = FRA_right_wing_rhetoric
+				}
+			}
+			any_country_with_original_tag = {
+				original_tag_to_check = USA
+				OR = {
+					has_completed_focus = USA_war_plan_red
+					has_completed_focus = USA_war_plan_white
+				}
+			}
+			is_subject = yes
+			has_government = democratic
+			has_government = communism
+		}
+		has_game_rule = { #为更改逻辑而添加的部分
+			rule = GER_ai_behavior
+			option = DEFAULT
+		}
+		has_game_rule = { #新轴心世界线判定
+			rule = cjc_new_axis_rule
+			option = DEFAULT
+		}
+	}
+
+	ai_national_focuses = {
+
+		#Focus 									#Days 	#Historical Daye
+
+		GER_the_triumphant_will					#35		意志的胜利
+
+		#1936 									Days 	Historical Dates
+		GER_remilitarize_the_rhineland			#35 	MAR 36	莱茵兰
+		GER_fuhrerprinzip						#35		元首原则
+		GER_party_chancellor_hess				#14		鲁道夫hess
+		GER_prioritize_economic_growth			#35		经济增长
+		GER_construct_the_reichsautobahn		#35		高速公路
+		GER_currency_reforms					#35		货币改革
+		GER_lower_taxes							#35		降税
+		GER_housing_developments				#35		住房改革
+		GER_abolish_price_controls				#35		废除物价控制
+		GER_industrial_expansion				#70		工业扩张
+		#364d
+		
+		#1937
+		GER_workers_rights						#35		工人权利
+		GER_kdf_wagen_factories					#35		欢乐汽车
+		GER_develop_heraeus_facilities			#70		研究设施
+		GER_ascension_of_speer					#14		施佩尔
+		GER_heed_von_neuraths_concerns			#35		政治左线，听纽莱特说
+		GER_develop_modern_maneuver_warfare		#35		现代机动战术
+		GER_adopt_new_panzer_doctrine			#35		新装甲学说
+		GER_instill_auftragstaktik				#35		灌输任务战术
+		GER_advanced_panzer_research			#70		坦克研究
+		#364d
+		#2years
+		
+		#1938
+		GER_panzer_troops_school				#35		装甲军校
+		GER_anschluss							#70 	MAR 38	德奥合并
+		GER_expanding_the_luftwaffe				#35		扩张空军
+		GER_build_the_rur_dam					#70		鲁尔大坝
+		GER_aeronautical_research_institute		#35		航空研究所
+		GER_ascension_of_himmler				#14		希姆莱
+		GER_demand_sudetenland					#70		索取苏台德		新轴心失败
+		GER_first_vienna_award					#35 	NOV 38	第一次维也纳	新轴心跳过-35
+		GER_fate_of_czechoslovakia				#70 	MAR 39	捷克斯洛伐克命运	新轴心跳过-70
+		GER_reassert_eastern_claims				#35 	MAR 39	索取东方领土
+		#364d
+		
+		#1939
+		GER_danzig_or_war						#70 	MAR 39 但泽或战争
+		GER_operation_weserubung 				#28 	APR 40 (mid APR)	威瑟堡行动	新轴心无法执行，-28
+		GER_around_maginot 						#28 	MAY 40 (mid MAY 	绕过马奇诺
+		GER_war_with_france 					#70 	SEP 39 - is usually BYPASSED 对法国作战	一般是跳过-70
+		GER_form_rome_berlin_axis				#35 	MAY 39 - is usually BYPASSED 罗马柏林轴心		一般是跳过-35
+		#一堆工业国策，需要39年科技解锁
+		GER_invest_in_vereinigte_stahlwerke		#70		工业线剩下的国策
+		GER_agricultural_reforms				#70		工业线剩下的国策
+		GER_wirtschaftswunder					#70		工业线剩下的国策
+		GER_mass_production						#70		工业线剩下的国策
+		#378d
+		#39年结束了
+		
+		#1940
+		#GER_the_triumphant_will #新轴心会有意志的胜利，所以+35
+		GER_build_defense_industry				#70		国防工业
+		GER_dive_bombers						#35		俯冲轰炸机
+		GER_combined_arms						#35		联合兵种
+		GER_form_the_jagdwaffe					#35		战斗机部队
+		GER_subjugate_romanian_economy			#35 	(whenever in 40)	罗马尼亚
+		#GER_war_preparations					#35		战争准备，为苏德战争做准备
+		GER_anti_comintern_pact					#35		反共产国际
+		GER_bribe_senior_officers				#35		贿赂
+		GER_autonomy_in_the_kriegsschulen		#35		军校自治
+		#350d
+		
+		#1941
+		GER_war_with_the_ussr					#70 	对苏作战，新轴心三~四月份进攻
+		GER_demands_to_sweden					#35		施压瑞典，新轴心线完成不了-35，因为威瑟堡国策没解锁
+		GER_loyalty_to_the_fuhrer				#35		忠于元首
+		GER_war_production						#70		战时生产
+		GER_urbanization						#70		城市化
+		GER_expand_kummersdorfs_capacity		#35		扩大斯多夫产能
+		GER_panzergrenadier						#70		装甲掷弹兵
+		#350d
+		
+		#1942
+		GER_salvage_captured_equipment			#35		回收战俘装备
+		GER_improve_the_logistics_system		#35		完善物流
+		GER_establish_the_skijager				#35		滑雪部队
+		GER_reorganize_the_luftwaffe			#70		改组空军
+		GER_solve_the_logistical_bottlenecks	#70		解决空军后勤
+		GER_the_swiss_gold						#35		瑞士黄金
+		GER_establish_the_afrikakorps			#35		非洲部队
+		GER_kriegslokomotiven					#35		战争机车
+		#385d
+		
+		#1943
+		GER_rocketry_innovations				#35		火箭
+		GER_aerodynamic_research_institute		#35		空气动力研究所
+		#三个小胡子展示自己的国策：
+		GER_demonstration_of_military_achievements	#35
+		GER_an_invincible_army					#35
+		GER_the_supreme_leader					#35
+		GER_increased_trade						#35		扩大贸易
+		GER_nationalize_ford_factories			#35		国有化福特
+		#GER_the_final_blow_to_communism			#70		对共产主义最后一击
+		GER_defense_of_the_reich				#70		帝国防御
+		GER_uplift_the_rosenberg_office			#35 	
+		#385d
+		
+		#1944
+		#GER_expand_kummersdorfs_capacity		#35
+		GER_fortify_the_vaterland
+		GER_expand_the_reichsautobahn_south
+		GER_expand_the_reichsautobahn_east
+		GER_prepare_for_the_next_blockade_ww
+		GER_strengthen_the_kriegsmarine
+		GER_plan_z
+		GER_expand_kriegsmarinewerft
+		GER_trade_interdiction
+		
+		############## Now do whatever really ################
+
+	}
+
+	research = {
+		infantry_weapons = 50.0
+		infantry_tech = 15.0
+		artillery = 8.0
+		support_tech = 6.5
+	}
+
+	ideas = {
+		hjalmar_schacht = 10
+	}
+
+	traits = {
+		captain_of_industry = 5
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+	ai_strategy = {
+		type = template_prio
+		id = medium_armor
+		value = 111
+	}
+
+	focus_factors = {
+		GER_remilitarize_the_rhineland = 1.0
+
+		#Focuses never to take:
+		#GER_prioritize_economic_growth = 0
+		#GER_the_prussian_legacy = 0
+		#GER_heed_von_neuraths_concerns = 0
+		#GER_alliance_with_the_ussr = 0
+		#GER_befriend_china = 0
+		#GER_oppose_hitler_ww = 0
+		#GER_a_strong_successor = 0
+		#GER_befriend_turkey = 0 # Turkey should not be incentivized to join an AI Axis on historical
+	}
+
+}
+
+GER_minor_allies = { #used to make minor European nations like Axis more
+	name = "Minor German Allies"
+
+	allowed = {
+		OR = {
+			original_tag = ROM
+			original_tag = HUN
+			original_tag = BUL
+			original_tag = YUG
+			original_tag = ITA
+			original_tag = CZE
+			original_tag = DEN
+			original_tag = NOR
+			original_tag = SWE
+			original_tag = FIN
+			original_tag = SPR
+			original_tag = POR
+			original_tag = HOL
+			original_tag = BEL
+			original_tag = LUX
+			original_tag = POL
+			original_tag = LAT
+			original_tag = LIT
+			original_tag = EST
+			original_tag = CRO
+			original_tag = SLO
+			original_tag = VIC
+			original_tag = SER
+			original_tag = SWI
+			original_tag = UKR
+			original_tag = BLR
+			original_tag = UBD
+			original_tag = ALB
+			original_tag = MNT
+			original_tag = GRE
+			original_tag = IRE
+			original_tag = BRI
+			original_tag = OCC
+			original_tag = WLS
+			original_tag = SCO
+			original_tag = ICE
+			original_tag = GRN
+			original_tag = SMI
+			original_tag = KAR
+			original_tag = GEO
+			original_tag = ARM
+			original_tag = CRI
+			original_tag = MLD
+			original_tag = VGE
+		}
+	}
+	enable = {
+		OR = {
+			has_government = fascism
+			fascism > 0.5
+		}
+		is_in_faction = no
+		GER = {
+			has_government = fascism
+		}
+		OR = {
+			original_tag = ROM
+			original_tag = HUN
+			original_tag = BUL
+			original_tag = YUG
+			original_tag = ITA
+			original_tag = CZE
+			original_tag = DEN
+			original_tag = NOR
+			original_tag = SWE
+			original_tag = FIN
+			original_tag = SPR
+			original_tag = POR
+			original_tag = HOL
+			original_tag = BEL
+			original_tag = LUX
+			original_tag = POL
+			original_tag = LAT
+			original_tag = LIT
+			original_tag = EST
+			original_tag = CRO
+			original_tag = SLO
+			original_tag = VIC
+			original_tag = SER
+			original_tag = SWI
+			original_tag = UKR
+			original_tag = BLR
+			original_tag = UBD
+			original_tag = ALB
+			original_tag = MNT
+			original_tag = GRE
+			original_tag = IRE
+			original_tag = BRI
+			original_tag = OCC
+			original_tag = WLS
+			original_tag = SCO
+			original_tag = ICE
+			original_tag = GRN
+			original_tag = SMI
+			original_tag = KAR
+			original_tag = GEO
+			original_tag = ARM
+			original_tag = CRI
+			original_tag = MLD
+			original_tag = VGE
+		}
+	}
+	abort = {
+		GER = {
+			NOT = {
+				has_government = fascism
+			}
+		}
+	}
+
+	ai_strategy = {
+		type = alliance
+		id = JAP
+		value = -500
+	}
+}

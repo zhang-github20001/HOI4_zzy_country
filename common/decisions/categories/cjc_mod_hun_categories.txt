@@ -1,0 +1,8 @@
+HUN_cjc_common_decisions = {
+	allowed = {
+		original_tag = HUN
+	}
+	visible = {
+		
+	}
+}

@@ -1,0 +1,34 @@
+characters = {
+	#武亭
+	KOR_mu_jong = {
+		name = KOR_mu_jong
+		portraits = {
+			civilian = {
+				large = GFX_portrait_KOR_mu_jong
+				small = GFX_portrait_KOR_mu_jong_small
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			traits = { Der_zhu_rui_artillery }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		
+		corps_commander = {
+			traits = { bearer_of_artillery PRC_survivor_of_the_long_march }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 3
+			visible = {
+				NOT = {
+					is_subject_of = JAP
+				}
+			}
+		}
+	}
+
+}
+	

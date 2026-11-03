@@ -1,0 +1,381 @@
+characters = {
+	###############################总司令#############################
+	ENG_Paresy_Hobert={ #帕雷西·霍伯特 总司令
+		name=ENG_Paresy_Hobert
+		portraits={
+			army={
+				small="GFX_idea_ENG_Paresy_Hobert"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = ENG_Paresy_Hobert
+			ledger = navy
+			allowed = {
+				original_tag = ENG
+			}
+			traits = {
+				ENG_Paresy_Hobert_traits
+			}
+			cost = 200
+			ai_will_do = {
+				factor = 7
+			}
+		}
+	}
+############################内阁###############################
+
+    ENG_herbert_morrison = { #赫伯特·莫里森
+		name = ENG_herbert_morrison
+		portraits = {
+			army = {
+				small = "GFX_idea_ENG_herbert_morrison"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_herbert_morrison
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				
+			}
+			available = {
+				
+			}
+			traits = {
+				Home_secretary 
+			}
+			cost = 150
+			ai_will_do  = {
+				factor  = 30
+				modifier  = {
+					has_country_leader = {
+						character = ENG_stanley_baldwin
+						ruling_only = yes 
+					}
+					factor =200
+				}
+			}
+		}
+	}
+
+	ENG_aneurin_bevan = { #安奈林·贝文
+		name = ENG_aneurin_bevan
+		portraits = {
+			army = {
+				small = "GFX_idea_ENG_aneurin_bevan"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_aneurin_bevan
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				
+			}
+			available = {
+				
+			}
+			traits = {
+				Father_of_national_welfare 
+			}
+			cost = 150
+			ai_will_do  = {
+				factor  = 40
+				modifier  = {
+					has_country_leader = {
+						character = ENG_stanley_baldwin
+						ruling_only = yes 
+					}
+					factor =200
+				}
+			}
+		}
+	}
+
+	ENG_Edward_Halifax = { #哈利法克斯勋爵
+		name = ENG_Edward_Halifax
+		portraits = {
+			army = {
+				small = "GFX_idea_ENG_Edward_Halifax"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_Edward_Halifax
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				
+			}
+			available = {
+				
+			}
+			traits = {
+				foreign_mission 
+			}
+			cost = 150
+		}
+	}
+############################################################
+	ENG_ivan_smirnov = { #伊万·斯米尔诺夫
+		name = ENG_ivan_smirnov
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SOV_ivan_smirnov"
+			}
+			army = {
+				small = "GFX_idea_SOV_ivan_smirnov"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_ivan_smirnov
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				has_country_flag = ENG_Rescue_Committee_1.flag
+			}
+			available = {
+				has_country_flag = ENG_Rescue_Committee_1.flag
+			}
+			traits = {
+				head_directorate_of_new_buildings 
+			}
+		}
+	}
+
+	ENG_ivar_smilga = { #伊瓦尔·斯米尔加
+		name = ENG_ivar_smilga
+		portraits = {
+			civilian = {
+				large = "GFX_idea_SOV_ivar_smilga"
+			}
+			army = {
+				small = "GFX_idea_SOV_ivar_smilga"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_ivar_smilga
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				has_country_flag = ENG_Rescue_Committee_2.flag
+			}
+			available = {
+				has_country_flag = ENG_Rescue_Committee_2.flag
+			}
+			traits = {
+				soviet_economist
+			}
+		}
+	}
+
+	ENG_mikhail_tomsky = { #米哈伊尔·托姆斯基
+		name = ENG_mikhail_tomsky
+		portraits = {
+			army = {
+				small = "GFX_idea_SOV_mikhail_tomsky"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_mikhail_tomsky
+			allowed = {
+				original_tag =ENG
+			}
+			visible = {
+				has_country_flag = ENG_Rescue_Committee_3.flag
+			}
+			available = {
+				has_country_flag = ENG_Rescue_Committee_3.flag
+			}
+			traits = {
+				right_trade_unionist 
+			}
+		}
+	}
+
+	ENG_grigory_sokolnikov = { #格里高利·索克林可夫
+		name = ENG_grigory_sokolnikov
+		portraits = {
+			army = {
+				small = "GFX_idea_SOV_grigory_sokolnikov"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_grigory_sokolnikov
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				has_country_flag = ENG_Rescue_Committee_4.flag
+			}
+			available = {
+				has_country_flag = ENG_Rescue_Committee_4.flag
+			}
+			traits = {
+				peoples_commissar_of_finance 
+			}
+		}
+	}
+
+	ENG_grigory_zinovyev = { #格里戈里·季诺维也夫
+		name = ENG_grigory_zinovyev
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SOV_grigory_zinovyev"
+			}
+			army = {
+				small = "GFX_idea_SOV_grigory_zinovyev"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_grigory_zinovyev
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				has_country_flag = ENG_Rescue_Committee_5.flag
+			}
+			available = {
+			    has_country_flag = ENG_Rescue_Committee_5.flag
+			}
+			traits = {
+				communist_theorist
+			}
+		}		
+	}
+
+	ENG_lev_kamenev = { #列夫·加米涅夫
+		name = ENG_lev_kamenev
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SOV_lev_kamenev"
+			}
+			army = {
+				small = "GFX_idea_SOV_lev_kamenev"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_lev_kamenev
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				has_country_flag = ENG_Rescue_Committee_6.flag
+			}
+			available = {
+				has_country_flag = ENG_Rescue_Committee_6.flag
+			}
+			traits = {
+				appeasing_technocrat 
+			}
+		}
+	}
+
+	ENG_nikolay_bukharin = { #尼古拉·布哈林
+		name = ENG_nikolay_bukharin
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SOV_nikolay_bukharin"
+			}
+			army = {
+				small = "GFX_idea_SOV_nikolay_bukharin"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_nikolay_bukharin
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				has_country_flag = ENG_Rescue_Committee_7.flag
+			}
+			available = {
+				has_country_flag = ENG_Rescue_Committee_7.flag
+			}
+			traits = {
+				economy_reformer 
+			}
+		}
+	}
+
+	ENG_aleksey_rykov = { #阿列克谢·李可夫
+		name = ENG_aleksey_rykov
+
+		portraits = {
+			civilian = {
+				large = "GFX_portrait_SOV_aleksey_rykov"
+			}
+			army = {
+				small = "GFX_idea_SOV_aleksey_rykov"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_aleksey_rykov
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				has_country_flag = ENG_Rescue_Committee_8.flag
+			}
+			available = {
+				has_country_flag = ENG_Rescue_Committee_8.flag
+			}
+			
+			traits = {
+				peoples_commissar_for_posts_and_telegraphs 
+			}
+		}
+	}
+
+	ENG_yevgeny_preobrazhensky = { #叶夫根尼·普列奥布拉任斯基
+		name = ENG_yevgeny_preobrazhensky
+		portraits = {
+			army = {
+				small = "GFX_idea_SOV_yevgeny_preobrazhensky"
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ENG_yevgeny_preobrazhensky
+			allowed = {
+				original_tag = ENG
+			}
+			visible = {
+				has_country_flag = ENG_Rescue_Committee_9.flag
+			}
+			available = {
+				has_country_flag = ENG_Rescue_Committee_9.flag
+			}
+			traits = {
+				ecomonist_publicist 
+			}
+		}
+	}
+}

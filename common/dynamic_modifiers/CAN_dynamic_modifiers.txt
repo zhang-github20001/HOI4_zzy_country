@@ -1,0 +1,92 @@
+CAN_Process_of_industrialization = {
+	enable = { always = yes }
+
+	icon = GFX_idea_SOV_third_five_year_plan
+
+	production_factory_start_efficiency_factor =CAN_production_factory_start_efficiency_factor #基础生产效率
+	line_change_production_efficiency_factor =CAN_line_change_production_efficiency_factor #生产效率保持
+	production_factory_efficiency_gain_factor =CAN_production_factory_efficiency_gain_factor #生产效率增长
+	production_factory_max_efficiency_factor =CAN_production_factory_max_efficiency_factor #生产效率上限
+	industrial_capacity_factory =CAN_industrial_capacity_factory #工厂产出
+	industrial_capacity_dockyard =CAN_industrial_capacity_dockyard #海军船坞产出
+	production_speed_buildings_factor =CAN_production_speed_buildings_factor #建造速度
+	production_speed_infrastructure_factor =CAN_production_speed_infrastructure_factor #基础设施建造速度
+	production_speed_industrial_complex_factor =CAN_production_speed_industrial_complex_factor #民用工厂建造速度
+	production_speed_arms_factory_factor =CAN_production_speed_arms_factory_factor #军用工厂建造速度
+	consumer_goods_factor =CAN_consumer_goods_factor #生活消费品系数
+	fuel_gain_factor = CAN_fuel_gain_factor #从石油获得的燃油
+	production_oil_factor = CAN_production_oil_factor #合成油
+	research_speed_factor =CAN_research_speed_factor #科研速度
+	local_resources_factor =CAN_local_resources_factor #战略资源获取率
+	resource_trade_cost_bonus_per_factory = CAN_resource_trade_cost_bonus_per_factory #每座工厂交易额外资源
+	production_speed_supply_node_factor = CAN_production_speed_supply_node_factor #补给中心建造速度
+	production_speed_rail_way_factor = CAN_production_speed_rail_way_factor #铁路建造速度
+}
+
+CAN_Star_of_Industry = {
+	enable = { always = yes }
+
+	icon = GFX_idea_ARG_rapid_militarization
+
+	production_factory_start_efficiency_factor =CAN_production_factory_start_efficiency_factor #基础生产效率
+	line_change_production_efficiency_factor =CAN_line_change_production_efficiency_factor #生产效率保持
+	production_factory_efficiency_gain_factor =CAN_production_factory_efficiency_gain_factor #生产效率增长
+	production_factory_max_efficiency_factor =CAN_production_factory_max_efficiency_factor #生产效率上限
+	industrial_capacity_factory =CAN_industrial_capacity_factory #工厂产出
+	industrial_capacity_dockyard =CAN_industrial_capacity_dockyard #海军船坞产出
+	production_speed_buildings_factor =CAN_production_speed_buildings_factor #建造速度
+	production_speed_infrastructure_factor =CAN_production_speed_infrastructure_factor #基础设施建造速度
+	production_speed_industrial_complex_factor =CAN_production_speed_industrial_complex_factor #民用工厂建造速度
+	production_speed_arms_factory_factor =CAN_production_speed_arms_factory_factor #军用工厂建造速度
+	consumer_goods_factor =CAN_consumer_goods_factor #生活消费品系数
+	fuel_gain_factor = CAN_fuel_gain_factor #从石油获得的燃油
+	production_oil_factor = CAN_production_oil_factor #合成油
+	research_speed_factor =CAN_research_speed_factor #科研速度
+	local_resources_factor =CAN_local_resources_factor #战略资源获取率
+	resource_trade_cost_bonus_per_factory = CAN_resource_trade_cost_bonus_per_factory #每座工厂交易额外资源
+	production_speed_supply_node_factor = CAN_production_speed_supply_node_factor #补给中心建造速度
+	production_speed_rail_way_factor = CAN_production_speed_rail_way_factor #铁路建造速度
+}
+
+CAN_Build_the_Peoples_Building = {
+    enable = { always = yes }
+
+	icon = GFX_modifiers_generic_construction
+	state_production_speed_buildings_factor = 0.2
+}
+
+CAN_Planned_Offensive = {
+    enable = { always = yes }
+
+	icon = GFX_modifiers_generic_military_plans
+	supply_factor = 0.15
+	local_supplies = 0.1
+	army_speed_factor = 0.1 #陆军师速度
+	breakthrough_factor =0.1 #突破
+	cas_damage_reduction =0.2 #承受密接支援伤害减免
+	enemy_army_bonus_air_superiority_factor = -0.15	#敌方制空影响 -50% (地面部队遭受较少空对地伤害)
+	army_bonus_air_superiority_factor = 0.1	#制空对地面部队加成 +100%
+}
+
+CAN_Landing_Plan = {
+    enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_invaders_must_die
+	naval_invasion_penalty = -0.2
+	army_attack_factor =0.1 #陆军攻击
+	army_defence_factor =0.3 #陆军防御
+	local_supplies = 0.2
+	supply_factor = 0.15
+}
+
+CAN_Coastal_Defense_Line = {
+    enable = { always = yes }
+
+	icon = GFX_modifiers_SOV_civilian_labor_in_defense
+	ENEMY_ARMY_SPEED_FACTOR = -0.2
+	enemy_local_supplies = -0.2
+	enemy_attrition = 0.2
+	enemy_truck_attrition_factor = 0.2
+	land_bunker_effectiveness_factor = 0.3	#修改陆地堡垒的防御效率。	
+    coastal_bunker_effectiveness_factor = 0.3	#修改沿海堡垒的防御效率。
+}

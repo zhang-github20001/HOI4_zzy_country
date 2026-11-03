@@ -1,0 +1,79 @@
+jap_ai_build_army_standard_1 = { #东亚战争结束
+	JAP = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 100
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 10
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = marines
+			value = 2
+		}
+	}
+}
+
+jap_ai_build_army_standard_2 = { #1940，开始造坦克 in300 ar110 ma5
+	JAP = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 200
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 100
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = marines
+			value = 3
+		}
+	}
+}
+
+jap_ai_build_army_standard_3 = { #1941年之后，与主要国家开打 in600 ar300 ma10
+	JAP = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 300
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 190
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = marines
+			value = 5
+		}
+	}
+}
+
+jap_ai_build_army_standard_4 = { #1943年之后 in1000 ar600 ma20
+	JAP = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 400
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 300
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = marines
+			value = 10
+		}
+	}
+}

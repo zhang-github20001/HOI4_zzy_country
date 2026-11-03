@@ -1,0 +1,91 @@
+GUA_historical_plan = {
+	name = "Communist GUA historical plan"
+	desc = "Historical behavior for Communist GUA"
+
+	allowed = {
+		original_tag = GUA
+	}
+	enable = {
+		always = yes
+	}
+	abort = {
+		
+	}
+
+	ai_national_focuses = {
+		#优先
+		cjc_GUA_foc_The_Red_Army_is_the_strongest #红军最强大
+
+		#1936
+		cjc_GUA_foc_Light_a_bonfire #点燃篝火
+		cjc_GUA_foc_Revolutionary_propaganda #革命宣传
+		cjc_GUA_foc_Foreign_capital_autonomy #外国资本自治
+		cjc_GUA_foc_Support_national_capital #扶持民族资本
+		cjc_GUA_foc_Develop_inside_line #发展内线
+		# cjc_GUA_foc_Emergency_training #紧急训练
+		cjc_GUA_foc_Sneak_attack_on_the_arsenal #偷袭军火库
+		# cjc_GUA_foc_Northern_infrastructure #北方基础建设
+		# cjc_GUA_foc_Organize_a_strike_in_the_north #在北方组织罢工
+		cjc_GUA_foc_Southern_infrastructure #南方基础建设
+		cjc_GUA_foc_Organize_a_strike_in_the_south #在南方组织罢工
+		cjc_GUA_foc_October_in_Central_America #中美洲的十月	
+
+		#1937
+		cjc_GUA_foc_Attract_national_capital #拉拢民族资本
+		# cjc_GUA_foc_Guerrilla_Action #游击行动
+		cjc_GUA_foc_Main_force_decisive_battle #主力决战
+		cjc_GUA_foc_Instigate_the_rebels #策反政府军
+		cjc_GUA_foc_revolutionary_enthusiasm #革命热情
+		cjc_GUA_foc_advance #前进
+		cjc_GUA_foc_Central_America_National_Military_Academy #中美洲国家军事学院
+		cjc_GUA_foc_Revolutionary_friendship #革命的友谊
+		cjc_GUA_foc_Break_the_shackles #打破枷锁（改革）
+		cjc_GUA_foc_ownership_by_the_whole_people #全民所有制
+		cjc_GUA_foc_Field_training #野外训练
+		cjc_GUA_foc_Proletarian_cultural_movement #无产阶级文化运动
+		cjc_GUA_foc_Expansion_of_plantation #扩建种植园
+		cjc_GUA_foc_Radical_land_reform #激进土地改革
+		cjc_GUA_foc_New_Industry_Act #新工业法案（改革）
+		cjc_GUA_foc_Central_American_Highway #中美洲高速公路
+		cjc_GUA_foc_military_exploration #军事研究
+
+		#1938
+		cjc_GUA_foc_Bridge_of_America #美洲之桥
+		cjc_GUA_foc_Central_American_National_Academy_of_Sciences #中美洲国家科学院	
+		cjc_GUA_foc_Elite_strategy #精兵战略
+		cjc_GUA_foc_Secularization_reform #世俗化改革（改革）
+		cjc_GUA_foc_Encourage_fertility #鼓励生育
+		cjc_GUA_foc_Must_complete_industrialization #必须完成工业化
+		cjc_GUA_foc_Contact_Canada #联系加拿大
+		cjc_GUA_foc_National_Security_Act #国家安全法案
+		cjc_GUA_foc_war_preparation #战争准备
+		cjc_GUA_foc_Panama_referendum #巴拿马公投
+		cjc_GUA_foc_Optimize_production_line #优化生产线（改革）
+		# cjc_GUA_foc_Revolutionary_pioneer #革命先驱
+		cjc_GUA_foc_Central_American_mountain_division #中美洲山地师
+		cjc_GUA_foc_Form_an_alliance_under_the_red_flag #在红色的旗帜下缔结联盟
+		cjc_GUA_foc_Central_Heavy_Industry_Zone #中部重工业区
+		cjc_GUA_foc_Bridge_of_the_World #世界之桥
+		cjc_GUA_foc_Optimize_construction_scheme #优化建造方案
+		cjc_GUA_foc_defence_our_land #动员全国
+		cjc_GUA_foc_establish_defense_line #设立防线
+		# cjc_GUA_foc_mexican_revolution #墨西哥革命 移动到后面 - 算了先不点了
+		
+	}
+	focus_factors = {
+		
+	}	
+	research = {
+		
+	}
+	ideas = {
+
+	}
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

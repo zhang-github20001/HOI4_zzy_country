@@ -1,0 +1,383 @@
+cjc_jap_civilwar_split_of_jap = { #日本分裂——日本帝国政府
+	set_global_flag = cjc_jap_civilwar_started_flag
+	JAP = {
+		remove_ideas = JAP_red_problem
+		set_politics = { ruling_party = communism elections_allowed = no }
+		add_popularity = { ideology = communism popularity = 0.3 }
+		JAP_temporary_committee_of_revolution = { #日本革命临时委员会
+		    add_country_leader_role = {
+				promote_leader = yes
+				country_leader = {
+					ideology = marxism
+					expire = "1952.1.1.1"
+					traits = { jap_committee_spirit_of_revolution } 
+				}
+			}
+	    }
+		
+	}
+	hidden_effect = {
+		news_event = { id = cjc_news.47 days = 1 }
+		JAP = {
+			add_timed_idea = {
+				idea = JAP_cjc_sudden_civilwar
+				days = 45
+			}
+			country_lock_all_division_template = no
+			every_owned_state = { #添加核心
+				limit = {
+					has_state_flag = cjc_jap_civilwar_empire_state_flag
+					is_core_of = JAP
+				}
+				add_core_of = EZO
+			}
+			every_owned_state = { #转换地区
+				limit = {
+					has_state_flag = cjc_jap_civilwar_empire_state_flag
+				}
+				EZO = { transfer_state = PREV } #使用虾夷的EZO
+			}
+			JAP_kanin_kotohito = { set_nationality = EZO }  #角色转移至帝国政府
+		    JAP_hajime_sugiyama = { set_nationality = EZO }
+			JAP_hideki_tojo = { set_nationality = EZO }
+			JAP_yasuji_okamura = { set_nationality = EZO }
+			JAP_korechika_anami = { set_nationality = EZO }
+			JAP_kenji_doihara = { set_nationality = EZO }
+			JAP_mitsuo_fuchida = { set_nationality = EZO }
+			JAP_nishizo_tsukahara = { set_nationality = EZO }
+		    JAP_tateo_kato = { set_nationality = EZO }
+			JAP_fushimi_hiroyasu = { set_nationality = EZO }
+			JAP_shigetaro_shimada = { set_nationality = EZO }
+			JAP_soemu_toyoda = { set_nationality = EZO }
+			#JAP_matome_ugaki = { set_nationality = EZO } #宇垣缠
+			#JAP_chuichi_nagumo = { set_nationality = EZO } #南云忠一
+			 #以上的是旧版本的角色
+			JAP_tomoyuki_yamashita = { set_nationality = EZO }
+			JAP_hisaichi_terauchi = { set_nationality = EZO }
+			JAP_shunroku_hata = { set_nationality = EZO }
+			JAP_shizuichi_tanaka = { set_nationality = EZO }
+			JAP_kenkichi_ueda = { set_nationality = EZO }
+			JAP_yasuhiko_asaka = { set_nationality = EZO }
+			JAP_masakazu_kawabe = { set_nationality = EZO }
+			JAP_tadaichi_wakamatsu = { set_nationality = EZO }
+			JAP_toshizo_nishio = { set_nationality = EZO }
+			JAP_rikichi_ando = { set_nationality = EZO }
+			JAP_naruhiko_higashikuni = { set_nationality = EZO }
+			JAP_seishiro_itagaki = { set_nationality = EZO }
+			JAP_takashi_sakai = { set_nationality = EZO }
+			JAP_yoshijiro_umezu = { set_nationality = EZO }
+			JAP_otozo_yamada = { set_nationality = EZO }
+			JAP_keisuke_fujie = { set_nationality = EZO }
+			JAP_harukichi_hyakutake = { set_nationality = EZO }
+			JAP_tsuneyoshi_takeda = { set_nationality = EZO }
+			JAP_masanobu_tsuji = { set_nationality = EZO }
+			JAP_michitaro_komatsubara = { set_nationality = EZO }
+			JAP_akira_muto = { set_nationality = EZO }
+			JAP_hatazo_adachi = { set_nationality = EZO }
+			JAP_sadao_araki = { set_nationality = EZO }
+			JAP_masaharu_homma = { set_nationality = EZO }
+			JAP_masatane_kanda = { set_nationality = EZO }
+			JAP_kuniaki_koiso = { set_nationality = EZO }
+			JAP_hideo_iwakuro = { set_nationality = EZO }
+			JAP_kanji_ishiwara = { set_nationality = EZO }
+			JAP_shigeru_honjo = { set_nationality = EZO }
+			JAP_iwane_matsui = { set_nationality = EZO }
+			JAP_kanin_kotohito = { set_nationality = EZO }
+			JAP_nashimoto_morimasa = { set_nationality = EZO }
+			
+			#如果选择保留，则保留：
+			#永野修身，河边虎四郎，今村均，徳川好敏，饭村穣，林铣十郎
+			#
+			if = {
+				limit = {
+					or = {
+						has_country_flag = JAP_save_few_empire_generals_flag
+						has_country_flag = JAP_revo_more_enemey_troop
+					}
+				}
+				JAP_osami_nagano = { set_nationality = EZO }
+				JAP_torashiro_kawabe = { set_nationality = EZO }
+				JAP_hitoshi_imamura = { set_nationality = EZO }
+				JAP_yoshitoshi_tokugawa = { set_nationality = EZO }
+				JAP_jo_iimura = { set_nationality = EZO }
+				JAP_senjuro_hayashi = { set_nationality = EZO }
+			}
+			#只保留：
+			#樋口季一郎，
+			if = {
+				limit = {
+					has_country_flag = JAP_revo_more_enemey_troop
+				}
+				JAP_kiichiro_higuchi = { set_nationality = EZO }
+				
+			}
+		}
+		
+		EZO = {
+		    set_cosmetic_tag = EZO_cjc_eoj #日本帝国政府
+			set_party_name = { #政党名字沉浸化修改w
+			    ideology = communism 
+			    long_name = ezo_cjc_eoj_com_long
+			    name = ezo_cjc_eoj_com
+	     	}
+			set_party_name = {
+			    ideology = neutrality 
+			    long_name = ezo_cjc_eoj_neu_long 
+			    name = ezo_cjc_eoj_neu
+	     	}
+			set_party_name = {
+			    ideology = democratic 
+			    long_name = ezo_cjc_eoj_dem_long 
+			    name = ezo_cjc_eoj_dem
+	     	}
+			set_party_name = {
+			    ideology = fascism 
+			    long_name = ezo_cjc_eoj_fas_long 
+			    name = ezo_cjc_eoj_fas
+	     	}
+			set_politics = { ruling_party = fascism elections_allowed = no } #法西斯上台
+		    add_popularity = { ideology = fascism popularity = 100 }
+			if = {  #关东军成为傀儡
+			    limit = {
+				    has_dlc = "Together for Victory"
+			    }
+			    set_autonomy = { target = MAN autonomy_state = autonomy_wtt_imperial_subject }
+		    }
+		    else = {
+			    puppet = MAN
+		    }
+			add_ideas = JAP_mines_unity_conflicts
+			add_ideas = JAP_duplicate_research_efforts
+			add_ideas = JAP_japanese_armor_doctrine_cjc
+			add_ideas = JAP_zaibatsus_cjc
+			add_ideas = JAP_militarism
+			add_timed_idea = {
+				idea = JAP_cjc_sudden_civilwar
+				days = 45
+			}
+			add_war_support = 0.1
+			if = {
+				limit = {
+					JAP = { has_country_flag = cjc_old_jap_get_low_people_support_flag }
+				}
+				add_ideas = JAP_idea_low_people_support
+			}
+			every_controlled_state = {
+				teleport_armies = {
+					limit = { tag = JAP }
+					to_state = 531
+				}
+			}
+			division_template = { name = "Japanese Loyalist Regiment" is_locked = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 2 y = 0 } } }
+			282 = {
+				create_unit = { 
+					division = "name = \"1. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+					owner = EZO
+				}
+				create_unit = { 
+					division = "name = \"2. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+					owner = EZO
+				}
+				create_unit = { 
+					division = "name = \"3. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+					owner = EZO
+				}
+				create_unit = { 
+					division = "name = \"4. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+					owner = EZO
+				}
+			}
+        }
+		
+		JAP_emperor_hirohito = { #裕仁成为领袖
+		    set_nationality = EZO
+		    add_country_leader_role = {
+				promote_leader = yes
+				country_leader = {
+					ideology = emperor_fascism
+					expire = "1952.1.1.1"
+					traits = { emperor_showa_2 } 
+				}
+			}
+	    }
+
+		JAP = {
+			transfer_units_fraction= { #转移部队与装备
+				target = EZO
+				target_organization = 1
+				source_organization = 1
+		    	size = 0
+				stockpile_ratio = cjc_jap_var_civilwar_transfer_stockpile  #转移库存装备比例
+				army_ratio = cjc_jap_var_civilwar_transfer_army  #转移陆军比例
+				navy_ratio = cjc_jap_var_civilwar_transfer_navy  #转移海军比例
+				air_ratio = cjc_jap_var_civilwar_transfer_airforce  #转移空军比例
+				keep_unit_leaders_trigger = { #什么样的将领保留在原来势力
+					always = yes 
+				}
+			}
+			every_core_state = {
+				limit = {
+					not = { is_controlled_by = JAP }
+				}
+				teleport_armies = {
+					limit = { tag = JAP }
+					to_state = 531
+				}
+			}
+		}
+		MAN = {
+			every_core_state = {
+				limit = {
+					not = { is_controlled_by = JAP }
+				}
+				teleport_armies = {
+					limit = { tag = JAP }
+					to_state = 531
+				}
+			}
+			add_ideas = MAN_kwantong_army_stays_here_idea
+		}
+		PRC = {
+		    country_event = { id = PRC_mod.12 }
+		}
+	}
+	JAP = {
+		activate_mission = jap_cjc_civilwar_broke_out
+		if = {
+			limit = { has_country_flag = jap_cjc_we_get_3_armor_divisions_back_in_civilwar_flag }
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 531 }
+				create_unit = {
+					division = "name = \"1 Dokuritsu Konsei Ryodan\" division_template = \"Dokuritsu Konsei Ryodan\" start_experience_factor = 0.3" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"11 Dokuritsu Konsei Ryodan\" division_template = \"Dokuritsu Konsei Ryodan\" start_experience_factor = 0.3" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Karafuto Dokuritsu Konsei Ryodan\" division_template = \"Dokuritsu Konsei Ryodan\" start_experience_factor = 0.0" 
+					owner = JAP
+				}
+			}
+		}
+		if = {
+			limit = { has_country_flag = jap_cjc_get_support_of_people_in_civilwar_flag }
+			division_template = {
+				name = "Revolutional Militia"
+				regiments = {
+					militia = { x = 0 y = 0 }
+					militia = { x = 0 y = 1 }
+					militia = { x = 0 y = 2 }
+					militia = { x = 1 y = 0 }
+					militia = { x = 1 y = 1 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 531 }
+				create_unit = {
+					division = "name = \"Revolutional Militia\" division_template = \"Revolutional Militia\" start_experience_factor = 0.0 start_equipment_factor = 0.5" 
+					owner = JAP
+					count = 6
+				}
+			}
+		}
+		if = {
+			limit = { has_completed_focus = JAP_asian_communist_solidarity_2 }
+			if = {
+				limit = {
+					not = { country_exists = KOR }
+				}
+				cjc_kor_revolution = yes
+			}
+			if = {
+				limit = { has_global_flag = cjc_asian_communist_solidarity_ready_flag }
+				if = {
+					limit = {
+						PRC = { is_faction_leader = no }
+					}
+					create_faction_from_template = peoples_liberation_front
+					add_to_faction = PRC
+					add_to_faction = KOR
+				}
+				else_if = {
+					limit = {
+						PRC = { is_faction_leader = yes }
+					}
+					PRC = {
+						add_to_faction = JAP
+						add_to_faction = KOR
+					}
+				}
+			}
+			else = {
+				create_faction_from_template = peoples_liberation_front
+				add_to_faction = KOR
+			}
+			
+		}
+		if = {
+			limit = {
+				has_country_flag = cjc_jap_we_have_met_mao_flag
+			}
+			add_timed_idea = {
+				idea = JAP_maoism
+				days = 365
+			}
+		}
+		if = {
+			limit = {
+				or = {
+					has_country_flag = cjc_jap_got_226_soldiers_in_civilwar_flag
+					is_ai = yes
+				}
+			}
+			custom_effect_tooltip = cjc_jap_civilwar_got_seinen_kiyugun_division_tt
+			hidden_effect = {
+				division_template = {
+					name = "Seinen Kiyugun"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+					}
+					regimental_support = {
+						fire_support = { x = 0 y = 0 }
+						fire_support = { x = 1 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						artillery = { x = 0 y = 2 }
+					}
+				}
+				
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 531 }
+					create_unit = {
+						division = "name = \"Nippon Seinen Kiyugun\" division_template = \"Seinen Kiyugun\" start_experience_factor = 0.1" 
+						owner = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_completed_focus = JAP_exchange_the_exiles_2
+			}
+			country_event = cjc_mod_JAP.25
+		}
+		
+		
+	}
+	
+}

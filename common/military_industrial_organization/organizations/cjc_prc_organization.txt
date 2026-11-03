@@ -1,0 +1,401 @@
+
+PRC_dalian_naval_arsenal_organization = {
+	include = generic_task_force_ship_organization
+	icon = GFX_idea_cjc_dalian_dockyard
+	allowed = {	
+		tag = PRC
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		FROM = {
+			controls_state = 745
+			num_of_factories > 44
+			has_completed_focus = PRC_dalian_naval_factory
+		}
+	}
+	add_trait = {
+		token = PRC_mio_dalian_naval_reduce_cost
+		name = PRC_mio_dalian_naval_reduce_cost
+		icon = GFX_generic_mio_department_icon_ship_general_production
+		special_trait_background = yes
+
+		position = { x=8 y=3 }
+		
+		visible = {
+			FROM = {
+				original_tag = PRC
+			}
+		}
+		
+		available = {
+			PRC = {
+				has_completed_focus = PRC_advanced_naval_factory
+			}
+		}
+
+		# limit_to_equipment_type = { mio_cat_eq_all_carrier }
+
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+	add_trait = { 
+		token = PRC_mio_dalian_naval_carrier_size
+		name = PRC_mio_dalian_naval_carrier_size
+		icon = GFX_generic_mio_department_icon_ship_carrier_offense
+		special_trait_background = yes
+
+		position = { x=0 y=1 }
+		relative_position_id = PRC_mio_dalian_naval_reduce_cost
+		
+		visible = {
+			FROM = {
+				original_tag = PRC
+			}
+		}
+
+		all_parents = { PRC_mio_dalian_naval_reduce_cost }
+		
+		limit_to_equipment_type = { mio_cat_eq_all_carrier }
+		
+		equipment_bonus = {
+			carrier_size = 1
+		}
+	}
+	
+	add_trait = {
+ 		token = PRC_dalian_shipbuilding_company_carrier_learners
+ 		name = PRC_dalian_shipbuilding_company_carrier_learners
+ 		icon = GFX_generic_mio_department_icon_ship_carrier_conversion
+ 		
+ 		special_trait_background = yes 
+
+ 		relative_position_id = generic_mio_trait_primary_fire_director_control
+
+ 		position = {
+ 			x = 1
+ 			y = 0
+ 		}
+
+ 		limit_to_equipment_type =  { 
+ 			mio_cat_eq_all_carrier
+		}
+
+ 		available = {
+ 			PRC = {
+ 				has_completed_focus = PRC_advanced_naval_factory
+ 			}
+ 		}
+
+ 		on_complete = {
+ 			FROM = { add_ideas = PRC_refitting_bonus }
+ 		}
+
+ 		organization_modifier = {
+ 			military_industrial_organization_size_up_requirement = -0.15
+ 		}
+
+
+ 	}
+
+ 	add_trait = {
+ 		token = PRC_dalian_shipbuilding_company_domestic_carriers_trait
+ 		name = PRC_dalian_shipbuilding_company_domestic_carriers_trait
+ 		icon = GFX_generic_mio_department_icon_ship_carrier_production
+ 		
+ 		special_trait_background = yes 
+
+ 		relative_position_id = PRC_dalian_shipbuilding_company_carrier_learners
+
+ 		all_parents = {
+ 			PRC_dalian_shipbuilding_company_carrier_learners
+ 		}
+ 		position = {
+ 			x = 0
+ 			y = 1
+ 		}
+
+
+ 		limit_to_equipment_type =  { 
+ 			mio_cat_eq_all_carrier
+		}
+
+
+ 		production_bonus = {
+ 			production_cost_factor = -0.05
+ 		}
+
+ 		organization_modifier = {
+ 			military_industrial_organization_funds_gain = 0.25
+ 		}
+ 	}
+
+ 	add_trait = {
+ 		token = PRC_dalian_shipbuilding_company_mass_production_carriers_trait
+ 		name = PRC_dalian_shipbuilding_company_mass_production_carriers_trait
+ 		icon = GFX_generic_mio_department_icon_ship_carrier_engine
+
+
+ 		special_trait_background = yes 
+
+ 		relative_position_id = PRC_dalian_shipbuilding_company_domestic_carriers_trait
+
+ 		all_parents = {
+ 			PRC_dalian_shipbuilding_company_domestic_carriers_trait
+ 		}
+ 		position = {
+ 			x = 0
+ 			y = 1
+ 		}
+
+ 		available = {
+ 			PRC = {
+ 				has_completed_focus = PRC_fund_to_naval_system_construction
+ 			}
+ 		}
+
+
+ 		limit_to_equipment_type =  { 
+			mio_cat_eq_all_carrier
+		}
+
+		equipment_bonus = {
+			build_cost_ic = -0.15
+		}
+
+ 		organization_modifier = {
+ 			military_industrial_organization_design_team_assign_cost = -0.2
+ 		}
+ 	}
+}
+
+PRC_morozov_organization = {
+	include = generic_mobile_tank_organization
+	icon = GFX_idea_morozov_design_bureau
+	allowed = {	
+		tag = PRC
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		FROM = {
+			has_completed_focus = PRC_sov_tank_factory
+			NOT = { has_war_with = SOV }
+		}
+	}
+	
+	add_trait = { 
+		token = PRC_mio_trait_morozov_improved
+		name = PRC_mio_trait_morozov_improved
+		#icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_generic_mio_trait_icon_ap_attack
+		special_trait_background = yes
+
+		position = { x=9 y=3 }
+		visible = {
+			FROM = { original_tag = PRC }
+		}
+
+		available = {
+			FROM = {
+				has_completed_focus = PRC_advanced_tank_factory
+			}
+		}
+
+		equipment_bonus = {
+			reliability = 0.1
+			ap_attack = 0.1
+		}
+	}
+	
+	add_trait = { 
+		token = PRC_mio_trait_morozov_improved_2
+		name = PRC_mio_trait_morozov_improved_2
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		special_trait_background = yes
+
+		position = { x=0 y=1 }
+		relative_position_id = PRC_mio_trait_morozov_improved
+		visible = {
+			FROM = { original_tag = PRC }
+		}
+
+		available = {
+			
+		}
+		
+		all_parents = { PRC_mio_trait_morozov_improved }
+		
+		equipment_bonus = {
+			maximum_speed = 0.1
+			hard_attack = 0.1
+		}
+	}
+}
+
+PRC_okmo_organization = {
+	include = generic_infantry_tank_organization
+	icon = GFX_idea_okmo
+	allowed = {	
+		or = {
+			tag = PRC
+			tag = GUA
+		}
+	}
+	available = {
+		IF = {
+			limit = {
+				FROM = { original_tag = PRC }
+			}
+			FROM = { has_completed_focus = PRC_sov_tank_factory }
+		}
+		IF = {
+			limit = {
+				FROM = { original_tag = GUA }
+			}
+			FROM = { has_completed_focus = cjc_GUA_foc_contact_SOV }
+		}
+	}
+
+	add_trait = { 
+		token = PRC_mio_trait_okmo_improved
+		name = PRC_mio_trait_okmo_improved
+		#icon = GFX_generic_mio_department_icon_facilities
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		special_trait_background = yes
+
+		position = { x=8 y=1 }
+		visible = {
+			FROM = { original_tag = PRC }
+		}
+
+		available = {
+			FROM = {
+				has_completed_focus = PRC_advanced_tank_factory
+			}
+		}
+		
+		#limit_to_equipment_type = { mio_cat_eq_all_heavy_tank }
+
+		equipment_bonus = {
+			maximum_speed = 0.1
+		}
+	}
+	
+	add_trait = { 
+		token = PRC_mio_trait_okmo_improved_2
+		name = PRC_mio_trait_okmo_improved_2
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_weapons
+		special_trait_background = yes
+
+		position = { x=0 y=1 }
+		relative_position_id = PRC_mio_trait_okmo_improved
+		visible = {
+			FROM = { original_tag = PRC }
+		}
+
+		available = {
+			
+		}
+		
+		all_parents = { PRC_mio_trait_okmo_improved }
+		#limit_to_equipment_type = { mio_cat_eq_all_heavy_tank }
+
+		equipment_bonus = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+	}
+}
+
+PRC_tank_industry_organization = {
+	include = generic_tank_organization
+	icon = GFX_idea_cjc_chinese_weapon
+	allowed = {	
+		tag = PRC
+		has_dlc = "Arms Against Tyranny"
+	}
+	equipment_type = { armor }
+	research_categories = { mio_cat_tech_all_armor_and_modules }
+	available = {
+		FROM = {
+			controls_state = 615
+			num_of_factories > 44
+			has_completed_focus = PRC_local_tank_factory
+		}
+	}
+	
+	add_trait = {
+		token = PRC_mio_trait_tank_industry_improved
+		name = PRC_mio_trait_tank_industry_improved
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+
+		position = { x=9 y=2 }
+		visible = {
+			FROM = { original_tag = PRC }
+		}
+
+		available = {
+			FROM = {
+				has_completed_focus = PRC_advanced_tank_factory
+			}
+		}
+
+		production_bonus = {
+			production_cost_factor = -0.1
+		}
+	}
+	
+	add_trait = {
+		token = PRC_mio_trait_tank_industry_improved_2
+		name = PRC_mio_trait_tank_industry_improved_2
+		icon = GFX_generic_mio_department_icon_tank_heavy_tank_weapons
+		special_trait_background = yes
+
+		position = { x=0 y=1 }
+		relative_position_id = PRC_mio_trait_tank_industry_improved
+		visible = {
+			FROM = { original_tag = PRC }
+		}
+
+		available = {
+			
+		}
+		
+		all_parents = { PRC_mio_trait_tank_industry_improved }
+
+		production_bonus = {
+			production_resource_need_factor = -0.15
+		}
+	}
+}
+
+PRC_chengfei_organization = {
+	include = generic_light_aircraft_organization
+	icon = GFX_idea_cjc_Chengfei
+	allowed = {	
+		tag = PRC
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		FROM = {
+			controls_state = 605
+			has_completed_focus = PRC_air_fighter_factory
+		}
+	}
+}
+
+PRC_shengfei_organization = {
+	include = generic_medium_aircraft_organization
+	icon = GFX_idea_cjc_shengfei
+	allowed = {	
+		tag = PRC
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		FROM = {
+			controls_state = 716
+			has_completed_focus = PRC_heavy_fighter_factory
+		}
+	}
+}

@@ -1,0 +1,13 @@
+spriteTypes = {	
+	
+	spriteType = {
+			name = "GFX_portrait_KOR_mu_jong"
+			texturefile = "gfx/leaders/KOR/GFX_portrait_KOR_mu_jong.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_portrait_KOR_mu_jong_small"
+			texturefile = "gfx/leaders/KOR/GFX_portrait_KOR_mu_jong_small.dds"
+	}
+
+}

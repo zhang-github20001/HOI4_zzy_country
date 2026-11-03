@@ -1,0 +1,96 @@
+﻿capital = 313
+oob = "GUA_1936"
+##########政治
+set_war_support = 0.1
+set_convoys = 5
+set_politics = { #执政党
+	ruling_party = neutrality
+	last_election = "1931.2.8"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = { #政党支持度
+	democratic = 30
+	neutrality = 60
+	communism = 10
+}
+##########领导人 将领 内阁
+recruit_character = GUA_Jorge_Ubico_y_Castaneda #豪尔赫·乌维科·卡斯塔涅达
+recruit_character = GUA_Augusto_Cesar_Sandino #奥古斯托·塞萨尔·桑地诺
+recruit_character = GUA_Jacobo_Arbenz_Guzman #哈科沃·阿本斯·古斯曼
+recruit_character = GUA_leon_trotsky #列夫·托洛茨基
+recruit_character = GUA_Miguel_Angel_Asturias #米格尔·安赫尔·阿斯图里亚斯
+# recruit_character = GUA_jorge_ubico
+recruit_character = GUA_justo_arbenz
+# recruit_character = GUA_máximo_arbenz
+recruit_character = GUA_diego_barahona
+recruit_character = GUA_jorge_torriello_garrido
+recruit_character = GUA_carlos_diaz_de_leon
+recruit_character = GUA_jacopo_arbenz_guzman
+recruit_character = GUA_w_tesch_orlando
+recruit_character = GUA_r_buenaventure_pineda
+recruit_character = GUA_tomas_mendoza_urribe
+recruit_character = GUA_miguel_garcia_granados
+recruit_character = GUA_jose_ezuira_abel
+recruit_character = GUA_m_ydigaras_fuentes
+recruit_character = GUA_federico_ponce_vaides
+recruit_character = GUA_manuel_orellana
+recruit_character = GUA_francisco_javier_arana
+recruit_character = GUA_juan_arevalo_bermejo
+recruit_character = GUA_eduardo_villagran_ariza
+recruit_character = GUA_manuel_arroyo
+recruit_character = GUA_Carlos_Salgado
+recruit_character = GUA_Pedro_Altamirano
+recruit_character = GUA_Juan_Pablo_Umanzor
+recruit_character = GUA_Pedro_Jose_Zepeda
+recruit_character = GUA_Santos_Lopez
+recruit_character = GUA_Pedro_Antonio_Irias
+recruit_character = GUA_Miguel_Angel_Ortez
+recruit_character = GUA_Francisco_Estrada
+recruit_character = GUA_Carmen_Torres
+##########权力平衡
+set_power_balance = {
+	id = cjc_GUA_bop_power_balance
+	left_side = cjc_GUA_bop_government_side	
+	right_side = cjc_GUA_bop_foreign_capital_side 
+	# set_default = yes 
+	set_value = 0.8
+}
+
+####################################################################################################
+##民族精神
+####################################################################################################
+add_ideas = {
+	cjc_GUA_ide_Backward_technology #技术落后
+	cjc_GUA_ide_Tropical_agricultural_economy #热带农业经济
+	cjc_GUA_ide_Monroe_Doctrine_2_1 #门罗主义
+}
+add_dynamic_modifier = {
+	modifier = cjc_GUA_dyn_army_1 #缺乏训练的军队
+}
+set_variable = { cjc_GUA_var_army_political_power_gain = 0.1 } #每日政治点数增长
+set_country_flag = monroe_doctrine #门罗主义
+set_variable = { cjc_GUA_var_Bridge_of_America_days = 60 } #美洲之桥间隔时间
+
+####################################################################################################
+##科技
+####################################################################################################
+set_research_slots = 3
+set_country_flag = monroe_doctrine
+set_technology = { #科技
+	infantry_weapons = 1 #步兵
+	gw_artillery = 1 #炮
+	# mass_assault = 1 #大规模袭击
+	tech_support = 1 #支援连
+	tech_recon = 1 #侦察连
+	tech_mountaineers = 1 #山地步兵
+	#superior_firepower = 1 #优势火力
+}
+if = {
+	limit = {
+		NOT = { has_dlc = "By Blood Alone" }
+	}
+	set_technology = {
+		early_fighter = 1
+	}
+}

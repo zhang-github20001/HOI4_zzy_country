@@ -1,0 +1,12 @@
+spriteTypes = {
+	
+	spriteType = {
+		name = "GFX_ENG_New_event_1"
+		texturefile = "gfx/event_pictures/ENG_New_event_1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_ENG_New_event_2"
+		texturefile = "gfx/event_pictures/ENG_New_event_2.dds"
+	}
+}

@@ -1,0 +1,84 @@
+
+defined_text = { #陆军修正
+    name = cjc_GUA_dyn_army_loc
+    text = {
+        trigger = {
+            GUA = {
+                has_dynamic_modifier = {
+                    modifier = cjc_GUA_dyn_army_2 #红军
+                }
+            }
+        }
+        localization_key = cjc_GUA_dyn_army_2 #红军
+    }
+    text = {
+        localization_key = cjc_GUA_dyn_army_1 #国家陆军
+    }
+}
+# defined_text = { #海军修正
+#     name = cjc_GUA_dyn_navy_loc
+#     text = {
+#         trigger = {
+#             has_dynamic_modifier = {
+#                 modifier = cjc_GUA_dyn_navy_3 #新生代海军
+#             }
+#         }
+#         localization_key = cjc_GUA_dyn_navy_3 #新生代海军
+#     }
+#     text = {
+#         trigger = {
+#             has_dynamic_modifier = {
+#                 modifier = cjc_GUA_dyn_navy_2 #落后的海军
+#             }
+#         }
+#         localization_key = cjc_GUA_dyn_navy_2 #落后的海军
+#     }
+#     text = {
+#         localization_key = cjc_GUA_dyn_navy_1 #无海军经验
+#     }
+# }
+# defined_text = { #空军修正
+#     name = cjc_GUA_dyn_air_loc
+#     text = {
+#         trigger = {
+#             has_dynamic_modifier = {
+#                 modifier = cjc_GUA_dyn_air_3 #新生代空军
+#             }
+#         }
+#         localization_key = cjc_GUA_dyn_air_3 #新生代空军
+#     }
+#     text = {
+#         trigger = {
+#             has_dynamic_modifier = {
+#                 modifier = cjc_GUA_dyn_air_2 #落后的空军
+#             }
+#         }
+#         localization_key = cjc_GUA_dyn_air_2 #落后的空军
+#     }
+#     text = {
+#         localization_key = cjc_GUA_dyn_air_1 #无空军经验
+#     }
+# }
+defined_text = { #美洲之桥
+    name = cjc_GUA_dyn_Bridge_of_America_loc
+    text = {
+        trigger = {
+            has_global_flag = cjc_GUA_foc_Bridge_of_the_World_flag #世界之桥
+        }
+        localization_key = cjc_GUA_dyn_Bridge_of_the_World #世界之桥
+    }
+    text = {
+        localization_key = cjc_GUA_dyn_Bridge_of_America #美洲之桥
+    }
+}
+defined_text = { #世界之桥对盟友生效提示
+    name = cjc_GUA_manufacturer_Bridge_of_America_loc
+    text = {
+        trigger = {
+            check_variable = {
+                cjc_GUA_var_Bridge_of_America_num_of_faction > 0
+            }
+        }
+        localization_key = cjc_GUA_manufacturer_Bridge_of_America_tt_2 #盟友额外生效
+    }
+}

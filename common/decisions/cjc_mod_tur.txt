@@ -1,0 +1,133 @@
+political_actions = {
+    cjc_tur_political_actions_0 = {
+
+		icon = generic_independence
+
+		available = {
+		    SOV = {
+			    is_justifying_wargoal_against = TUR
+			}
+		}
+		visible = {
+			original_tag = TUR
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 5
+		ai_will_do = {
+			base = 100
+		}
+		
+		modifier = {
+			
+		}
+		complete_effect = {
+
+		}
+		
+		remove_effect = {
+            SOV = {
+			    country_event = { id = CSR_SOV_events.21 }
+			}
+			set_country_flag = cjc_tur_ask_for_peace_with_sov_flag
+		}
+	}
+
+	cjc_tur_political_actions_1 = {
+
+		icon = generic_independence
+
+		available = {
+		    any_other_country = {
+				has_war_with = TUR
+			}
+		}
+		visible = {
+			original_tag = TUR
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			base = 100
+		}
+		
+		modifier = {
+			
+		}
+		complete_effect = {
+		    division_template = {
+			    name = "Turk Silahli Kuvvetleri"
+			    is_locked = no
+			    priority = 2
+			    regiments = {
+				    infantry = { x = 0 y = 0 }
+				    infantry = { x = 0 y = 1 }
+				    infantry = { x = 0 y = 2 }
+				    infantry = { x = 0 y = 3 }
+				    infantry = { x = 0 y = 4 }
+				    infantry = { x = 1 y = 0 }
+				    infantry = { x = 1 y = 1 }
+				    infantry = { x = 1 y = 2 }
+				    infantry = { x = 1 y = 3 }
+			    }
+                support = {
+				    engineer = { x = 0 y = 0 }
+			    }				
+		    }
+			random_owned_controlled_state = {
+				limit = {
+					is_capital = yes 
+				}
+				create_unit = {
+					division = "name = \"Turk Silahli Kuvvetleri\" division_template = \"Turk Silahli Kuvvetleri\" start_experience_factor = 0.1 start_equipment_factor = 0.5 start_manpower_factor = 1"
+					owner = ROOT
+					count = 9
+				}
+			}
+		}
+	}
+	
+    cjc_tur_political_actions_2 = { #土耳其寻求入轴
+		icon = generic_independence
+		visible = {
+            original_tag = TUR
+		}
+
+		available = {
+		    is_in_faction = no
+			has_war_with = SOV
+			has_country_flag = cjc_tur_ask_for_peace_with_sov_flag
+		}
+		
+		
+		fire_only_once = yes
+		cost = 0
+		days_remove = 60
+		
+		ai_will_do = {
+			base = 100
+		}
+		
+		modifier = {
+
+		}
+
+		complete_effect = {
+		
+		}
+		remove_effect = {
+            if = {
+			    limit = {
+				    is_in_faction = no
+					has_war_with = SOV
+					has_capitulated = no
+				}
+				GER = {
+				    country_event = { id = CSR_SOV_events.2101 }
+				}
+			}
+		}
+	}
+	
+}

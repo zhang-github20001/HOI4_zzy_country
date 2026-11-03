@@ -1,0 +1,8015 @@
+PRC_new_infiltrate_system = {
+	cjc_prc_establish_state_base_AI_1_decision = {
+		icon = generic_prepare_civil_war
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			
+		}
+
+		visible = {
+			has_government = communism
+			is_ai = yes
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			
+		}
+		cost = 0
+		complete_effect = {
+			283 = {
+				set_variable = {
+					var = cjc_prc_state_base
+					value = 1
+				}
+				set_state_flag = cjc_prc_established_state_base_flag
+				custom_effect_tooltip = cjc_prc_state_base_established_tt
+			}
+			615 = {
+				set_variable = {
+					var = cjc_prc_state_base
+					value = 1
+				}
+				set_state_flag = cjc_prc_established_state_base_flag
+				custom_effect_tooltip = cjc_prc_state_base_established_tt
+			}
+			
+			
+			602 = {
+				set_variable = {
+					var = cjc_prc_state_base
+					value = 3
+				}
+				set_state_flag = cjc_prc_established_state_base_flag
+				custom_effect_tooltip = cjc_prc_state_base_established_tt
+			}
+			715 = {
+				set_variable = {
+					var = cjc_prc_state_base
+					value = 3
+				}
+				set_state_flag = cjc_prc_established_state_base_flag
+				custom_effect_tooltip = cjc_prc_state_base_established_tt
+			}
+			607 = {
+				set_variable = {
+					var = cjc_prc_state_base
+					value = 3
+				}
+				set_state_flag = cjc_prc_established_state_base_flag
+				custom_effect_tooltip = cjc_prc_state_base_established_tt
+			}
+			
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	cjc_prc_establish_state_base_decision = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		days_remove = 60
+		available = {
+			command_power > 40
+			#has_equipment = { infantry_equipment > 299 }
+			custom_trigger_tooltip = {
+				tooltip = cjc_prc_has_1_moving_point_tt
+				check_variable = { cjc_prc_moving_points > 0 }
+			}
+			FROM = {
+				not = {
+					is_controlled_by = PRC
+					has_state_flag = cjc_prc_established_state_base_flag
+					has_state_flag = cjc_prc_state_revolution_starts_flag
+				}
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_only
+		#targets = {  }
+		target_array = ROOT.core_states
+		
+		target_trigger = {
+			FROM = {
+				not = {
+					is_controlled_by = PRC
+					has_state_flag = cjc_prc_established_state_base_flag
+					has_state_flag = cjc_prc_state_revolution_starts_flag
+				}
+			}
+		}
+		modifier = {
+			political_power_cost = 0.1
+		}
+		complete_effect = {
+			add_command_power = -40
+			#add_equipment_to_stockpile = {
+			#	type = infantry_equipment
+			#	amount = -300
+			#}
+			custom_effect_tooltip = cjc_prc_loss_1_moving_point_tt
+			add_to_variable = {
+				var = cjc_prc_moving_points
+				value = -1
+			}
+			
+		}
+		remove_effect = {
+			FROM = {
+				set_variable = {
+					var = cjc_prc_state_base
+					value = 1
+				}
+				set_state_flag = cjc_prc_established_state_base_flag
+				custom_effect_tooltip = cjc_prc_state_base_established_tt
+			}
+			
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	cjc_prc_reinforce_states_base_decision = {
+		icon = generic_industry
+		cost = 0
+		days_remove = 30
+		available = {
+			command_power > 30
+			#has_equipment = { infantry_equipment > 199 }
+			custom_trigger_tooltip = {
+				tooltip = cjc_prc_has_1_moving_point_tt
+				check_variable = { cjc_prc_moving_points > 0 }
+			}
+			FROM = {
+				has_state_flag = cjc_prc_established_state_base_flag
+				not = {
+					has_state_flag = cjc_prc_state_revolution_starts_flag
+				}
+				custom_trigger_tooltip = {
+					tooltip = cjc_prc_state_base_bigger_than_2_tt
+					check_variable = { cjc_prc_state_base < 3 }
+				}
+			}
+		}
+		state_target = yes
+		on_map_mode = map_only
+		target_array = ROOT.core_states
+		
+		target_trigger = {
+			FROM = {
+				has_state_flag = cjc_prc_established_state_base_flag
+				not = {
+					is_controlled_by = PRC
+					has_state_flag = cjc_prc_state_revolution_starts_flag
+				}
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_command_power = -30
+			#add_equipment_to_stockpile = {
+			#	type = infantry_equipment
+			#	amount = -200
+			#}
+			custom_effect_tooltip = cjc_prc_loss_1_moving_point_tt
+			add_to_variable = {
+				var = cjc_prc_moving_points
+				value = -1
+			}
+			
+		}
+		remove_effect = {
+			FROM = {
+				add_to_variable = {
+					var = cjc_prc_state_base
+					value = 1
+				}
+				custom_effect_tooltip = cjc_prc_state_base_force_strengthen_tt
+			}
+			
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	cjc_prc_starts_states_revolution_decision = {
+		icon = spr_political_assassination
+		cost = 0
+		days_remove = 1
+		available = {
+			command_power > 5
+			FROM = {
+				
+				has_state_flag = cjc_prc_established_state_base_flag
+				not = {
+					has_state_flag = cjc_prc_state_revolution_starts_flag
+				}
+				custom_trigger_tooltip = {
+					tooltip = cjc_prc_state_base_bigger_than_0_tt
+					check_variable = { cjc_prc_state_base > 0 }
+				}
+				controller = {
+					or = {
+						tag = PRC
+						has_war_with = PRC
+					}
+				}
+			}
+		}
+		state_target = yes
+		on_map_mode = map_only
+		target_array = ROOT.core_states
+		
+		target_trigger = {
+			FROM = {
+				has_state_flag = cjc_prc_established_state_base_flag
+				not = {
+					has_state_flag = cjc_prc_state_revolution_starts_flag
+				}
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_command_power = -5
+			hidden_effect = {
+				division_template = {
+					name = "Revolutionary Militia Guards"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+					}
+					support = {
+						
+					}
+				}
+			}
+			FROM = {
+				if = {
+					limit = {
+						check_variable = { cjc_prc_state_base > 2 }
+					}
+					create_unit = {
+						division = "name = \"Revolutionary Militia Guards\" division_template = \"Revolutionary Militia Guards\" start_experience_factor = 0.2" 
+						owner = PRC
+						count = 3
+						allow_spawning_on_enemy_provs = yes
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { cjc_prc_state_base > 1 }
+					}
+					create_unit = {
+						division = "name = \"Revolutionary Militia Guards\" division_template = \"Revolutionary Militia Guards\" start_experience_factor = 0.2" 
+						owner = PRC
+						count = 2
+						allow_spawning_on_enemy_provs = yes
+					}
+				}
+				else = {
+					create_unit = {
+						division = "name = \"Revolutionary Militia Guards\" division_template = \"Revolutionary Militia Guards\" start_experience_factor = 0.2" 
+						owner = PRC
+						allow_spawning_on_enemy_provs = yes
+					}
+				}
+				set_state_flag = cjc_prc_state_revolution_starts_flag
+				custom_effect_tooltip = cjc_prc_state_base_revolution_starts_tt
+			}
+			
+		}
+		remove_effect = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+	}
+}
+
+PRC_socialist_reform_system = {
+	cjc_prc_socialist_reform_1_decision = {
+		cost = 50
+		days_remove = 120
+		available = {
+		    custom_trigger_tooltip = {
+				tooltip = has_prc_socialist_reform_var_tt
+				check_variable = { prc_socialist_reform_var < 10 }
+			}
+			FROM = {
+				is_controlled_by = PRC
+				has_dynamic_modifier = { modifier = cjc_prc_unindustrilized_state_modifier }
+			}
+		}
+		visible = {
+			has_government = communism
+			not = {
+				has_completed_focus = PRC_three_main_reformation
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_only
+		#targets = {  }
+		target_array = ROOT.core_states
+		
+		target_trigger = {
+			FROM = {
+				is_controlled_by = PRC
+				has_dynamic_modifier = { modifier = cjc_prc_unindustrilized_state_modifier }
+				not = {
+					has_state_flag = cjc_prc_started_socialist_reform_2_flag
+				}
+			}
+		}
+		modifier = {
+			political_power_cost = 0.1
+			stability_factor = -0.03
+		}
+		complete_effect = {
+		    add_to_variable = {
+				var = prc_socialist_reform_var
+				value = 1
+			}
+			FROM = {
+				set_state_flag = cjc_prc_started_socialist_reform_1_flag
+			}
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = 50
+				}
+			}
+		}
+		remove_effect = {
+		    add_to_variable = {
+				var = prc_socialist_reform_var
+				value = -1
+			}
+			add_to_variable = {
+				var = prc_socialist_reform_1_var
+				value = 1
+			}
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = cjc_prc_unindustrilized_state_modifier
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	
+	cjc_prc_socialist_reform_2_decision = {
+		cost = 25
+		days_remove = 90
+		available = {
+		    custom_trigger_tooltip = {
+				tooltip = has_prc_socialist_reform_var_tt
+				check_variable = { prc_socialist_reform_var < 10 }
+			}
+			FROM = {
+				is_controlled_by = PRC
+				has_dynamic_modifier = { modifier = cjc_prc_unindustrilized_state_modifier }
+			}
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_three_main_reformation
+		}
+		
+		state_target = yes
+		on_map_mode = map_only
+		#targets = {  }
+		target_array = ROOT.core_states
+		
+		target_trigger = {
+			FROM = {
+				is_controlled_by = PRC
+				has_dynamic_modifier = { modifier = cjc_prc_unindustrilized_state_modifier }
+				not = {
+					has_state_flag = cjc_prc_started_socialist_reform_1_flag
+				}
+			}
+		}
+		modifier = {
+			political_power_cost = 0.05
+			stability_factor = -0.03
+		}
+		complete_effect = {
+		    add_to_variable = {
+				var = prc_socialist_reform_var
+				value = 1
+			}
+			FROM = {
+				set_state_flag = cjc_prc_started_socialist_reform_2_flag
+			}
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = 25
+				}
+			}
+		}
+		remove_effect = {
+		    add_to_variable = {
+				var = prc_socialist_reform_var
+				value = -1
+			}
+			add_to_variable = {
+				var = prc_socialist_reform_1_var
+				value = 1
+			}
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = cjc_prc_unindustrilized_state_modifier
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+	
+}
+
+PRC_cjc_common_decesions_cat = {
+	
+	PRC_rectification_campaign_decision = { #整风运动
+		icon = generic_independence
+		available = {
+			
+		}
+
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_proletariat_arts
+		}
+
+		days_remove = 30
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			political_power_cost = 0.20
+		}
+		cost = 0
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			add_to_variable = { cjc_prc_var_committee_political_advisor_cost_factor = -0.25 }
+			add_to_variable = { cjc_prc_var_committee_trade_laws_cost_factor = -0.25 }
+			add_to_variable = { cjc_prc_var_committee_mobilization_laws_cost_factor = -0.25 }
+			add_to_variable = { cjc_prc_var_committee_economy_cost_factor = -0.25 }
+			custom_effect_tooltip = cjc_prc_dmi_redarmy_change_committee_tt
+		}
+	}
+	
+	PRC_cjc_land_redistribution_decision = { #继续土地革命
+		icon = generic_independence
+		available = {
+			
+		}
+
+		visible = {
+			has_government = communism
+			or = {
+				has_completed_focus = PRC_the_yanan_base_area_2
+				has_completed_focus = PRC_displace_base_to_zhangbei
+			}
+		}
+
+		days_remove = 30
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 20
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			#PRC_low_popular_support_level_down_cjc = yes
+			add_stability = 0.03
+			add_war_support = 0.03
+			
+			622 = {
+				add_extra_state_shared_building_slots = 2
+			}
+			611 = {
+				add_extra_state_shared_building_slots = 2
+			}
+			1046 = {
+				add_extra_state_shared_building_slots = 1
+			}
+			612 = {
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+	}
+	
+	PRC_cjc_clean_drugs_decision = { #清缴鸦片
+		icon = generic_independence
+		available = {
+			
+		}
+
+		visible = {
+			has_government = communism
+			or = {
+				has_completed_focus = PRC_the_yanan_base_area_2
+				has_completed_focus = PRC_displace_base_to_zhangbei
+			}
+		}
+
+		days_remove = 30
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 20
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			#PRC_low_popular_support_level_down_cjc = yes
+			add_stability = 0.12
+		}
+	}
+	
+	PRC_cjc_abolish_the_land_rent_decision = { #没收地主财产
+		icon = generic_independence
+		available = {
+			
+		}
+
+		visible = {
+			has_government = communism
+			or = {
+				has_completed_focus = PRC_the_yanan_base_area_2
+				has_completed_focus = PRC_displace_base_to_zhangbei
+			}
+		}
+
+		days_remove = 30
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 20
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			#PRC_low_popular_support_level_down_cjc = yes
+			add_war_support = 0.12
+		}
+	}
+	
+	PRC_cjc_yanan_oil_decision = { #延长石油
+		icon = generic_independence
+		available = {
+			
+		}
+
+		visible = {
+			has_government = communism
+			or = {
+				has_completed_focus = PRC_the_yanan_base_area_2
+				has_completed_focus = PRC_displace_base_to_zhangbei
+			}
+		}
+
+		days_remove = 30
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 20
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			622 = {
+				add_resource = {
+					type = oil
+					amount = 5
+				}
+			}
+		}
+	}
+	
+	PRC_cjc_buy_time = { #争取时间
+		icon = generic_independence
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_prc_has_1_moving_point_tt
+				check_variable = { cjc_prc_moving_points > 0 }
+			}
+			has_global_flag = cjc_jap_civilwar_started_flag
+		}
+
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_strengthen_the_control_of_dongbei
+			check_variable = { PRC_cjc_buy_time_value < 3 }
+			NOT = {
+			    has_War_with = CHI
+			}
+			CHI = {
+			    exists = yes
+			}
+			always = no
+		}
+
+		days_remove = 15
+		fire_only_once = no
+		ai_will_do = {
+			base = 100
+		}
+		modifier = {
+            political_power_cost = 0.1
+		}
+		cost = 0
+		complete_effect = {
+		    custom_effect_tooltip = cjc_prc_loss_1_moving_point_tt
+		    add_to_variable = {
+				var = cjc_prc_moving_points
+				value = -1
+			}
+			add_days_mission_timeout = {
+				mission = PRC_attack_from_kmt_mission
+				days = 20
+			}
+			if = {
+			    limit = {
+				    NOT = {
+					    has_country_flag = PRC_cjc_buy_time_flag
+					}
+				}
+				set_variable = { var = PRC_cjc_buy_time_value value = 0 }
+				set_country_flag = PRC_cjc_buy_time_flag
+			}
+		}
+		remove_effect = {
+		    custom_effect_tooltip = cjc_prc_get_1_moving_points_tt
+		    add_to_variable = {
+				var = cjc_prc_moving_points
+				value = 1
+			}
+			custom_effect_tooltip = PRC_cjc_buy_time_tt
+			add_to_variable = {
+				var = PRC_cjc_buy_time_value
+				value = 1
+			}
+		}
+	}
+	
+	prc_appeal_for_kmt_military_uprising = { #号召国民党官兵战场起义
+		icon = GFX_decision_SWI_consolidate_council_power
+		available = {
+			
+		}
+		allowed = {
+			original_tag = PRC
+		}
+
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_peoples_war_2
+			any_country = {
+				is_literally_china = yes
+				NOT = { has_government = communism }
+				has_War_with = PRC
+				exists = yes
+			}
+		}
+
+		days_remove = 90
+		fire_only_once = no
+		ai_hint_pp_cost = 1
+		ai_will_do = {
+			base = 100
+		}
+		
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 24
+				has_political_power > 24
+			}
+		}
+
+		custom_cost_text = decision_cost_CP_25_pp_25
+		
+		modifier = {
+
+		}
+		
+		complete_effect = {
+			hidden_effect = {
+				 if = {
+					limit = {
+						is_ai = no
+					}
+					add_political_power = -25
+					add_command_power = -25
+				}
+			}
+		   
+            if = {
+			    limit = {
+				    CHI = {
+					    has_War_with = PRC
+				        exists = yes
+					}
+				}
+				CHI = {
+					transfer_units_fraction= { #转移部队与装备
+						target = PRC
+						target_organization = 1
+						source_organization = 1
+		    			size = 0
+						army_ratio = 0.05  #转移陆军比例
+						keep_unit_leaders_trigger = { #什么样的将领保留在原来势力
+							always = yes 
+						}
+					}
+				}
+				add_intel = {
+					target = CHI
+					civilian_intel = 10
+					army_intel = 10
+					navy_intel = 10
+					airforce_intel = 10
+				}
+			}
+			else = {
+			    random_country = {
+				    limit = {
+					    is_literally_china = yes
+				        NOT = { has_government = communism }
+				        has_War_with = PRC
+				        exists = yes
+				    }
+				    transfer_units_fraction= { #转移部队与装备
+						target = PRC
+						target_organization = 1
+						source_organization = 1
+		    			size = 0
+						army_ratio = 0.05  #转移陆军比例
+						keep_unit_leaders_trigger = { #什么样的将领保留在原来势力
+							always = yes 
+						}
+					}
+			    }
+			}
+			
+		}
+		remove_effect = {
+			hidden_effect = {
+				country_lock_all_division_template = no
+			}
+		}
+	}
+	
+	PRC_attack_from_kmt_mission = {
+		icon = GFX_decision_border_war
+		activation = {
+		    always = no
+		}
+		
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			NOT = {
+				country_exists = CHI
+			}
+		}
+		
+		fire_only_once = yes
+		
+		is_good = no
+		
+		days_mission_timeout = 70
+		
+		timeout_effect = {
+		    custom_effect_tooltip = PRC_attack_from_kmt_mission_tt
+			
+			hidden_effect = {
+			    if = {
+			        limit = {
+				        has_country_flag = cjc_PRC_mod_9b_flag #选择完全吞并晋系军阀
+				    }
+			        XSM = {
+				        declare_war_on = {
+				            target = PRC
+				            type = annex_everything
+				        }
+			        }
+				    GSM = {
+				        declare_war_on = {
+				            target = PRC
+				            type = annex_everything
+				        }
+			        }
+				    NXM = {
+				        declare_war_on = {
+				            target = PRC
+				            type = annex_everything
+				        }
+			        }
+			    }
+			}
+			
+			CHI = {
+				declare_war_on = {
+				    target = PRC
+				    type = annex_everything
+				}
+			}
+			
+			hidden_effect = {
+				news_event = { id = cjc_news.49 }
+				play_song = "liberating_war_destroy_enemies"
+			}
+		}
+		
+		complete_effect = {
+
+		}
+	}
+	
+}
+
+PRC_cjc_156_project_decesions_cat = {
+	
+	PRC_cjc_156_tech_weapon_decision = {
+		icon = generic_independence
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_156_research_support
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.5
+			}
+			add_tech_bonus = {
+				name = cjc_support_card
+				bonus = 2.0
+				uses = 1
+				category = support_tech
+			}
+			add_tech_bonus = {
+				name = touhou_shousi_wunv
+				bonus = 2.0
+				uses = 1
+				category = infantry_weapons
+			}
+			add_tech_bonus = {
+				name = touhou_doll_factory
+				bonus = 2.0
+				uses = 2
+				category = artillery
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	PRC_cjc_156_scientists_support_decision = {
+		icon = generic_independence
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_156_research_support
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			if = {
+				limit = {
+					has_idea = PRC_156_A
+				}
+				swap_ideas = {
+					remove_idea = PRC_156_A
+					add_idea = PRC_156_C
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = PRC_156
+					add_idea = PRC_156_B
+				}
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.5
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_naval
+				value = 0.5
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.5
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	PRC_cjc_156_tech_electronic_decision = {
+		icon = generic_independence
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_156_research_support
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			add_breakthrough_progress = {
+				specialization = specialization_nuclear
+				value = 0.5
+			}
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.5
+			}
+			add_tech_bonus = {
+				name = touhou_secret_weapons
+				bonus = 1.5
+				uses = 4
+				category = electronics
+				category = nuclear
+				category = rocketry
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	PRC_cjc_156_tech_tank_decision = {
+		icon = generic_independence
+		available = {
+			has_tech = basic_medium_tank_chassis
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_156_research_support
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.8
+			}
+			add_tech_bonus = {
+				name = touhou_mingliansi_move
+				bonus = 2
+				uses = 1
+				category = motorized_equipment
+			}
+			add_tech_bonus = {
+				name = touhou_doll_factory
+				bonus = 2
+				uses = 1
+				category = armor
+			}
+			
+			if = {
+				limit = {
+					not = { has_tech = improved_medium_tank_chassis }
+				}
+				set_technology = { improved_medium_tank_chassis = 1 }
+			}
+			effect_tooltip = {
+				create_equipment_variant = {
+					name = "T-34/76"
+					type = medium_tank_chassis_2
+					parent_version = 0
+					modules = {
+						main_armament_slot = tank_medium_cannon_2
+						turret_type_slot = tank_medium_two_man_tank_turret
+						suspension_type_slot = tank_christie_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_diesel_engine
+						special_type_slot_1 = sloped_armor
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 10
+						tank_nsb_armor_upgrade = 7
+					}
+					icon = "GFX_SOV_improved_medium_tank_medium"
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_dlc = "No Step Back"
+						is_ai = no #会扰乱ai的设计逻辑
+					}
+					#T-34 tank template
+					if = {
+						limit = {
+							OR = {
+								has_tech = artillery3
+								has_tech = antitank3
+							}
+						}
+						create_equipment_variant = {
+							name = "T-34/76"
+							type = medium_tank_chassis_2
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_medium_cannon_2
+								turret_type_slot = tank_medium_two_man_tank_turret
+								suspension_type_slot = tank_christie_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = sloped_armor
+								special_type_slot_2 = additional_machine_guns
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 10
+								tank_nsb_armor_upgrade = 7
+							}
+							icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+						}
+					}
+					else_if = {
+						limit = {
+							OR = {
+								has_tech = artillery1
+								has_tech = antitank1
+							}
+						}
+						create_equipment_variant = {
+							name = "T-34/76"
+							type = medium_tank_chassis_2
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_medium_cannon
+								turret_type_slot = tank_medium_two_man_tank_turret
+								suspension_type_slot = tank_christie_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = sloped_armor
+								special_type_slot_2 = additional_machine_guns
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 10
+								tank_nsb_armor_upgrade = 7
+							}
+							icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+						}
+					}
+					else = { #Why? You ruined your T-34
+						create_equipment_variant = {
+							name = "T-34/76"
+							type = medium_tank_chassis_2
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_small_cannon_2
+								turret_type_slot = tank_medium_two_man_tank_turret
+								suspension_type_slot = tank_christie_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = sloped_armor
+								special_type_slot_2 = additional_machine_guns
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 10
+								tank_nsb_armor_upgrade = 7
+							}
+							icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+						}
+					}
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	PRC_cjc_156_tech_aircraft_decision = {
+		icon = generic_independence
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_156_research_support
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.8
+			}
+			add_tech_bonus = {
+				name = touhou_tengu_air
+				bonus = 2
+				uses = 4
+				category = air_equipment
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	PRC_cjc_156_industry_resources_decision = {
+		icon = generic_independence
+		available = {
+			controls_state = 613
+			controls_state = 600
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_156_industry_support
+		}
+
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			613 = {
+				add_resource = {
+				type = steel
+				amount = 30
+				}
+			}
+			600 = {
+				add_resource = {
+				type = tungsten
+				amount = 60
+				}
+			}
+		}
+	}
+	
+	PRC_cjc_156_rubber_and_oil_decision = {
+		icon = generic_independence
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_156_industry_support
+		}
+
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	PRC_cjc_156_factories_building_decision = {
+		icon = generic_independence
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_156_industry_support
+		}
+
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	PRC_cjc_156_shipyards_decision = {
+		icon = generic_independence
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_156_industry_support
+		}
+
+		days_remove = 60
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			add_tech_bonus = {
+				name = cjc_ship_card
+				bonus = 0.5
+				uses = 2
+				category = naval_equipment
+			}
+		}
+		remove_effect = {
+			
+			745 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			613 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+}
+
+PRC_repeat_get_army_decesions = {
+	PRC_repeat_get_army_1 = {
+		icon = generic_independence
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			has_equipment = { infantry_equipment > 19999 }
+			has_equipment = { artillery_equipment > 499 }
+		}
+
+		visible = {
+			
+		}
+
+		days_remove = 90
+
+		fire_only_once = no
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				has_equipment = { infantry_equipment < 80000 }
+			}
+		}
+		modifier = {
+
+		}
+		cost = 20
+		complete_effect = {
+			custom_effect_tooltip = PRC_repeat_get_army_1_tt
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				add_political_power = 20
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						not = { has_country_flag = prc_got_decision_pla_template_flag }
+					}
+					set_country_flag = prc_got_decision_pla_template_flag
+					cjc_PRC_standard_infantry_35_template_B = yes
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 622 }
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"PLA\" start_experience_factor = 0.2 start_equipment_factor = 0.05" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"PLA\" start_experience_factor = 0.2 start_equipment_factor = 0.05" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"PLA\" start_experience_factor = 0.2 start_equipment_factor = 0.05" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"PLA\" start_experience_factor = 0.2 start_equipment_factor = 0.05" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"PLA\" start_experience_factor = 0.2 start_equipment_factor = 0.05" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"PLA\" start_experience_factor = 0.2 start_equipment_factor = 0.05" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"PLA\" start_experience_factor = 0.2 start_equipment_factor = 0.05" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Red Army of People\" division_template = \"PLA\" start_experience_factor = 0.2 start_equipment_factor = 0.05" 
+						owner = PRC
+					}
+				}
+			}
+		}
+		
+	}
+	
+	PRC_repeat_get_army_2 = {
+		icon = generic_independence
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			
+		}
+
+		visible = {
+			
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 10
+		}
+		modifier = {
+
+		}
+		cost = 50
+		complete_effect = {
+			custom_effect_tooltip = PRC_repeat_get_army_2_tt
+			hidden_effect = {
+				division_template = {
+					name = "Militia Guards"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 1 y = 3 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+					}
+					regimental_support = {
+						fire_support = { x = 0 y = 0 }
+						fire_support = { x = 1 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 622 }
+					create_unit = {
+						division = "name = \"Militia Guards 1\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 2\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 3\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 4\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 5\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 6\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 7\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 8\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 9\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 10\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 11\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 12\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 13\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 14\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 15\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 16\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 17\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 18\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 19\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 20\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 21\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 22\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 23\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+					create_unit = {
+						division = "name = \"Militia Guards 24\" division_template = \"Militia Guards\" start_experience_factor = 0.0" 
+						owner = PRC
+					}
+				}
+			}
+		}
+		
+	}
+	
+	PRC_repeat_get_army_3 = {
+		icon = generic_independence
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			has_equipment = { medium_tank_chassis > 500 } 
+		}
+
+		visible = {
+			
+		}
+
+		days_remove = 90
+
+		fire_only_once = no
+
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 20
+		complete_effect = {
+			custom_effect_tooltip = PRC_repeat_get_army_3_tt
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				add_political_power = 20
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						not = { has_country_flag = prc_got_decision_pla_template_armor_flag }
+					}
+					set_country_flag = prc_got_decision_pla_template_armor_flag
+					division_template = {
+						name = "Expiremental Armor Dvision"
+						regiments = {
+							medium_armor = { x = 0 y = 0 }
+							medium_armor = { x = 0 y = 1 }
+							medium_armor = { x = 0 y = 2 }
+							medium_armor = { x = 0 y = 3 }
+							medium_armor = { x = 1 y = 0 }
+							medium_armor = { x = 1 y = 1 }
+							medium_armor = { x = 1 y = 2 }
+							medium_armor = { x = 1 y = 3 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							infantry = { x = 2 y = 3 }
+							infantry = { x = 3 y = 0 }
+							infantry = { x = 3 y = 1 }
+							infantry = { x = 3 y = 2 }
+							infantry = { x = 4 y = 0 }
+							infantry = { x = 4 y = 1 }
+							infantry = { x = 4 y = 2 }
+						}
+						regimental_support = {
+							medium_tank_destroyer_support = { x = 0 y = 0 }
+							medium_tank_destroyer_support = { x = 1 y = 0 }
+							anti_air_battery = { x = 2 y = 0 }
+							anti_air_battery = { x = 3 y = 0 }
+							anti_air_battery = { x = 4 y = 0 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							recon = { x = 0 y = 1 }
+							field_hospital = { x = 0 y = 2 }
+							logistics_company = { x = 0 y = 3 }
+							maintenance_company = { x = 0 y = 4 }
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 622 }
+					create_unit = {
+						division = "name = \"Red Army Armor Guard\" division_template = \"Expiremental Armor Dvision\" start_experience_factor = 0.2 start_equipment_factor = 0.1" 
+						owner = PRC
+					}
+				}
+			}
+		}
+		
+	}
+	
+	PRC_fortilize_our_land_decision = {
+		icon = generic_industry
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+		}
+		visible = {
+			has_government = communism
+			has_country_flag = PRC_unlock_fortilize_our_land_flag
+			any_core_state = {
+				not = {
+					has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+				}
+			}
+		}
+		cost = 20
+		fire_only_once = no
+		days_remove = 15
+		ai_will_do = {
+			factor = 0 #200
+		}
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			every_core_state = {
+				limit = {
+					not = {
+						has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_america_state_modifier_fortilized_state
+				}
+			}
+			unlock_decision_tooltip = PRC_remove_fortilize_state_decision
+		}
+	}
+	
+	PRC_remove_fortilize_state_decision = {
+		icon = generic_industry
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			any_core_state = {
+				has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+			}
+		}
+		cost = 20
+		fire_only_once = no
+		days_remove = 1
+		ai_will_do = {
+			factor = 0 #200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			every_core_state = {
+				limit = {
+					has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+				}
+				remove_dynamic_modifier = {
+					modifier = cjc_america_state_modifier_fortilized_state
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+
+}
+
+PRC_volunteer_support = {
+	
+	PRC_dominate_the_east_asia_revolution_decision = {
+		icon = generic_operation
+		available = {
+		    is_in_faction_with = JAP
+			not = {
+				is_in_faction_with = SOV
+			}
+			is_faction_leader = no
+		}
+
+		visible = {
+			has_government = communism
+			has_global_flag = cjc_asian_communist_solidarity_ready_flag
+			not = {
+				is_in_faction_with = SOV
+			}
+			is_faction_leader = no
+		}
+
+		days_remove = 1
+
+		fire_only_once = no
+
+		ai_will_do = {
+			factor = 0
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+		    set_faction_leader = yes
+		}
+		
+		remove_effect = {
+			
+		}
+	}
+	
+	
+    PRC_collaboration_with_the_japanese = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+		available = {
+		    has_completed_focus = PRC_invite_foreign_investors
+			JAP = { has_government = ROOT }
+			not = {
+				has_War_with = JAP
+			}
+		}
+
+		visible = {
+			has_government = communism
+		}
+
+		days_remove = 20
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+
+		}
+		cost = 20
+		complete_effect = {
+		    
+		}
+		
+		remove_effect = {
+			set_country_flag = PRC_collaboration_with_the_japanese_flag
+			add_political_power = 30
+			JAP = { country_event = JAP_mod.4 }
+			custom_effect_tooltip = PRC_collaboration_with_the_japanese_tt
+			diplomatic_relation = {
+				country = JAP
+				relation = non_aggression_pact
+				active = yes
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			PRC = {
+				add_ai_strategy = {
+					type = alliance
+					id = JAP
+					value = 100
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = JAP
+					value = 100
+				}
+				add_ai_strategy = {
+					type = protect
+					id = JAP
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = JAP
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = JAP
+					value = 100
+				}
+			}
+			JAP = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CHI_collaboration_with_the_japanese
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = ROOT
+					value = 9000
+				}
+				add_ai_strategy = {
+					type = alliance
+					id = ROOT
+					value = 9000
+				}
+				add_ai_strategy = {
+					type = protect
+					id = ROOT
+					value = 9000
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = ROOT
+					value = 9000
+				}
+				add_ai_strategy = {
+					type = support
+					id = ROOT
+					value = 9000
+				}
+			}
+		}
+	}
+	
+	PRC_mission_to_the_soviet_union = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+		available = {
+		    has_completed_focus = PRC_invite_foreign_investors
+			SOV = { has_government = ROOT }
+			not = {
+				has_War_with = SOV
+			}
+		}
+
+		visible = {
+			has_government = communism
+		}
+
+		days_remove = 35
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+
+		}
+		cost = 35
+		complete_effect = {
+		    
+		}
+		
+		remove_effect = {
+			set_country_flag = PRC_mission_to_the_soviet_union_flag
+			add_political_power = 30
+			diplomatic_relation = {
+				country = SOV
+				relation = non_aggression_pact
+				active = yes
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			PRC = {
+				add_ai_strategy = {
+					type = befriend
+					id = SOV
+					value = 50
+				}
+				add_ai_strategy = {
+					type = protect
+					id = SOV
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = SOV
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = SOV
+					value = 100
+				}
+			}
+			SOV = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CHI_mission_to_the_soviet_union
+				}
+				add_ai_strategy = {
+					type = alliance
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = protect
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = ROOT
+					value = 100
+				}
+			}
+		}
+	}
+	
+	PRC_mission_to_the_us = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+		available = {
+		    has_completed_focus = PRC_invite_foreign_investors
+			or = {
+				and = {
+					CAN = {
+						has_government = ROOT
+						has_completed_focus = CAN_socialist_union_of_north_america
+					}
+					not = {
+						has_War_with = CAN
+					}
+				}
+				and = {
+					USA = { has_government = ROOT }
+					not = {
+						has_War_with = USA
+					}
+				}
+			}
+		}
+
+		visible = {
+			has_government = communism
+		}
+
+		days_remove = 35
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+
+		}
+		cost = 35
+		complete_effect = {
+		    
+		}
+		
+		remove_effect = {
+			set_country_flag = PRC_mission_to_the_us_flag
+			add_political_power = 30
+			if = {
+				limit = {
+					CAN = {
+						has_government = ROOT
+						has_completed_focus = CAN_socialist_union_of_north_america
+					}
+					not = {
+						has_War_with = CAN
+					}
+				}
+				diplomatic_relation = {
+					country = CAN
+					relation = non_aggression_pact
+					active = yes
+				}
+				PRC = {
+					add_ai_strategy = {
+						type = alliance
+						id = CAN
+						value = 100
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = CAN
+						value = 100
+					}
+					add_ai_strategy = {
+						type = protect
+						id = CAN
+						value = 100
+					}
+					add_ai_strategy = {
+						type = send_volunteers_desire
+						id = CAN
+						value = 100
+					}
+					add_ai_strategy = {
+						type = support
+						id = CAN
+						value = 100
+					}
+				}
+				CAN = {
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = CHI_mission_to_the_us
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = ROOT
+						value = 100
+					}
+					add_ai_strategy = {
+						type = protect
+						id = ROOT
+						value = 100
+					}
+					add_ai_strategy = {
+						type = send_volunteers_desire
+						id = ROOT
+						value = 100
+					}
+					add_ai_strategy = {
+						type = support
+						id = ROOT
+						value = 100
+					}
+				}
+			}
+			else = {
+				diplomatic_relation = {
+					country = USA
+					relation = non_aggression_pact
+					active = yes
+				}
+				PRC = {
+					add_ai_strategy = {
+						type = alliance
+						id = USA
+						value = 100
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = USA
+						value = 100
+					}
+					add_ai_strategy = {
+						type = protect
+						id = USA
+						value = 100
+					}
+					add_ai_strategy = {
+						type = send_volunteers_desire
+						id = USA
+						value = 100
+					}
+					add_ai_strategy = {
+						type = support
+						id = USA
+						value = 100
+					}
+				}
+				USA = {
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = CHI_mission_to_the_us
+					}
+					add_ai_strategy = {
+						type = alliance
+						id = ROOT
+						value = 100
+					}
+					add_ai_strategy = {
+						type = protect
+						id = ROOT
+						value = 100
+					}
+					add_ai_strategy = {
+						type = send_volunteers_desire
+						id = ROOT
+						value = 100
+					}
+					add_ai_strategy = {
+						type = support
+						id = ROOT
+						value = 100
+					}
+				}
+			}
+			
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+	
+	PRC_british_cooperation = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+		available = {
+		    has_completed_focus = PRC_invite_foreign_investors
+			ENG = { has_government = ROOT }
+			not = {
+				has_War_with = ENG
+			}
+		}
+
+		visible = {
+			has_government = communism
+		}
+
+		days_remove = 35
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+
+		}
+		cost = 35
+		complete_effect = {
+		    
+		}
+		
+		remove_effect = {
+			set_country_flag = PRC_british_cooperation_flag
+			add_political_power = 30
+			diplomatic_relation = {
+				country = ENG
+				relation = non_aggression_pact
+				active = yes
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			PRC = {
+				add_ai_strategy = {
+					type = alliance
+					id = ENG
+					value = 100
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = ENG
+					value = 100
+				}
+				add_ai_strategy = {
+					type = protect
+					id = ENG
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = ENG
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = ENG
+					value = 100
+				}
+			}
+			ENG = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CHI_british_cooperation
+				}
+				add_ai_strategy = {
+					type = alliance
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = protect
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = ROOT
+					value = 100
+				}
+			}
+		}
+	}
+	
+	PRC_reach_out_to_france = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+		available = {
+		    has_completed_focus = PRC_invite_foreign_investors
+			FRA = { has_government = ROOT }
+			not = {
+				has_War_with = FRA
+			}
+		}
+
+		visible = {
+			has_government = communism
+		}
+
+		days_remove = 35
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+
+		}
+		cost = 35
+		complete_effect = {
+		    
+		}
+		
+		remove_effect = {
+			set_country_flag = PRC_reach_out_to_france_flag
+			add_political_power = 30
+			diplomatic_relation = {
+				country = FRA
+				relation = non_aggression_pact
+				active = yes
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			PRC = {
+				add_ai_strategy = {
+					type = alliance
+					id = FRA
+					value = 100
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = FRA
+					value = 100
+				}
+				add_ai_strategy = {
+					type = protect
+					id = FRA
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = FRA
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = FRA
+					value = 100
+				}
+			}
+			FRA = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CHI_reach_out_to_france
+				}
+				add_ai_strategy = {
+					type = alliance
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = protect
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = ROOT
+					value = 100
+				}
+			}
+		}
+	}
+
+    PRC_mission_to_germany = {
+		icon = GFX_decision_hol_exchange_intelligence_data
+		available = {
+		    has_completed_focus = PRC_invite_foreign_investors
+			GER = { has_government = ROOT }
+			not = {
+				has_War_with = GER
+			}
+		}
+
+		visible = {
+			has_government = communism
+		}
+
+		days_remove = 35
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+
+		}
+		cost = 35
+		complete_effect = {
+		    
+		}
+		
+		remove_effect = {
+			set_country_flag = PRC_mission_to_germany_flag
+			add_political_power = 30
+			diplomatic_relation = {
+				country = GER
+				relation = non_aggression_pact
+				active = yes
+			}
+			add_offsite_building = { type = arms_factory level = 2 }
+			PRC = {
+				add_ai_strategy = {
+					type = alliance
+					id = GER
+					value = 100
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = GER
+					value = 100
+				}
+				add_ai_strategy = {
+					type = protect
+					id = GER
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = GER
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = GER
+					value = 100
+				}
+			}
+			GER = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = CHI_mission_to_germany
+				}
+				add_ai_strategy = {
+					type = alliance
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = protect
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = send_volunteers_desire
+					id = ROOT
+					value = 100
+				}
+				add_ai_strategy = {
+					type = support
+					id = ROOT
+					value = 100
+				}
+			}
+		}
+	}
+
+	prc_support_resources_to_allies_decision = {
+		cost = 0
+		
+		days_remove = 360
+		available = {
+			num_of_civilian_factories_available_for_projects > 9
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_heavy_industry
+		}
+		target_array = global.countries
+		target_root_trigger = { original_tag = PRC }
+		target_trigger = {
+			from = {
+				is_in_faction_with = root
+				has_government = communism
+			}
+		}
+		fire_only_once = no
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			FROM = {
+				#random_core_state = {
+				#	limit = {
+				#		is_capital = yes
+				#		is_owned_by = FROM
+				#	}
+				#	add_dynamic_modifier = {
+				#		modifier = cjc_prc_support_resources_state_modifier
+				#		scope = from
+				#	}
+				#}
+				add_ideas = PRC_idea_resources_to_allies
+				if = {
+					limit = {
+						not = {
+							has_country_flag = cjc_we_accepted_prc_resources_support_flag
+						}
+					}
+					set_country_flag = cjc_we_accepted_prc_resources_support_flag
+				}
+			}
+		}
+		remove_effect = {
+			FROM = {
+				#random_core_state = {
+				#	limit = {
+				#		has_dynamic_modifier = { modifier = cjc_prc_support_resources_state_modifier }
+				#		is_owned_by = FROM
+				#	}
+				#	remove_dynamic_modifier = {
+				#		modifier = cjc_prc_support_resources_state_modifier
+				#	}
+				#}
+				remove_ideas = PRC_idea_resources_to_allies
+			}
+		}
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				from = {
+					is_major = no
+					is_ai = yes
+				}
+			}
+		}
+	}
+	
+	prc_support_goods_to_allies_decision = {
+		cost = 0
+		
+		days_remove = 360
+		available = {
+			num_of_civilian_factories_available_for_projects > 9
+		}
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_support_agriculture_goods
+		}
+		target_array = global.countries
+		target_root_trigger = { original_tag = PRC }
+		target_trigger = {
+			from = {
+				is_in_faction_with = root
+				has_government = communism
+			}
+		}
+		fire_only_once = no
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			FROM = {
+				add_ideas = PRC_support_goods_idea
+				if = {
+					limit = {
+						not = {
+							has_country_flag = cjc_we_accepted_prc_goods_support_flag
+						}
+					}
+					set_country_flag = cjc_we_accepted_prc_goods_support_flag
+				}
+			}
+		}
+		remove_effect = {
+			FROM = {
+				remove_ideas = PRC_support_goods_idea
+			}
+		}
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				from = {
+					is_major = no
+					is_ai = yes
+				}
+			}
+		}
+	}
+	
+	volunteer_support_JAP = {
+		icon = generic_independence
+		available = {
+			has_equipment = { infantry_equipment > 1499 }
+
+		}
+
+		visible = {
+			has_government = communism
+			country_exists = JAP
+			JAP = { has_government = communism }
+			JAP = { has_civil_war = yes }
+		}
+
+		days_remove = 90
+
+		fire_only_once = no
+
+		ai_will_do = {
+			factor = 50
+			modifier = {
+				factor = 0
+				has_equipment = { infantry_equipment < 5000 }
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = cjc_prc_has_sent_guns_first_time_flag
+			}
+		}
+		modifier = {
+
+		}
+		cost = 5
+		complete_effect = {
+			PRC = { 
+				send_equipment = {
+					target = JAP
+					equipment = infantry_equipment
+					amount = 1500
+					old_prioritised = yes
+				}
+			}
+			if = {
+				limit = {
+					not = { has_country_flag = cjc_prc_has_sent_guns_first_time_flag }
+				}
+				set_country_flag = cjc_prc_has_sent_guns_first_time_flag
+			}
+			
+			JAP = { 
+				country_event = JAP_mod.2 
+			}
+			
+		}
+		
+		
+		
+	}
+	
+	prc_east_asia_supply_battle_strategy = {
+		icon = generic_independence
+		available = {
+			has_army_experience > 10
+			cjc_east_asia_is_not_peace = yes
+		}
+
+		visible = {
+			cjc_east_asia_is_not_peace = yes
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+		}
+		modifier = {
+
+		}
+		cost = 10
+		complete_effect = {
+			army_experience = -10
+			add_ideas = cjc_idea_special_supply
+			unlock_decision_tooltip = prc_end_east_asia_supply_battle_strategy
+		}
+		
+	}
+	
+	prc_end_east_asia_supply_battle_strategy = {
+		icon = generic_independence
+		available = {
+			has_idea = cjc_idea_special_supply
+		}
+
+		visible = {
+			has_idea = cjc_idea_special_supply
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+		}
+		modifier = {
+
+		}
+		cost = 10
+		complete_effect = {
+			remove_ideas = cjc_idea_special_supply
+		}
+		
+	}
+	
+	invite_JAP_to_comintern = {
+		icon = generic_independence
+		available = {
+			JAP = {
+				has_civil_war = no
+			}
+		}
+
+		visible = {
+			has_government = communism
+			country_exists = JAP
+			JAP = { 
+				has_government = communism
+				is_ai = yes
+				is_in_faction = no
+			}
+			is_in_faction_with = SOV
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+		}
+		modifier = {
+
+		}
+		cost = 10
+		complete_effect = {
+			JAP = { 
+				country_event = cjc_common.29
+			}
+		}
+		
+	}
+	
+	volunteer_support_SOV = {
+		icon = generic_independence
+		available = {
+			has_equipment = { infantry_equipment > 10999 }
+			has_equipment = { artillery_equipment > 399 }
+		}
+
+		visible = {
+			has_government = communism
+			country_exists = SOV
+			SOV = { has_government = communism }
+			SOV = { has_war_with = GER }
+		}
+
+		days_remove = 30
+
+		fire_only_once = no
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				has_equipment = { infantry_equipment < 80000 }
+			}
+			modifier = {
+				factor = 0
+				has_equipment = { artillery_equipment < 5000 }
+			}
+		}
+		modifier = {
+
+		}
+		cost = 5
+		complete_effect = {
+			PRC = { 
+				send_equipment = {
+					target = SOV
+					equipment = infantry_equipment
+					amount = 10000
+					old_prioritised = yes
+				}
+				send_equipment = {
+					target = SOV
+					equipment = artillery_equipment
+					amount = 300
+					old_prioritised = yes
+				}
+			}
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				add_political_power = 5
+			}
+		}
+	}
+	
+	#volunteer_support_attack_men = {
+	#	icon = generic_independence
+	#	available = {
+	#		NOT = {
+	#			country_exists = SHX
+	#		}
+	#		has_army_manpower = { size > 99999 }
+	#		JAP = {
+	#			has_civil_war = no
+	#			has_government = communism
+	#		}
+	#	}
+
+	#	visible = {
+	#		has_government = communism
+	#		country_exists = JAP
+	#		country_exists = MEN
+	#		has_completed_focus = PRC_exploit_the_weak_neighbours
+	#	}
+
+	#	days_remove = 10
+
+	#	fire_only_once = yes
+
+	#	ai_will_do = {
+	#		factor = 200
+	#	}
+	#	modifier = {
+
+	#	}
+	#	cost = 15
+	#	complete_effect = {
+
+	#	}
+		
+	#	remove_effect = {
+	#		diplomatic_relation = {
+	#			country = MON
+	#			relation = military_access
+	#			active = yes
+	#		}
+	#		MON = {
+	#			diplomatic_relation = {
+	#				country = PRC
+	#				relation = military_access
+	#				active = yes
+	#			}
+	#		}
+	#		create_wargoal = {
+	#			type = annex_everything
+	#			target = MEN				
+	#			expire = 0
+	#		}
+		
+	#	}
+		
+		
+	#}
+	
+	volunteer_support_attack_man = {
+		icon = generic_independence
+		available = {
+			NOT = {
+				country_exists = SHX
+				country_exists = XSM
+			}
+			has_army_manpower = { size > 149999 }
+			JAP = { has_civil_war = no }
+		}
+
+		visible = {
+			has_government = communism
+			country_exists = JAP
+			country_exists = MAN
+			JAP = { has_government = communism }
+		}
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+		}
+		modifier = {
+
+		}
+		cost = 20
+		complete_effect = {
+
+		}
+		
+		remove_effect = {
+			create_wargoal = {
+				type = annex_everything
+				target = MAN				
+				expire = 0
+			}
+		
+		}
+		
+		
+	}
+	
+	volunteer_support_attack_ger = {
+		icon = generic_independence
+		available = {
+			has_army_manpower = { size > 799999 }
+			SOV = { has_War_with = GER }
+			SOV = { surrender_progress > 0.15 }
+		}
+
+		visible = {
+			has_government = communism
+			country_exists = SOV
+			not = { has_war_with = GER }
+		}
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				SOV = { surrender_progress < 0.50 }
+			}
+		}
+		modifier = {
+
+		}
+		cost = 30
+		complete_effect = {
+
+		}
+		
+		remove_effect = {
+			
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = GER			
+				expire = 0
+			}
+		
+		}
+		
+		
+	}
+	
+	cjc_prc_the_support_from_comintern_training = {
+		icon = generic_independence
+		available = {
+			any_country = {
+				not = {
+					tag = PRC
+					has_war_with = PRC
+				}
+				is_major = yes
+				has_government = communism
+			}
+			command_power > 14
+		}
+
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_comintern_advisor
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+
+		}
+		cost = 30
+		complete_effect = {
+			add_command_power = -15
+			army_experience = 20
+			air_experience = 5
+			add_mastery = {
+				amount = 15
+			}
+		}
+		
+		remove_effect = {
+			
+		}
+		
+	}
+	
+	cjc_prc_the_support_from_comintern_trains = {
+		icon = generic_independence
+		available = {
+			or = {
+				is_neighbor_of = SOV
+				is_neighbor_of = MON
+			}
+			SOV = {
+				not = {
+					has_war_with = PRC
+				}
+				has_government = communism
+			}
+		}
+
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_comintern_advisor
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 150
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			SOV = { country_event = { id = cjc_mod_PRC.12 days = 1 } }
+			custom_effect_tooltip = cjc_sov_will_give_us_trains_tt
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = 15
+				}
+			}
+		}
+		
+		remove_effect = {
+			
+		}
+		
+	}
+	
+	cjc_prc_the_support_from_comintern_trucks = {
+		icon = generic_independence
+		available = {
+			or = {
+				is_neighbor_of = SOV
+				is_neighbor_of = MON
+			}
+			SOV = {
+				not = {
+					has_war_with = PRC
+				}
+				has_government = communism
+			}
+		}
+
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_comintern_advisor
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 80
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			SOV = { country_event = { id = cjc_mod_PRC.13 days = 1 } }
+			custom_effect_tooltip = cjc_sov_will_give_us_trucks_tt
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = 15
+				}
+			}
+		}
+		
+		remove_effect = {
+			
+		}
+		
+	}
+	
+	cjc_prc_the_support_from_comintern_convoys = {
+		icon = generic_independence
+		available = {
+			JAP = {
+				not = {
+					has_war_with = PRC
+				}
+				has_government = communism
+				has_equipment = { convoy > 30 }
+			}
+		}
+
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_comintern_advisor
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			JAP = { country_event = { id = cjc_mod_PRC.15 days = 1 } }
+			custom_effect_tooltip = cjc_jap_will_give_us_convoys_tt
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = 15
+				}
+			}
+		}
+		
+		remove_effect = {
+			
+		}
+		
+	}
+	
+	cjc_prc_the_support_from_comintern_guns = {
+		icon = generic_independence
+		available = {
+			or = {
+				is_neighbor_of = SOV
+				is_neighbor_of = MON
+			}
+			SOV = {
+				not = {
+					has_war_with = PRC
+				}
+				has_government = communism
+				#has_equipment = { infantry_equipment > 2999 }
+			}
+		}
+
+		visible = {
+			has_government = communism
+			has_completed_focus = PRC_comintern_advisor
+		}
+
+		days_remove = 1
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 80
+		}
+		modifier = {
+
+		}
+		cost = 25
+		complete_effect = {
+			SOV = { country_event = { id = cjc_mod_PRC.14 days = 1 } }
+			custom_effect_tooltip = cjc_sov_will_give_us_guns_tt
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = 15
+				}
+			}
+		}
+		
+		remove_effect = {
+			
+		}
+		
+	}
+	
+	cjc_prc_improve_social_welfare = {
+		icon = generic_independence
+		available = {
+			
+		}
+
+		visible = {
+			has_completed_focus = PRC_three_reformation_finished
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 30
+		}
+		modifier = {
+
+		}
+		cost = 50
+		complete_effect = {
+			#swap_ideas = {
+			#	remove_idea = PRC_idea_socialist_new_china
+			#	add_idea = PRC_idea_socialist_new_china_2
+			#}
+			add_to_variable = { cjc_prc_var_committee_consumer_goods_factor = 0.1 }
+			add_to_variable = { cjc_prc_var_committee_research_speed_factor = 0.05 }
+			add_to_variable = { cjc_prc_var_committee_MONTHLY_POPULATION = 0.25 }
+			add_to_variable = { cjc_prc_var_committee_stability_factor = 0.1 }
+			custom_effect_tooltip = cjc_prc_dmi_committee_new_china_2_tt
+			add_to_variable = { cjc_prc_var_industry_production_speed_buildings_factor = 0.05 }
+			add_to_variable = { cjc_prc_var_industry_industrial_capacity_factory = 0.1 }
+			add_to_variable = { cjc_prc_var_industry_industrial_capacity_dockyard = 0.1 }
+			custom_effect_tooltip = cjc_prc_dmi_industry_new_china_2_tt
+		}
+		
+	}
+	
+	#PRC_AI_kill_xsm = { #AI吃完三马
+
+	#	icon = generic_independence
+
+	#	available = {
+	#		has_completed_focus = PRC_exploit_the_weak_neighbours
+	#		country_exists = XSM
+	#		not = {
+	#			has_war_with = XSM
+	#		}
+	#		XSM = {
+	#			any_core_state = {
+	#				is_owned_and_controlled_by = PRC
+	#			}
+	#		}
+			
+	#	}
+	#	visible = {
+	#		is_ai = yes
+	#	}
+	#	cost = 0
+	#	fire_only_once = yes
+	#	days_remove = 1
+	#	ai_will_do = {
+	#		factor = 200
+	#	}
+	#	modifier = {
+	#		
+	#	}
+	#	complete_effect = {
+	#		PRC = {
+	#			annex_country = {
+	#				target = XSM
+	#				#transfer_troops = yes
+	#			}
+	#		}
+	#	}
+	#}
+	
+	PRC_AI_liberating_war_started = { #AI吃完校长
+
+		icon = generic_independence
+
+		available = {
+			#has_completed_focus = PRC_liberating_war
+			has_war_with = CHI
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_ai_started_liberating_war_flag
+		}
+	}
+	
+	PRC_AI_kill_chi = { #AI吃完校长
+
+		icon = generic_independence
+
+		available = {
+			#has_completed_focus = PRC_liberating_war
+			has_government = communism
+			exists = yes
+			any_country = {
+				original_tag = CHI
+				exists = yes
+				not = {
+					has_war_with = PRC
+				}
+			}
+			has_country_flag = cjc_prc_ai_started_liberating_war_flag
+			
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			#PRC = {
+			#	annex_country = {
+			#		target = CHI
+			#		#transfer_troops = yes
+			#	}
+			#}
+			every_country_with_original_tag = {
+				original_tag_to_check = CHI
+				PRC = {
+					annex_country = {
+						target = PREV
+					}
+				}
+			}
+		}
+	}
+	
+	#PRC_AI_kill_shx_after_xsm = { #AI打阎锡山
+
+	#	icon = generic_independence
+
+	#	available = {
+	#		has_completed_focus = PRC_exploit_the_weak_neighbours
+	#		country_exists = SHX
+	#		and = {
+	#			has_full_control_of_state = 616
+	#			has_full_control_of_state = 283
+	#		}
+	#		not = { country_exists = XSM }
+	#		not = {
+	#			has_war_with = SHX
+	#		}
+	#		
+	#	}
+	#	visible = {
+	#		is_ai = yes
+	#	}
+	#	cost = 0
+	#	fire_only_once = yes
+	#	days_remove = 1
+	#	ai_will_do = {
+	#		factor = 200
+	#	}
+	#	modifier = {
+	#		
+	#	}
+	#	complete_effect = {
+	#		if = {
+	#			limit = {
+	#				SHX = { can_ROOT_get_wargoal_on_THIS = yes }
+	#			}
+	#			create_wargoal = {
+	#				type = annex_everything
+	#				target = SHX
+	#			}
+	#			country_event = { id = cjc_mod_PRC.503 days = 50 }
+	#		}
+	#	}
+	#}
+	
+	PRC_AI_hate_nazi_germany = {
+
+		icon = generic_independence
+
+		available = {
+			any_country = {
+				is_in_faction_with = PRC
+				has_War_with = GER
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			PRC = {
+				add_ai_strategy = {
+					type = antagonize
+					id = GER
+					value = 300
+				}
+				add_ai_strategy = {
+					type = protect
+					id = JAP
+					value = 300
+				}
+				if = {
+					limit = {
+						SOV = {
+							has_government = communism
+						}
+					}
+					add_ai_strategy = {
+						type = protect
+						id = SOV
+						value = 300
+					}
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+	PRC_AI_hate_nazi_germany_2 = {
+
+		icon = generic_independence
+
+		available = {
+			any_country = {
+				is_in_faction_with = PRC
+				has_War_with = GER
+				is_ai = yes
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 20
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					any_country = {
+						is_in_faction_with = PRC
+						is_ai = yes
+						has_War_with = GER
+					}
+					not = {
+						has_War_with = GER
+					}
+				}
+				declare_war_on = {
+					type = liberate_wargoal
+					target = GER
+				}
+			}
+		}
+	}
+	
+	
+}
+
+PRC_mine_resources = {
+	PRC_mine_north_resources = {
+		icon = oil
+
+		allowed = {
+			original_tag = PRC
+		}
+
+		available = {
+			controls_state = 608
+			controls_state = 615
+		}
+
+		visible = {
+			or = {
+				has_completed_focus = PRC_resources_research
+				has_country_flag = PRC_can_mine_all_resources_flag
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		complete_effect = {
+			
+		}
+		
+		remove_effect = {
+			608 = {
+				add_resource = {
+				type = steel
+				amount = 15
+				}
+			}
+			615 = {
+				add_resource = {
+				type = steel
+				amount = 12
+				}
+			}
+			set_country_flag = PRC_found_north_steel
+			unlock_decision_tooltip = PRC_mine_more_north_resources
+			
+		}
+	}
+	
+	PRC_mine_more_north_resources = {
+		icon = oil
+
+		allowed = {
+			original_tag = PRC
+		}
+
+		available = {
+			controls_state = 608
+			controls_state = 615
+		}
+
+		visible = {
+			has_country_flag = PRC_found_north_steel
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		remove_effect = {
+			608 = {
+				add_resource = {
+				type = steel
+				amount = 10
+				}
+			}
+			615 = {
+				add_resource = {
+				type = steel
+				amount = 10
+				}
+			}
+		}
+	}
+	
+	PRC_mine_south_resources = {
+		icon = oil
+
+		allowed = {
+			original_tag = PRC
+		}
+
+		available = {
+			controls_state = 600
+			controls_state = 603
+			controls_state = 325
+		}
+
+		visible = {
+			or = {
+				has_completed_focus = PRC_resources_research
+				has_country_flag = PRC_can_mine_all_resources_flag
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		remove_effect = {
+			600 = {
+				add_resource = {
+				type = aluminium
+				amount = 12
+				}
+			}
+			603 = {
+				add_resource = {
+				type = tungsten
+				amount = 30
+				}
+			}
+			602 = {
+				add_resource = {
+				type = tungsten
+				amount = 60
+				}
+			}
+			599 = {
+				add_resource = {
+				type = tungsten
+				amount = 30
+				}
+			}
+			325 = {
+				add_resource = {
+				type = rubber
+				amount = 8
+				}
+			}
+		}
+	}
+	
+	PRC_mine_west_resources = {
+		icon = oil
+
+		allowed = {
+			original_tag = PRC
+		}
+
+		available = {
+			controls_state = 755
+			controls_state = 287
+		}
+
+		visible = {
+			or = {
+				has_completed_focus = PRC_resources_research
+				has_country_flag = PRC_can_mine_all_resources_flag
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		remove_effect = {
+			755 = {
+				add_resource = {
+				type = chromium
+				amount = 17
+				}
+			}
+			287 = {
+				add_resource = {
+				type = oil
+				amount = 6
+				}
+			}
+			set_country_flag = PRC_mine_west_resources_flag
+			unlock_decision_tooltip = PRC_mine_more_west_resources
+		}
+	}
+	
+	PRC_mine_more_west_resources = {
+		icon = oil
+
+		allowed = {
+			original_tag = PRC
+		}
+
+		available = {
+			controls_state = 759
+			controls_state = 754
+		}
+
+		visible = {
+			has_country_flag = PRC_mine_west_resources_flag
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		remove_effect = {
+			759 = {
+				add_resource = {
+				type = oil
+				amount = 13
+				}
+			}
+			754 = {
+				add_resource = {
+				type = chromium
+				amount = 25
+				}
+			}
+		}
+	}
+	
+	PRC_mine_east_resources = {
+		icon = oil
+
+		allowed = {
+			original_tag = PRC
+		}
+
+		available = {
+			controls_state = 610
+			controls_state = 716
+		}
+
+		visible = {
+			or = {
+				has_completed_focus = PRC_resources_research
+				has_country_flag = PRC_can_mine_all_resources_flag
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		complete_effect = {
+			610 = {
+				add_resource = {
+				type = steel
+				amount = 20
+				}
+			}
+			716 = {
+				add_resource = {
+				type = oil
+				amount = 8
+				}
+			}
+		}
+	}
+	
+	PRC_keep_develope_steel_industry_decision = {
+		icon = steel
+
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 20
+			has_tech = excavation5
+		}
+		visible = {
+			has_completed_focus = PRC_north_resources_expand
+		}
+
+		fire_only_once = no
+		cost = 15
+		days_remove = 90
+
+		modifier = {
+			civilian_factory_use = 10
+			consumer_goods_factor = 0.05
+		}
+
+		ai_will_do = {
+			factor = 200
+			modifier = {
+				factor = 0
+				date < 1944.6.1
+			}
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = { limit = { is_ai = yes } }
+				add_political_power = 10
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = PRC_keep_develope_steel_industry_tt
+			random_core_state = {
+				limit = {
+					is_owned_by = ROOT
+					is_fully_controlled_by = ROOT
+					is_core_of = ROOT
+					steel > 30
+				}
+				add_resource = {
+					type = steel
+					amount = 15
+				}
+			}
+		}
+	}
+	
+	PRC_keep_develope_coal_industry_decision = {
+		icon = coal
+
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 20
+			has_tech = excavation5
+		}
+		visible = {
+			has_completed_focus = PRC_charcoal_oil
+		}
+
+		fire_only_once = no
+		cost = 15
+		days_remove = 90
+
+		modifier = {
+			civilian_factory_use = 10
+			consumer_goods_factor = 0.05
+		}
+
+		ai_will_do = {
+			factor = 200
+			modifier = {
+				factor = 0
+				date < 1944.6.1
+			}
+		}
+
+		complete_effect = {
+			hidden_effect = {
+				if = { limit = { is_ai = yes } }
+				add_political_power = 10
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = PRC_keep_develope_coal_industry_tt
+			random_core_state = {
+				limit = {
+					is_owned_by = ROOT
+					is_fully_controlled_by = ROOT
+					is_core_of = ROOT
+					coal > 25
+				}
+				add_resource = {
+					type = coal
+					amount = 10
+				}
+			}
+		}
+	}
+	
+	PRC_tibet_railway_decision = {
+		icon = generic_independence
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+			controls_state = 322
+			controls_state = 757
+			controls_state = 758
+			controls_state = 604
+		}
+		visible = {
+			has_completed_focus = PRC_expand_railway_net
+		}
+
+		fire_only_once = yes
+		cost = 15
+		days_remove = 60
+		modifier = {
+			civilian_factory_use = 5
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		remove_effect = { 
+			322 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
+			}
+			757 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
+			}
+			758 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
+			}
+			604 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
+			}
+		}	
+	}
+	
+	PRC_railway_project = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 9
+			
+		}
+
+		visible = {
+			has_completed_focus = PRC_expand_railway_net
+			NOT = {
+				has_country_flag = PRC_railway_project_initiate_flag
+			}
+		}
+
+		fire_only_once = no
+
+		cost = 30
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 10
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+		remove_effect = { 
+
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					add_political_power = 30
+				}
+			}
+			
+			
+		}	
+	}
+	
+	PRC_industrialization = {
+		icon = generic_independence
+
+		allowed = {
+			original_tag = PRC
+		}
+
+		available = {
+			num_of_civilian_factories_available_for_projects > 9
+		}
+
+		visible = {
+			has_completed_focus = PRC_basic_industry
+			NOT = {
+				has_country_flag = PRC_industrialization_initiate_flag
+			}
+		}
+
+		fire_only_once = no
+
+		cost = 30
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 10
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					or = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					or = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					or = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					or = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					add_political_power = 30
+				}
+			}
+		}
+	}
+	
+	PRC_railway_project_initiate = { #开启自动基础设施建设工程
+		icon = generic_construction
+
+		allowed = {
+			
+		}
+
+		available = {
+		    num_of_civilian_factories_available_for_projects > 9
+		}
+
+		visible = {
+			has_completed_focus = PRC_expand_railway_net
+		}
+		fire_only_once = no
+		cost = 30
+		days_remove = -1
+
+		modifier = {
+            civilian_factory_use = 10
+			political_power_cost = 0.3
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		
+		complete_effect = {
+            set_country_flag = PRC_railway_project_initiate_flag
+		}
+
+		remove_trigger = {
+			hidden_trigger = {
+				NOT = {
+					has_country_flag = PRC_railway_project_initiate_flag
+				}
+			}
+        }
+	}
+	
+	PRC_railway_project_stop = { #停止自动基础设施建设工程
+		icon = generic_construction
+
+		allowed = {
+			
+		}
+
+		available = {
+		}
+
+		visible = {
+			has_completed_focus = PRC_expand_railway_net
+			has_country_flag = PRC_railway_project_initiate_flag
+		}
+		fire_only_once = no
+
+		modifier = {
+
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+		
+		complete_effect = {
+			clr_country_flag = PRC_railway_project_initiate_flag
+		}
+
+		remove_effect = {
+
+		}
+	}
+	
+	PRC_railway_project_automatically = { #自动基础设施建设工程
+
+		icon = generic_construction
+
+		allowed = {
+			
+		}
+		
+		visible = {
+			has_country_flag = PRC_railway_project_initiate_flag
+		}
+		
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = 60
+
+		activation = {
+			has_country_flag = PRC_railway_project_initiate_flag
+		}
+
+		fire_only_once = no
+		
+		cancel_if_not_visible = yes
+
+		is_good = yes
+
+		timeout_effect = {
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { 
+					free_building_slots = {
+						building = infrastructure
+						size > 0
+					}
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			activate_mission = PRC_railway_project_automatically
+		}
+	}
+	
+	
+	
+	
+	
+	PRC_industrialization_initiate = { #开启自动省份工业化
+		icon = generic_construction
+
+		allowed = {
+			
+		}
+
+		available = {
+		    num_of_civilian_factories_available_for_projects > 9
+		}
+
+		visible = {
+			has_completed_focus = PRC_basic_industry
+		}
+		fire_only_once = no
+		cost = 30
+		days_remove = -1
+
+		modifier = {
+            civilian_factory_use = 10
+			political_power_cost = 0.3
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		
+		complete_effect = {
+            set_country_flag = PRC_industrialization_initiate_flag
+		}
+
+		remove_trigger = {
+			hidden_trigger = {
+				NOT = {
+					has_country_flag = PRC_industrialization_initiate_flag
+				}
+			}
+        }
+	}
+	
+	PRC_industrialization_stop = { #停止自动省份工业化
+		icon = generic_construction
+
+		allowed = {
+			
+		}
+
+		available = {
+		}
+
+		visible = {
+			has_completed_focus = PRC_basic_industry
+			has_country_flag = PRC_industrialization_initiate_flag
+		}
+		fire_only_once = no
+
+		modifier = {
+
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+		
+		complete_effect = {
+			clr_country_flag = PRC_industrialization_initiate_flag
+		}
+
+		remove_effect = {
+
+		}
+	}
+	
+	PRC_industrialization_automatically = { #自动省份工业化
+
+		icon = generic_construction
+
+		allowed = {
+			
+		}
+		
+		visible = {
+			has_country_flag = PRC_industrialization_initiate_flag
+		}
+		
+		available = {
+			always = no
+		}
+
+		days_mission_timeout = 60
+
+		activation = {
+			has_country_flag = PRC_industrialization_initiate_flag
+		}
+
+		fire_only_once = no
+		
+		cancel_if_not_visible = yes
+
+		is_good = yes
+
+		timeout_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					or = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					or = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					or = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+					or = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+						free_building_slots = {
+							building = dockyard
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				
+			}
+			activate_mission = PRC_industrialization_automatically
+		}
+	}
+	
+	
+}
+
+PRC_asia_communist_union = {
+
+	PRC_coop_mission_1 = { #日本工业援建
+		icon = generic_independence
+		available = {
+			has_government = communism
+			is_in_faction_with = JAP
+			JAP = { has_government = communism }
+		}
+
+		visible = {
+			
+		}
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+
+		}
+		cost = 30
+		remove_effect = {
+			
+			JAP = { country_event = PRC_union.1 }
+			
+		}
+		
+		
+		
+	}
+	
+	PRC_coop_mission_2 = { #租用日本船坞
+		icon = generic_independence
+		available = {
+			has_government = communism
+			is_in_faction_with = JAP
+			JAP = { has_government = communism }
+		}
+
+		visible = {
+			
+		}
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+
+		}
+		cost = 30
+		remove_effect = {
+			
+			JAP = { country_event = PRC_union.2 }
+			
+		}
+		
+		
+		
+	}
+	
+	PRC_coop_mission_3 = { #联合军事演习
+		icon = generic_independence
+		available = {
+			has_government = communism
+			is_in_faction_with = JAP
+			JAP = { has_government = communism }
+		}
+
+		visible = {
+			
+		}
+
+		days_remove = 210
+
+		fire_only_once = no
+
+		ai_will_do = {
+			factor = 0
+		}
+		modifier = {
+
+		}
+		cost = 10
+		complete_effect = {
+			
+			JAP = { country_event = PRC_union.3 }
+			custom_effect_tooltip = cjc_if_jap_agree_we_will_have_econ_united_1_tt
+			effect_tooltip = {
+				army_experience = 25
+				air_experience = 25
+				navy_experience = 25
+				add_political_power = -30
+				JAP = {
+					army_experience = 25
+					air_experience = 25
+					navy_experience = 25
+					add_political_power = -30
+				}
+			}
+		}
+		
+		
+		
+	}
+	
+	PRC_coop_mission_4 = { #共同防御分工协定
+		icon = generic_independence
+		available = {
+			has_government = communism
+			is_in_faction_with = JAP
+			JAP = { has_government = communism }
+			
+		}
+
+		visible = {
+			not = {
+				JAP = { has_country_flag = JAP_union_has_selected1 }
+			}
+			has_global_flag = cjc_debug_flag
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 0
+		}
+		modifier = {
+
+		}
+		cost = 50
+		complete_effect = {
+			set_country_flag = PRC_union_has_selected1
+			PRC = { country_event = PRC_union.4 }
+			
+		}
+		
+		
+		
+	}
+	
+	PRC_coop_mission_5 = { #联合战机制造
+		icon = generic_independence
+		available = {
+			has_government = communism
+			is_in_faction_with = JAP
+			JAP = { has_government = communism }
+			
+		}
+
+		visible = {
+			not = {
+				JAP = { has_country_flag = JAP_union_has_selected2 }
+			}
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+
+		}
+		cost = 50
+		complete_effect = {
+			set_country_flag = PRC_union_has_selected2
+			JAP = { country_event = PRC_union.5 }
+			custom_effect_tooltip = cjc_if_jap_agree_we_will_have_econ_united_1_tt
+			effect_tooltip = {
+				add_ideas = united_jet_production
+				JAP = {
+					add_ideas = united_jet_production
+				}
+			}
+			custom_effect_tooltip = cjc_effect_will_be_reinforced_when_comintern_merge_tt
+		}
+		
+		
+		
+	}
+	
+	PRC_coop_mission_6 = { #经济合作
+		icon = generic_independence
+		available = {
+			has_government = communism
+			is_in_faction_with = JAP
+			JAP = { has_government = communism }
+			
+		}
+
+		visible = {
+			not = {
+				JAP = { has_country_flag = JAP_union_has_selected3 }
+			}
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 8
+		}
+		modifier = {
+
+		}
+		cost = 50
+		complete_effect = {
+			set_country_flag = PRC_union_has_selected3
+			JAP = { country_event = PRC_union.6 }
+			custom_effect_tooltip = cjc_if_jap_agree_we_will_have_econ_united_1_tt
+			effect_tooltip = {
+				add_ideas = united_economy_system
+				JAP = {
+					add_ideas = united_economy_system
+				}
+			}
+		}
+		
+		
+		
+	}
+	
+	PRC_coop_mission_7 = { #经济一体化
+		icon = generic_independence
+		available = {
+			has_government = communism
+			is_in_faction_with = JAP
+			JAP = { has_government = communism }
+			
+		}
+
+		visible = {
+			has_idea = united_economy_system
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 8
+		}
+		modifier = {
+
+		}
+		cost = 50
+		complete_effect = {
+			JAP = { country_event = PRC_union.7 }
+			custom_effect_tooltip = cjc_if_jap_agree_we_will_have_econ_united_2_tt
+			effect_tooltip = {
+				swap_ideas = {
+					remove_idea = united_economy_system
+					add_idea = united_economy_system2
+				}
+				JAP = {
+					swap_ideas = {
+						remove_idea = united_economy_system
+						add_idea = united_economy_system2
+					}
+				}
+			}
+			custom_effect_tooltip = cjc_effect_will_be_reinforced_when_comintern_merge_tt
+		}
+		
+		
+		
+	}
+	
+	
+	PRC_coop_mission_8 = { #阵营合并
+		icon = generic_independence
+		available = {
+			has_government = communism
+			is_in_faction_with = JAP
+			JAP = { has_government = communism }
+			country_exists = SOV
+			SOV = { has_government = communism }
+			SOV = { is_faction_leader = yes }
+			threat > 0.80
+		}
+
+		visible = {
+			not = {
+				is_in_faction_with = SOV
+			}
+			JAP = {has_completed_focus = JAP_invite_PRC_to_comintern2 }
+		}
+
+		days_remove = 1
+
+		fire_only_once = no
+
+		ai_will_do = {
+			factor = 0
+		}
+		modifier = {
+
+		}
+		cost = 50
+		complete_effect = {
+		
+			JAP = { country_event = PRC_union.8 }
+			
+		}
+		
+	}
+	
+	PRC_coop_mission_9 = { #扩大经济一体化
+		icon = generic_independence
+		available = {
+			has_government = communism
+			and = {
+				is_in_faction_with = SOV
+				is_in_faction_with = JAP
+			}
+			JAP = { has_idea = united_economy_system2 }
+			PRC = { has_idea = united_economy_system2 }
+		}
+
+		visible = {
+			or = {
+				has_global_flag = cjc_unlock_coop_mission_9_10_flag
+				JAP = {
+					has_completed_focus = JAP_common_railway
+				}
+			}
+			
+			not = {
+				has_global_flag = cjc_united_econ_has_expanded_flag
+			}
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 30
+		}
+		modifier = {
+
+		}
+		cost = 50
+		complete_effect = {
+			SOV = { country_event = cjc_common.15 }
+			set_global_flag = cjc_united_econ_has_expanded_flag
+		}
+	}
+	
+	PRC_coop_mission_10 = { #紧急建设
+		icon = generic_independence
+		available = {
+			SOV = { surrender_progress > 0.20 }
+		}
+
+		visible = {
+			or = {
+				has_global_flag = cjc_unlock_coop_mission_9_10_flag
+				JAP = {
+					has_completed_focus = JAP_common_railway
+				}
+			}
+			not = {
+				has_global_flag = cjc_start_emergency_construction_flag
+			}
+		}
+
+		days_remove = 1
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			factor = 15
+		}
+		modifier = {
+
+		}
+		cost = 0
+		complete_effect = {
+			country_event = cjc_common.1602
+			SOV = { country_event = cjc_common.16 }
+			JAP = { country_event = cjc_common.1601 }
+			set_global_flag = cjc_start_emergency_construction_flag
+		}
+	}
+	
+}
+
+prc_supply_our_allies_decisions = {
+	
+	prc_supply_our_allies_political = {
+		cost = 15
+		
+		days_remove = 90
+		available = {
+			
+		}
+		target_array = global.countries
+		target_trigger = {
+			from = {
+				is_in_faction_with = root
+				has_government = communism
+			}
+		}
+		complete_effect = {
+			add_manpower = -30000
+			from = {
+				add_war_support = 0.01
+				add_stability = 0.01
+				add_political_power = 15
+				add_manpower = 30000
+			}
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = 15
+				}
+			}
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 80
+				from = {
+					or = {
+						is_major = yes
+						is_ai = no
+						original_tag = SOV
+						original_tag = JAP
+						original_tag = GUA
+						original_tag = CAN
+					}
+				}
+			}
+		}
+	}
+	
+	prc_supply_our_allies_infantry = {
+		cost = 0
+		
+		days_remove = 60
+		available = {
+			has_equipment = { infantry_equipment > 9999 }
+		}
+		target_array = global.countries
+		target_trigger = {
+			from = {
+				is_in_faction_with = root
+				has_government = communism
+			}
+		}
+		complete_effect = {
+			send_equipment = {
+				target = from
+				equipment = infantry_equipment
+				amount = 10000
+				old_prioritised = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	prc_supply_our_allies_supports = {
+		cost = 0
+		
+		days_remove = 60
+		available = {
+			has_equipment = { support_equipment > 999 }
+			has_equipment = { artillery_equipment > 999 }
+		}
+		target_array = global.countries
+		target_trigger = {
+			from = {
+				is_in_faction_with = root
+				has_government = communism
+			}
+		}
+		complete_effect = {
+			send_equipment = {
+				target = from
+				equipment = support_equipment
+				amount = 1000
+				old_prioritised = yes
+			}
+			send_equipment = {
+				target = from
+				equipment = artillery_equipment
+				amount = 1000
+				old_prioritised = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	prc_supply_our_allies_moto = {
+		cost = 0
+		
+		days_remove = 60
+		available = {
+			has_equipment = { motorized_equipment > 999 }
+		}
+		target_array = global.countries
+		target_trigger = {
+			from = {
+				is_in_faction_with = root
+				has_government = communism
+			}
+		}
+		complete_effect = {
+			send_equipment = {
+				target = from
+				equipment = motorized_equipment
+				amount = 1000
+				old_prioritised = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+}
+
+operations = {
+	PRC_launch_100_regiments_campaign_2 = {
+		icon = generic_prepare_civil_war
+		allowed = {
+			original_tag = PRC
+		}
+		visible = {
+			or = {
+				has_completed_focus = PRC_protracted_warfare_2
+				has_completed_focus = PRC_mobile_warfare_2
+			}
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				not = {
+					has_war_with = CHI
+				}
+			}
+		}
+		days_remove = 90
+
+		modifier = {
+			army_core_attack_factor = 0.1
+		}
+	}	
+}
+
+PRC_affairs_of_northeast = {
+	PRC_attack_of_the_kwantung_army_mission = {
+		icon = GFX_decision_border_war
+		activation = {
+		    always = yes
+		}
+		
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			always = no
+		}
+		
+		fire_only_once = yes
+		
+		is_good = no
+		
+		days_mission_timeout = 60
+		
+		timeout_effect = {
+		    custom_effect_tooltip = PRC_attack_of_the_kwantung_army_mission_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = cjc_decrease_the_prob_of_kwantong_winning_2_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		
+		complete_effect = {
+
+		}
+	}
+	
+	PRC_xic_mobilize_the_masses = {  #动员群众
+		icon = GFX_decision_SWI_consolidate_council_power
+		allowed = { 
+			original_tag = PRC
+		}
+		visible = { 
+			NOT = {
+			    has_global_flag = kwantung_army_marched_alone_flag
+			}
+			has_global_flag = cjc_debug_flag
+		}
+		available = {
+            XIC = {
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+					has_border_war_with = ROOT
+				}
+			}
+		}
+
+		fire_only_once = yes
+		
+		modifier = {
+			political_power_cost = 0.2
+		}
+		cost = 20
+		days_remove = 30
+		complete_effect = {
+		    if = {
+			    limit = {
+				    is_ai = yes
+				}
+				add_political_power = 20
+			}
+		}
+		
+		remove_effect = {
+		    XIC = {
+				add_stability = 0.05
+			    add_war_support = 0.1
+                add_timed_idea = {
+				    idea = PRC_idea_our_back_is_strong
+				    days = 280
+			    }
+			}
+			PRC = {
+			    add_to_variable = {
+				    var = cjc_prc_affairs_of_northeast_var
+				    value = 1
+			    }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = cjc_decrease_the_prob_of_kwantong_winning_tt
+		}
+		
+		ai_will_do = {
+			base = 0
+		}
+	}
+	
+	PRC_xic_resolve_equipment_issues = {  #解决装备问题
+		icon = GFX_decision_ger_military_buildup
+		allowed = { 
+			original_tag = PRC
+		}
+		visible = { 
+			NOT = {
+			    has_global_flag = kwantung_army_marched_alone_flag
+			}
+		}
+		available = {
+            XIC = {
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+					has_border_war_with = ROOT
+				}
+			}
+		}
+
+		fire_only_once = yes
+		
+		modifier = {
+			industrial_capacity_factory = -0.2
+		}
+		cost = 20
+		days_remove = 30
+		complete_effect = {
+		    if = {
+			    limit = {
+				    is_ai = yes
+				}
+				add_political_power = 20
+			}
+		}
+		
+		remove_effect = {
+            XIC = {
+			    if = {
+			        limit = { NOT = { has_tech = tech_support } }
+			            set_technology = {
+				        tech_support = 1
+			        }
+		        }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 }
+				add_equipment_to_stockpile = { type = support_equipment amount = 200 }
+			}
+			PRC = {
+			    add_to_variable = {
+				    var = cjc_prc_affairs_of_northeast_var
+				    value = 1
+			    }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = cjc_decrease_the_prob_of_kwantong_winning_tt
+		}
+		
+		ai_will_do = {
+			base = 200
+		}
+	}
+	
+	PRC_xic_training_the_troops = {  #协助东北军整训部队
+		icon = GFX_decision_generic_military
+		allowed = { 
+			original_tag = PRC
+		}
+		visible = { 
+			NOT = {
+			    has_global_flag = kwantung_army_marched_alone_flag
+			}
+		}
+		available = {
+            XIC = {
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+					has_border_war_with = ROOT
+				}
+			}
+		}
+
+		fire_only_once = yes
+		
+		modifier = {
+			experience_gain_army_factor = -0.15
+		}
+		cost = 20
+		days_remove = 30
+		complete_effect = {
+		    if = {
+			    limit = {
+				    is_ai = yes
+				}
+				add_political_power = 20
+			}
+		}
+		
+		remove_effect = {
+		    custom_effect_tooltip = PRC_xic_training_the_troops_tt
+            hidden_effect = {
+			    XIC = {
+				    delete_units = { 
+				        division_template = "Qibing Jun"
+				        disband = yes
+			        }
+				    add_units_to_division_template = {
+				    	template_name = "Sanjiao Jun" 
+						support = {
+							engineer = 0 
+						}
+				    }
+					division_template = {
+						name = "Northeast Counter Japanese United Army"
+						is_locked = no
+						priority = 2
+						template_counter = 69
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+						}
+						regimental_support = {
+							fire_support = { x = 0 y = 0 }
+						}
+						support = {
+					        engineer = { x = 0 y = 0 }
+							artillery = { x = 1 y = 0 }
+			            }
+					}
+					random_owned_controlled_state = {
+					    limit = {
+						    is_capital = yes 
+					    }
+					    create_unit = {
+						    division = "name = \"1.Northeast Counter Japanese United Army\" division_template = \"Northeast Counter Japanese United Army\" start_experience_factor = 0.2 start_equipment_factor = 0.4 start_manpower_factor = 1"
+						    owner = XIC
+					    }
+						create_unit = {
+						    division = "name = \"2.Northeast Counter Japanese United Army\" division_template = \"Northeast Counter Japanese United Army\" start_experience_factor = 0.2 start_equipment_factor = 0.4 start_manpower_factor = 1"
+						    owner = XIC
+					    }
+						create_unit = {
+						    division = "name = \"3.Northeast Counter Japanese United Army\" division_template = \"Northeast Counter Japanese United Army\" start_experience_factor = 0.2 start_equipment_factor = 0.3 start_manpower_factor = 1"
+						    owner = XIC
+					    }
+						create_unit = {
+						    division = "name = \"4.Northeast Counter Japanese United Army\" division_template = \"Northeast Counter Japanese United Army\" start_experience_factor = 0.2 start_equipment_factor = 0.3 start_manpower_factor = 1"
+						    owner = XIC
+					    }
+				    }
+				}
+			    
+			}
+			PRC = {
+			    add_to_variable = {
+				    var = cjc_prc_affairs_of_northeast_var
+				    value = 1
+			    }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = cjc_decrease_the_prob_of_kwantong_winning_tt
+		}
+		
+		ai_will_do = {
+			base = 200
+		}
+	}
+	
+	PRC_xic_military_guidance = {  #军事指导
+		icon = GFX_decision_hol_draw_up_staff_plans
+		allowed = { 
+			original_tag = PRC
+		}
+		visible = { 
+			NOT = {
+			    has_global_flag = kwantung_army_marched_alone_flag
+			}
+		}
+		available = {
+            XIC = {
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+					has_border_war_with = ROOT
+				}
+			}
+		}
+
+		fire_only_once = yes
+		
+		modifier = {
+			command_power_gain = -0.1
+		    max_command_power = -30
+		}
+		cost = 20
+		days_remove = 30
+		complete_effect = {
+		    if = {
+			    limit = {
+				    is_ai = yes
+				}
+				add_political_power = 20
+			}
+		}
+		
+		remove_effect = {
+            XIC = {
+			    add_intel = {
+					target = MAN
+					army_intel = 20
+				}
+				add_ideas = cjc_idea_xic_resist_the_kwantung_army
+			}
+			PRC = {
+			    add_to_variable = {
+				    var = cjc_prc_affairs_of_northeast_var
+				    value = 1
+			    }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = cjc_decrease_the_prob_of_kwantong_winning_tt
+		}
+		
+		ai_will_do = {
+			base = 200
+		}
+	}
+	
+	PRC_xic_static_defense_construction = {  #建设静态防御防御
+		icon = GFX_decision_generic_mountain_fortification
+		allowed = { 
+			original_tag = PRC
+		}
+		visible = { 
+			NOT = {
+			    has_global_flag = kwantung_army_marched_alone_flag
+			}
+		}
+		available = {
+            XIC = {
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+					has_border_war_with = ROOT
+				}
+			}
+		}
+
+		fire_only_once = yes
+		
+		modifier = {
+			consumer_goods_factor = 0.2
+		}
+		cost = 20
+		days_remove = 30
+		complete_effect = {
+		    if = {
+			    limit = {
+				    is_ai = yes
+				}
+				add_political_power = 20
+			}
+		}
+		
+		remove_effect = {
+            714 = {
+			    add_dynamic_modifier = {
+	 			    modifier = PRC_xic_defence_state_modifier
+					scope = XIC
+	 		        days = 180
+	 			}
+			}
+			715 = {
+				add_dynamic_modifier = {
+	 			    modifier = PRC_xic_defence_state_modifier
+					scope = XIC
+	 		        days = 180
+	 			}
+			}
+			610 = {
+				add_dynamic_modifier = {
+	 			    modifier = PRC_xic_defence_state_modifier
+					scope = XIC
+	 		        days = 180
+	 			}
+			}
+			PRC = {
+			    add_to_variable = {
+				    var = cjc_prc_affairs_of_northeast_var
+				    value = 1
+			    }
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = cjc_decrease_the_prob_of_kwantong_winning_tt
+		}
+		
+		ai_will_do = {
+			base = 200
+		}
+	}
+	
+	PRC_integrate_dongbei_army = {  #整合东北军
+		icon = GFX_decision_generic_mountain_fortification
+		allowed = { 
+			original_tag = PRC
+		}
+		visible = { 
+			has_completed_focus = PRC_strengthen_the_control_of_dongbei
+			country_exists = XIC
+		}
+		available = {
+            has_global_flag = MAN_border_war_fin_flag
+		}
+
+		fire_only_once = yes
+		
+		modifier = {
+			political_power_cost = 2
+		}
+		cost = 20
+		days_remove = 10
+		complete_effect = {
+		   hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = 20
+				}
+		   }
+		    
+		}
+		
+		remove_effect = {
+            PRC = {
+				annex_country = {
+					target = XIC
+					transfer_troops = yes
+				}
+			}
+		}
+		
+		ai_will_do = {
+			base = 500
+		}
+	}
+}
+
+PRC_the_great_battle = { #大决战
+	cjc_prc_north_china_offensive = { #华北攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_state_targets = {
+				state = 612
+				state = 611
+				state = 1043
+				state = 621
+				state = 746
+				state = 615
+				state = 1046
+				state = 622
+				state = 1032
+				state = 1039
+				state = 608
+				state = 611
+				state = 614
+				state = 1038
+				state = 597
+				state = 743
+			}
+		}
+		
+		available = {
+			615 = {
+				any_neighbor_state = {
+					is_controlled_by = PRC
+				}
+			}
+			or = {
+				1032 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				615 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				608 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				1038 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+			}
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+			has_government = communism
+			has_country_flag = cjc_prc_unlock_attack_back_operations_flag
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 90
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					or = {
+						state = 612
+						state = 611
+						state = 1043
+						state = 621
+						state = 746
+						state = 615
+						state = 1046
+						state = 622
+						state = 1032
+						state = 1039
+						state = 608
+						state = 611
+						state = 614
+						state = 1038
+						state = 597
+						state = 743
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					or = {
+						state = 612
+						state = 611
+						state = 1043
+						state = 621
+						state = 746
+						state = 615
+						state = 1046
+						state = 622
+						state = 1032
+						state = 1039
+						state = 608
+						state = 611
+						state = 614
+						state = 1038
+						state = 597
+						state = 743
+					}
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_central_china_offensive = { #华中攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_state_targets = {
+				state = 607
+                state = 744
+				state = 620
+				state = 750
+				state = 1036
+				state = 602
+			}
+		}
+		
+		available = {
+			607 = {
+				any_neighbor_state = {
+					is_controlled_by = PRC
+				}
+			}
+			or = {
+				607 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				1036 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				620 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				602 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+			}
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+			has_government = communism
+			has_country_flag = cjc_prc_unlock_attack_back_operations_flag
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 90
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					or = {
+						state = 607
+                        state = 744
+						state = 620
+						state = 750
+						state = 1036
+						state = 602
+						
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					or = {
+						state = 607
+                        state = 744
+						state = 620
+						state = 750
+						state = 1036
+						state = 602
+						
+					}
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_east_china_offensive = { #华东攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_state_targets = {
+				state = 598
+				state = 1035
+				state = 1034
+				state = 613
+				state = 606
+				state = 749
+			}
+		}
+		
+		available = {
+			598 = {
+				any_neighbor_state = {
+					is_controlled_by = PRC
+				}
+			}
+			or = {
+				598 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				1035 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				613 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				606 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+			}
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+			has_government = communism
+			has_country_flag = cjc_prc_unlock_attack_back_operations_flag
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 90
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					or = {
+						state = 598
+						state = 1035
+						state = 1034
+						state = 613
+						state = 606
+						state = 749
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					or = {
+						state = 598
+						state = 1035
+						state = 1034
+						state = 613
+						state = 606
+						state = 749
+					}
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_southeast_china_offensive = { #东南攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_state_targets = {
+				state = 596
+				state = 595
+				state = 600
+				state = 524
+			}
+		}
+		
+		available = {
+			596 = {
+				any_neighbor_state = {
+					is_controlled_by = PRC
+				}
+			}
+			or = {
+				596 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				595 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				600 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+			}
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+			has_government = communism
+			has_country_flag = cjc_prc_unlock_attack_back_operations_flag
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 90
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					or = {
+						state = 596
+						state = 595
+						state = 600
+						state = 524
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					or = {
+						state = 596
+						state = 595
+						state = 600
+						state = 524
+					}
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_south_china_offensive = { #华南攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_state_targets = {
+				state = 594
+				state = 599
+				state = 592
+				state = 593
+				state = 1033
+				state = 591
+				state = 326
+				state = 729
+				state = 728
+			}
+		}
+		
+		available = {
+			593 = {
+				any_neighbor_state = {
+					is_controlled_by = PRC
+				}
+			}
+			or = {
+				594 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				592 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				591 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+			}
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+			has_government = communism
+			has_country_flag = cjc_prc_unlock_attack_back_operations_flag
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 90
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					or = {
+						state = 594
+						state = 599
+						state = 592
+						state = 593
+						state = 1033
+						state = 591
+						state = 326
+						state = 729
+						state = 728
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					or = {
+						state = 594
+						state = 599
+						state = 592
+						state = 593
+						state = 1033
+						state = 591
+						state = 326
+						state = 729
+						state = 728
+					}
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_southwestern_china_offensive = { #西南攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_state_targets = {
+				state = 605
+				state = 1041
+				state = 1037
+				state = 753
+				state = 751
+				state = 752
+						
+				state = 748
+				state = 603
+				state = 325
+				state = 747
+						
+				state = 601
+				state = 757
+				state = 322
+				state = 758
+			}
+		}
+		
+		available = {
+			605 = {
+				any_neighbor_state = {
+					is_controlled_by = PRC
+				}
+			}
+			or = {
+				1037 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				1041 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				325 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+				757 = {
+					not = {
+						is_controlled_by = PRC
+					}
+				}
+			}
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+			has_government = communism
+			has_country_flag = cjc_prc_unlock_attack_back_operations_flag
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 90
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					or = {
+						state = 605
+						state = 1041
+						state = 1037
+						state = 753
+						state = 751
+						state = 752
+						
+						state = 748
+						state = 603
+						state = 325
+						state = 747
+						
+						state = 601
+						state = 757
+						state = 322
+						state = 758
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					or = {
+						state = 605
+						state = 1041
+						state = 1037
+						state = 753
+						state = 751
+						state = 752
+						
+						state = 748
+						state = 603
+						state = 325
+						state = 747
+						
+						state = 601
+						state = 757
+						state = 322
+						state = 758
+					}
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	PRC_attack_warlords_buff_decision = { #进攻军阀
+		icon = generic_prepare_civil_war
+		allowed = {
+			original_tag = PRC
+		}
+		available = {
+			has_war_with = FROM
+		}
+
+		visible = {
+			has_completed_focus = PRC_liberating_war_2
+		}
+		
+		target_trigger = {
+			from = {
+			    exists = yes
+			    NOT = {
+				   is_in_faction_with = PRC
+				}
+				has_war_with = PRC
+				OR = {
+				    is_literally_china = yes
+					tag = TIB
+				}
+			}
+		}
+		
+		cost = 25
+
+		days_remove = 180
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 100
+		}
+		targeted_modifier = {
+			tag = FROM
+			attack_bonus_against = 0.1
+			defense_bonus_against = 0.1
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+
+		}
+		
+		remove_effect = {
+			
+		}
+	}
+}
+
+
+PRC_emancipate_all_mankind_decision = {
+    cjc_prc_west_europe_offensive = { #西欧攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				has_state_flag = cjc_state_west_europe_flag
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    has_state_flag = cjc_state_west_europe_flag
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    has_state_flag = cjc_state_west_europe_flag
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_west_europe_flag
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_west_europe_flag
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_north_europe_offensive = { #北欧攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				has_state_flag = cjc_state_north_europe_flag
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    has_state_flag = cjc_state_north_europe_flag
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    has_state_flag = cjc_state_north_europe_flag
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_north_europe_flag
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_north_europe_flag
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_balkans_offensive = { #巴尔干攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				has_state_flag = cjc_state_balkans_flag
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    has_state_flag = cjc_state_balkans_flag
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    has_state_flag = cjc_state_balkans_flag
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_balkans_flag
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_balkans_flag
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_east_europe_offensive = { #东欧攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				has_state_flag = cjc_state_east_europe_flag
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    has_state_flag = cjc_state_east_europe_flag
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    has_state_flag = cjc_state_east_europe_flag
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_east_europe_flag
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_east_europe_flag
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_central_asia_offensive = { #中亚攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				has_state_flag = cjc_state_central_asia_flag
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    has_state_flag = cjc_state_central_asia_flag
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    has_state_flag = cjc_state_central_asia_flag
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_central_asia_flag
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_central_asia_flag
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_siberia_offensive = { #西伯利亚攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				has_state_flag = cjc_state_siberia_flag
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    has_state_flag = cjc_state_siberia_flag
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    has_state_flag = cjc_state_siberia_flag
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_siberia_flag
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_siberia_flag
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_east_asia_offensive = { #东亚攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				has_state_flag = cjc_state_east_asia_flag
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    has_state_flag = cjc_state_east_asia_flag
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    has_state_flag = cjc_state_east_asia_flag
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_east_asia_flag
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_east_asia_flag
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_south_and_southeast_asia_offensive = { #南亚、东南亚攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				has_state_flag = cjc_state_south_and_southeast_asia_flag
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    has_state_flag = cjc_state_south_and_southeast_asia_flag
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    has_state_flag = cjc_state_south_and_southeast_asia_flag
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_south_and_southeast_asia_flag
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					has_state_flag = cjc_state_south_and_southeast_asia_flag
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_middle_east_offensive = { #中东攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				is_on_continent = middle_east
+				NOT = {
+				    is_core_of = AFG
+					is_core_of = PAK
+				}
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    is_on_continent = middle_east
+						NOT = {
+				            is_core_of = AFG
+					        is_core_of = PAK
+				        }
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    is_on_continent = middle_east
+						NOT = {
+				            is_core_of = AFG
+					        is_core_of = PAK
+				        }
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					is_on_continent = middle_east
+					NOT = {
+				        is_core_of = AFG
+					    is_core_of = PAK
+				    }
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					is_on_continent = middle_east
+					NOT = {
+				        is_core_of = AFG
+					    is_core_of = PAK
+				    }
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_africa_offensive = { #非洲攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				is_on_continent = africa
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    is_on_continent = africa
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    is_on_continent = africa
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					is_on_continent = africa
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					is_on_continent = africa
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_north_america_offensive = { #北美攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				is_on_continent = north_america
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    is_on_continent = north_america
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    is_on_continent = north_america
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					is_on_continent = north_america
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					is_on_continent = north_america
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_south_america_offensive = { #南美攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				is_on_continent = south_america
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    is_on_continent = south_america
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    is_on_continent = south_america
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					is_on_continent = south_america
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					is_on_continent = south_america
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+	
+	cjc_prc_australia_offensive = { #澳洲攻势
+		
+		icon = generic_operation
+
+		allowed = {
+			original_tag = PRC
+		}
+		
+		highlight_states = {
+			highlight_states_trigger = { 
+				is_on_continent = australia
+			}
+		}
+		
+		available = {
+			not = {
+				has_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			}
+		}
+		visible = {
+
+		}
+		fire_only_once = yes
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = no }
+				command_power > 9
+				has_political_power > 4
+			}
+		}
+		custom_cost_text = decision_cost_CP_10_pp_5
+		days_remove = 180
+		modifier = {
+			planning_speed = 0.1
+			supply_node_range = 0.05
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 100
+				AND = {
+				    any_state = {
+					    is_on_continent = australia
+					    is_controlled_by_ROOT_or_ally = yes
+					}
+					any_state = {
+					    is_on_continent = australia
+					    controller = {
+							has_War_with = PRC
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			set_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			hidden_effect = {
+				#Cost
+				if = {
+					limit = { is_ai = no }
+					add_command_power = -10
+					add_political_power = -5
+				}
+			}
+			every_state = {
+				limit = {
+					is_on_continent = australia
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_prc_offense_plan_starts_state_modifier
+					scope = PRC
+				}
+			}
+		}
+		remove_effect = {
+			clr_country_flag = cjc_prc_attack_back_operations_ongoing_flag
+			every_state = {
+				limit = {
+					is_on_continent = australia
+				}
+				remove_dynamic_modifier = { modifier = cjc_prc_offense_plan_starts_state_modifier scope = PRC }
+			}
+		}
+	}
+}
+
+PRC_navy_construction_decision = {
+    PRC_navy_construction_destroyer = { #驱逐舰
+		icon = generic_naval
+
+		allowed = {
+			
+		}
+
+		available = {
+		    
+		}
+
+		visible = {
+
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = -1
+
+		modifier = {
+		    political_power_cost = 0.05
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+		
+		complete_effect = {
+            set_country_flag = PRC_navy_construction_destroyer_flag
+			clr_country_flag = PRC_navy_construction_cruiser_flag
+            clr_country_flag = PRC_navy_construction_heavy_flag
+			clr_country_flag = PRC_navy_construction_carrier_flag
+			clr_country_flag = PRC_navy_construction_submarine_flag
+			add_ideas = PRC_navy_construction_destroyer_idea
+		}
+
+		remove_trigger = {
+			hidden_trigger = {
+				NOT = {
+					has_country_flag = PRC_navy_construction_destroyer_flag
+				}
+			}
+        }
+	}
+	
+	PRC_navy_construction_cruiser = { #巡洋舰
+		icon = generic_naval
+
+		allowed = {
+			
+		}
+
+		available = {
+		    
+		}
+
+		visible = {
+
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = -1
+
+		modifier = {
+		    political_power_cost = 0.05
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+		
+		complete_effect = {
+            set_country_flag = PRC_navy_construction_cruiser_flag
+			clr_country_flag = PRC_navy_construction_destroyer_flag
+            clr_country_flag = PRC_navy_construction_heavy_flag
+			clr_country_flag = PRC_navy_construction_carrier_flag
+			clr_country_flag = PRC_navy_construction_submarine_flag
+			add_ideas = PRC_navy_construction_cruiser_idea
+		}
+
+		remove_trigger = {
+			hidden_trigger = {
+				NOT = {
+					has_country_flag = PRC_navy_construction_cruiser_flag
+				}
+			}
+        }
+	}
+	
+	PRC_navy_construction_heavy = { #主力舰
+		icon = generic_naval
+
+		allowed = {
+			
+		}
+
+		available = {
+		    
+		}
+
+		visible = {
+
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = -1
+
+		modifier = {
+		    political_power_cost = 0.05
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+		
+		complete_effect = {
+            set_country_flag = PRC_navy_construction_heavy_flag
+			clr_country_flag = PRC_navy_construction_destroyer_flag
+			clr_country_flag = PRC_navy_construction_cruiser_flag
+			clr_country_flag = PRC_navy_construction_carrier_flag
+			clr_country_flag = PRC_navy_construction_submarine_flag
+			add_ideas = PRC_navy_construction_heavy_idea
+		}
+
+		remove_trigger = {
+			hidden_trigger = {
+				NOT = {
+					has_country_flag = PRC_navy_construction_heavy_flag
+				}
+			}
+        }
+	}
+	
+	PRC_navy_construction_carrier = { #航空母舰
+		icon = generic_naval
+
+		allowed = {
+			
+		}
+
+		available = {
+		    
+		}
+
+		visible = {
+
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = -1
+
+		modifier = {
+		    political_power_cost = 0.05
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+		
+		complete_effect = {
+            set_country_flag = PRC_navy_construction_carrier_flag
+			clr_country_flag = PRC_navy_construction_destroyer_flag
+			clr_country_flag = PRC_navy_construction_cruiser_flag
+            clr_country_flag = PRC_navy_construction_heavy_flag
+			clr_country_flag = PRC_navy_construction_submarine_flag
+			add_ideas = PRC_navy_construction_carrier_idea
+		}
+
+		remove_trigger = {
+			hidden_trigger = {
+				NOT = {
+					has_country_flag = PRC_navy_construction_carrier_flag
+				}
+			}
+        }
+	}
+	
+	PRC_navy_construction_submarine = { #潜艇
+		icon = generic_naval
+
+		allowed = {
+			
+		}
+
+		available = {
+		    
+		}
+
+		visible = {
+
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = -1
+
+		modifier = {
+		    political_power_cost = 0.05
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+		
+		complete_effect = {
+            set_country_flag = PRC_navy_construction_submarine_flag
+			clr_country_flag = PRC_navy_construction_destroyer_flag
+			clr_country_flag = PRC_navy_construction_cruiser_flag
+            clr_country_flag = PRC_navy_construction_heavy_flag
+			clr_country_flag = PRC_navy_construction_carrier_flag
+			add_ideas = PRC_navy_construction_submarine_idea
+		}
+
+		remove_trigger = {
+			hidden_trigger = {
+				NOT = {
+					has_country_flag = PRC_navy_construction_submarine_flag
+				}
+			}
+        }
+	}
+	
+	PRC_navy_construction_clr_flag = { #取消选择
+		icon = generic_naval
+
+		allowed = {
+			
+		}
+
+		available = {
+
+		}
+
+		visible = {
+			OR = {
+			    has_country_flag = PRC_navy_construction_destroyer_flag
+				has_country_flag = PRC_navy_construction_cruiser_flag
+			    has_country_flag = PRC_navy_construction_heavy_flag
+				has_country_flag = PRC_navy_construction_carrier_flag
+				has_country_flag = PRC_navy_construction_submarine_flag
+			}
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+		
+		complete_effect = {
+		    clr_country_flag = PRC_navy_construction_destroyer_flag
+			clr_country_flag = PRC_navy_construction_cruiser_flag
+            clr_country_flag = PRC_navy_construction_heavy_flag
+			clr_country_flag = PRC_navy_construction_carrier_flag
+			clr_country_flag = PRC_navy_construction_submarine_flag
+		}
+
+		remove_trigger = {
+
+        }
+	}
+}

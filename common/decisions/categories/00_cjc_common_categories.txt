@@ -1,0 +1,69 @@
+cjc_mod_description_decision_cat = {
+	allowed = {
+		
+	}
+	visible = {
+		not = {
+			has_country_flag = cjc_mod_description_decision_cat_closed_flag
+		}
+		#has_global_flag = cjc_debug_flag
+	}
+}
+
+cjc_mod_extra_contents_cat = {
+	allowed = {
+		
+	}
+	visible = {
+		has_global_flag = cjc_debug_flag
+	}
+}
+
+cjc_mod_common_euqipments_design_cat = {
+	allowed = {
+		
+	}
+	visible = {
+		has_global_flag = cjc_debug_flag
+		not = {
+			has_country_flag = cjc_mod_equip_design_closed_decision_cat_closed_flag
+		}
+	}
+}
+
+cjc_the_coming_problems_cat = {
+	allowed = {
+		or = {
+			original_tag = JAP
+			original_tag = PRC
+		}
+	}
+	visible = {
+		
+	}
+}
+
+cjc_the_comintern_decisions_cat = {
+	allowed = {
+		
+	}
+	visible = {
+		has_government = communism
+		or = {
+			has_country_flag = cjc_the_1938_convention
+			has_country_flag = cjc_the_1940_convention
+			has_country_flag = cjc_the_1942_convention
+			has_country_flag = cjc_debug_flag
+			AND = {
+			    is_in_faction_with = SOV
+				SOV = {
+				    has_government = communism
+				}
+			}
+			AND = {
+			    tag = SOV
+				has_government = communism
+			}
+		}
+	}
+}

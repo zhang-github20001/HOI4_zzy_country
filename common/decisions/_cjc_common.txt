@@ -1,0 +1,3217 @@
+cjc_mod_description_decision_cat = {
+
+	cjc_mod_description_summary_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			country_event = { id = cjc_common.5601 }
+		}
+	}
+	
+	cjc_mod_develope_description_and_announcement_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			country_event = { id = cjc_common.5605 }
+		}
+	}
+	
+	cjc_mod_historical_background_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			country_event = { id = cjc_common.5604 }
+		}
+	}
+	
+	cjc_mod_description_difficulty_level_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			country_event = { id = cjc_common.5602 }
+		}
+	}
+	
+	cjc_mod_description_SOV_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			
+		}
+		visible = {
+			original_tag = SOV
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			country_event = { id = cjc_common.56 }
+		}
+	}
+	
+	cjc_mod_description_SOV_2_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			
+		}
+		visible = {
+			original_tag = SOV
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			country_event = { id = cjc_common.5606 }
+		}
+	}
+	
+	cjc_mod_description_SOV_new_player_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = SOV
+		}
+		available = {
+			
+		}
+		visible = {
+			original_tag = SOV
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			country_event = { id = cjc_common.5609 }
+		}
+	}
+	
+	cjc_mod_description_JAP_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			
+		}
+		visible = {
+			original_tag = JAP
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			country_event = { id = cjc_common.5603 }
+		}
+	}
+	
+	cjc_mod_description_JAP_new_player_decision = {
+		icon = generic_decision
+		allowed = {
+			original_tag = JAP
+		}
+		available = {
+			
+		}
+		visible = {
+			original_tag = JAP
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			country_event = { id = cjc_common.5608 }
+		}
+	}
+	
+	cjc_mod_no_generating_wargoal_restriction_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			
+		}
+		visible = {
+			not = { has_idea = cjc_idea_not_generating_wargoal_limit }
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			#custom_effect_tooltip = cjc_mod_no_generating_wargoal_restriction_tt
+			#add_ideas = cjc_idea_not_generating_wargoal_limit
+			country_event = { id = cjc_common.56011 }
+		}
+	}
+	
+	cjc_mod_description_closed_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			
+		}
+		visible = {
+			
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = cjc_mod_description_decision_cat_closed_tt
+			set_country_flag = cjc_mod_description_decision_cat_closed_flag
+		}
+	}
+	
+}
+
+operations = {
+    cjc_reform_united_states_decision = {
+		icon = generic_decision
+		available = {
+			USA = {
+				all_core_state = {
+					or = {
+						controller = {
+							or = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+								is_puppet_of = ROOT
+							}
+						}
+						not = {
+							is_on_continent = north_america
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_government = communism
+			is_ai = no
+			date > 1939.1.1
+			USA = {
+				any_core_state = {
+					controller = {
+						or = {
+							tag = ROOT
+							is_in_faction_with = ROOT
+							is_puppet_of = ROOT
+						}
+					}
+				}
+			}
+		}
+		fire_only_once = yes
+		days_remove = 1
+		cost = 100
+		modifier = {
+			
+		}
+		complete_effect = {
+			country_event = { id = cjc_common.57 }
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+	
+	cjc_request_sov_offense_in_europe_decision = {
+		icon = generic_decision
+		available = {
+			is_in_faction_with = SOV
+			SOV = {
+				has_completed_focus = SOV_desperate_measures
+				surrender_progress > 0.15
+				not = {
+					has_country_flag = cjc_sov_ai_offense_with_allies_flag
+				}
+			}
+		}
+		visible = {
+			not = {
+				original_tag = SOV
+			}
+			is_in_faction_with = SOV
+			SOV = {
+				surrender_progress > 0.10
+				has_completed_focus = SOV_desperate_measures
+				has_country_flag = CSR_unlock_rebuild_the_defense_line_flag
+			}
+		}
+		fire_only_once = yes
+		days_remove = 1
+		cost = 0
+		modifier = {
+			
+		}
+		complete_effect = {
+			SOV = {
+				set_country_flag = cjc_sov_ai_offense_with_allies_flag
+			}
+			custom_effect_tooltip = cjc_sov_ai_no_longer_use_destroy_road_decision_tt
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+	
+	cjc_expand_steel_production_decision = {
+		icon = steel
+		available = {
+			num_of_factories > 150
+			has_resources_in_country = {
+				resource = steel
+				amount > 200
+				extracted = yes
+			}
+			any_core_state = {
+				is_owned_by = ROOT
+				is_fully_controlled_by = ROOT
+				steel > 20
+			}
+			num_of_civilian_factories_available_for_projects > 4
+		}
+		visible = {
+			has_tech = excavation5
+		}
+		fire_only_once = yes
+		days_remove = 60
+		cost = 25
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+		
+		}
+		remove_effect = {
+			random_core_state = {
+				limit = {
+					is_owned_by = ROOT
+					is_fully_controlled_by = ROOT
+					steel > 20
+				}
+				add_resource = {
+					type = steel
+					amount = 30
+				}
+			}
+			set_country_flag = cjc_expand_steel_production_done_flag
+			unlock_decision_tooltip = cjc_expand_steel_production_decision2
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	
+	cjc_expand_steel_production_decision2 = {
+		icon = steel
+		available = {
+			num_of_factories > 400
+			has_resources_in_country = {
+				resource = steel
+				amount > 500
+				extracted = yes
+			}
+			any_core_state = {
+				is_owned_by = ROOT
+				is_fully_controlled_by = ROOT
+				steel > 50
+			}
+			num_of_civilian_factories_available_for_projects > 9
+		}
+		visible = {
+			has_tech = excavation5
+			has_country_flag = cjc_expand_steel_production_done_flag
+		}
+		fire_only_once = yes
+		days_remove = 90
+		cost = 25
+		modifier = {
+			civilian_factory_use = 10
+		}
+		complete_effect = {
+		
+		}
+		remove_effect = {
+			random_core_state = {
+				limit = {
+					is_owned_by = ROOT
+					is_fully_controlled_by = ROOT
+					steel > 50
+				}
+				add_resource = {
+					type = steel
+					amount = 50
+				}
+			}
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	
+	cjc_ask_ai_alliance_improve_antitank_ability_decision = {
+		icon = generic_decision
+		available = {
+			
+		}
+		visible = {
+			any_enemy_country = {
+				has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+			}
+			or = {
+				has_global_flag = cjc_global_panzer_strengthen_level_3_flag
+				has_global_flag = cjc_global_panzer_strengthen_level_2_flag
+				has_global_flag = cjc_global_panzer_strengthen_level_1_flag
+			}
+		}
+		fire_only_once = no
+		days_remove = 1
+		cost = 5
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = cjc_ask_ai_alliance_improve_antitank_ability_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = {
+					has_global_flag = cjc_global_panzer_strengthen_level_3_flag
+				}
+				every_other_country = {
+					limit = {
+						is_ai = yes
+						is_in_faction_with = ROOT
+					}
+					if = {
+						limit = {
+							not = { has_idea = CJC_alliance_anti_armor_reinforce_level_3_idea }
+						}
+						add_ideas = CJC_alliance_anti_armor_reinforce_level_3_idea
+					}
+					if = {
+						limit = {
+							has_idea = CJC_alliance_anti_armor_reinforce_level_2_idea
+						}
+						remove_ideas = CJC_alliance_anti_armor_reinforce_level_2_idea
+					}
+					if = {
+						limit = {
+							has_idea = CJC_alliance_anti_armor_reinforce_level_1_idea
+						}
+						remove_ideas = CJC_alliance_anti_armor_reinforce_level_1_idea
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_global_flag = cjc_global_panzer_strengthen_level_2_flag
+				}
+				every_other_country = {
+					limit = {
+						is_ai = yes
+						is_in_faction_with = ROOT
+					}
+					if = {
+						limit = {
+							not = { has_idea = CJC_alliance_anti_armor_reinforce_level_2_idea }
+						}
+						add_ideas = CJC_alliance_anti_armor_reinforce_level_2_idea
+					}
+					if = {
+						limit = {
+							has_idea = CJC_alliance_anti_armor_reinforce_level_1_idea
+						}
+						remove_ideas = CJC_alliance_anti_armor_reinforce_level_1_idea
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_global_flag = cjc_global_panzer_strengthen_level_1_flag
+				}
+				every_other_country = {
+					limit = {
+						is_ai = yes
+						is_in_faction_with = ROOT
+					}
+					if = {
+						limit = {
+							not = { has_idea = CJC_alliance_anti_armor_reinforce_level_1_idea }
+						}
+						add_ideas = CJC_alliance_anti_armor_reinforce_level_1_idea
+					}
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+	
+	cjc_join_the_great_anti_fascist_war = {
+		icon = generic_civil_support
+
+		allowed = { always = no } #Activated from effect
+
+		visible = {
+			OR = {
+			    AND = {
+				    original_tag = PRC
+					is_in_faction_with = JAP
+				}
+                AND = {
+				    original_tag = JAP
+					is_in_faction_with = PRC
+				}
+				AND = {
+					is_in_faction_with = JAP
+					is_in_faction_with = PRC
+				}
+				has_global_flag = cjc_debug_flag
+			}
+			has_government = communism
+			NOT = {
+				is_in_faction_with = SOV
+			}
+			SOV = {
+			    has_war_with = GER
+				has_government = communism
+			}
+		}
+
+		available = {
+
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+
+		fire_only_once = yes
+	
+		cost = 50
+		
+		fixed_random_seed = no
+
+		days_mission_timeout = 180
+		selectable_mission = yes
+
+		timeout_effect = {
+			
+		}
+
+		complete_effect = {
+		    if = {
+			    limit = {
+				    OR = {
+					    original_tag = PRC
+						JAP = {
+					        is_faction_leader = yes
+					    }
+					}
+				}
+				JAP = { country_event = JAP_union.8 }
+			}
+			else_if = {
+			    limit = {
+				    OR = {
+					    original_tag = JAP
+						PRC = {
+					        is_faction_leader = yes
+					    }
+					}
+				}
+				PRC = { country_event = JAP_union.8 }
+			}
+			else = {
+			    PRC = { country_event = JAP_union.8 }
+			}
+			custom_effect_tooltip = cjc_join_the_great_anti_fascist_war_tt
+			show_ideas_tooltip = cjc_inspiring_alliance_idea
+			
+			set_global_flag = cjc_join_the_great_anti_fascist_war_flag
+		}
+	}
+	
+}
+
+# cjc_mod_extra_contents_cat = {
+# 	cjc_mobile_warfare_ultimate_tech_left_decision = {
+# 		icon = generic_decision
+# 		available = {
+# 			has_tech = werwolf_guerillas
+# 		}
+# 		visible = {
+# 			not = {
+# 				has_country_flag = cjc_final_land_doctrine_selected_flag
+# 			}
+# 		}
+# 		ai_hint_pp_cost = 5
+# 		custom_cost_trigger = {
+# 			if = {
+# 				limit = { is_ai = yes }
+# 				has_army_experience > 80
+# 				has_political_power > 5
+# 			}
+# 			else = {
+# 				has_army_experience > 200
+# 				has_political_power > 50
+# 			}
+# 		}
+# 		custom_cost_text = decision_cost_army_xp_200_pp_50
+# 		fire_only_once = yes
+# 		days_remove = 1
+# 		#cost = 100
+# 		modifier = {
+			
+# 		}
+# 		complete_effect = {
+# 			hidden_effect = {
+# 				#Cost
+# 				if = {
+# 					limit = { is_ai = no }
+# 					army_experience = -200
+# 					add_political_power = -50
+# 				}
+				
+# 				set_technology = { mobile_warfare_ultimate_tech_left = 1 }
+# 				if = {
+# 					limit = { has_tech = mechanised_offensive }
+# 					set_technology = {
+# 						mobile_warfare_ultimate_tech_left_2 = 1
+# 						popup = no
+# 					}
+# 				}
+# 				if = {
+# 					limit = { is_ai = no }
+# 					add_ideas = cjc_idea_cannot_change_land_doctrines
+# 				}
+				
+# 			}
+# 			custom_effect_tooltip = cjc_mobile_warfare_ultimate_tech_left_tt
+# 			set_country_flag = cjc_final_land_doctrine_selected_flag
+# 		}
+# 		ai_will_do = {
+# 			base = 80
+# 		}
+# 	}
+	
+# 	cjc_mobile_warfare_ultimate_tech_right_decision = {
+# 		icon = generic_decision
+# 		available = {
+# 			has_tech = modern_blitzkrieg
+# 		}
+# 		visible = {
+# 			not = {
+# 				has_country_flag = cjc_final_land_doctrine_selected_flag
+# 			}
+# 		}
+# 		ai_hint_pp_cost = 5
+# 		custom_cost_trigger = {
+# 			if = {
+# 				limit = { is_ai = yes }
+# 				has_army_experience > 80
+# 				has_political_power > 5
+# 			}
+# 			else = {
+# 				has_army_experience > 200
+# 				has_political_power > 50
+# 			}
+# 		}
+# 		custom_cost_text = decision_cost_army_xp_200_pp_50
+# 		fire_only_once = yes
+# 		days_remove = 1
+# 		#cost = 100
+# 		modifier = {
+			
+# 		}
+# 		complete_effect = {
+# 			hidden_effect = {
+# 				#Cost
+# 				if = {
+# 					limit = { is_ai = no }
+# 					army_experience = -200
+# 					add_political_power = -50
+# 				}
+				
+# 				set_technology = { mobile_warfare_ultimate_tech_right = 1 }
+# 				if = {
+# 					limit = { is_ai = no }
+# 					add_ideas = cjc_idea_cannot_change_land_doctrines
+# 				}
+# 			}
+# 			custom_effect_tooltip = cjc_mobile_warfare_ultimate_tech_right_tt
+# 			set_country_flag = cjc_final_land_doctrine_selected_flag
+# 		}
+# 		ai_will_do = {
+# 			base = 80
+# 		}
+# 	}
+	
+# 	cjc_superior_firepower_ultimate_tech_left_decision = {
+# 		icon = generic_decision
+# 		available = {
+# 			has_tech = air_land_battle
+# 		}
+# 		visible = {
+# 			not = {
+# 				has_country_flag = cjc_final_land_doctrine_selected_flag
+# 			}
+# 		}
+# 		ai_hint_pp_cost = 5
+# 		custom_cost_trigger = {
+# 			if = {
+# 				limit = { is_ai = yes }
+# 				has_army_experience > 80
+# 				has_political_power > 5
+# 			}
+# 			else = {
+# 				has_army_experience > 200
+# 				has_political_power > 50
+# 			}
+# 		}
+# 		custom_cost_text = decision_cost_army_xp_200_pp_50
+# 		fire_only_once = yes
+# 		days_remove = 1
+# 		#cost = 100
+# 		modifier = {
+			
+# 		}
+# 		complete_effect = {
+# 			hidden_effect = {
+# 				#Cost
+# 				if = {
+# 					limit = { is_ai = no }
+# 					army_experience = -200
+# 					add_political_power = -50
+# 				}
+				
+# 				set_technology = { superior_firepower_ultimate_tech_left = 1 }
+# 				if = {
+# 					limit = { is_ai = no }
+# 					add_ideas = cjc_idea_cannot_change_land_doctrines
+# 				}
+# 			}
+# 			custom_effect_tooltip = cjc_superior_firepower_ultimate_tech_left_tt
+# 			set_country_flag = cjc_final_land_doctrine_selected_flag
+# 		}
+# 		ai_will_do = {
+# 			base = 80
+# 		}
+# 	}
+	
+# 	cjc_superior_firepower_ultimate_tech_right_decision = {
+# 		icon = generic_decision
+# 		available = {
+# 			has_tech = shock_and_awe
+# 		}
+# 		visible = {
+# 			not = {
+# 				has_country_flag = cjc_final_land_doctrine_selected_flag
+# 			}
+# 		}
+# 		ai_hint_pp_cost = 5
+# 		custom_cost_trigger = {
+# 			if = {
+# 				limit = { is_ai = yes }
+# 				has_army_experience > 80
+# 				has_political_power > 5
+# 			}
+# 			else = {
+# 				has_army_experience > 200
+# 				has_political_power > 50
+# 			}
+# 		}
+# 		custom_cost_text = decision_cost_army_xp_200_pp_50
+# 		fire_only_once = yes
+# 		days_remove = 1
+# 		#cost = 100
+# 		modifier = {
+			
+# 		}
+# 		complete_effect = {
+# 			hidden_effect = {
+# 				#Cost
+# 				if = {
+# 					limit = { is_ai = no }
+# 					army_experience = -200
+# 					add_political_power = -50
+# 				}
+				
+# 				set_technology = { superior_firepower_ultimate_tech_right = 1 }
+# 				if = {
+# 					limit = { is_ai = no }
+# 					add_ideas = cjc_idea_cannot_change_land_doctrines
+# 				}
+# 			}
+# 			custom_effect_tooltip = cjc_superior_firepower_ultimate_tech_right_tt
+# 			set_country_flag = cjc_final_land_doctrine_selected_flag
+# 		}
+# 		ai_will_do = {
+# 			base = 80
+# 		}
+# 	}
+	
+# 	cjc_trench_warfare_ultimate_tech_left_decision = {
+# 		icon = generic_decision
+# 		available = {
+# 			has_tech = c3i_theory
+# 		}
+# 		visible = {
+# 			not = {
+# 				has_country_flag = cjc_final_land_doctrine_selected_flag
+# 			}
+# 		}
+# 		ai_hint_pp_cost = 5
+# 		custom_cost_trigger = {
+# 			if = {
+# 				limit = { is_ai = yes }
+# 				has_army_experience > 80
+# 				has_political_power > 5
+# 			}
+# 			else = {
+# 				has_army_experience > 200
+# 				has_political_power > 50
+# 			}
+# 		}
+# 		custom_cost_text = decision_cost_army_xp_200_pp_50
+# 		fire_only_once = yes
+# 		days_remove = 1
+# 		#cost = 100
+# 		modifier = {
+			
+# 		}
+# 		complete_effect = {
+# 			hidden_effect = {
+# 				#Cost
+# 				if = {
+# 					limit = { is_ai = no }
+# 					army_experience = -200
+# 					add_political_power = -50
+# 				}
+				
+# 				set_technology = { trench_warfare_ultimate_tech_left = 1 }
+# 				if = {
+# 					limit = { is_ai = no }
+# 					add_ideas = cjc_idea_cannot_change_land_doctrines
+# 				}
+# 			}
+# 			custom_effect_tooltip = cjc_trench_warfare_ultimate_tech_left_tt
+# 			set_country_flag = cjc_final_land_doctrine_selected_flag
+# 		}
+# 		ai_will_do = {
+# 			base = 80
+# 		}
+# 	}
+	
+# 	cjc_trench_warfare_ultimate_tech_right_decision = {
+# 		icon = generic_decision
+# 		available = {
+# 			has_tech = infiltration_in_depth
+# 		}
+# 		visible = {
+# 			not = {
+# 				has_country_flag = cjc_final_land_doctrine_selected_flag
+# 			}
+# 		}
+# 		ai_hint_pp_cost = 5
+# 		custom_cost_trigger = {
+# 			if = {
+# 				limit = { is_ai = yes }
+# 				has_army_experience > 80
+# 				has_political_power > 5
+# 			}
+# 			else = {
+# 				has_army_experience > 200
+# 				has_political_power > 50
+# 			}
+# 		}
+# 		custom_cost_text = decision_cost_army_xp_200_pp_50
+# 		fire_only_once = yes
+# 		days_remove = 1
+# 		#cost = 100
+# 		modifier = {
+			
+# 		}
+# 		complete_effect = {
+# 			hidden_effect = {
+# 				#Cost
+# 				if = {
+# 					limit = { is_ai = no }
+# 					army_experience = -200
+# 					add_political_power = -50
+# 				}
+				
+# 				set_technology = { trench_warfare_ultimate_tech_right = 1 }
+# 				if = {
+# 					limit = { is_ai = no }
+# 					add_ideas = cjc_idea_cannot_change_land_doctrines
+# 				}
+# 			}
+# 			custom_effect_tooltip = cjc_trench_warfare_ultimate_tech_right_tt
+# 			set_country_flag = cjc_final_land_doctrine_selected_flag
+# 		}
+# 		ai_will_do = {
+# 			base = 80
+# 		}
+# 	}
+	
+# 	cjc_mass_assault_ultimate_tech_left_decision = {
+# 		icon = generic_decision
+# 		available = {
+# 			has_tech = continuous_offensive
+# 		}
+# 		visible = {
+# 			not = {
+# 				has_country_flag = cjc_final_land_doctrine_selected_flag
+# 			}
+# 		}
+# 		ai_hint_pp_cost = 5
+# 		custom_cost_trigger = {
+# 			if = {
+# 				limit = { is_ai = yes }
+# 				has_army_experience > 80
+# 				has_political_power > 5
+# 			}
+# 			else = {
+# 				has_army_experience > 200
+# 				has_political_power > 50
+# 			}
+# 		}
+# 		custom_cost_text = decision_cost_army_xp_200_pp_50
+# 		fire_only_once = yes
+# 		days_remove = 1
+# 		#cost = 100
+# 		modifier = {
+			
+# 		}
+# 		complete_effect = {
+# 			hidden_effect = {
+# 				#Cost
+# 				if = {
+# 					limit = { is_ai = no }
+# 					army_experience = -200
+# 					add_political_power = -50
+# 				}
+				
+# 				set_technology = { mass_assault_ultimate_tech_left = 1 }
+# 				if = {
+# 					limit = { is_ai = no }
+# 					add_ideas = cjc_idea_cannot_change_land_doctrines
+# 				}
+# 			}
+# 			custom_effect_tooltip = cjc_mass_assault_ultimate_tech_left_tt
+# 			set_country_flag = cjc_final_land_doctrine_selected_flag
+# 		}
+# 		ai_will_do = {
+# 			base = 80
+# 		}
+# 	}
+	
+# 	cjc_mass_assault_ultimate_tech_right_decision = {
+# 		icon = generic_decision
+# 		available = {
+# 			has_tech = guerilla_warfare
+# 		}
+# 		visible = {
+# 			not = {
+# 				has_country_flag = cjc_final_land_doctrine_selected_flag
+# 			}
+# 		}
+# 		ai_hint_pp_cost = 5
+# 		custom_cost_trigger = {
+# 			if = {
+# 				limit = { is_ai = yes }
+# 				has_army_experience > 80
+# 				has_political_power > 5
+# 			}
+# 			else = {
+# 				has_army_experience > 200
+# 				has_political_power > 50
+# 			}
+# 		}
+# 		custom_cost_text = decision_cost_army_xp_200_pp_50
+# 		fire_only_once = yes
+# 		days_remove = 1
+# 		#cost = 100
+# 		modifier = {
+			
+# 		}
+# 		complete_effect = {
+# 			hidden_effect = {
+# 				#Cost
+# 				if = {
+# 					limit = { is_ai = no }
+# 					army_experience = -200
+# 					add_political_power = -50
+# 				}
+				
+# 				set_technology = { mass_assault_ultimate_tech_right = 1 }
+# 				if = {
+# 					limit = { is_ai = no }
+# 					add_ideas = cjc_idea_cannot_change_land_doctrines
+# 				}
+# 			}
+# 			custom_effect_tooltip = cjc_mass_assault_ultimate_tech_right_tt
+# 			set_country_flag = cjc_final_land_doctrine_selected_flag
+# 		}
+# 		ai_will_do = {
+# 			base = 80
+# 		}
+# 	}
+
+# }
+
+cjc_mod_common_euqipments_design_cat = {
+
+	cjc_standard_basic_medium_tank_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_improved_medium_tank_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_advanced_medium_tank_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_flame_medium_tank_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_recon_light_tank_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_basic_light_fighter_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_improved_light_fighter_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_advanced_light_fighter_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_basic_cas_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_improved_cas_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_basic_cv_fighter_design_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_improved_cv_fighter_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_basic_cv_bomber_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_improved_cv_bomber_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1936_destroyer_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1940_destroyer_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1936_cl_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1940_cl_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1936_ca_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1940_ca_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1936_cc_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1940_cc_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1936_bb_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1940_bb_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1936_cv_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_standard_1940_cv_esign_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			#always = no
+		}
+		visible = {
+		
+		}
+
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			
+			custom_effect_tooltip = cjc_mod_common_euqipments_design_cat_tt
+		}
+	}
+	
+	cjc_mod_equip_design_closed_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			
+		}
+		visible = {
+			not = {
+				has_country_flag = cjc_mod_equip_design_closed_decision_cat_closed_flag
+			}
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = cjc_mod_equip_design_closed_decision_cat_closed_tt
+			set_country_flag = cjc_mod_equip_design_closed_decision_cat_closed_flag
+		}
+	}
+	
+	cjc_mod_equip_design_open_decision = {
+		icon = generic_decision
+		allowed = {
+			
+		}
+		available = {
+			
+		}
+		visible = {
+			has_country_flag = cjc_mod_equip_design_closed_decision_cat_closed_flag
+		}
+
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+
+		modifier = {
+			
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = cjc_mod_equip_design_open_decision_cat_closed_tt
+			clr_country_flag = cjc_mod_equip_design_closed_decision_cat_closed_flag
+		}
+	}
+	
+}
+
+cjc_the_coming_problems_cat = { #步步紧逼的包围网
+
+	cjc_coming_problem_of_india_decision = {
+		icon = generic_decision
+		available = {
+			any_country = {
+				original_tag = RAJ
+				is_in_faction_with = ENG
+				not = {
+					has_government = communism
+				}
+			}
+		}
+		visible = {
+			has_global_flag = unlock_task_coming_problem_of_india_flag
+			not = {
+				has_global_flag = cjc_coming_problem_of_india_flag
+			}
+		}
+		fire_only_once = yes
+		days_remove = 1
+		cost = 25
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = cjc_coming_problem_of_india_tt
+			set_global_flag = cjc_coming_problem_of_india_flag
+			unlock_decision_tooltip = cjc_contact_india_people_decision
+			unlock_decision_tooltip = cjc_support_india_communist_force_decision
+			unlock_decision_tooltip = cjc_start_the_revolution_in_south_aisa_decision
+			if = {
+				limit = { tag = JAP }
+				PRC = {
+					country_event = cjc_common.6306
+					unlock_decision_tooltip = cjc_contact_india_people_decision
+					unlock_decision_tooltip = cjc_support_india_communist_force_decision
+					unlock_decision_tooltip = cjc_start_the_revolution_in_south_aisa_decision
+				}
+			}
+			if = {
+				limit = { tag = PRC }
+				JAP = {
+					country_event = cjc_common.6306
+					unlock_decision_tooltip = cjc_contact_india_people_decision
+					unlock_decision_tooltip = cjc_support_india_communist_force_decision
+					unlock_decision_tooltip = cjc_start_the_revolution_in_south_aisa_decision
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	
+	cjc_contact_india_people_decision = {
+		icon = generic_decision
+		available = {
+			any_country = {
+				original_tag = RAJ
+				is_in_faction_with = ENG
+			}
+			not = {
+				has_global_flag = cjc_contact_india_people_flag
+			}
+			not = {
+				has_global_flag = cjc_start_the_revolution_in_south_aisa_flag
+			}
+		}
+		visible = {
+			has_global_flag = cjc_coming_problem_of_india_flag
+			not = {
+				has_global_flag = cjc_contact_india_people_flag
+			}
+			not = {
+				has_global_flag = cjc_start_the_revolution_in_south_aisa_flag
+			}
+		}
+		fire_only_once = yes
+		days_remove = 1
+		cost = 30
+		modifier = {
+			
+		}
+		complete_effect = {
+			if = {
+				limit = { tag = JAP }
+				PRC = { country_event = cjc_common.6304 }
+			}
+			if = {
+				limit = { tag = PRC }
+				JAP = { country_event = cjc_common.6304 }
+			}
+			custom_effect_tooltip = if_they_accept
+			custom_effect_tooltip = cjc_contact_india_people_tt
+			#联系中共/日共，决定是否支持南亚独立。（巴基斯坦和缅甸，对英帝国的渗透与对抗需要双方的齐心协力。）
+			#set_global_flag = cjc_contact_india_people_flag
+		}
+		remove_effect = {
+			
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	
+	cjc_support_india_communist_force_decision = {
+		icon = generic_decision
+		available = {
+			any_country = {
+				original_tag = RAJ
+				is_in_faction_with = ENG
+			}
+			not = {
+				has_global_flag = cjc_start_the_revolution_in_south_aisa_flag
+			}
+		}
+		visible = {
+			has_global_flag = cjc_coming_problem_of_india_flag
+			not = {
+				has_global_flag = cjc_start_the_revolution_in_south_aisa_flag
+			}
+		}
+		fire_only_once = yes
+		days_remove = 1
+		ai_hint_pp_cost = 15
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = yes }
+				has_political_power > 15
+			}
+			else = {
+				has_political_power > 15
+				has_equipment = { infantry_equipment > 999 }
+			}
+		}
+		custom_cost_text = decision_cost_pp_15_ie_1000
+		modifier = {
+			
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = -5
+				}
+				else = {
+					add_equipment_to_stockpile = { type = infantry_equipment amount = -1000 }
+					add_political_power = -15
+				}
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = cjc_support_india_communist_force_tt
+			set_country_flag = cjc_support_india_communist_force_flag
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	
+	cjc_start_the_revolution_in_south_aisa_decision = {
+		icon = generic_decision
+		available = {
+			any_country = {
+				original_tag = RAJ
+				is_in_faction_with = ENG
+				has_war_with = ROOT
+			}
+			not = {
+				has_global_flag = cjc_start_the_revolution_in_south_aisa_flag
+			}
+		}
+		visible = {
+			has_global_flag = cjc_coming_problem_of_india_flag
+			not = {
+				has_global_flag = cjc_start_the_revolution_in_south_aisa_flag
+			}
+		}
+		fire_only_once = yes
+		days_remove = 1
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = yes }
+				has_political_power > 0
+			}
+			else = {
+				has_political_power > 10
+				command_power > 14
+			}
+		}
+		custom_cost_text = decision_cost_CP_15_pp_10
+		modifier = {
+			
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = -1
+				}
+				else = {
+					add_command_power = -15
+					add_political_power = -10
+				}
+			}
+			custom_effect_tooltip = cjc_start_the_revolution_in_south_aisa_decision_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = cjc_start_the_revolution_in_south_aisa_conditions_tt
+			if = {
+				limit = { has_global_flag = cjc_contact_india_people_flag }
+				custom_effect_tooltip = cjc_contact_india_people_flag
+			}
+			if = {
+				limit = { PRC = { has_country_flag = cjc_support_india_communist_force_flag } }
+				PRC = { custom_effect_tooltip = cjc_support_india_communist_force_flag }
+			}
+			if = {
+				limit = { JAP = { has_country_flag = cjc_support_india_communist_force_flag } }
+				JAP = { custom_effect_tooltip = cjc_support_india_communist_force_flag }
+			}
+			if = {
+				limit = {
+					not = {
+						JAP = { has_country_flag = cjc_support_india_communist_force_flag }
+						PRC = { has_country_flag = cjc_support_india_communist_force_flag }
+						has_global_flag = cjc_contact_india_people_flag
+					}
+				}
+				custom_effect_tooltip = cjc_false_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			set_global_flag = cjc_start_the_revolution_in_south_aisa_flag
+			if = {
+				limit = { has_global_flag = cjc_contact_india_people_flag }
+				PAK = {
+					every_core_state = {
+						limit = { 
+							not = { is_owned_by = PAK }
+						}
+						transfer_state_to = PAK
+					}
+					set_politics = { ruling_party = communism elections_allowed = yes }
+					hidden_effect = {
+						add_popularity = {
+						    ideology = communism
+						    popularity = 0.50
+					    }
+						add_ideas = CJC_common_spirit_of_revolution_idea
+						army_experience = 300
+						add_stability = 0.3
+						add_war_support = 0.3
+						add_offsite_building = { type = industrial_complex level = 1 }
+						add_offsite_building = { type = arms_factory level = 1 }
+						cjc_ai_1937_unlock_techs_effect = yes
+						division_template = {
+							name = "National Millitia"
+							regiments = {
+								infantry = { x = 0 y = 0 }
+								infantry = { x = 0 y = 1 }
+								infantry = { x = 0 y = 2 }
+								infantry = { x = 1 y = 0 }
+								infantry = { x = 1 y = 1 }
+								infantry = { x = 1 y = 2 }
+								infantry = { x = 2 y = 0 }
+								infantry = { x = 2 y = 1 }
+								infantry = { x = 2 y = 2 }
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+								artillery = { x = 0 y = 1 }
+							}
+						}
+						random_owned_controlled_state = {
+							prioritize = { 440 }
+							create_unit = {
+								division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+								owner = PAK
+								count = 6
+							}
+							
+						}
+					}
+					
+					every_country = {
+						limit = {
+							is_faction_leader = yes
+							or = {
+								is_in_faction_with = ROOT
+								tag = ROOT
+							}
+						}
+						add_to_faction = PAK
+					}
+				}
+				BRM = {
+					every_core_state = {
+						limit = { 
+							not = { is_owned_by = BRM }
+						}
+						transfer_state_to = BRM
+					}
+					if = {
+						limit = { is_subject_of = ENG }
+						ENG = { set_autonomy = { target = BRM autonomy_state = autonomy_free } }
+					}
+					if = {
+						limit = { is_in_faction = yes }
+						leave_faction = yes
+					}
+					every_other_country = {
+						limit = {
+							has_war_with = BRM
+						}
+						white_peace = BRM
+					}
+					drop_cosmetic_tag = yes
+					set_politics = { ruling_party = communism elections_allowed = yes }
+					hidden_effect = {
+						add_popularity = {
+						    ideology = communism
+						    popularity = 0.50
+					    }
+						add_ideas = CJC_common_spirit_of_revolution_idea
+						
+						add_ideas = export_focus
+						add_ideas = war_economy
+						
+						army_experience = 300
+						add_stability = 0.3
+						add_war_support = 0.3
+						add_offsite_building = { type = industrial_complex level = 1 }
+						add_offsite_building = { type = arms_factory level = 1 }
+						cjc_ai_1937_unlock_techs_effect = yes
+						division_template = {
+							name = "National Millitia"
+							regiments = {
+								infantry = { x = 0 y = 0 }
+								infantry = { x = 0 y = 1 }
+								infantry = { x = 0 y = 2 }
+								infantry = { x = 1 y = 0 }
+								infantry = { x = 1 y = 1 }
+								infantry = { x = 1 y = 2 }
+								infantry = { x = 2 y = 0 }
+								infantry = { x = 2 y = 1 }
+								infantry = { x = 2 y = 2 }
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+								artillery = { x = 0 y = 1 }
+							}
+						}
+						random_owned_controlled_state = {
+							prioritize = { 640 }
+							create_unit = {
+								division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+								owner = BRM
+								count = 4
+							}
+						}
+					}
+					every_country = {
+						limit = {
+							is_faction_leader = yes
+							or = {
+								is_in_faction_with = ROOT
+								tag = ROOT
+							}
+						}
+						add_to_faction = BRM
+					}
+				}
+			}
+			
+			RAJ = {
+				hidden_effect = {
+					every_other_country = {
+						limit = {
+							has_war_with = RAJ
+						}
+						white_peace = RAJ
+					}
+					division_template = {
+						name = "National Millitia"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+						}
+					}
+				}
+				
+				if = {
+					limit = {
+						PRC = { has_country_flag = cjc_support_india_communist_force_flag }
+						JAP = { has_country_flag = cjc_support_india_communist_force_flag }
+					}
+					start_civil_war = {
+						ruling_party = communism
+						ideology = neutrality
+						size = 0.5
+						#capital = 439
+						capital = 429
+						#states = { 433 437 438 435 439 441 434 432 431 }
+						states = { 982 983 984 429 425 423 424 427 426 }
+					}
+					hidden_effect = {
+						add_ideas = CJC_common_spirit_of_revolution_idea
+						
+						add_ideas = export_focus
+						add_ideas = war_economy
+						
+						army_experience = 300
+						add_stability = 0.3
+						add_war_support = 0.3
+						add_offsite_building = { type = industrial_complex level = 1 }
+						add_offsite_building = { type = arms_factory level = 1 }
+						cjc_ai_1937_unlock_techs_effect = yes
+						random_owned_controlled_state = {
+							prioritize = { 439 }
+							create_unit = {
+								division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+								owner = RAJ
+								count = 12
+							}
+						}
+					}
+					
+				}
+				else_if = {
+					limit = {
+						or = {
+							PRC = { has_country_flag = cjc_support_india_communist_force_flag }
+							JAP = { has_country_flag = cjc_support_india_communist_force_flag }
+						}
+					}
+					start_civil_war = {
+						ruling_party = communism
+						ideology = neutrality
+						size = 0.5
+						#capital = 439
+						capital = 429
+						#states = { 433 437 438 435 439 441 434 432 431 }
+						states = { 982 983 984 428 429 425 423 424 427 426 436 }
+					}
+					hidden_effect = {
+						add_ideas = CJC_common_spirit_of_revolution_idea
+						
+						add_ideas = export_focus
+						add_ideas = war_economy
+						
+						army_experience = 300
+						add_stability = 0.3
+						add_war_support = 0.3
+						add_offsite_building = { type = industrial_complex level = 1 }
+						add_offsite_building = { type = arms_factory level = 1 }
+						cjc_ai_1937_unlock_techs_effect = yes
+						random_owned_controlled_state = {
+							prioritize = { 439 }
+							create_unit = {
+								division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+								owner = RAJ
+								count = 6
+							}
+						}
+					}
+				}
+				else = {
+					start_civil_war = {
+						ruling_party = communism
+						ideology = neutrality
+						size = 0.5
+						#capital = 439
+						capital = 429
+						#states = { 433 437 438 435 439 441 434 432 431 }
+						states = { 982 983 984 428 429 425 423 424 427 426 436 433 437 }
+					}
+					hidden_effect = {
+						add_ideas = CJC_common_spirit_of_revolution_idea
+						
+						add_ideas = export_focus
+						add_ideas = war_economy
+						
+						army_experience = 300
+						add_stability = 0.3
+						add_war_support = 0.3
+						add_offsite_building = { type = industrial_complex level = 1 }
+						add_offsite_building = { type = arms_factory level = 1 }
+						cjc_ai_1937_unlock_techs_effect = yes
+					}
+				}
+				
+				every_country = {
+					limit = {
+						is_faction_leader = yes
+						or = {
+							is_in_faction_with = ROOT
+							tag = ROOT
+						}
+					}
+					add_to_faction = RAJ
+				}
+				hidden_effect = {
+					if = {
+						limit = {
+							country_exists = RJP
+						}
+						annex_country = { target = RJP }
+					}
+					433 = { add_core_of = RAJ }
+					989 = { add_core_of = RAJ }
+					437 = { add_core_of = RAJ }
+					427 = { add_core_of = RAJ }
+					428 = { add_core_of = RAJ }
+					983 = { add_core_of = RAJ }
+					425 = { add_core_of = RAJ }
+					982 = { add_core_of = RAJ }
+				}
+			}
+			hidden_effect = {
+				news_event = { id = cjc_news.45 }
+				random_other_country = {
+					limit = {
+						original_tag = RAJ
+						has_government = neutrality
+					}
+					add_popularity = {
+						ideology = neutrality
+						popularity = 0.30
+					}
+					division_template = {
+						name = "National Millitia"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+						}
+					}
+					random_owned_controlled_state = {
+						prioritize = { 427 }
+						create_unit = {
+							division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+							owner = PREV
+							count = 4
+						}
+					}
+					#set_variable = { RAJ_agrarian_society_increment = RAJ.RAJ_agrarian_society_increment }
+					#set_variable = { RAJ_agrarian_society_value = RAJ.RAJ_agrarian_society_value }
+					#add_dynamic_modifier = { modifier = RAJ_agrarian_society_dynamic }
+					every_country = {
+						limit = {
+							is_faction_leader = yes
+							or = {
+								is_in_faction_with = ENG
+								tag = ENG
+							}
+						}
+						add_to_faction = PREV
+					}
+					declare_war_on = {
+						type = annex_everything
+						target = PAK
+					}
+					declare_war_on = {
+						type = annex_everything
+						target = BRM
+					}
+					#ENG = { add_to_faction = PREV }
+				}
+				if = {
+					limit = {
+						ENG = {
+							has_war_with = ROOT
+						}
+					}
+					ENG = {
+						declare_war_on = {
+							type = annex_everything
+							target = RAJ
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			unlock_decision_tooltip = cjc_anti_axis_with_idian_people_decision
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		remove_effect = {
+			
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	
+	cjc_anti_axis_with_idian_people_decision = {
+		icon = generic_decision
+		available = {
+			any_country = {
+				original_tag = RAJ
+				has_government = communism
+				any_core_state = {
+					not = {
+						is_controlled_by = PREV
+					}
+				}
+				has_war = yes
+			}
+		}
+		visible = {
+			has_global_flag = cjc_start_the_revolution_in_south_aisa_flag
+			any_country = {
+				original_tag = RAJ
+				has_government = communism
+				any_core_state = {
+					not = {
+						is_controlled_by = PREV
+					}
+				}
+				has_war = yes
+			}
+		}
+		fire_only_once = yes
+		days_remove = 1
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = yes }
+				has_political_power > 0
+			}
+			else = {
+				has_political_power > 10
+				command_power > 14
+			}
+		}
+		custom_cost_text = decision_cost_CP_15_pp_10
+		modifier = {
+			
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = -1
+				}
+				else = {
+					add_command_power = -15
+					add_political_power = -10
+				}
+			}
+			every_state = {
+				limit = {
+					or = {
+						is_core_of = RAJ
+						is_core_of = PAK
+						is_core_of = BRM
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_united_anti_fascists_state_modifier
+					scope = ROOT
+				}
+			}
+			
+		}
+		remove_effect = {
+			
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	
+	cjc_coming_problem_of_indochina_decision = {
+		icon = generic_decision
+		available = {
+			
+		}
+		visible = {
+			has_global_flag = unlock_task_coming_problem_of_indochina_flag
+			not = {
+				has_global_flag = cjc_coming_problem_of_indochina_flag
+			}
+		}
+		fire_only_once = yes
+		days_remove = 1
+		cost = 25
+		modifier = {
+			
+		}
+		complete_effect = {
+			if = {
+				limit = { tag = JAP }
+				PRC = { country_event = cjc_common.6302 }
+			}
+			if = {
+				limit = { tag = PRC }
+				JAP = { country_event = cjc_common.6302 }
+			}
+			custom_effect_tooltip = if_they_accept
+			custom_effect_tooltip = cjc_coming_problem_of_indochina_tt
+			#联系中共/日共，决定是否开始干涉中南半岛事务（需要中共从陆上支援，以及日本从海上封锁港口）。如果对方同意，将解锁后续内容。
+			#如果同意，获得cjc_coming_problem_of_indochina_flag
+			unlock_decision_tooltip = cjc_contact_indochina_people_decision
+			unlock_decision_tooltip = cjc_support_indochina_communist_force_decision
+			unlock_decision_tooltip = cjc_get_control_of_indochina_from_france_decision
+			unlock_decision_tooltip = cjc_get_control_of_indochina_from_axis_decision
+		}
+		remove_effect = {
+			
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	
+	cjc_contact_indochina_people_decision = { #联系当地人民，许诺独立
+		icon = generic_decision
+		available = {
+			not = {
+				has_global_flag = cjc_contact_indochina_people_flag
+			}
+		}
+		visible = {
+			not = {
+				has_global_flag = cjc_contact_indochina_people_flag
+			}
+			has_global_flag = cjc_coming_problem_of_indochina_flag
+		}
+		fire_only_once = yes
+		days_remove = 1
+		cost = 30
+		modifier = {
+			
+		}
+		complete_effect = {
+			custom_effect_tooltip = cjc_contact_indochina_people_tt
+			set_global_flag = cjc_contact_indochina_people_flag
+		}
+		remove_effect = {
+			
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	
+	cjc_support_indochina_communist_force_decision = { #资助当地共产主义游击队
+		icon = generic_decision
+		available = {
+			
+		}
+		visible = {
+			has_global_flag = cjc_coming_problem_of_indochina_flag
+		}
+		fire_only_once = yes
+		days_remove = 15
+		ai_hint_pp_cost = 15
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = yes }
+				has_political_power > 15
+			}
+			else = {
+				has_political_power > 15
+				has_equipment = { infantry_equipment > 999 }
+			}
+		}
+		custom_cost_text = decision_cost_pp_15_ie_1000
+		modifier = {
+			
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = -5
+				}
+				else = {
+					add_equipment_to_stockpile = { type = infantry_equipment amount = -1000 }
+					add_political_power = -15
+				}
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = cjc_support_indochina_communist_force_tt
+			set_country_flag = cjc_support_indochina_communist_force_flag
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+	
+	cjc_get_control_of_indochina_from_france_decision = {
+		icon = generic_decision
+		available = {
+			FRA = {
+				has_war_with = GER
+				surrender_progress > 0.1
+				or = {
+					controls_state = 670
+					controls_state = 671
+					controls_state = 741
+					controls_state = 286
+				}
+			}
+			not = {
+				has_global_flag = cjc_south_east_union_has_been_established_flag
+			}
+		}
+		visible = {
+			has_global_flag = cjc_coming_problem_of_indochina_flag
+			not = {
+				has_global_flag = cjc_south_east_union_has_been_established_flag
+			}
+		}
+		fire_only_once = yes
+		days_remove = 1
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = yes }
+				has_political_power > 0
+			}
+			else = {
+				has_political_power > 10
+				command_power > 14
+			}
+		}
+		custom_cost_text = decision_cost_CP_15_pp_10
+		modifier = {
+			
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = -1
+				}
+				else = {
+					add_command_power = -15
+					add_political_power = -10
+				}
+			}
+			custom_effect_tooltip = cjc_get_control_of_indochina_from_france_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = {
+					has_global_flag = cjc_contact_indochina_people_flag
+					PRC = { has_country_flag = cjc_support_indochina_communist_force_flag }
+					JAP = { has_country_flag = cjc_support_indochina_communist_force_flag }
+				}
+				cjc_free_indochina_peninsula_effect = yes
+			}
+			else_if = {
+				limit = {
+					or = {
+						and = {
+							has_global_flag = cjc_contact_indochina_people_flag
+							PRC = { has_country_flag = cjc_support_indochina_communist_force_flag }
+						}
+						and = {
+							has_global_flag = cjc_contact_indochina_people_flag
+							JAP = { has_country_flag = cjc_support_indochina_communist_force_flag }
+						}
+						and = {
+							PRC = { has_country_flag = cjc_support_indochina_communist_force_flag }
+							JAP = { has_country_flag = cjc_support_indochina_communist_force_flag }
+						}
+					}
+				}
+				random_list = {
+					80 = { cjc_free_indochina_peninsula_effect = yes }
+					20 = { country_event = cjc_common.6301 }
+				}
+			}
+			else_if = {
+				limit = {
+					or = {
+						has_global_flag = cjc_contact_indochina_people_flag
+						PRC = { has_country_flag = cjc_support_indochina_communist_force_flag }
+						JAP = { has_country_flag = cjc_support_indochina_communist_force_flag }
+					}
+				}
+				random_list = {
+					40 = { cjc_free_indochina_peninsula_effect = yes }
+					60 = { country_event = cjc_common.6301 }
+				}
+			}
+			else = {
+				random_list = {
+					5 = { cjc_free_indochina_peninsula_effect = yes }
+					95 = { country_event = cjc_common.6301 }
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = cjc_get_control_of_indochina_from_france_probability_tt
+			custom_effect_tooltip = cjc_start_the_revolution_in_south_aisa_conditions_tt
+			if = {
+				limit = { has_global_flag = cjc_contact_indochina_people_flag }
+				custom_effect_tooltip = cjc_contact_indochina_people_flag
+			}
+			if = {
+				limit = { PRC = { has_country_flag = cjc_support_indochina_communist_force_flag } }
+				PRC = { custom_effect_tooltip = cjc_support_indochina_communist_force_flag }
+			}
+			if = {
+				limit = { JAP = { has_country_flag = cjc_support_indochina_communist_force_flag } }
+				JAP = { custom_effect_tooltip = cjc_support_indochina_communist_force_flag }
+			}
+			if = {
+				limit = {
+					not = {
+						JAP = { has_country_flag = cjc_support_indochina_communist_force_flag }
+						PRC = { has_country_flag = cjc_support_indochina_communist_force_flag }
+						has_global_flag = cjc_contact_indochina_people_flag
+					}
+				}
+				custom_effect_tooltip = cjc_false_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+		remove_effect = {
+			
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 1000
+				has_global_flag = cjc_contact_indochina_people_flag
+				PRC = { has_country_flag = cjc_support_indochina_communist_force_flag }
+				JAP = { has_country_flag = cjc_support_indochina_communist_force_flag }
+				or = {
+					SIA = { has_government = communism }
+					FRA = { surrender_progress > 0.6 }
+				}
+			}
+		}
+	}
+	
+	cjc_get_control_of_indochina_from_axis_decision = {
+		icon = generic_decision
+		available = {
+			has_global_flag = cjc_contact_indochina_people_flag
+			PRC = { has_country_flag = cjc_support_indochina_communist_force_flag }
+			JAP = { has_country_flag = cjc_support_indochina_communist_force_flag }
+			or = {
+				670 = {
+					controller = {
+						has_war_with = ROOT
+						not = {
+							has_government = communism
+						}
+					}
+				}
+				671 = {
+					controller = {
+						has_war_with = ROOT
+						not = {
+							has_government = communism
+						}
+					}
+				}
+				741 = {
+					controller = {
+						has_war_with = ROOT
+						not = {
+							has_government = communism
+						}
+					}
+				}
+				286 = {
+					controller = {
+						has_war_with = ROOT
+						not = {
+							has_government = communism
+						}
+					}
+				}
+				1017 = {
+					controller = {
+						has_war_with = ROOT
+						not = {
+							has_government = communism
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_global_flag = cjc_coming_problem_of_indochina_flag
+			or = {
+				670 = {
+					controller = {
+						not = {
+							has_government = communism
+						}
+					}
+				}
+				671 = {
+					controller = {
+						not = {
+							has_government = communism
+						}
+					}
+				}
+				741 = {
+					controller = {
+						not = {
+							has_government = communism
+						}
+					}
+				}
+				286 = {
+					controller = {
+						not = {
+							has_government = communism
+						}
+					}
+				}
+				1017 = {
+					controller = {
+						not = {
+							has_government = communism
+						}
+					}
+				}
+			}
+		}
+		fire_only_once = yes
+		days_remove = 1
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = yes }
+				has_political_power > 0
+			}
+			else = {
+				has_political_power > 10
+				command_power > 14
+			}
+		}
+		custom_cost_text = decision_cost_CP_15_pp_10
+		modifier = {
+			
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { is_ai = yes }
+					add_political_power = -1
+				}
+				else = {
+					add_command_power = -15
+					add_political_power = -10
+				}
+			}
+			670 = {
+				add_dynamic_modifier = {
+					modifier = cjc_united_anti_fascists_state_modifier
+					scope = ROOT
+				}
+			}
+			671 = {
+				add_dynamic_modifier = {
+					modifier = cjc_united_anti_fascists_state_modifier
+					scope = ROOT
+				}
+			}
+			741 = {
+				add_dynamic_modifier = {
+					modifier = cjc_united_anti_fascists_state_modifier
+					scope = ROOT
+				}
+			}
+			286 = {
+				add_dynamic_modifier = {
+					modifier = cjc_united_anti_fascists_state_modifier
+					scope = ROOT
+				}
+			}
+			1017 = {
+				add_dynamic_modifier = {
+					modifier = cjc_united_anti_fascists_state_modifier
+					scope = ROOT
+				}
+			}
+			
+		}
+		remove_effect = {
+			
+		}
+		ai_will_do = {
+			base = 100
+		}
+	}
+
+
+}
+
+
+cjc_the_comintern_decisions_cat = { #共产国际决议组
+
+    cjc_comintern_become_leader_decisions = {
+		cost = 0
+		icon = GFX_decision_SOV_secure_the_administration
+		fire_only_once = no   
+		
+		visible = {
+			is_faction_leader = no
+			has_government = communism
+			is_in_faction = yes
+			is_in_faction_with = SOV
+		}
+		target_trigger = {
+			FROM = {
+				is_faction_leader = yes
+				is_in_faction_with = ROOT
+				is_in_faction_with = SOV
+			}
+		}
+		
+		available = {
+			ic_ratio = {
+				tag = FROM
+				ratio > 0.5
+			}
+			fighting_army_strength_ratio = {
+				tag = FROM
+				ratio > 0.5
+			}
+		}
+
+		days_remove = 1
+		complete_effect = {
+		    set_faction_leader = yes
+		}
+		ai_will_do = {
+			base = 0
+		}
+	}
+	
+	#cjc_condemn_the_invasion_to_finland_decision = {
+	#	icon = generic_decision
+	#	available = {
+	#		
+	#	}
+	#	visible = {
+	#		
+	#	}
+	#	fire_only_once = yes
+	#	days_remove = 1
+	#	cost = 25
+	#	modifier = {
+	#		
+	#	}
+	#	complete_effect = {
+	#		
+	#	}
+	#	remove_effect = {
+	#		
+	#	}
+	#	ai_will_do = {
+	#		base = 0
+	#	}
+	#}
+	
+	#cjc_support_the_ireland_independence_decision = {
+	#	icon = generic_decision
+	#	available = {
+	#		
+	#	}
+	#	visible = {
+	#		
+	#	}
+	#	fire_only_once = yes
+	#	days_remove = 1
+	#	cost = 10
+	#	modifier = {
+	#		
+	#	}
+	#	complete_effect = {
+	#		
+	#	}
+	#	remove_effect = {
+	#		
+	#	}
+	#	ai_will_do = {
+	#		base = 0
+	#	}
+	#}
+	
+	#cjc_help_the_weak_socialist_nations_decision = {
+	#	icon = generic_decision
+	#	available = {
+	#		
+	#	}
+	#	visible = {
+	#		
+	#	}
+	#	fire_only_once = yes
+	#	days_remove = 1
+	#	cost = 10
+	#	modifier = {
+	#		
+	#	}
+	#	complete_effect = {
+	#		
+	#	}
+	#	remove_effect = {
+	#		
+	#	}
+	#	ai_will_do = {
+	#		base = 0
+	#	}
+	#}
+	
+	
+}

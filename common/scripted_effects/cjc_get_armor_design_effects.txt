@@ -1,0 +1,893 @@
+cjc_ger_medium_tank_40_design_A = {
+	mio:GER_daimler_benz_organization = {
+		complete_mio_trait = GER_mio_trait_hotrolled_armor
+		complete_mio_trait = GER_mio_trait_multilayer_armour
+		complete_mio_trait = generic_mio_trait_simplified_suspension
+		complete_mio_trait = generic_mio_trait_crew_ergonomics
+		complete_mio_trait = generic_mio_trait_defensive_equipment
+		complete_mio_trait = generic_mio_trait_long_barreled_guns
+	}
+	create_equipment_variant = {
+		name = "Panzer IV H"
+		type = medium_tank_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 6
+			tank_nsb_armor_upgrade = 10
+		}
+		design_team = mio:GER_daimler_benz_organization
+	}
+	cjc_GER_medium_destroyer_40_design_A = yes
+}
+
+cjc_sov_medium_tank_40_design_A = {
+	mio:SOV_okmo_organization = {
+		complete_mio_trait = generic_mio_trait_dual_engine_redundancy
+		complete_mio_trait = generic_mio_trait_overlapped_track_wheels
+		complete_mio_trait = generic_mio_trait_battle_tank_specifications
+		complete_mio_trait = generic_mio_trait_anti_tank_role
+	}
+	create_equipment_variant = {
+		name = "T-34-85"
+		type = medium_tank_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 10
+		}
+		icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+		design_team = mio:SOV_okmo_organization
+	}
+	cjc_SOV_medium_destroyer_40_design_A = yes
+}
+
+cjc_prc_medium_tank_40_design_A = {
+	mio:PRC_okmo_organization = {
+		complete_mio_trait = generic_mio_trait_dual_engine_redundancy
+		complete_mio_trait = generic_mio_trait_overlapped_track_wheels
+		complete_mio_trait = generic_mio_trait_battle_tank_specifications
+		complete_mio_trait = generic_mio_trait_anti_tank_role
+		complete_mio_trait = generic_mio_trait_adaptable_chassis
+		complete_mio_trait = generic_mio_trait_medium_tank_specialization
+		complete_mio_trait = generic_mio_trait_adaptable_turret_ring
+		complete_mio_trait = generic_mio_trait_turret_sights
+	}
+	create_equipment_variant = {
+		name = "T-34-85"
+		type = medium_tank_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 2
+			tank_nsb_armor_upgrade = 10
+		}
+		icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+		design_team = mio:PRC_okmo_organization
+	}
+	cjc_PRC_medium_destroyer_40_design_A = yes
+}
+
+cjc_usa_medium_tank_40_design_A = {
+	mio:USA_army_ordnance_department_organization = {
+		complete_mio_trait = generic_mio_trait_truck_engines
+		complete_mio_trait = generic_mio_trait_improved_suspension
+	}
+	create_equipment_variant = {
+		name = "Sherman M4A3"
+		type = medium_tank_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 8
+			tank_nsb_armor_upgrade = 12
+		}
+		design_team = mio:USA_army_ordnance_department_organization
+	}
+	cjc_USA_medium_destroyer_40_design_A = yes
+}
+
+cjc_eng_medium_tank_40_design_A = {
+	mio:ENG_vickers_armstrong_eng_organization = {
+		complete_mio_trait = generic_mio_trait_power_traverse
+		complete_mio_trait = generic_mio_trait_all_round_cupola
+		complete_mio_trait = generic_mio_trait_simplified_turret_design
+		complete_mio_trait = ENG_mio_trait_expanded_turret_capacity
+	}
+	create_equipment_variant = {
+		name = "Cromwell II"
+		type = medium_tank_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = secondary_turret_hmg
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 4
+			tank_nsb_armor_upgrade = 9
+		}
+		design_team = mio:ENG_vickers_armstrong_eng_organization
+	}
+	cjc_ENG_medium_destroyer_40_design_A = yes
+}
+
+cjc_jap_medium_tank_40_design_A = {
+	mio:JAP_osaka_army_arsenal_organization = {
+		complete_mio_trait = generic_mio_trait_simplified_suspension
+		complete_mio_trait = generic_mio_trait_crew_ergonomics
+		complete_mio_trait = generic_mio_trait_standardized_components
+		complete_mio_trait = generic_mio_trait_improved_tracks
+		complete_mio_trait = generic_mio_trait_command_upgrades
+		complete_mio_trait = generic_mio_trait_improved_tooling
+		complete_mio_trait = generic_mio_trait_defensive_equipment
+		complete_mio_trait = generic_mio_trait_long_barreled_guns
+	}
+	create_equipment_variant = {
+		name = "Type III Sensha"
+		type = medium_tank_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 9
+		}
+		design_team = mio:JAP_osaka_army_arsenal_organization
+	}
+	cjc_JAP_medium_destroyer_40_design_A = yes
+}
+
+cjc_ger_medium_tank_43_design_A = {
+	mio:GER_daimler_benz_organization = {
+		complete_mio_trait = generic_mio_trait_standardized_components
+		complete_mio_trait = GER_mio_trait_tungsten_tipped_rounds
+		complete_mio_trait = GER_mio_trait_versatile_chassis
+		
+		complete_mio_trait = generic_mio_trait_improved_tracks
+		complete_mio_trait = generic_mio_trait_command_upgrades
+		complete_mio_trait = generic_mio_trait_improved_tooling
+		
+		complete_mio_trait = generic_mio_trait_quality_improvements
+		complete_mio_trait = generic_mio_trait_anti_tank_specialization
+	}
+	create_equipment_variant = {
+		name = "Pz.Kpfw. Panther"
+		type = medium_tank_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 9
+			tank_nsb_armor_upgrade = 14
+		}
+		design_team = mio:GER_daimler_benz_organization
+	}
+}
+
+cjc_sov_medium_tank_43_design_A = {
+	mio:SOV_okmo_organization = {
+		complete_mio_trait = generic_mio_trait_adaptable_turret_ring
+		complete_mio_trait = generic_mio_trait_turret_sights
+		complete_mio_trait = generic_mio_trait_adaptable_chassis
+		complete_mio_trait = generic_mio_trait_thick_armor
+	}
+	create_equipment_variant = {
+		name = "T-44"
+		type = medium_tank_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 3
+			tank_nsb_armor_upgrade = 14
+		}
+		design_team = mio:SOV_okmo_organization
+	}
+}
+
+cjc_eng_medium_tank_43_design_A = {
+	mio:ENG_vickers_armstrong_eng_organization = {
+		complete_mio_trait = generic_mio_trait_specialist_shells
+		complete_mio_trait = generic_mio_trait_improved_gun_metallurgy
+		complete_mio_trait = generic_mio_trait_advanced_shells
+		complete_mio_trait = generic_mio_trait_truck_engines
+		complete_mio_trait = generic_mio_trait_improved_suspension
+	}
+	create_equipment_variant = {
+		name = "Firefly II"
+		type = medium_tank_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 8
+			tank_nsb_armor_upgrade = 13
+		}
+		design_team = mio:ENG_vickers_armstrong_eng_organization
+	}
+}
+
+cjc_jap_medium_tank_43_design_A = {
+	create_equipment_variant = {
+		name = "Type IV Sensha"
+		type = medium_tank_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 4
+			tank_nsb_armor_upgrade = 13
+		}
+		design_team = mio:JAP_osaka_army_arsenal_organization
+	}
+}
+
+cjc_prc_medium_tank_43_design_A = {
+	create_equipment_variant = {
+		name = "T-44"
+		type = medium_tank_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_medium_cannon_2
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 3
+			tank_nsb_armor_upgrade = 14
+		}
+		design_team = mio:PRC_okmo_organization
+	}
+}
+
+cjc_usa_amphibious_heavy_tank_design_1940 = {
+	mio:USA_marmon_herrington_organization = {
+		complete_mio_trait = generic_mio_trait_improved_boogies
+		complete_mio_trait = generic_mio_engine_optimization
+		complete_mio_trait = generic_mio_improved_ventilation
+		complete_mio_trait = generic_mio_improved_tracks_and_suspension
+		complete_mio_trait = generic_mio_sloping_armor
+		complete_mio_trait = generic_mio_armor_hardening_process
+		complete_mio_trait = generic_mio_enlarged_breech
+		complete_mio_trait = generic_mio_gunner_sight_improvements
+	}
+	create_equipment_variant = {
+		name = "Armored Marine"
+		type = heavy_tank_amphibious_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_2
+			turret_type_slot = tank_heavy_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = secondary_turret_hmg
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = tank_radio_2
+			special_type_slot_4 = amphibious_drive
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 14
+			tank_nsb_armor_upgrade = 14
+		}
+		design_team = mio:USA_marmon_herrington_organization
+	}
+	
+}
+
+cjc_usa_amphibious_heavy_tank_design_A = {
+	mio:USA_marmon_herrington_organization = {
+		complete_mio_trait = generic_mio_trait_improved_boogies
+		complete_mio_trait = generic_mio_engine_optimization
+		complete_mio_trait = generic_mio_improved_ventilation
+		complete_mio_trait = generic_mio_improved_tracks_and_suspension
+		complete_mio_trait = generic_mio_sloping_armor
+		complete_mio_trait = generic_mio_armor_hardening_process
+		complete_mio_trait = generic_mio_enlarged_breech
+		complete_mio_trait = generic_mio_gunner_sight_improvements
+	}
+	create_equipment_variant = {
+		name = "Super Marine"
+		type = heavy_tank_amphibious_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_3
+			turret_type_slot = tank_heavy_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = secondary_turret_hmg
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = tank_radio_2
+			special_type_slot_4 = amphibious_drive
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 16
+			tank_nsb_armor_upgrade = 15
+		}
+		design_team = mio:USA_marmon_herrington_organization
+	}
+}
+
+cjc_ger_amphibious_tigher_design_improved = { #tigger
+	mio:GER_porsche_organization = {
+		complete_mio_trait = generic_mio_trait_wide_tracks
+		complete_mio_trait = generic_mio_trait_fire_extinguishers
+		complete_mio_trait = generic_mio_trait_one_piece_hull_side_coverings
+		complete_mio_trait = generic_mio_trait_fully_cast_turret
+		complete_mio_trait = generic_mio_trait_commander_cupola
+		complete_mio_trait = generic_mio_trait_high_explosive_shells
+		complete_mio_trait = generic_mio_trait_sloping_armor
+		complete_mio_trait = generic_mio_trait_simplified_transmission_system
+		complete_mio_trait = generic_mio_trait_improved_engine_output
+		complete_mio_trait = generic_mio_trait_reinforced_construction
+	}
+	create_equipment_variant = {
+		name = "Tiger Amphibious"
+		type = heavy_tank_amphibious_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_2
+			turret_type_slot = tank_heavy_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = secondary_turret_hmg
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = tank_radio_2
+			special_type_slot_4 = amphibious_drive
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 16
+			tank_nsb_armor_upgrade = 14
+		}
+		design_team = mio:GER_porsche_organization
+	}
+}
+
+cjc_ger_amphibious_tigher_design_A = {
+	mio:GER_porsche_organization = {
+		complete_mio_trait = generic_mio_trait_wide_tracks
+		complete_mio_trait = generic_mio_trait_fire_extinguishers
+		complete_mio_trait = generic_mio_trait_one_piece_hull_side_coverings
+		complete_mio_trait = generic_mio_trait_fully_cast_turret
+		complete_mio_trait = generic_mio_trait_commander_cupola
+		complete_mio_trait = generic_mio_trait_high_explosive_shells
+		complete_mio_trait = generic_mio_trait_sloping_armor
+		complete_mio_trait = generic_mio_trait_simplified_transmission_system
+		complete_mio_trait = generic_mio_trait_improved_engine_output
+		complete_mio_trait = generic_mio_trait_reinforced_construction
+		
+		complete_mio_trait = GER_mio_trait_multi_role_tanks
+		complete_mio_trait = GER_mio_trait_anti_tank_specialization
+		complete_mio_trait = GER_mio_trait_unorthodox_transmission_design
+	}
+	create_equipment_variant = {
+		name = "Tiger II Amphibious"
+		type = heavy_tank_amphibious_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_3
+			turret_type_slot = tank_heavy_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_welded_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = secondary_turret_hmg
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = tank_radio_3
+			special_type_slot_4 = amphibious_drive
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 20
+			tank_nsb_armor_upgrade = 18
+		}
+		design_team = mio:GER_porsche_organization
+	}
+}
+
+cjc_ger_medium_destroyer_40_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Panzer IV AT"
+		type = medium_tank_destroyer_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_2
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:GER_daimler_benz_organization
+	}
+}
+
+cjc_ger_medium_destroyer_43_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Panzer V AT"
+		type = medium_tank_destroyer_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_3
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_3
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:GER_daimler_benz_organization
+	}
+}
+
+cjc_SOV_medium_destroyer_40_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1940"
+		type = medium_tank_destroyer_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_2
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:SOV_okmo_organization
+	}
+}
+
+cjc_SOV_medium_destroyer_43_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1943"
+		type = medium_tank_destroyer_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_3
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_3
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:SOV_okmo_organization
+	}
+}
+
+cjc_PRC_medium_destroyer_40_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1940"
+		type = medium_tank_destroyer_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_2
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:PRC_okmo_organization
+	}
+}
+
+cjc_PRC_medium_destroyer_43_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1943"
+		type = medium_tank_destroyer_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_3
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_3
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:PRC_okmo_organization
+	}
+}
+
+cjc_JAP_medium_destroyer_40_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1940"
+		type = medium_tank_destroyer_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_2
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:JAP_osaka_army_arsenal_organization
+	}
+}
+
+cjc_JAP_medium_destroyer_43_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1943"
+		type = medium_tank_destroyer_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_3
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_3
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:JAP_osaka_army_arsenal_organization
+	}
+}
+
+cjc_ENG_medium_destroyer_40_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1940"
+		type = medium_tank_destroyer_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_2
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:ENG_vickers_armstrong_eng_organization
+	}
+}
+
+cjc_ENG_medium_destroyer_43_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1943"
+		type = medium_tank_destroyer_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_3
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_3
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:ENG_vickers_armstrong_eng_organization
+	}
+}
+
+cjc_USA_medium_destroyer_40_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1940"
+		type = medium_tank_destroyer_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_2
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:USA_army_ordnance_department_organization
+	}
+}
+
+cjc_USA_medium_destroyer_43_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1943"
+		type = medium_tank_destroyer_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_3
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_3
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+		design_team = mio:USA_army_ordnance_department_organization
+	}
+}
+
+cjc_common_medium_destroyer_40_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1940"
+		type = medium_tank_destroyer_chassis_2
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_2
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+	}
+}
+
+cjc_common_medium_destroyer_43_design_A = {
+	set_country_flag = cjc_ai_want_medium_at_flag
+	create_equipment_variant = {
+		name = "Medium AT 1943"
+		type = medium_tank_destroyer_chassis_3
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_cannon_3
+			turret_type_slot = tank_medium_fixed_superstructure_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = tank_radio_3
+			special_type_slot_2 = secondary_turret_small_cannon
+			special_type_slot_3 = secondary_turret_small_cannon
+			special_type_slot_4 = easy_maintenance
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 4
+		}
+	}
+}
+
+cjc_get_medium_destroyer_40_design_A = {
+	if = {
+		limit = { tag = GER }
+		cjc_GER_medium_destroyer_40_design_A = yes
+	}
+	else_if = {
+		limit = { tag = SOV }
+		cjc_SOV_medium_destroyer_40_design_A = yes
+	}
+	else_if = {
+		limit = { tag = PRC }
+		cjc_PRC_medium_destroyer_40_design_A = yes
+	}
+	else_if = {
+		limit = { tag = USA }
+		cjc_USA_medium_destroyer_40_design_A = yes
+	}
+	else_if = {
+		limit = { tag = JAP }
+		cjc_JAP_medium_destroyer_40_design_A = yes
+	}
+	else_if = {
+		limit = { tag = ENG }
+		cjc_ENG_medium_destroyer_40_design_A = yes
+	}
+	else = {
+		cjc_common_medium_destroyer_40_design_A = yes
+	}
+}
+
+cjc_get_medium_destroyer_43_design_A = {
+	if = {
+		limit = { tag = GER }
+		cjc_GER_medium_destroyer_43_design_A = yes
+	}
+	else_if = {
+		limit = { tag = SOV }
+		cjc_SOV_medium_destroyer_43_design_A = yes
+	}
+	else_if = {
+		limit = { tag = PRC }
+		cjc_PRC_medium_destroyer_43_design_A = yes
+	}
+	else_if = {
+		limit = { tag = USA }
+		cjc_USA_medium_destroyer_43_design_A = yes
+	}
+	else_if = {
+		limit = { tag = JAP }
+		cjc_JAP_medium_destroyer_43_design_A = yes
+	}
+	else_if = {
+		limit = { tag = ENG }
+		cjc_ENG_medium_destroyer_43_design_A = yes
+	}
+	else = {
+		cjc_common_medium_destroyer_43_design_A = yes
+	}
+}

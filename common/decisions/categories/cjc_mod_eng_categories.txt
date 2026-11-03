@@ -1,0 +1,62 @@
+eng_ai_common_functions = {
+	allowed = {
+		original_tag = ENG
+	}
+	visible = {
+		is_ai = yes
+	}
+}
+
+eng_common_functions_cat = {
+	allowed = {
+		original_tag = ENG
+	}
+	visible = {
+		
+	}
+}
+
+CJC_eng_get_cores_category = {
+	allowed = {
+		original_tag = ENG
+	}
+	visible = {
+		
+	}
+}
+
+ast_eng_common_functions_cat = {
+	allowed = {
+		original_tag = AST
+	}
+	visible = {
+		
+	}
+}
+
+can_eng_common_functions_cat = {
+	allowed = {
+		original_tag = CAN
+	}
+	visible = {
+		
+	}
+}
+
+nzl_eng_common_functions_cat = {
+	allowed = {
+		original_tag = NZL
+	}
+	visible = {
+		
+	}
+}
+
+saf_eng_common_functions_cat = {
+	allowed = {
+		original_tag = SAF
+	}
+	visible = {
+		
+	}
+}

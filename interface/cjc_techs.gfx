@@ -1,0 +1,47 @@
+spriteTypes = {	
+	SpriteType = {
+		name = "GFX_mobile_warfare_ultimate_tech_left_doctrine_medium"
+		texturefile = "gfx/interface/technologies/attritional_containment.dds"
+		alwaystransparent = yes
+	}
+	SpriteType = {
+		name = "GFX_mobile_warfare_ultimate_tech_right_doctrine_medium"
+		texturefile = "gfx/interface/technologies/deep_operations.dds"
+		alwaystransparent = yes
+	}
+	SpriteType = {
+		name = "GFX_superior_firepower_ultimate_tech_left_doctrine_medium"
+		texturefile = "gfx/interface/technologies/c3i_theory.dds"
+		alwaystransparent = yes
+	}
+	SpriteType = {
+		name = "GFX_superior_firepower_ultimate_tech_right_doctrine_medium"
+		texturefile = "gfx/interface/technologies/superior_firepower.dds"
+		alwaystransparent = yes
+	}
+	SpriteType = {
+		name = "GFX_trench_warfare_ultimate_tech_left_doctrine_medium"
+		texturefile = "gfx/interface/technologies/shock_and_awe.dds"
+		alwaystransparent = yes
+	}
+	SpriteType = {
+		name = "GFX_trench_warfare_ultimate_tech_right_doctrine_medium"
+		texturefile = "gfx/interface/technologies/defence_in_depth.dds"
+		alwaystransparent = yes
+	}
+	SpriteType = {
+		name = "GFX_mass_assault_ultimate_tech_left_doctrine_medium"
+		texturefile = "gfx/interface/technologies/modern_blitzkrieg.dds"
+		alwaystransparent = yes
+	}
+	SpriteType = {
+		name = "GFX_mass_assault_ultimate_tech_right_doctrine_medium"
+		texturefile = "gfx/interface/technologies/infiltration_assault.dds"
+		alwaystransparent = yes
+	}
+	SpriteType = {
+		name = "GFX_mass_assault_ultimate_tech_right_2_doctrine_medium"
+		texturefile = "gfx/interface/technologies/infiltration_in_depth.dds"
+		alwaystransparent = yes
+	}
+}

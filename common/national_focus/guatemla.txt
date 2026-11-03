@@ -1,0 +1,3027 @@
+﻿### search_filters = {FOCUS_FILTER_POLITICAL}
+### search_filters = {FOCUS_FILTER_RESEARCH}
+### search_filters = {FOCUS_FILTER_INDUSTRY}
+### search_filters = {FOCUS_FILTER_STABILITY}
+### search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+### search_filters = {FOCUS_FILTER_MANPOWER}
+### search_filters = {FOCUS_FILTER_ANNEXATION}
+focus_tree = {
+	id = guatemla_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = GUA
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 200 y = 1500 } 
+	focus = { #点燃篝火
+		id = cjc_GUA_foc_Light_a_bonfire 
+		icon = GFX_focus_spr_torchbearers_of_tomorrow
+		x = 28
+		y = 0
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 60
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+			effect_tooltip = {
+				add_ideas = cjc_GUA_ide_The_fire_of_revolution #革命之火_纯显示
+			}
+			hidden_effect = {
+				add_dynamic_modifier = { modifier = cjc_GUA_dyn_The_fire_of_revolution } #革命之火
+				add_to_variable = {	cjc_GUA_var_fire_communism_drift = 0.05 } #共产支持率每日增加
+			}
+			#MEX = {
+			#	set_country_flag = MEX_AI_CARDENISMO #托洛茨基加入倾向
+			#}
+		}
+	}
+####################################################################################################
+####################################################################################################
+##外交
+####################################################################################################
+####################################################################################################
+	focus = { #革命的友谊
+		id = cjc_GUA_foc_Revolutionary_friendship
+		icon = GFX_focus_focus_fra_revolution_utmost
+		prerequisite = { focus = cjc_GUA_foc_Light_a_bonfire }
+		relative_position_id = cjc_GUA_foc_Light_a_bonfire 
+		x = -17
+		y = 1
+		cost = 5
+		available = {
+			has_government = communism
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 60
+			add_ideas = cjc_GUA_ide_Revolutionary_friendship #革命的友谊
+		}
+	}
+	focus = { #联系中共的同志
+		id = cjc_GUA_foc_contact_PRC
+		icon = GFX_focus_chi_cooperation_with_the_communists
+		prerequisite = { focus = cjc_GUA_foc_Revolutionary_friendship }
+		relative_position_id = cjc_GUA_foc_Revolutionary_friendship 
+		x = -4
+		y = 1
+		cost = 4
+		available = {
+			PRC = { has_government = communism }
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 60
+			add_mastery = {
+    			amount = 20
+    			folder = land
+			}
+			PRC = { cjc_GUA_eff_Revolutionary_friendship = yes } #革命友谊
+		}
+	}
+	focus = { #支援中共
+		id = cjc_GUA_foc_support_PRC
+		icon = GFX_goal_generic_improve_relations
+		mutually_exclusive = { focus = cjc_GUA_foc_aid_PRC }
+		prerequisite = { focus = cjc_GUA_foc_contact_PRC }
+		relative_position_id = cjc_GUA_foc_contact_PRC 
+		x = -1
+		y = 1
+		cost = 5
+		available = {
+			CHI = { exists = yes }
+			has_equipment = { infantry_equipment > 4000 }
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 30
+			send_equipment = {
+				target = PRC
+				equipment = infantry_equipment
+				amount = 4000
+				old_prioritised = yes
+			}
+		}
+	}
+	focus = { #中共援助
+		id = cjc_GUA_foc_aid_PRC
+		icon = GFX_goal_tripartite_pact
+		mutually_exclusive = { focus = cjc_GUA_foc_support_PRC }
+		prerequisite = { focus = cjc_GUA_foc_contact_PRC }
+		relative_position_id = cjc_GUA_foc_contact_PRC 
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_manpower = 500000
+			add_doctrine_cost_reduction = {
+				name = cjc_GUA_foc_aid_PRC
+				cost_reduction = 0.35
+				uses = 1
+				category = land_doctrine
+			}
+			add_mastery = {
+				amount = 150
+				track = infantry
+			}
+			PRC = { add_political_power = 30 }
+			
+		}
+	}
+	focus = { #联系苏联的同志
+		id = cjc_GUA_foc_contact_SOV
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		prerequisite = { focus = cjc_GUA_foc_Revolutionary_friendship }
+		relative_position_id = cjc_GUA_foc_Revolutionary_friendship 
+		x = -1
+		y = 1
+		cost = 4
+		available = {
+			SOV = { has_government = communism }
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 60
+			add_mastery = {
+    			amount = 20
+    			folder = land
+			}
+			add_mastery = {
+    			amount = 5
+    			folder = air
+			}
+			SOV = { cjc_GUA_eff_Revolutionary_friendship = yes } #革命友谊
+		}
+	}
+	focus = { #苏联援助
+		id = cjc_GUA_foc_aid_SOV
+		icon = GFX_goal_tripartite_pact
+		prerequisite = { focus = cjc_GUA_foc_contact_SOV }
+		relative_position_id = cjc_GUA_foc_contact_SOV 
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					can_construct_building = land_facility
+				}
+				construct_building_in_random_province = {
+					land_facility = 1
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_tech_bonus = {
+				name = touhou_doll_factory
+				bonus = 2.0
+				uses = 2
+				category = artillery
+			}
+			add_tech_bonus = {
+				name = touhou_doll_factory
+				bonus = 2
+				uses = 1
+				category = armor
+			}
+			SOV = { add_political_power = 30 }
+		}
+	}
+	focus = { #联系法共的同志
+		id = cjc_GUA_foc_contact_FRA
+		icon = GFX_focus_chi_reach_out_to_france
+		prerequisite = { focus = cjc_GUA_foc_Revolutionary_friendship }
+		relative_position_id = cjc_GUA_foc_Revolutionary_friendship 
+		x = 1
+		y = 1
+		cost = 4
+		available = {
+			FRA = { has_government = communism }
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 60
+			add_mastery = {
+    			amount = 15
+    			folder = land
+			}
+			FRA = { cjc_GUA_eff_Revolutionary_friendship = yes } #革命友谊
+		}
+	}
+	focus = { #法共援助
+		id = cjc_GUA_foc_aid_FRA
+		icon = GFX_goal_tripartite_pact
+		prerequisite = { focus = cjc_GUA_foc_contact_FRA }
+		relative_position_id = cjc_GUA_foc_contact_FRA 
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					can_construct_building = land_facility
+				}
+				construct_building_in_random_province = {
+					land_facility = 1
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_tech_bonus = {
+				name = cjc_support_card
+				bonus = 2.0
+				uses = 2
+				category = support_tech
+			}
+			add_tech_bonus = {
+				name = touhou_shousi_wunv
+				bonus = 2.0
+				uses = 1
+				category = infantry_weapons
+			}
+			FRA = { add_political_power = 30 }
+		}
+	}
+	focus = { #联系日共的同志
+		id = cjc_GUA_foc_contact_JAP
+		icon = GFX_jap_com_road
+		prerequisite = { focus = cjc_GUA_foc_Revolutionary_friendship }
+		relative_position_id = cjc_GUA_foc_Revolutionary_friendship 
+		x = 4
+		y = 1
+		cost = 4
+		available = {
+			JAP = { has_government = communism }
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 60
+			add_mastery = {
+    			amount = 5
+    			folder = land
+			}
+			add_mastery = {
+    			amount = 10
+    			folder = air
+			}
+			add_mastery = {
+    			amount = 10
+    			folder = naval
+			}
+			JAP = { cjc_GUA_eff_Revolutionary_friendship = yes } #革命友谊
+		}
+	}
+	focus = { #支援日共
+		id = cjc_GUA_foc_support_JAP
+		icon = GFX_goal_generic_improve_relations
+		mutually_exclusive = { focus = cjc_GUA_foc_aid_JAP }
+		prerequisite = { focus = cjc_GUA_foc_contact_JAP }
+		relative_position_id = cjc_GUA_foc_contact_JAP 
+		x = -1
+		y = 1
+		cost = 5
+		available = {
+			JAP = { has_civil_war = yes }
+			has_equipment = { infantry_equipment > 4000 }
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 30
+			
+			send_equipment = {
+				target = JAP
+				equipment = infantry_equipment
+				amount = 4000
+				old_prioritised = yes
+			}
+		}
+	}
+	focus = { #日共援助
+		id = cjc_GUA_foc_aid_JAP
+		icon = GFX_goal_tripartite_pact
+		mutually_exclusive = { focus = cjc_GUA_foc_support_JAP }
+		prerequisite = { focus = cjc_GUA_foc_contact_JAP }
+		relative_position_id = cjc_GUA_foc_contact_JAP 
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					can_construct_building = naval_facility
+				}
+				construct_building_in_random_province = {
+					naval_facility = 1
+				}
+			}
+			navy_experience = 50
+			add_offsite_building = { type = dockyard level = 2 }
+			add_tech_bonus = {
+				name = JAP_ship_modules_tech_card
+				bonus = 2.0
+				uses = 4
+				category = ship_modules_tech
+			}
+			add_tech_bonus = {
+				name = JAP_cruiser_modernization
+				bonus = 2.0
+				uses = 4
+				category = ca_tech
+				category = dd_tech
+				category = cv_tech
+				category = bb_tech
+			}
+			JAP = { add_political_power = 30 }
+		}
+	}
+	focus = { #国际主义
+		id = cjc_GUA_foc_internationalism
+		icon = GFX_focus_ETH_callout_to_the_world
+		prerequisite = { focus = cjc_GUA_foc_aid_SOV focus = cjc_GUA_foc_aid_FRA focus = cjc_GUA_foc_support_PRC focus = cjc_GUA_foc_aid_PRC focus = cjc_GUA_foc_support_JAP focus = cjc_GUA_foc_aid_JAP }
+		relative_position_id = cjc_GUA_foc_aid_SOV 
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 120
+			swap_ideas = {
+				remove_idea = cjc_GUA_ide_Revolutionary_friendship #革命的友谊
+				add_idea = cjc_GUA_ide_Revolutionary_friendship_2 #革命的友谊
+			}
+		}
+	}
+####################################################################################################
+####################################################################################################
+##军事
+####################################################################################################
+####################################################################################################
+	focus = { #中美洲国家军事学院
+		id = cjc_GUA_foc_Central_America_National_Military_Academy
+		icon = GFX_focus_generic_improve_the_administration
+		prerequisite = { focus = cjc_GUA_foc_Light_a_bonfire }
+		relative_position_id = cjc_GUA_foc_Light_a_bonfire
+		x = -7
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			army_experience = 30
+			air_experience = 10
+			navy_experience = 5
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_promote_cost_factor = -0.2 } #晋升花费
+			custom_effect_tooltip = cjc_GUA_foc_Central_America_National_Military_Academy_tt #追加效果
+			add_ideas = cjc_GUA_ide_Central_America_National_Military_Academy #中美洲国家军事学院
+			every_army_leader = {
+				add_defense = 1
+				add_planning = 1
+			}
+		}
+	}
+	focus = { #提拔优秀干部
+		id = cjc_GUA_foc_Promote_outstanding_cadres
+		icon = GFX_focus_POL_beck_ribbentrop
+		prerequisite = { focus = cjc_GUA_foc_Central_America_National_Military_Academy }
+		relative_position_id = cjc_GUA_foc_Central_America_National_Military_Academy
+		x = -3
+		y = 1
+		cost = 5
+		available = {
+            has_government = communism
+		}
+		search_filters = { }
+		completion_reward = {
+		    add_doctrine_cost_reduction = {
+				name = cjc_GUA_foc_Promote_outstanding_cadres
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			add_mastery_bonus = {
+				name = cjc_GUA_foc_Promote_outstanding_cadres
+				bonus = 0.2
+				days = 365
+				folder = land
+			}
+		}
+	}
+	focus = { #战术训练
+		id = cjc_GUA_foc_Tactical_training
+		icon = GFX_focus_ITA_moschettieri_del_duce
+		prerequisite = { focus = cjc_GUA_foc_Central_America_National_Military_Academy }
+		relative_position_id = cjc_GUA_foc_Central_America_National_Military_Academy
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_training_time_factor = -0.1 } #训练时间
+			add_to_variable = { cjc_GUA_var_army_experience_gain_army_factor = 0.1 } #陆军经验百分比
+			custom_effect_tooltip = cjc_GUA_foc_Tactical_training_tt #追加效果
+		}
+	}
+	focus = { #野外训练
+		id = cjc_GUA_foc_Field_training
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = cjc_GUA_foc_Central_America_National_Military_Academy }
+		relative_position_id = cjc_GUA_foc_Central_America_National_Military_Academy
+		x = -1
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_special_forces_min = 12 } #特种部队最低容量
+			add_to_variable = { cjc_GUA_var_army_special_forces_cap = 0.03 } #特种部队上限乘数
+			add_to_variable = { cjc_GUA_var_army_terrain_penalty_reduction = 0.1 } #地形惩罚
+			custom_effect_tooltip = cjc_GUA_foc_Field_training_tt #追加效果
+		}
+	}
+	focus = { #中美洲山地师
+		id = cjc_GUA_foc_Central_American_mountain_division
+		icon = GFX_focus_GRE_a_land_of_mountains
+		prerequisite = { focus = cjc_GUA_foc_Field_training }
+		relative_position_id = cjc_GUA_foc_Field_training
+		x = -1
+		y = 2
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_special_forces_cap = 0.05 } #特种部队上限乘数
+			add_to_variable = { cjc_GUA_var_army_modifier_army_sub_unit_mountaineers_defence_factor = 0.05 } #山地步兵防御
+			add_to_variable = { cjc_GUA_var_army_modifier_army_sub_unit_mountaineers_max_org_factor = 0.05 } #山地步兵组织度
+			custom_effect_tooltip = cjc_GUA_foc_Central_American_mountain_division_tt #追加效果
+			hidden_effect = {
+				if = {
+					limit = {
+						not = { has_tech = gua_engineers_adapter_tech }
+					}
+					set_technology = { gua_engineers_adapter_tech = 1 }
+				}
+			}
+			custom_effect_tooltip = cjc_gua_engineers_adapter_tech_tt
+		}
+	}
+	focus = { #军事研究
+		id = cjc_GUA_foc_military_exploration
+		icon = GFX_goal_continuous_reduce_training_time
+		prerequisite = { focus = cjc_GUA_foc_Central_America_National_Military_Academy }
+		relative_position_id = cjc_GUA_foc_Central_America_National_Military_Academy
+		x = 2
+		y = 3
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_land_doctrine_cost_factor = -0.1 } #陆军学说花费
+			custom_effect_tooltip = cjc_GUA_foc_military_exploration_tt #追加效果
+			cjc_GUA_eff_ide_Backward_technology_down = yes #技术落后降级
+		}
+	}
+	focus = { #精兵战略
+		id = cjc_GUA_foc_Elite_strategy
+		icon = GFX_focus_eng_special_air_service
+		mutually_exclusive = { focus = cjc_GUA_foc_Brave_soldiers }
+		prerequisite = { focus = cjc_GUA_foc_Field_training focus = cjc_GUA_foc_Tactical_training }
+		relative_position_id = cjc_GUA_foc_Field_training
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_special_forces_cap = 0.1 } #特种部队上限乘数
+			add_to_variable = { cjc_GUA_var_army_special_forces_attack_factor = 0.1 } #特种攻击
+			add_to_variable = { cjc_GUA_var_army_special_forces_defence_factor = 0.05 } #特种防御
+			add_to_variable = { cjc_GUA_var_army_special_forces_no_supply_grace = 72 } #特种部队补给时间
+			custom_effect_tooltip = cjc_GUA_foc_Elite_strategy_tt #追加效果
+		}
+	}
+	focus = { #勇敢的士兵们
+		id = cjc_GUA_foc_Brave_soldiers
+		icon = GFX_goal_continuous_suppression
+		mutually_exclusive = { focus = cjc_GUA_foc_Elite_strategy }
+		prerequisite = { focus = cjc_GUA_foc_Field_training focus = cjc_GUA_foc_Tactical_training }
+		relative_position_id = cjc_GUA_foc_Tactical_training
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_army_org_factor = 0.1 } #部队组织度百分比
+			add_to_variable = { cjc_GUA_var_army_army_speed_factor = 0.05 } #陆军速度
+			add_to_variable = { cjc_GUA_var_army_cas_damage_reduction = 0.1 } #近空支援造成伤害降低
+			add_to_variable = { cjc_GUA_var_army_experience_loss_factor = -0.1 } #有经验的士兵的损失
+			custom_effect_tooltip = cjc_GUA_foc_Brave_soldiers_tt #追加效果
+		}
+	}
+	focus = { #建立军官团
+		id = cjc_GUA_foc_Establishment_of_officers_regiment
+		icon = GFX_focus_generic_military_mission
+		prerequisite = { focus = cjc_GUA_foc_Elite_strategy focus = cjc_GUA_foc_Brave_soldiers }
+		relative_position_id = cjc_GUA_foc_Elite_strategy
+		x = 1
+		y = 1
+		cost = 10
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_army_leader_cost_factor = -0.1 } #陆军指挥官花费
+			add_to_variable = { cjc_GUA_var_army_experience_gain_factor = 0.1 } #将领经验增长
+			add_to_variable = { cjc_GUA_var_army_command_power_gain_mult = 0.1 } #每日指挥点数增长乘数
+			add_to_variable = { cjc_GUA_var_army_max_command_power_mult = 0.3 } #最大指挥点数提高乘数
+			custom_effect_tooltip = cjc_GUA_foc_Establishment_of_officers_regiment_tt #追加效果
+			add_mastery = {
+				amount = 25
+			}
+		}
+	}
+	
+####################################################################################################
+####################################################################################################
+##工业
+####################################################################################################
+####################################################################################################
+	focus = { #外国资本自治
+		id = cjc_GUA_foc_Foreign_capital_autonomy
+		icon = GFX_focus_spa_the_spanish_miracle
+		mutually_exclusive = { focus = cjc_GUA_foc_Investment_in_railway_construction }
+		mutually_exclusive = { focus = cjc_GUA_foc_Restriction_of_foreign_capital }
+		prerequisite = { focus = cjc_GUA_foc_Light_a_bonfire }
+		relative_position_id = cjc_GUA_foc_Light_a_bonfire 
+		x = -1
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		complete_tooltip = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = 0.1
+			}
+			every_state = {
+				limit = { has_state_flag = cjc_GUA_foc_Foreign_capital_autonomy_flag }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes 
+				}
+			}
+		}
+		completion_reward = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = 0.1
+			}
+			custom_effect_tooltip = cjc_GUA_foc_Foreign_capital_autonomy_tt #随机地块
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes 
+					}
+					set_state_flag = cjc_GUA_foc_Foreign_capital_autonomy_flag
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes 
+					}
+					set_state_flag = cjc_GUA_foc_Foreign_capital_autonomy_flag
+				}
+			}
+		}
+	}
+	focus = { #投资铁路建设
+		id = cjc_GUA_foc_Investment_in_railway_construction
+		icon = GFX_focus_generic_railroad
+		mutually_exclusive = { focus = cjc_GUA_foc_Foreign_capital_autonomy }
+		prerequisite = { focus = cjc_GUA_foc_Light_a_bonfire }
+		relative_position_id = cjc_GUA_foc_Foreign_capital_autonomy 
+		x = 2
+		y = 0
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.05
+			}
+			build_railway = { #危地马拉-哥斯达黎加
+				level = 1
+				start_state = 313
+				target_state = 316
+			}
+			313 = {
+				add_extra_state_shared_building_slots = 1
+			}
+			316 = {
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+	}
+	focus = { #限制国外资本
+		id = cjc_GUA_foc_Restriction_of_foreign_capital
+		icon = GFX_goal_generic_forceful_treaty
+		mutually_exclusive = { focus = cjc_GUA_foc_Foreign_capital_autonomy }
+		prerequisite = { focus = cjc_GUA_foc_Light_a_bonfire }
+		relative_position_id = cjc_GUA_foc_Foreign_capital_autonomy 
+		x = -2
+		y = 0
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.05
+			}
+			add_political_power = 30
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+			add_stability = -0.05
+			
+		}
+	}
+	focus = { #突袭联合果品公司
+		id = cjc_GUA_foc_Raid_the_United_Fruit_Company
+		icon = cjc_GFX_focus_generic_revolution
+		prerequisite = { focus = cjc_GUA_foc_Restriction_of_foreign_capital }
+		relative_position_id = cjc_GUA_foc_Restriction_of_foreign_capital 
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_war_support = 0.05
+			unlock_decision_tooltip = cjc_GUA_dec_Raid_the_United_Fruit_Company_311
+			unlock_decision_tooltip = cjc_GUA_dec_Raid_the_United_Fruit_Company_314
+			custom_effect_tooltip = cjc_GUA_foc_Raid_the_United_Fruit_Company_tt #突袭联合果品公司
+		}
+	}
+	focus = { #北方基础建设
+		id = cjc_GUA_foc_Northern_infrastructure
+		icon = GFX_goal_generic_construct_infrastructure
+		mutually_exclusive = { focus = cjc_GUA_foc_Southern_infrastructure }
+		prerequisite = { focus = cjc_GUA_foc_Investment_in_railway_construction focus = cjc_GUA_foc_Foreign_capital_autonomy }
+		relative_position_id = cjc_GUA_foc_Foreign_capital_autonomy 
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			unlock_decision_category_tooltip = cjc_GUA_dec_Northern_infrastructure #北方基础建设
+			custom_effect_tooltip = cjc_GUA_foc_Northern_infrastructure_tt #北方基础建设
+		}
+	}
+	focus = { #南方基础建设
+		id = cjc_GUA_foc_Southern_infrastructure
+		icon = GFX_goal_generic_construct_infrastructure
+		mutually_exclusive = { focus = cjc_GUA_foc_Northern_infrastructure }
+		prerequisite = { focus = cjc_GUA_foc_Investment_in_railway_construction focus = cjc_GUA_foc_Foreign_capital_autonomy }
+		relative_position_id = cjc_GUA_foc_Northern_infrastructure 
+		x = 2
+		y = 0
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			unlock_decision_category_tooltip = cjc_GUA_dec_Southern_infrastructure #南方基础建设
+			custom_effect_tooltip = cjc_GUA_foc_Southern_infrastructure_tt #南方基础建设
+		}
+	}
+	focus = { #扩建种植园
+		id = cjc_GUA_foc_Expansion_of_plantation
+		icon = cjc_GFX_focus_generic_agricultural_economy_2
+		prerequisite = { focus = cjc_GUA_foc_Foreign_capital_autonomy }
+		prerequisite = { focus = cjc_GUA_foc_Northern_infrastructure focus = cjc_GUA_foc_Southern_infrastructure }
+		relative_position_id = cjc_GUA_foc_Foreign_capital_autonomy 
+		x = -1
+		y = 2
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = 0.05
+			}
+			hidden_effect = {
+				every_state = {
+					limit = { has_state_flag = cjc_GUA_foc_Foreign_capital_autonomy_flag } #外国资本自治
+					add_dynamic_modifier = { modifier = cjc_GUA_dyn_Expansion_of_plantation_2 } #种植园经济中心
+				}
+			}
+			effect_tooltip = {
+				custom_effect_tooltip = cjc_GUA_foc_Expansion_of_plantation_tt #扩建种植园
+				add_dynamic_modifier = { modifier = cjc_GUA_dyn_Expansion_of_plantation_2 } #种植园经济中心
+			}
+			# unlock_decision_category_tooltip = cjc_GUA_dec_Expansion_of_plantation #扩建种植园
+			custom_effect_tooltip = cjc_GUA_foc_Expansion_of_plantation_tt_2 #扩建种植园
+		}
+	}
+	focus = { #扶持民族资本
+		id = cjc_GUA_foc_Support_national_capital
+		icon = GFX_goal_generic_major_alliance
+		prerequisite = { focus = cjc_GUA_foc_Investment_in_railway_construction focus = cjc_GUA_foc_Foreign_capital_autonomy }
+		relative_position_id = cjc_GUA_foc_Investment_in_railway_construction 
+		x = 1
+		y = 2
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.05
+			}
+			add_timed_idea = {
+				idea = cjc_GUA_ide_Support_national_capital #扶持民族资本
+				days = 360
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			hidden_effect = {
+				if = {
+					limit = {
+						has_completed_focus = cjc_GUA_foc_Foreign_capital_autonomy #外国资本自治
+					}
+					add_stability = -0.1
+				}
+			}
+			custom_effect_tooltip = cjc_GUA_foc_Support_national_capital_tt #扶持民族资本
+		}
+	}
+	focus = { #拉拢民族资本
+		id = cjc_GUA_foc_Attract_national_capital
+		icon = GFX_goal_generic_military_deal
+		prerequisite = { focus = cjc_GUA_foc_Support_national_capital }
+		prerequisite = { focus = cjc_GUA_foc_October_in_Central_America }
+		relative_position_id = cjc_GUA_foc_Support_national_capital 
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.05
+			}
+			add_timed_idea = {
+				idea = cjc_GUA_ide_Attract_national_capital #拉拢民族资本
+				days = 180
+			}
+			custom_effect_tooltip = cjc_GUA_foc_Attract_national_capital_tt #更换民族精神
+			effect_tooltip = {
+				add_ideas = cjc_GUA_ide_national_capital #民族资本
+			}
+		}
+	}
+####################################################################################################
+####################################################################################################
+##政治
+####################################################################################################
+####################################################################################################
+	focus = { #在北方组织罢工
+		id = cjc_GUA_foc_Organize_a_strike_in_the_north
+		icon = GFX_goal_generic_demand_territory
+		mutually_exclusive = { focus = cjc_GUA_foc_Organize_a_strike_in_the_south }
+		prerequisite = { focus = cjc_GUA_foc_Light_a_bonfire }
+		relative_position_id = cjc_GUA_foc_Light_a_bonfire 
+		x = 3
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			set_country_flag = cjc_GUA_foc_Organize_a_strike_in_the_north_flag #在北方组织罢工
+			add_war_support = 0.1
+			every_state = {
+				limit = {
+					is_in_array = { global.cjc_GUA_arr_north = THIS } #北方
+				}
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = rail_way
+					damage = 1
+				}
+				add_dynamic_modifier = { modifier = cjc_GUA_dyn_strike days = 120 } #罢工
+			}
+			custom_effect_tooltip = cjc_GUA_foc_Organize_a_strike_in_the_north_tt #在北方组织罢工
+		}
+	}
+	focus = { #在南方组织罢工
+		id = cjc_GUA_foc_Organize_a_strike_in_the_south
+		icon = GFX_goal_generic_demand_territory
+		mutually_exclusive = { focus = cjc_GUA_foc_Organize_a_strike_in_the_north }
+		prerequisite = { focus = cjc_GUA_foc_Light_a_bonfire }
+		relative_position_id = cjc_GUA_foc_Organize_a_strike_in_the_north 
+		x = 2
+		y = 0
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			set_country_flag = cjc_GUA_foc_Organize_a_strike_in_the_south_flag #在南方组织罢工
+			add_war_support = 0.1
+			every_state = {
+				limit = {
+					is_in_array = { global.cjc_GUA_arr_south = THIS } #北方
+				}
+				damage_building = {
+					type = infrastructure
+					damage = 1
+				}
+				damage_building = {
+					type = rail_way
+					damage = 1
+				}
+				add_dynamic_modifier = { modifier = cjc_GUA_dyn_strike days = 120 } #罢工
+			}
+			custom_effect_tooltip = cjc_GUA_foc_Organize_a_strike_in_the_south_tt #我们将在在南方发动革命
+		}
+	}
+	focus = { #革命宣传
+		id = cjc_GUA_foc_Revolutionary_propaganda
+		icon = GFX_focus_por_workers_of_iberia
+		prerequisite = { focus = cjc_GUA_foc_Light_a_bonfire }
+		relative_position_id = cjc_GUA_foc_Organize_a_strike_in_the_north 
+		x = 4
+		y = 0
+		cost = 4
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			unlock_decision_tooltip = cjc_GUA_dec_Revolutionary_propaganda #革命宣传
+			custom_effect_tooltip = cjc_GUA_foc_Revolutionary_propaganda_tt #增加共产主义支持率
+			add_war_support = 0.05
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+		}
+	}
+	focus = { #紧急训练
+		id = cjc_GUA_foc_Emergency_training
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = cjc_GUA_foc_Revolutionary_propaganda }
+		relative_position_id = cjc_GUA_foc_Revolutionary_propaganda 
+		x = -1
+		y = 1
+		cost = 4
+		available = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_begins_flag } #中美洲内战已经开始
+		}
+		search_filters = { }
+		completion_reward = {
+			army_experience = 20
+			set_country_flag = cjc_GUA_foc_Emergency_training_flag #内战获得部队
+			custom_effect_tooltip = cjc_GUA_foc_Emergency_training_tt #获得部队
+		}
+	}
+	focus = { #发展内线
+		id = cjc_GUA_foc_Develop_inside_line
+		icon = GFX_focus_prc_infiltration
+		prerequisite = { focus = cjc_GUA_foc_Revolutionary_propaganda }
+		relative_position_id = cjc_GUA_foc_Revolutionary_propaganda 
+		x = 1
+		y = 1
+		cost = 4
+		available = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_begins_flag } #中美洲内战已经开始
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 30
+			set_country_flag = cjc_GUA_foc_Develop_inside_line_flag #降低内战规模
+			custom_effect_tooltip = cjc_GUA_foc_Develop_inside_line_tt #内战规模
+			add_days_mission_timeout = {
+				mission = cjc_GUA_dec_Government_crackdown
+				days = 20
+			}
+		}
+	}
+	focus = { #偷袭军火库
+		id = cjc_GUA_foc_Sneak_attack_on_the_arsenal
+		icon = GFX_focus_ETH_freedom_at_gunpoint
+		prerequisite = { focus = cjc_GUA_foc_Develop_inside_line focus = cjc_GUA_foc_Emergency_training }
+		relative_position_id = cjc_GUA_foc_Emergency_training 
+		x = 1
+		y = 1
+		cost = 4
+		available = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+		}
+		search_filters = { }
+		completion_reward = {
+			add_war_support = 0.05
+			add_to_variable = { cjc_GUA_var_Civilwar_1_infantry_equipment = 4000 }
+			add_to_variable = { cjc_GUA_var_Civilwar_2_infantry_equipment = -4000 }
+			custom_effect_tooltip = cjc_GUA_foc_Sneak_attack_on_the_arsenal_tt #内战开始时转移装备
+			custom_effect_tooltip = cjc_GUA_foc_Sneak_attack_on_the_arsenal_tt_2 #偷枪
+			add_days_mission_timeout = {
+				mission = cjc_GUA_dec_Government_crackdown
+				days = 20
+			}
+		}
+	}
+	focus = { #中美洲的十月
+		id = cjc_GUA_foc_October_in_Central_America
+		icon = GFX_focus_ETH_callout_to_the_world
+		prerequisite = { focus = cjc_GUA_foc_Organize_a_strike_in_the_north focus = cjc_GUA_foc_Organize_a_strike_in_the_south }
+		relative_position_id = cjc_GUA_foc_Organize_a_strike_in_the_north 
+		x = 1
+		y = 2
+		cost = 6
+		available = {
+			communism > 0.4
+		}
+		search_filters = { }
+		completion_reward = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.1
+			}
+			set_global_flag = cjc_GUA_foc_Civil_war_begins_flag #中美洲内战已经开始
+			cjc_GUA_eff_Civil_war_begins = yes #中美洲内战
+			add_ideas = extensive_conscription #广泛征兵
+			add_ideas = partial_economic_mobilisation #部分动员
+			add_manpower = 200000
+			custom_effect_tooltip = cjc_GUA_foc_October_in_Central_America_tt #游击队额外效果
+			add_stability = cjc_GUA_var_Civilwar_1_stability
+			add_equipment_to_stockpile = { 
+				type = infantry_equipment
+				amount = cjc_GUA_var_Civilwar_1_infantry_equipment
+				producer = root
+			}
+			
+			custom_effect_tooltip = cjc_GUA_foc_October_in_Central_America_tt_2 #政府军额外效果
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = cjc_moe_compatibility_rule
+						option = cjc_moe_compatibility_rule_on
+					}
+				}
+				set_portraits = {
+					character = GUA_Jorge_Ubico_y_Castaneda
+					civilian = { large = "gfx/leaders/GUA/portrait_GUA_moe_youma.dds" }
+				}
+				set_portraits = {
+					character = GUA_Augusto_Cesar_Sandino
+					civilian = { large = "gfx/leaders/GUA/portrait_GUA_moe_youma.dds" }
+				}
+			}
+			effect_tooltip = {
+				add_stability = GUA.cjc_GUA_var_Civilwar_2_stability
+				add_equipment_to_stockpile = { 
+					type = infantry_equipment
+					amount = GUA.cjc_GUA_var_Civilwar_2_infantry_equipment
+					producer = root
+				}
+			}
+		}
+	}
+	focus = { #策反政府军
+		id = cjc_GUA_foc_Instigate_the_rebels
+		icon = GFX_focus_YUG_pan_slavic_congress
+		prerequisite = { focus = cjc_GUA_foc_October_in_Central_America }
+		relative_position_id = cjc_GUA_foc_October_in_Central_America 
+		x = -1
+		y = 2
+		cost = 4
+		available = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+		}
+		search_filters = { }
+		completion_reward = {
+			add_war_support = 0.05
+			hidden_effect = {
+				cjc_GUA_eff_Instigate_the_rebels = yes #策反政府军
+			}
+			custom_effect_tooltip = cjc_GUA_foc_Instigate_the_rebels_tt #获得部队
+			custom_effect_tooltip = cjc_GUA_foc_Instigate_the_rebels_tt_2 #政府军：
+			effect_tooltip = {
+				add_manpower = -4000
+				add_equipment_to_stockpile = { 
+					type = infantry_equipment
+					amount = -800
+					producer = root
+				}
+			}
+			hidden_effect = {
+				random_other_country = {
+					limit = {
+						original_tag = GUA
+						has_war_with = ROOT
+					}
+					add_manpower = -4000
+					add_equipment_to_stockpile = { 
+						type = infantry_equipment
+						amount = -800
+						producer = root
+					}
+				}
+			}
+		}
+	}
+	focus = { #游击行动
+		id = cjc_GUA_foc_Guerrilla_Action
+		icon = GFX_focus_generic_provoke_border_clashes
+		mutually_exclusive = { focus = cjc_GUA_foc_Main_force_decisive_battle }
+		prerequisite = { focus = cjc_GUA_foc_October_in_Central_America }
+		relative_position_id = cjc_GUA_foc_October_in_Central_America 
+		x = 1
+		y = 1
+		cost = 4
+		available = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+		}
+		bypass = {
+			has_global_flag = cjc_GUA_foc_Civil_war_ended_flag
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_foc_Guerrilla_Action_tt #游击行动
+		}
+	}
+	focus = { #主力决战
+		id = cjc_GUA_foc_Main_force_decisive_battle
+		icon = GFX_focus_generic_provoke_border_clashes
+		mutually_exclusive = { focus = cjc_GUA_foc_Guerrilla_Action }
+		prerequisite = { focus = cjc_GUA_foc_October_in_Central_America }
+		relative_position_id = cjc_GUA_foc_October_in_Central_America 
+		x = 3
+		y = 1
+		cost = 4
+		available = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+		}
+		bypass = {
+			has_global_flag = cjc_GUA_foc_Civil_war_ended_flag
+		}
+		search_filters = { }
+		completion_reward = {
+			unlock_decision_tooltip = cjc_GUA_dec_Main_force_decisive_battle #主力决战
+		}
+	}
+	focus = { #革命热情
+		id = cjc_GUA_foc_revolutionary_enthusiasm
+		icon = GFX_focus_focus_fra_revolution_utmost
+		prerequisite = { focus = cjc_GUA_foc_Guerrilla_Action focus = cjc_GUA_foc_Main_force_decisive_battle }
+		relative_position_id = cjc_GUA_foc_Guerrilla_Action 
+		x = 1
+		y = 1
+		cost = 4
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_war_support = 0.1
+			add_ideas = cjc_GUA_ide_revolutionary_enthusiasm #革命热情
+		}
+	}
+	focus = { #前进! 
+		id = cjc_GUA_foc_advance
+		icon = GFX_focus_generic_support_the_left_right
+		prerequisite = { focus = cjc_GUA_foc_Instigate_the_rebels }
+		prerequisite = { focus = cjc_GUA_foc_revolutionary_enthusiasm }
+		relative_position_id = cjc_GUA_foc_Instigate_the_rebels 
+		x = 1
+		y = 1
+		cost = 4
+		available = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+		}
+		search_filters = { }
+		completion_reward = {
+			every_state = {
+				limit = {
+					or = {
+						is_in_array = { global.cjc_GUA_arr_north = THIS } #北方
+						is_in_array = { global.cjc_GUA_arr_south = THIS } #南方
+					}
+				}
+				add_dynamic_modifier = { modifier = cjc_GUA_dyn_advance scope = GUA days = 90 } #前进! 
+			}
+		}
+	}
+####################################################################################################
+####################################################################################################
+##工业2
+####################################################################################################
+####################################################################################################
+	focus = { #打破枷锁
+		id = cjc_GUA_foc_Break_the_shackles
+		icon = GFX_focus_SOV_breadbasket_of_the_union
+		prerequisite = { focus = cjc_GUA_foc_Northern_infrastructure focus = cjc_GUA_foc_Southern_infrastructure }
+		prerequisite = { focus = cjc_GUA_foc_October_in_Central_America }
+		relative_position_id = cjc_GUA_foc_Northern_infrastructure 
+		x = 1
+		y = 2
+		cost = 8
+		available = {
+			has_global_flag = cjc_GUA_foc_Civil_war_ended_flag #中美洲内战已经结束
+		}
+		search_filters = { }
+		completion_reward = {
+			add_timed_idea = {
+				idea = cjc_GUA_ide_restoration_and_development #重建与发展
+				days = 360
+			}
+			add_ideas = cjc_GUA_ide_Break_the_shackles #打破枷锁
+			add_political_power = 60
+			clr_country_flag = cjc_GUA_flag_reform #进行改革
+			set_country_flag = cjc_GUA_flag_reform #进行改革
+			custom_effect_tooltip = cjc_GUA_flag_reform_tt #改革提示
+		}
+	}
+	focus = { #中美洲高速公路
+		id = cjc_GUA_foc_Central_American_Highway
+		icon = GFX_focus_generic_truck
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		relative_position_id = cjc_GUA_foc_Break_the_shackles
+		x = -14
+		y = 1
+		cost = 5
+		available = {
+			OR = {
+				controls_state = 311
+				controls_state = 312
+				controls_state = 313
+				controls_state = 314
+				controls_state = 316
+				controls_state = 317
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_production_speed_infrastructure_factor = 0.1 } #基础设施建造速度
+			custom_effect_tooltip = cjc_GUA_foc_Central_American_Highway_tt #追加效果
+			311 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			312 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			313 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			314 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			316 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			317 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	focus = { #国家动脉
+		id = cjc_GUA_foc_National_artery
+		icon = GFX_focus_generic_railroad
+		prerequisite = { focus = cjc_GUA_foc_Central_American_Highway }
+		relative_position_id = cjc_GUA_foc_Central_American_Highway
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			313 = { is_owned_or_subject_trigger = yes }
+			316 = { is_owned_or_subject_trigger = yes }
+			312 = { is_owned_or_subject_trigger = yes }
+			314 = { is_owned_or_subject_trigger = yes }
+			317 = { is_owned_or_subject_trigger = yes }
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_production_speed_rail_way_factor = 0.1 } #铁路建造速度
+			add_to_variable = { cjc_GUA_var_fire_production_speed_supply_node_factor = 0.3 } #补给中心建造速度
+			custom_effect_tooltip = cjc_GUA_foc_National_artery_tt #追加效果
+			313 = { add_extra_state_shared_building_slots = 1 }
+			316 = { add_extra_state_shared_building_slots = 1 }
+			312 = { add_extra_state_shared_building_slots = 1 }
+			314 = { add_extra_state_shared_building_slots = 1 }
+			317 = { add_extra_state_shared_building_slots = 1 }
+			build_railway = { #危地马拉-哥斯达黎加
+				level = 2
+				start_state = 313
+				target_state = 316
+			}
+		}
+	}
+	focus = { #激进土地改革
+		id = cjc_GUA_foc_Radical_land_reform
+		icon = cjc_GFX_focus_generic_agricultural_economy_2
+		mutually_exclusive = { focus = cjc_GUA_foc_Land_Acquisition_Act }
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		relative_position_id = cjc_GUA_foc_Central_American_Highway
+		x = 2
+		y = 0
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.15
+			}
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_consumer_goods_factor = -0.05 } #消费品
+			add_to_variable = { cjc_GUA_var_fire_production_speed_buildings_factor = 0.1 } #建造速度
+			custom_effect_tooltip = cjc_GUA_foc_Radical_land_reform_tt #追加效果
+			hidden_effect = {
+				USA = {
+					country_event = { id = cjc_GUA_event.19 days = 1 }
+				}
+			}
+			cjc_GUA_eff_ide_Monroe_Doctrine_down_economy = yes #门罗主义降级_经济
+			annex_country = { target = ELS }
+			311 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes 
+				}
+			}
+			314 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes 
+				}
+			}
+			add_stability = -0.15
+		}
+	}
+	focus = { #土地收购法案
+		id = cjc_GUA_foc_Land_Acquisition_Act
+		icon = GFX_goal_generic_construct_civilian
+		mutually_exclusive = { focus = cjc_GUA_foc_Radical_land_reform }
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		relative_position_id = cjc_GUA_foc_Radical_land_reform
+		x = 2
+		y = 0
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_power_balance_modifier = {
+				id = cjc_GUA_bop_power_balance
+				modifier = cjc_GUA_foc_Land_Acquisition_Act_modifiers
+			}
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_political_power_gain = 0.1 } #政治点
+			add_to_variable = { cjc_GUA_var_fire_production_speed_buildings_factor = 0.1 } #建造速度
+			custom_effect_tooltip = cjc_GUA_foc_Land_Acquisition_Act_tt #追加效果
+			unlock_decision_tooltip = cjc_GUA_dec_bop_Acquisition_of_United_Fruit_Company #收购联合果品公司
+			custom_effect_tooltip = cjc_GUA_foc_Land_Acquisition_Act_tt_2 #替代
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = cjc_GUA_manufacturer_United_Fruit_Company_2 #中美洲国家果品公司
+			hidden_effect = {
+				USA = {
+					country_event = { id = cjc_GUA_event.19 days = 1 }
+				}
+			}
+		}
+	}
+	focus = { #新工业法案
+		id = cjc_GUA_foc_New_Industry_Act
+		icon = GFX_focus_generic_industry_2
+		prerequisite = { focus = cjc_GUA_foc_Radical_land_reform focus = cjc_GUA_foc_Land_Acquisition_Act }
+		relative_position_id = cjc_GUA_foc_Radical_land_reform
+		x = 1
+		y = 1
+		cost = 8
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_GUA_flag_reform_tt_2 #上一次改革已过去x天
+				has_country_flag = {
+					flag = cjc_GUA_flag_reform #进行改革
+					days > 140
+				}
+			}
+			power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value < 0.3
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.1
+			}
+			add_ideas = cjc_GUA_ide_Five_year_plan #五年计划
+			add_tech_bonus = {
+				name = industry
+				bonus = 2.0
+				uses = 2
+				category = industry			
+			}
+			clr_country_flag = cjc_GUA_flag_reform #进行改革
+			set_country_flag = cjc_GUA_flag_reform #进行改革
+			custom_effect_tooltip = cjc_GUA_flag_reform_tt #改革提示
+		}
+	}
+	focus = { #中美洲国家科学院
+		id = cjc_GUA_foc_Central_American_National_Academy_of_Sciences
+		icon = GFX_focus_generic_improve_the_administration
+		prerequisite = { focus = cjc_GUA_foc_New_Industry_Act }
+		relative_position_id = cjc_GUA_foc_New_Industry_Act
+		x = 3
+		y = 2
+		cost = 8
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_research_speed_factor = 0.05 } #科研速度
+			custom_effect_tooltip = cjc_GUA_foc_Central_American_National_Academy_of_Sciences_tt #追加效果
+			cjc_GUA_eff_ide_Backward_technology_down = yes #技术落后降级
+			add_research_slot = 1
+		}
+	}
+	focus = { #畜牧业
+		id = cjc_GUA_foc_animal_husbandry
+		icon = GFX_focus_generic_horse_studs
+		prerequisite = { focus = cjc_GUA_foc_New_Industry_Act }
+		relative_position_id = cjc_GUA_foc_New_Industry_Act
+		x = -3
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_modifier_army_sub_unit_cavalry_speed_factor = 0.05 } #骑兵速度
+			add_to_variable = { cjc_GUA_var_army_modifier_army_sub_unit_cavalry_attack_factor = 0.03 } #骑兵攻击
+			add_to_variable = { cjc_GUA_var_army_modifier_army_sub_unit_cavalry_defence_factor = 0.05 } #骑兵防御
+			custom_effect_tooltip = cjc_GUA_foc_animal_husbandry_tt #追加效果
+			add_ideas = cjc_GUA_ide_animal_husbandry #畜牧业
+		}
+	}
+	focus = { #美洲之桥
+		id = cjc_GUA_foc_Bridge_of_America
+		icon = GFX_focus_generic_hydroelectric_energy
+		prerequisite = { focus = cjc_GUA_foc_Central_American_Highway }
+		prerequisite = { focus = cjc_GUA_foc_New_Industry_Act }
+		relative_position_id = cjc_GUA_foc_New_Industry_Act
+		x = -4
+		y = 2
+		cost = 8
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_production_speed_infrastructure_factor = 0.05 } #基础设施建造速度
+			custom_effect_tooltip = cjc_GUA_foc_Bridge_of_America_tt #追加效果
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = cjc_GUA_manufacturer_Bridge_of_America #美洲之桥
+			custom_effect_tooltip = cjc_GUA_foc_Bridge_of_America_tt_2 #美洲之桥
+			effect_tooltip = {
+				add_dynamic_modifier = {
+					modifier = cjc_GUA_dyn_Bridge_of_America #美洲之桥
+				}
+			}
+			if = {
+				limit = { 
+					is_ai = yes 
+					has_idea = cjc_GUA_manufacturer_United_Fruit_Company #联合果品公司
+				}
+				remove_ideas = cjc_GUA_manufacturer_United_Fruit_Company #联合果品公司
+			}
+		}
+	}
+	focus = { #必须完成工业化
+		id = cjc_GUA_foc_Must_complete_industrialization
+		icon = GFX_goal_generic_construct_civ_factory
+		mutually_exclusive = { focus = cjc_GUA_foc_Our_advantageous_industries }
+		prerequisite = { focus = cjc_GUA_foc_New_Industry_Act }
+		relative_position_id = cjc_GUA_foc_New_Industry_Act
+		x = -1
+		y = 1
+		cost = 5
+		available = {
+			313 = { is_owned_or_subject_trigger = yes }
+		}
+		search_filters = { }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = cjc_GUA_ide_Tropical_agricultural_economy #热带农业经济
+				add_idea = cjc_GUA_ide_Tropical_agricultural_economy_2 #热带工业经济
+			}
+			313 = {
+				cjc_GUA_eff_statetpye_level_up = yes
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes 
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes 
+				}
+			}
+		}
+	}
+	focus = { #我们的优势产业
+		id = cjc_GUA_foc_Our_advantageous_industries
+		icon = GFX_focus_generic_rubber
+		mutually_exclusive = { focus = cjc_GUA_foc_Must_complete_industrialization }
+		prerequisite = { focus = cjc_GUA_foc_New_Industry_Act }
+		relative_position_id = cjc_GUA_foc_New_Industry_Act
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+			314 = { is_owned_or_subject_trigger = yes }
+		}
+		search_filters = { }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = cjc_GUA_ide_Tropical_agricultural_economy #热带农业经济
+				add_idea = cjc_GUA_ide_Tropical_agricultural_economy_3 #热带农业经济
+			}
+			modify_building_resources = { #修改当前范围的指定建筑物的资源输出
+				building = synthetic_refinery #建筑类型
+				resource = rubber #资源类型
+				amount = 2
+			}
+			314 = {
+				cjc_GUA_eff_statetpye_level_up = yes
+				add_resource = {
+					type = rubber
+					amount = 8
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes 
+				}
+				add_building_construction = {
+					type = fuel_silo
+					level = 1
+					instant_build = yes 
+				}
+			}
+		}
+	}
+	focus = { #优化生产线
+		id = cjc_GUA_foc_Optimize_production_line 
+		icon = GFX_focus_SOV_organize_wreckers
+		prerequisite = { focus = cjc_GUA_foc_Must_complete_industrialization focus = cjc_GUA_foc_Our_advantageous_industries }
+		relative_position_id = cjc_GUA_foc_Must_complete_industrialization
+		x = 1
+		y = 1
+		cost = 8
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_GUA_flag_reform_tt_2 #上一次改革已过去x天
+				has_country_flag = {
+					flag = cjc_GUA_flag_reform #进行改革
+					days > 140
+				}
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_production_factory_start_efficiency_factor = 0.08 } #基础生产效率
+			add_to_variable = { cjc_GUA_var_fire_production_factory_efficiency_gain_factor = 0.1 } #生产效率增长
+			add_to_variable = { cjc_GUA_var_fire_line_change_production_efficiency_factor = 0.1 } #生产效率保持
+			custom_effect_tooltip = cjc_GUA_foc_Optimize_production_line_tt #追加效果
+			cjc_GUA_eff_ide_Backward_technology_down = yes #技术落后降级
+			clr_country_flag = cjc_GUA_flag_reform #进行改革
+			set_country_flag = cjc_GUA_flag_reform #进行改革
+			custom_effect_tooltip = cjc_GUA_flag_reform_tt #改革提示
+		}
+	}
+	focus = { #中部重工业区
+		id = cjc_GUA_foc_Central_Heavy_Industry_Zone
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = cjc_GUA_foc_Optimize_production_line }
+		relative_position_id = cjc_GUA_foc_Optimize_production_line
+		x = -2
+		y = 1
+		cost = 8
+		available = {
+			313 = { is_owned_or_subject_trigger = yes }
+			OR = {
+				controls_state = 475
+				controls_state = 311
+				controls_state = 312
+				controls_state = 314
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_production_speed_arms_factory_factor = 0.05 } #军用工厂建造速度
+			custom_effect_tooltip = cjc_GUA_foc_Central_Heavy_Industry_Zone_tt #追加效果
+			313 = {
+				cjc_GUA_eff_statetpye_level_up = yes
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes 
+				}
+			}
+			475 = {
+				if= {
+					limit = { is_controlled_by = root }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes 
+					}
+				}
+			}
+			311 = {
+				if= {
+					limit = { is_controlled_by = root }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes 
+					}
+				}
+			}
+			312 = {
+				if= {
+					limit = { is_controlled_by = root }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes 
+					}
+				}
+			}
+			314 = {
+				if= {
+					limit = { is_controlled_by = root }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes 
+					}
+				}
+			}
+		}
+	}
+	focus = { #世界之桥
+		id = cjc_GUA_foc_Bridge_of_the_World
+		icon = GFX_focus_POL_warsaw_main_station
+		prerequisite = { focus = cjc_GUA_foc_Central_Heavy_Industry_Zone }
+		prerequisite = { focus = cjc_GUA_foc_Bridge_of_America }
+		relative_position_id = cjc_GUA_foc_Central_Heavy_Industry_Zone
+		x = -1
+		y = 1
+		cost = 8
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_production_speed_infrastructure_factor = 0.05 } #基础设施建造速度
+			custom_effect_tooltip = cjc_GUA_foc_Bridge_of_the_World_tt #追加效果
+			add_to_variable = {
+				cjc_GUA_var_Bridge_of_America_num_of_faction = 1
+				tooltip = cjc_GUA_dyn_Bridge_of_America_tt_3 #美洲之桥对盟友额外生效
+			}
+			custom_effect_tooltip = cjc_GUA_dyn_Bridge_of_America_tt #美洲之桥追加
+			custom_effect_tooltip = cjc_GUA_foc_Bridge_of_the_World_tt_1 #美洲之桥追加
+			custom_effect_tooltip = cjc_GUA_foc_Bridge_of_the_World_tt_2 #被称为世界之桥
+			set_global_flag = cjc_GUA_foc_Bridge_of_the_World_flag #世界之桥
+			hidden_effect = {
+				if = {
+					limit = { has_idea = cjc_GUA_manufacturer_Bridge_of_America } #美洲之桥
+					add_ideas = cjc_GUA_manufacturer_Bridge_of_the_World #世界之桥
+				}
+				every_state = {
+					limit = { 
+						has_dynamic_modifier = { modifier =  cjc_GUA_dyn_Bridge_of_America }
+					}
+					remove_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥
+					add_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+	focus = { #“两点一线”工程
+		id = cjc_GUA_foc_Two_points_and_one_line_project
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = cjc_GUA_foc_Central_Heavy_Industry_Zone }
+		relative_position_id = cjc_GUA_foc_Central_Heavy_Industry_Zone
+		x = 1
+		y = 1
+		cost = 8
+		available = {
+			313 = { is_owned_or_subject_trigger = yes }
+			277 = { is_owned_or_subject_trigger = yes }
+		}
+		search_filters = { }
+		completion_reward = {
+			313 = {
+				cjc_GUA_eff_statetpye_level_up = yes
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes 
+				}
+			}
+			277 = {
+				cjc_GUA_eff_statetpye_level_up = yes
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes 
+				}
+			}
+			build_railway = { #危地马拉-墨西哥
+				level = 2
+				start_state = 313
+				target_state = 277
+			}
+		}
+	}
+	focus = { #优化建造方案
+		id = cjc_GUA_foc_Optimize_construction_scheme
+		icon = GFX_goal_generic_soviet_construction
+		mutually_exclusive = { focus = cjc_GUA_foc_Turning_to_arms_production }
+		prerequisite = { focus = cjc_GUA_foc_Bridge_of_the_World focus = cjc_GUA_foc_Two_points_and_one_line_project }
+		relative_position_id = cjc_GUA_foc_Bridge_of_the_World
+		x = 0
+		y = 1
+		cost = 8
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_production_speed_buildings_factor = 0.08 } #建造速度
+			custom_effect_tooltip = cjc_GUA_foc_Optimize_construction_scheme_tt #追加效果
+			add_to_variable = {
+				cjc_GUA_var_Bridge_of_America_days = -15
+				tooltip = cjc_GUA_dyn_Bridge_of_America_tt_2 #美洲之桥间隔时间
+			}
+			add_offsite_building = { type = industrial_complex level = 4 }
+			#add_offsite_building = { type = arms_factory level = 4 }
+		}
+	}
+	focus = { #转向军备生产
+		id = cjc_GUA_foc_Turning_to_arms_production
+		icon = GFX_goal_generic_army_tanks
+		mutually_exclusive = { focus = cjc_GUA_foc_Optimize_construction_scheme }
+		prerequisite = { focus = cjc_GUA_foc_Bridge_of_the_World focus = cjc_GUA_foc_Two_points_and_one_line_project }
+		relative_position_id = cjc_GUA_foc_Optimize_construction_scheme
+		x = 2
+		y = 0
+		cost = 8
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_production_factory_max_efficiency_factor = 0.05 } #生产效率上限
+			add_to_variable = { cjc_GUA_var_fire_industrial_capacity_factory = 0.05 } #工厂产出
+			custom_effect_tooltip = cjc_GUA_foc_Turning_to_arms_production_tt #追加效果
+			#add_offsite_building = { type = industrial_complex level = 6 }
+			add_offsite_building = { type = arms_factory level = 4 }
+		}
+	}
+	focus = { #马萨亚轻工业区
+		id = cjc_GUA_foc_Massaya_Light_Industrial_Zone
+		icon = GFX_goal_generic_construct_civ_factory
+		mutually_exclusive = { focus = cjc_GUA_foc_Monterrey_Steel_Mill }
+		prerequisite = { focus = cjc_GUA_foc_Optimize_production_line }
+		relative_position_id = cjc_GUA_foc_Optimize_production_line
+		x = 0
+		y = 1
+		cost = 8
+		available = {
+			317 = { is_owned_or_subject_trigger = yes }
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_production_speed_industrial_complex_factor = 0.05 } #民用工厂建造速度
+			custom_effect_tooltip = cjc_GUA_foc_Massaya_Light_Industrial_Zone_tt #追加效果
+			317 = {
+				cjc_GUA_eff_statetpye_level_up = yes
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = {
+					type = industrial_complex
+					level = 4
+					instant_build = yes 
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes 
+				}
+				add_resource = {
+					type = coal
+					amount = 12
+				}
+				add_resource = {
+					type = steel
+					amount = 6
+				}
+			}
+		}
+	}
+	focus = { #蒙特雷炼钢厂
+		id = cjc_GUA_foc_Monterrey_Steel_Mill
+		icon = GFX_focus_generic_steel
+		mutually_exclusive = { focus = cjc_GUA_foc_Massaya_Light_Industrial_Zone }
+		prerequisite = { focus = cjc_GUA_foc_Optimize_production_line }
+		relative_position_id = cjc_GUA_foc_Optimize_production_line
+		x = 2
+		y = 1
+		cost = 8
+		available = {
+			277 = { is_owned_or_subject_trigger = yes }
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_local_resources_factor = 0.05 } #战略资源获取率
+			custom_effect_tooltip = cjc_GUA_foc_Monterrey_Steel_Mill_tt #追加效果
+			277 = {
+				cjc_GUA_eff_statetpye_level_up = yes
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = industrial_complex
+					level = 4
+					instant_build = yes 
+				}
+				add_resource = {
+					type = steel
+					amount = 18
+				}
+			}
+		}
+	}
+	focus = { #先进开采技术
+		id = cjc_GUA_foc_Advanced_mining_technology
+		icon = GFX_focus_generic_land_reclamation
+		prerequisite = { focus = cjc_GUA_foc_Central_American_National_Academy_of_Sciences }
+		prerequisite = { focus = cjc_GUA_foc_Monterrey_Steel_Mill }
+		relative_position_id = cjc_GUA_foc_Monterrey_Steel_Mill
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+			or = {
+				controls_state = 311
+				controls_state = 316
+				controls_state = 479
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_local_resources_factor = 0.1 } #战略资源获取率
+			custom_effect_tooltip = cjc_GUA_foc_Advanced_mining_technology_tt #追加效果
+			311 = {
+				if = {
+					limit = { is_owned_or_subject_trigger = yes }
+					add_resource = {
+						type = steel
+						amount = 12
+					}
+				}
+			}
+			316 = {
+				if = {
+					limit = { is_owned_or_subject_trigger = yes }
+					add_resource = {
+						type = aluminium
+						amount = 8
+					}
+				}
+			}
+			479 = {
+				if = {
+					limit = { is_owned_or_subject_trigger = yes }
+					add_resource = {
+						type = oil
+						amount = 10
+					}
+				}
+			}
+		}
+	}
+	focus = { #资源大开发
+		id = cjc_GUA_foc_Great_development_of_resources
+		icon = cjc_GFX_focus_generic_resource
+		prerequisite = { focus = cjc_GUA_foc_Massaya_Light_Industrial_Zone focus = cjc_GUA_foc_Monterrey_Steel_Mill }
+		relative_position_id = cjc_GUA_foc_Massaya_Light_Industrial_Zone
+		x = 1
+		y = 2
+		cost = 8
+		available = {
+			or = {
+				any_controlled_state = {
+					is_core_of = root
+					has_resources_amount = {
+						resource = steel
+						amount > 0
+					}
+				}
+				any_controlled_state = {
+					is_core_of = root
+					has_resources_amount = {
+						resource = tungsten
+					}	
+				}
+				any_controlled_state = {
+					is_core_of = root
+					has_resources_amount = {
+						resource = aluminium
+					}	
+				}
+				any_controlled_state = {
+					is_core_of = root
+					has_resources_amount = {
+						resource = chromium
+					}	
+				}
+				any_controlled_state = {
+					is_core_of = root
+					has_resources_amount = {
+						resource = rubber
+					}	
+				}
+				any_controlled_state = {
+					is_core_of = root
+					has_resources_amount = {
+						resource = oil
+					}	
+				}
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_foc_Great_development_of_resources_tt
+			custom_effect_tooltip = cjc_GUA_foc_Great_development_of_resources_tt_2
+			custom_effect_tooltip = cjc_GUA_foc_Great_development_of_resources_tt_3
+			custom_effect_tooltip = cjc_GUA_foc_Great_development_of_resources_tt_4
+			custom_effect_tooltip = cjc_GUA_foc_Great_development_of_resources_tt_5
+			custom_effect_tooltip = cjc_GUA_foc_Great_development_of_resources_tt_6
+			every_core_state = {
+				limit = {
+					has_resources_amount = {
+						resource = steel
+						amount > 0
+					}
+				}
+				add_resource = {
+					type = steel
+					amount = 5
+				}
+			}
+			every_core_state = {
+				limit = {
+					has_resources_amount = {
+						resource = tungsten
+						amount > 0
+					}
+				}
+				add_resource = {
+					type = tungsten
+					amount = 5
+				}
+			}
+			every_core_state = {
+				limit = {
+					has_resources_amount = {
+						resource = aluminium
+						amount > 0
+					}
+				}
+				add_resource = {
+					type = aluminium
+					amount = 4
+				}
+			}
+			every_core_state = {
+				limit = {
+					has_resources_amount = {
+						resource = chromium
+						amount > 0
+					}
+				}
+				add_resource = {
+					type = chromium
+					amount = 4
+				}
+			}
+			every_core_state = {
+				limit = {
+					has_resources_amount = {
+						resource = rubber
+						amount > 0
+					}
+				}
+				add_resource = {
+					type = rubber
+					amount = 3
+				}
+			}
+			every_core_state = {
+				limit = {
+					has_resources_amount = {
+						resource = oil
+						amount > 0
+					}
+				}
+				add_resource = {
+					type = oil
+					amount = 3
+				}
+			}
+		}
+	}
+	focus = { #工业现代化
+		id = cjc_GUA_foc_modernization_of_industry
+		icon = GFX_focus_generic_industry_3
+		prerequisite = { focus = cjc_GUA_foc_Great_development_of_resources }
+		prerequisite = { focus = cjc_GUA_foc_Optimize_construction_scheme focus = cjc_GUA_foc_Turning_to_arms_production }
+		relative_position_id = cjc_GUA_foc_Optimize_construction_scheme
+		x = 3
+		y = 1
+		cost = 8
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_GUA_flag_reform_tt_2 #上一次改革已过去x天
+				has_country_flag = {
+					flag = cjc_GUA_flag_reform #进行改革
+					days > 140
+				}
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			add_offsite_building = { type = industrial_complex level = 6 }
+			add_offsite_building = { type = arms_factory level = 4 }
+			add_offsite_building = { type = dockyard level = 2 }
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_consumer_goods_factor = -0.05 } #生活消费品工厂
+			add_to_variable = { cjc_GUA_var_fire_global_building_slots_factor = 0.2 } #地区最大工业值
+			add_to_variable = { cjc_GUA_var_fire_local_resources_factor = 0.1 }
+			custom_effect_tooltip = cjc_GUA_foc_modernization_of_industry_tt #追加效果
+			clr_country_flag = cjc_GUA_flag_reform #进行改革
+			set_country_flag = cjc_GUA_flag_reform #进行改革
+			custom_effect_tooltip = cjc_GUA_flag_reform_tt #改革提示
+		}
+	}
+	focus = { #联合海军科研
+		id = cjc_GUA_foc_Joint_Navy_Research 
+		icon = GFX_goal_generic_navy_submarine
+		prerequisite = { focus = cjc_GUA_foc_internationalism }
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		prerequisite = { focus = cjc_GUA_foc_support_JAP focus = cjc_GUA_foc_aid_JAP }
+		relative_position_id = cjc_GUA_foc_internationalism
+		x = -3
+		y = 1
+		cost = 5
+		available = {
+			#always = no
+		}
+		search_filters = { }
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_naval
+				value = 1.0
+			}
+			add_doctrine_cost_reduction = {
+				name = JAP_carrier_warfare_experiments
+				cost_reduction = 0.50
+				uses = 2
+				category = naval_doctrine
+			}
+			add_mastery_bonus = {
+				name = cjc_GUA_foc_Joint_Navy_Research
+				bonus = 0.2
+				days = 240
+				folder = naval
+			}
+			add_tech_bonus = {
+				name = cjc_ship_card
+				bonus = 2.0
+				uses = 3
+				category = naval_equipment
+			}
+			
+		}
+	}
+	focus = { #联合陆军科研
+		id = cjc_GUA_foc_Joint_Army_Research 
+		icon = GFX_focus_generic_license_production
+		prerequisite = { focus = cjc_GUA_foc_internationalism }
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		prerequisite = { focus = cjc_GUA_foc_aid_SOV }
+		relative_position_id = cjc_GUA_foc_internationalism
+		x = -1
+		y = 1
+		cost = 5
+		available = {
+			#always = no
+		}
+		search_filters = { }
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 1.0
+			}
+			add_tech_bonus = {
+				name = cjc_support_card
+				bonus = 2.0
+				uses = 1
+				category = support_tech
+			}
+			add_tech_bonus = {
+				name = touhou_shousi_wunv
+				bonus = 2.0
+				uses = 1
+				category = infantry_weapons
+			}
+			add_tech_bonus = {
+				name = touhou_doll_factory
+				bonus = 2.0
+				uses = 1
+				category = artillery
+			}
+			add_tech_bonus = {
+				name = touhou_mingliansi_move
+				bonus = 2
+				uses = 1
+				category = motorized_equipment
+			}
+			add_tech_bonus = {
+				name = touhou_doll_factory
+				bonus = 2
+				uses = 1
+				category = armor
+			}
+		}
+	}
+	# focus = { #
+	# 	id = cjc_GUA_foc_a0
+	# 	icon = GFX_goal_unknown
+	# 	prerequisite = { focus = cjc_GUA_foc_New_Industry_Act }
+	# 	relative_position_id = cjc_GUA_foc_New_Industry_Act
+	# 	x = -8
+	# 	y = 1
+	# 	cost = 5
+	# 	available = {
+	# 		always = no
+	# 	}
+	# 	search_filters = { }
+	# 	completion_reward = {
+			
+	# 	}
+	# }
+	# focus = { #
+	# 	id = cjc_GUA_foc_a1
+	# 	icon = GFX_goal_unknown
+	# 	prerequisite = { focus = cjc_GUA_foc_Joint_Army_Research }
+	# 	prerequisite = { focus = cjc_GUA_foc_New_Industry_Act }
+	# 	relative_position_id = cjc_GUA_foc_New_Industry_Act
+	# 	x = -6
+	# 	y = 1
+	# 	cost = 5
+	# 	available = {
+	# 		always = no
+	# 	}
+	# 	search_filters = { }
+	# 	completion_reward = {
+			
+	# 	}
+	# }
+####################################################################################################
+####################################################################################################
+##政治2
+####################################################################################################
+####################################################################################################
+	focus = { #红军最强大
+		id = cjc_GUA_foc_The_Red_Army_is_the_strongest
+		icon = GFX_focus_ITA_peasants_rise
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		prerequisite = { focus = cjc_GUA_foc_Establishment_of_officers_regiment }
+		relative_position_id = cjc_GUA_foc_Establishment_of_officers_regiment
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			has_army_experience > 30
+		}
+		search_filters = { }
+		completion_reward = {
+			army_experience = -30
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_experience_gain_army_unit_factor = 0.10 } #陆军单位经验百分比
+			add_to_variable = { cjc_GUA_var_army_max_dig_in_factor = 0.1 } #堑壕上限百分比
+			add_to_variable = { cjc_GUA_var_army_org_loss_when_moving = -0.1 } #移动组织度损失
+			add_to_variable = { cjc_GUA_var_army_supply_consumption_factor = -0.08 } #补给消耗
+			add_to_variable = { cjc_GUA_var_army_land_night_attack =0.05 } #夜战攻击
+			custom_effect_tooltip = cjc_GUA_foc_The_Red_Army_is_the_strongest_tt #追加效果
+			hidden_effect = {
+				remove_dynamic_modifier = { modifier = cjc_GUA_dyn_army_1 } #国家陆军
+				add_dynamic_modifier = { modifier = cjc_GUA_dyn_army_2 } #红军
+			}
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt_2 #改名
+		}
+	}
+	focus = { #设立政治委员
+		id = cjc_GUA_foc_Establishment_of_political_commissioners
+		icon = GFX_focus_SOV_builder_of_the_red_army
+		prerequisite = { focus = cjc_GUA_foc_The_Red_Army_is_the_strongest }
+		relative_position_id = cjc_GUA_foc_The_Red_Army_is_the_strongest
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_army_tt #陆军修正追加
+			add_to_variable = { cjc_GUA_var_army_army_morale_factor = 0.1 } #部队组织度恢复
+			add_to_variable = { cjc_GUA_var_army_land_reinforce_rate = 0.03 } #增援率
+			add_to_variable = { cjc_GUA_var_army_coordination_bonus = 0.05 } #协同性
+			custom_effect_tooltip = cjc_GUA_foc_Establishment_of_political_commissioners_tt #追加效果
+		}
+	}
+	focus = { #设立防线
+		id = cjc_GUA_foc_establish_defense_line
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = cjc_GUA_foc_The_Red_Army_is_the_strongest }
+		relative_position_id = cjc_GUA_foc_The_Red_Army_is_the_strongest
+		x = -2
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.5
+			}
+			custom_effect_tooltip = cjc_build_bunker_in_border_and_coastal_tt
+			every_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					any_neighbor_state = {
+						controller = { NOT = { is_in_faction_with = CAN } }
+					}
+				}
+				add_building_construction = {
+					type = bunker
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+					level = 3
+					instant_build = yes
+				}
+			}
+			every_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_coastal = yes
+					is_in_home_area = yes
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					province = {
+						all_provinces = yes
+						limit_to_coastal = yes
+					}
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = { #鼓励生育
+		id = cjc_GUA_foc_Encourage_fertility
+		icon = GFX_focus_generic_population_growth
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		relative_position_id = cjc_GUA_foc_Break_the_shackles
+		x = -5
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_ideas = cjc_GUA_ide_Encourage_fertility #鼓励生育
+			add_political_power = 30
+		}
+	}
+	focus = { #革命妇女
+		id = cjc_GUA_foc_revolutionary_women
+		icon = GFX_focus_SWI_helvetic_junta
+		prerequisite = { focus = cjc_GUA_foc_Encourage_fertility }
+		relative_position_id = cjc_GUA_foc_Encourage_fertility
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_stability_factor = 0.05 } #稳定度
+			add_to_variable = { cjc_GUA_var_fire_industrial_capacity_factory = 0.1 } #工厂产出
+			custom_effect_tooltip = cjc_GUA_foc_revolutionary_women_tt #追加效果
+			add_political_power = 30
+		}
+	}
+	focus = { #娘子军
+		id = cjc_GUA_foc_soldaderas
+		icon = GFX_focus_generic_women_in_military
+		mutually_exclusive = { focus = cjc_GUA_foc_angels_in_white }
+		prerequisite = { focus = cjc_GUA_foc_revolutionary_women }
+		prerequisite = { focus = cjc_GUA_foc_The_Red_Army_is_the_strongest }
+		relative_position_id = cjc_GUA_foc_revolutionary_women
+		x = -1
+		y = 1
+		cost = 5
+		available = {
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_conscription = 0.025 } #适役人口
+			custom_effect_tooltip = cjc_GUA_foc_soldaderas_tt #追加效果
+			army_experience = 5
+			set_rule = { can_generate_female_aces = yes }
+		}
+	}
+	focus = { #白衣天使
+		id = cjc_GUA_foc_angels_in_white
+		icon = GFX_focus_mex_soldaderas
+		mutually_exclusive = { focus = cjc_GUA_foc_soldaderas }
+		prerequisite = { focus = cjc_GUA_foc_revolutionary_women }
+		relative_position_id = cjc_GUA_foc_revolutionary_women
+		x = 1
+		y = 1
+		cost = 5
+		available = {
+
+		}
+		search_filters = { }
+		completion_reward = { 
+			if = {
+				limit = {
+					not = { has_tech = tech_field_hospital }
+				}
+				set_technology = { tech_field_hospital = 1 }
+			}
+			set_technology = { cjc_GUA_foc_angels_in_white_technology = 1 }
+			custom_effect_tooltip = cjc_GUA_foc_angels_in_white_tt #白衣天使
+		}
+	}
+	focus = { #国立女子大学
+		id = cjc_GUA_foc_National_Women_University
+		icon = GFX_focus_generic_socialist_science
+		prerequisite = { focus = cjc_GUA_foc_soldaderas focus = cjc_GUA_foc_angels_in_white }
+		prerequisite = { focus = cjc_GUA_foc_Central_American_National_Academy_of_Sciences }
+		relative_position_id = cjc_GUA_foc_soldaderas
+		x = 1
+		y = 2
+		cost = 5
+		available = {		
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_ideas = cjc_GUA_ide_National_Women_University #国立女子大学
+		}
+	}
+	focus = { #联系加拿大
+		id = cjc_GUA_foc_Contact_Canada
+		icon = GFX_goal_tripartite_pact
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		relative_position_id = cjc_GUA_foc_Break_the_shackles
+		x = -3
+		y = 2
+		cost = 5
+		available = {	
+			has_government = communism	
+			CAN = {
+				has_government = communism
+			}
+			controls_state = 313
+		}
+		search_filters = { }
+		completion_reward = {
+			313 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes 
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 4
+					instant_build = yes
+					province = {	
+						all_provinces = yes
+						limit_to_naval_base = yes
+					}
+				}
+			}
+			CAN = { cjc_GUA_eff_Revolutionary_friendship = yes } #革命友谊
+		}
+	}
+	focus = { #社会稳定
+		id = cjc_GUA_foc_social_stability
+		icon = GFX_focus_spr_torchbearers_of_tomorrow
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		relative_position_id = cjc_GUA_foc_Break_the_shackles
+		x = -2
+		y = 1
+		cost = 5
+		available = {		
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_stability_factor = 0.05 } #稳定度
+			custom_effect_tooltip = cjc_GUA_foc_social_stability_tt #追加效果
+			add_stability = 0.1
+		}
+	}
+	focus = { #无产阶级文化运动
+		id = cjc_GUA_foc_Proletarian_cultural_movement
+		icon = cjc_GFX_focus_generic_culture
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		relative_position_id = cjc_GUA_foc_Break_the_shackles
+		x = -1
+		y = 2
+		cost = 8
+		available = {		
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_political_power_factor = 0.08 } #政治点百分比
+			custom_effect_tooltip = cjc_GUA_foc_Proletarian_cultural_movement_tt #追加效果
+			add_research_slot = 1
+		}
+	}
+	focus = { #国家安全法案
+		id = cjc_GUA_foc_National_Security_Act
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		relative_position_id = cjc_GUA_foc_Break_the_shackles
+		x = 1
+		y = 2
+		cost = 8
+		available = {		
+			or = {
+				has_war = yes
+				has_war_support > 0.6
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			add_ideas = cjc_GUA_ide_National_Security_Act #国家安全法案
+			add_war_support = 0.05
+		}
+	}
+	focus = { #战争准备
+		id = cjc_GUA_foc_war_preparation
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = cjc_GUA_foc_National_Security_Act }
+		relative_position_id = cjc_GUA_foc_National_Security_Act
+		x = 2
+		y = 1
+		cost = 5
+		available = {		
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = cjc_GUA_ide_National_Security_Act #国家安全法案
+				add_idea = cjc_GUA_ide_National_Security_Act_2 #国家安全法案
+			}
+			add_war_support = 0.05
+		}
+	}
+	focus = { #全民所有制
+		id = cjc_GUA_foc_ownership_by_the_whole_people
+		icon = GFX_focus_generic_soviet_politics
+		prerequisite = { focus = cjc_GUA_foc_Break_the_shackles }
+		relative_position_id = cjc_GUA_foc_Break_the_shackles
+		x = 0
+		y = 1
+		cost = 8
+		available = {		
+			power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value < 0.3
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			set_cosmetic_tag = GUA_CTA_People_Committee #中美洲全体人民委员会
+			every_core_state = {
+				add_dynamic_modifier = { modifier = cjc_GUA_dyn_Peoples_Committee_of_the_Whole } #全体人民委员会
+			}
+		}
+	}
+	focus = { #世俗化改革
+		id = cjc_GUA_foc_Secularization_reform
+		icon = GFX_focus_eng_crush_the_dream
+		prerequisite = { focus = cjc_GUA_foc_ownership_by_the_whole_people }
+		relative_position_id = cjc_GUA_foc_ownership_by_the_whole_people
+		x = 0
+		y = 2
+		cost = 8
+		available = {		
+			custom_trigger_tooltip = {
+				tooltip = cjc_GUA_flag_reform_tt_2 #上一次改革已过去x天
+				has_country_flag = {
+					flag = cjc_GUA_flag_reform #进行改革
+					days > 140
+				}
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 120
+			swap_ideas = {
+				remove_idea = cjc_GUA_ide_Break_the_shackles
+				add_idea = cjc_GUA_ide_Break_the_shackles_2
+			}
+			clr_country_flag = cjc_GUA_flag_reform #进行改革
+			set_country_flag = cjc_GUA_flag_reform #进行改革
+			custom_effect_tooltip = cjc_GUA_flag_reform_tt #改革提示
+		}
+	}
+	focus = { #反殖民运动
+		id = cjc_GUA_foc_Anti_colonial_movement
+		icon = GFX_focus_ITA_corpo_volontari_della_liberta
+		prerequisite = { focus = cjc_GUA_foc_Contact_Canada focus = cjc_GUA_foc_Proletarian_cultural_movement }
+		prerequisite = { focus = cjc_GUA_foc_Secularization_reform }
+		relative_position_id = cjc_GUA_foc_Secularization_reform
+		x = -2
+		y = 1
+		cost = 5
+		available = {		
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			add_ideas = cjc_GUA_ide_Anti_colonial_movement #反殖民运动
+		}
+	}
+	focus = { #革命先驱
+		id = cjc_GUA_foc_Revolutionary_pioneer
+		icon = GFX_focus_fra_loyalty_trotzky
+		mutually_exclusive = { focus = cjc_GUA_foc_Guatemalan_Line_of_Defense }
+		prerequisite = { focus = cjc_GUA_foc_Secularization_reform }
+		prerequisite = { focus = cjc_GUA_foc_war_preparation }
+		relative_position_id = cjc_GUA_foc_war_preparation
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 0
+		}
+		available = {		
+			SOV_is_left_opposition = no 
+			NOT = { has_global_flag = flag_trotsky_dead }
+			# MEX = {
+			# 	OR = {
+			# 		has_global_flag = trotsky_exile_mexico
+			# 		has_global_flag = flag_mexico_invited_trotsky_to_government
+			# 	}
+			# }
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_justify_war_goal_time = -0.2 } #正当化战争目标所需时间
+			add_to_variable = { cjc_GUA_var_fire_subversive_activites_upkeep = -0.2 } #颠覆活动代价
+			custom_effect_tooltip = cjc_GUA_foc_Revolutionary_pioneer_tt #追加效果
+			custom_effect_tooltip = cjc_GUA_foc_Revolutionary_pioneer_tt_2 #革命先驱
+		}
+	}
+	focus = { #危地马拉防线
+		id = cjc_GUA_foc_Guatemalan_Line_of_Defense
+		icon = GFX_focus_generic_coastal_fort
+		mutually_exclusive = { focus = cjc_GUA_foc_Revolutionary_pioneer }
+		prerequisite = { focus = cjc_GUA_foc_war_preparation }
+		relative_position_id = cjc_GUA_foc_war_preparation
+		x = 1
+		y = 1
+		cost = 5
+		available = {		
+			313 = { is_owned_or_subject_trigger = yes }
+		}
+		search_filters = { }
+		completion_reward = {
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加
+			add_to_variable = { cjc_GUA_var_fire_production_speed_bunker_factor = 0.1 } #陆上要塞建造速度
+			add_to_variable = { cjc_GUA_var_fire_production_speed_coastal_bunker_factor = 0.1 } #海岸要塞建造速度
+			custom_effect_tooltip = cjc_GUA_foc_Guatemalan_Line_of_Defense_tt #追加效果
+			313 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					instant_build = yes 
+					province = 10886
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					instant_build = yes 
+					province = 10842
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					instant_build = yes 
+					province = 4991
+				}
+			}
+			if = { 
+				limit = { 
+					311 = { is_owned_or_subject_trigger = yes }
+				}
+				311 = {
+					add_building_construction = {
+						type = bunker
+						level = 4
+						instant_build = yes 
+						province = 2077
+					}
+				}
+			}
+		}
+	}
+	focus = { #墨西哥革命
+		id = cjc_GUA_foc_mexican_revolution
+		icon = GFX_focus_attack_mexico
+		prerequisite = { focus = cjc_GUA_foc_Revolutionary_pioneer focus = cjc_GUA_foc_Guatemalan_Line_of_Defense }
+		relative_position_id = cjc_GUA_foc_Revolutionary_pioneer
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				date < 1942.9.1
+			}
+		}
+		available = {		
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			hidden_effect = {
+				USA = {
+					country_event = { id = cjc_GUA_event.18 days = 1 }
+				}
+			}
+			cjc_GUA_eff_ide_Monroe_Doctrine_down_politics = yes #门罗主义降级_军事
+			unlock_decision_tooltip = cjc_GUA_dec_mexican_revolution #墨西哥革命
+		}
+	}
+	focus = { #巴拿马公投
+		id = cjc_GUA_foc_Panama_referendum
+		icon = GFX_focus_eng_concessions_to_the_trade_unions
+		prerequisite = { focus = cjc_GUA_foc_war_preparation }
+		relative_position_id = cjc_GUA_foc_war_preparation
+		x = 3
+		y = 2
+		cost = 5
+		available = {		
+			not = { has_war_with = PAN }
+		}
+		bypass = {
+			PAN = { exists = no }
+		}
+		search_filters = { }
+		completion_reward = {
+			hidden_effect = {
+				USA = {
+					country_event = { id = cjc_GUA_event.16 days = 1 }
+				}
+			}
+			cjc_GUA_eff_ide_Monroe_Doctrine_down_politics = yes #门罗主义降级_军事
+			PAN = {
+				country_event = { id = cjc_GUA_event.10 }
+			}
+			unlock_decision_tooltip = cjc_GUA_dec_Panama_referendum #在巴拿马运河发起边境冲突
+		}
+	}
+	focus = { #公共福利改革
+		id = cjc_GUA_foc_Public_Welfare_reform
+		icon = GFX_focus_usa_guarantee_the_american_dream 
+		prerequisite = { focus = cjc_GUA_foc_Secularization_reform }
+		relative_position_id = cjc_GUA_foc_Secularization_reform
+		x = -1
+		y = 2
+		cost = 8
+		available = {		
+			custom_trigger_tooltip = {
+				tooltip = cjc_GUA_flag_reform_tt_2 #上一次改革已过去x天
+				has_country_flag = {
+					flag = cjc_GUA_flag_reform #进行改革
+					days > 140
+				}
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			add_political_power = 100
+			swap_ideas = {
+				remove_idea = cjc_GUA_ide_Break_the_shackles_2
+				add_idea = cjc_GUA_ide_Break_the_shackles_3
+			}
+			clr_country_flag = cjc_GUA_flag_reform #进行改革
+			set_country_flag = cjc_GUA_flag_reform #进行改革
+			custom_effect_tooltip = cjc_GUA_flag_reform_tt #改革提示
+		}
+	}
+	focus = { #动员全国
+		id = cjc_GUA_foc_defence_our_land
+		icon = GFX_focus_generic_workers_and_farmers_rise 
+		prerequisite = { focus = cjc_GUA_foc_Secularization_reform }
+		relative_position_id = cjc_GUA_foc_Secularization_reform
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+			or = {
+				has_war_support > 0.8
+				has_war = yes
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			every_core_state = {
+				add_dynamic_modifier = {
+					modifier = cjc_defence_our_land_state
+					scope = GUA
+				}
+			}
+			set_country_flag = GUA_unlock_fortilize_our_land_flag
+			unlock_decision_tooltip = gua_fortilize_our_land_decision
+		}
+	}
+	focus = { #北方的红色
+		id = cjc_GUA_foc_Red_in_the_north
+		icon = GFX_focus_ETH_african_wildfire
+		mutually_exclusive = { focus = cjc_GUA_foc_Follow_the_Soviet_Union }
+		mutually_exclusive = { focus = cjc_GUA_foc_Light_of_America }
+		prerequisite = { focus = cjc_GUA_foc_Contact_Canada }
+		prerequisite = { focus = cjc_GUA_foc_Public_Welfare_reform }
+		relative_position_id = cjc_GUA_foc_Public_Welfare_reform
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_in_faction = yes
+			}
+		}
+		available = {		
+			has_government = communism
+			CAN = { 
+				exists = yes
+				has_government = communism 
+				is_in_faction = yes
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			CAN = {
+				add_to_faction = root
+			}
+			set_rule = { can_create_factions = yes }
+		}
+	}
+	focus = { #追随苏联
+		id = cjc_GUA_foc_Follow_the_Soviet_Union
+		icon = GFX_focus_SOV_proclaim_soviet_hegemony
+		mutually_exclusive = { focus = cjc_GUA_foc_Red_in_the_north }
+		mutually_exclusive = { focus = cjc_GUA_foc_Light_of_America }
+		prerequisite = { focus = cjc_GUA_foc_Public_Welfare_reform }
+		relative_position_id = cjc_GUA_foc_Public_Welfare_reform
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				is_in_faction = yes
+			}
+		}
+		available = {		
+			has_government = communism
+			SOV = { 
+				exists = yes
+				has_government = communism 
+				is_in_faction = yes
+			}
+		}
+		search_filters = { }
+		completion_reward = {
+			SOV = {
+				add_to_faction = root
+			}
+			set_rule = { can_create_factions = yes }
+		}
+	}
+	focus = { #美洲之光
+		id = cjc_GUA_foc_Light_of_America
+		icon = GFX_focus_ETH_callout_to_the_world
+		mutually_exclusive = { focus = cjc_GUA_foc_Red_in_the_north }
+		mutually_exclusive = { focus = cjc_GUA_foc_Follow_the_Soviet_Union }
+		prerequisite = { focus = cjc_GUA_foc_mexican_revolution focus = cjc_GUA_foc_Panama_referendum }
+		prerequisite = { focus = cjc_GUA_foc_Public_Welfare_reform }
+		relative_position_id = cjc_GUA_foc_Public_Welfare_reform
+		x = 4
+		y = 1
+		cost = 5
+		available = {		
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = {
+					is_in_faction = no
+				}
+				create_faction = cjc_GUA_American_Communist_Union
+			}
+		}
+	}
+	focus = { #在红色的旗帜下缔结联盟
+		id = cjc_GUA_foc_Form_an_alliance_under_the_red_flag
+		icon = GFX_focus_SOV_organization_centralization_discipline
+		prerequisite = { focus = cjc_GUA_foc_mexican_revolution focus = cjc_GUA_foc_Panama_referendum }
+		relative_position_id = cjc_GUA_foc_mexican_revolution
+		x = 2
+		y = 1
+		cost = 5
+		available = {		
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			unlock_decision_category_tooltip = cjc_GUA_dec_Form_an_alliance_under_the_red_flag #在红色的旗帜下缔结联盟
+			custom_effect_tooltip = cjc_GUA_foc_Form_an_alliance_under_the_red_flag_tt #造核
+		}
+	}
+	
+	focus = { #南美洲攻势
+		id = cjc_GUA_foc_south_america_offence
+		icon = GFX_focus_ARG_conquer_the_continent
+		prerequisite = { focus = cjc_GUA_foc_Panama_referendum }
+		relative_position_id = cjc_GUA_foc_Panama_referendum
+		x = 1
+		y = 1
+		cost = 5
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				date < 1944.1.1
+			}
+		}
+		available = {		
+			
+		}
+		search_filters = { }
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = COL
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = COL
+				}
+			}
+			if = {
+				limit = {
+					country_exists = VEN
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = VEN
+				}
+			}
+			custom_effect_tooltip = cjc_all_south_america_states_tt
+			every_state = {
+				limit = {
+					is_on_continent = south_america
+				}
+				add_dynamic_modifier = {
+					modifier = CSR_SOV_offense_plan_starts_state_modifier
+					scope = GUA
+				}
+			}
+		}
+	}
+}
+

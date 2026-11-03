@@ -1,0 +1,8 @@
+ezo_cjc_common_functions = {
+	allowed = {
+		original_tag = EZO
+	}
+	visible = {
+		
+	}
+}

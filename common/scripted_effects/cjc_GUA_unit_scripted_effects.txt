@@ -1,0 +1,349 @@
+cjc_GUA_eff_Civil_war_begins_army = { #内战添加军队
+	division_template = {
+		name = "Guerrilla militiaman"	
+		division_names_group = SPAN_INFB_01							
+		regiments = {
+			infantry = { x = 0 y = 0 }		
+			infantry = { x = 0 y = 1 }		
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+		}
+		is_locked = no
+		priority = 1
+	}
+	division_template = {
+		name = "Guerrilla detachment"	
+		division_names_group = SPAN_INFB_01							
+		regiments = {
+			mountaineers = { x = 0 y = 0 }		
+			mountaineers = { x = 0 y = 1 }		
+			mountaineers = { x = 0 y = 2 }
+			mountaineers = { x = 0 y = 3 }
+		}
+		is_locked = no
+		priority = 1
+	}
+	if = { #前线部队
+		limit = { has_country_flag = cjc_GUA_foc_Organize_a_strike_in_the_north_flag } #在北方组织罢工
+		312 = {
+			create_unit = {
+				division = "name = \"1. Guerrilla detachment\" division_template = \"Guerrilla detachment\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 12865
+			}
+			create_unit = {
+				division = "name = \"2. Guerrilla detachment\" division_template = \"Guerrilla detachment\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 12865
+			}
+			create_unit = {
+				division = "name = \"3. Guerrilla detachment\" division_template = \"Guerrilla detachment\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 2031
+			}
+		}
+	}
+	else = {
+		317 = {
+			create_unit = {
+				division = "name = \"1. Guerrilla detachment\" division_template = \"Guerrilla detachment\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 12738
+			}
+			create_unit = {
+				division = "name = \"2. Guerrilla detachment\" division_template = \"Guerrilla detachment\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 10728
+			}
+			create_unit = {
+				division = "name = \"3. Guerrilla detachment\" division_template = \"Guerrilla detachment\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 2075
+			}
+		}
+	}
+	if = { #洪都拉斯地区部队
+		limit = { owns_state = 311 }
+		311 = {
+			create_unit = {
+				division = "name = \"1. Guerrilla militiaman\" division_template = \"Guerrilla militiaman\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 2077
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"1. Guerrilla militiaman\" division_template = \"Guerrilla militiaman\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 2077
+			}
+		}
+	}
+	if = { #萨尔瓦多地区部队
+		limit = { owns_state = 314 }
+		314 = {
+			create_unit = {
+				division = "name = \"2. Guerrilla militiaman\" division_template = \"Guerrilla militiaman\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 12823
+			}
+			create_unit = {
+				division = "name = \"3. Guerrilla militiaman\" division_template = \"Guerrilla militiaman\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 13093
+			}
+		}
+	}
+	else = {
+		capital_scope = {
+			create_unit = {
+				division = "name = \"2. Guerrilla militiaman\" division_template = \"Guerrilla militiaman\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 12823
+			}
+			create_unit = {
+				division = "name = \"3. Guerrilla militiaman\" division_template = \"Guerrilla militiaman\" start_experience_factor = 0.2"
+				owner = root
+				prioritize_location = 13093
+			}
+		}
+	}
+	if = { #紧急训练
+		limit = { has_country_flag = cjc_GUA_foc_Emergency_training_flag }
+		division_template = {
+			name = "Militia forces"	
+			division_names_group = SPAN_INFB_01							
+			regiments = {
+				infantry = { x = 0 y = 0 }		
+				infantry = { x = 0 y = 1 }		
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }		
+			}
+			is_locked = no
+			priority = 1
+		}
+		capital_scope = {
+			create_unit = {
+				division = "name = \"1. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0"
+				owner = root
+				prioritize_location = 12823
+			}
+			create_unit = {
+				division = "name = \"2. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0"
+				owner = root
+				prioritize_location = 12823
+			}
+		}
+	}
+}
+cjc_GUA_eff_Civil_war_begins_army_2 = { #内战添加军队_政府军
+	division_template = {
+		name = "Government troops"	
+		division_names_group = SPAN_INFB_01							
+		regiments = {
+			infantry = { x = 0 y = 0 }		
+			infantry = { x = 0 y = 1 }		
+			infantry = { x = 0 y = 2 }
+			artillery_brigade = { x = 0 y = 3}
+
+			infantry = { x = 1 y = 0 }		
+			infantry = { x = 1 y = 1 }	
+			infantry = { x = 1 y = 2 }
+		}
+		support = {
+			artillery = {x = 0 y = 0 }
+		}
+		is_locked = no
+		priority = 1
+	}
+	division_template = {
+		name = "Militia forces"	
+		division_names_group = SPAN_INFB_01							
+		regiments = {
+			infantry = { x = 0 y = 0 }		
+			infantry = { x = 0 y = 1 }		
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }		
+		}
+		is_locked = no
+		priority = 1
+	}
+	if = { #前线部队
+		limit = {
+			GUA = { has_country_flag = cjc_GUA_foc_Organize_a_strike_in_the_north_flag } #在北方组织罢工
+		}
+		317 = {
+			create_unit = {
+				division = "name = \"1. Government troops\" division_template = \"Government troops\" start_experience_factor = 0.5"
+				owner = root
+				prioritize_location = 12738
+			}
+			create_unit = {
+				division = "name = \"2. Government troops\" division_template = \"Government troops\" start_experience_factor = 0.5"
+				owner = root
+				prioritize_location = 10728
+			}
+			create_unit = {
+				division = "name = \"3. Government troops\" division_template = \"Government troops\" start_experience_factor = 0.5"
+				owner = root
+				prioritize_location = 2075
+			}
+		}
+	}
+	else = {
+		312 = {
+			create_unit = {
+				division = "name = \"1. Government troops\" division_template = \"Government troops\" start_experience_factor = 0.5"
+				owner = root
+				prioritize_location = 12865
+			}
+			create_unit = {
+				division = "name = \"2. Government troops\" division_template = \"Government troops\" start_experience_factor = 0.5"
+				owner = root
+				prioritize_location = 2031
+			}
+			create_unit = {
+				division = "name = \"3. Government troops\" division_template = \"Government troops\" start_experience_factor = 0.5"
+				owner = root
+				prioritize_location = 2031
+			}
+		}
+	}
+	if = {
+		limit = { 
+			GUA = { is_ai = no }
+		}
+		if = { #洪都拉斯地区部队
+			limit = { 
+				GUA = { owns_state = 311 }
+			}
+			311 = {
+				create_unit = {
+					division = "name = \"1. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0.2"
+					owner = root
+					prioritize_location = 4991
+				}
+				create_unit = {
+					division = "name = \"2. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0.2"
+					owner = root
+					prioritize_location = 13085
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				create_unit = {
+					division = "name = \"1. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0.2"
+					owner = root
+					prioritize_location = 4991
+				}
+				create_unit = {
+					division = "name = \"2. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0.2"
+					owner = root
+					prioritize_location = 13085
+				}
+			}
+		}
+		if = { #萨尔瓦多地区部队
+			limit = { 
+				GUA = { owns_state = 314 }
+			}
+			314 = {
+				create_unit = {
+					division = "name = \"3. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0.2"
+					owner = root
+					prioritize_location = 10886
+				}
+				create_unit = {
+					division = "name = \"4. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0.2"
+					owner = root
+					prioritize_location = 13085
+				}
+				create_unit = {
+					division = "name = \"5. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0.2"
+					owner = root
+					prioritize_location = 8017
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				create_unit = {
+					division = "name = \"3. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0.2"
+					owner = root
+					prioritize_location = 10886
+				}
+				create_unit = {
+					division = "name = \"4. Militia forces\" division_template = \"Militia forces\" start_experience_factor = 0.2"
+					owner = root
+					prioritize_location = 13085
+				}
+				
+			}
+		}
+	}
+	
+}
+cjc_GUA_eff_Instigate_the_rebels = { #策反政府军
+	division_template = {
+		name = "Government troops"	
+		division_names_group = SPAN_INFB_01							
+		regiments = {
+			infantry = { x = 0 y = 0 }		
+			infantry = { x = 0 y = 1 }		
+			infantry = { x = 0 y = 2 }
+
+			infantry = { x = 1 y = 0 }		
+			infantry = { x = 1 y = 1 }	
+			infantry = { x = 1 y = 2 }
+		}
+		support = {
+			artillery = {x = 0 y = 0 }
+		}
+		is_locked = no
+		priority = 1
+	}
+	capital_scope = {
+		create_unit = {
+			division = "name = \"1. Government troops\" division_template = \"Government troops\" start_experience_factor = 0.5"
+			owner = root
+			prioritize_location = 12738
+		}
+	}
+}
+cjc_GUA_eff_United_Fruit_Company_army = { #联合果品军队
+	division_template = {
+		name = "United Fruit Company army"	
+		division_names_group = SPAN_INFB_01							
+		regiments = {
+			infantry = { x = 0 y = 0 }		
+			infantry = { x = 0 y = 1 }		
+			infantry = { x = 0 y = 2 }
+
+			infantry = { x = 1 y = 0 }		
+			infantry = { x = 1 y = 1 }	
+			infantry = { x = 1 y = 2 }
+		}
+		support = {
+			artillery = {x = 0 y = 0 }
+		}
+		is_locked = no
+		priority = 1
+	}
+	311 = {
+		create_unit = {
+			division = "name = \"1. United Fruit Company army\" division_template = \"United Fruit Company army\" start_experience_factor = 0.5"
+			owner = root
+			prioritize_location = 12738
+		}
+	}
+	314 = {
+		create_unit = {
+			division = "name = \"2. United Fruit Company army\" division_template = \"United Fruit Company army\" start_experience_factor = 0.5"
+			owner = root
+			prioritize_location = 12738
+		}
+	}
+}

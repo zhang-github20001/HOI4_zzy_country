@@ -1,0 +1,1845 @@
+eng_ai_common_functions = {
+	
+	cjc_eng_air_tech_1936_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			date > 1937.1.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1936 = yes
+			cjc_eng_fighter_1936_design_effect = yes
+		}
+	}
+	
+	cjc_eng_air_tech_1940_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			date > 1940.3.1
+			or = {
+				date > 1941.1.1
+				is_in_faction_with = GER
+			}
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1940 = yes
+			cjc_eng_fighter_1940_design_effect = yes
+		}
+	}
+	
+	cjc_eng_air_tech_1944_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			date > 1944.3.1
+			or = {
+				date > 1945.1.1
+				is_in_faction_with = GER
+			}
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1944 = yes
+			cjc_eng_fighter_1944_design_effect = yes
+		}
+	}
+	
+	cjc_eng_air_tech_1945_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			date > 1946.1.1
+			or = {
+				date > 1946.6.1
+				is_in_faction_with = GER
+			}
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_get_standard_air_tech_1945 = yes
+			cjc_eng_fighter_1945_design_effect = yes
+		}
+	}
+	
+	cjc_eng_choose_correct_air_office_spirit_decision = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			date > 1940.1.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_idea = air_crew_surveys_spirit }
+				}
+				add_ideas = air_crew_surveys_spirit
+			}
+			if = {
+				limit = {
+					not = { has_idea = centralized_control_spirit }
+				}
+				add_ideas = centralized_control_spirit
+			}
+		}
+	}
+	
+	cjc_eng_ai_division_production_1936 = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1936.6.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			eng_ai_build_army_1936 = yes #80in
+			hidden_effect = {
+				division_template = {
+					name = "Infantry Type I"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+						artillery_brigade = { x = 3 y = 0 }
+						artillery_brigade = { x = 4 y = 0 }
+					}
+					regimental_support = {
+						fire_support = { x = 0 y = 0 }
+						fire_support = { x = 1 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						artillery = { x = 0 y = 2 }
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 126 }
+					create_unit = {
+						division = "name = \"Infantry Type I\" division_template = \"Infantry Type I\" start_experience_factor = 0.2" 
+						owner = ENG
+					}
+				}
+				division_template = {
+					name = "Early Light Armor Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						light_armor = { x = 2 y = 0 }
+						light_armor = { x = 2 y = 1 }
+						light_armor = { x = 3 y = 0 }
+						light_armor = { x = 3 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+					}
+				}
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 126 }
+					create_unit = {
+						division = "name = \"Early Light Armor Division\" division_template = \"Early Light Armor Division\" start_experience_factor = 0.2" 
+						owner = ENG
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_eng_ai_division_production_1938 = {
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1938.1.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			eng_ai_build_army_dont_build_trash = yes
+			eng_ai_build_army_1938 = yes #180in
+		}
+	}
+	
+	cjc_eng_ai_division_production_1938_armor = {
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1938.1.1
+			has_tech = basic_medium_tank_chassis
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			eng_ai_build_army_1938_armor = yes #180in+60ar
+		}
+	}
+	
+	cjc_eng_ai_standard_armor_template = {
+
+		icon = generic_independence
+
+		available = {
+			date > 1939.1.1
+			or = { #正常是1940年开始造装甲师。如果开了加强，就提前触发给设计，然后开启下一个决议送装甲师强化的东西。
+				date > 1940.8.1
+				and = {
+					has_country_flag = cjc_eng_ai_armor_strengthen_flag
+					any_enemy_country = {
+						or = {
+							has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+							is_ai = no
+						}
+						num_of_factories > 75
+					}
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			eng_ai_build_army_1940 = yes #300in+200ar
+			if = {
+				limit = {
+					not = { has_tech = improved_medium_tank_chassis }
+				}
+				set_technology = { improved_medium_tank_chassis = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = antitank1 }
+				}
+				set_technology = { antitank1 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = antitank2 }
+				}
+				set_technology = { antitank2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = antitank3 }
+				}
+				set_technology = { antitank3 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = armor_tech_1 }
+				}
+				set_technology = { armor_tech_1 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = engine_tech_1 }
+				}
+				set_technology = { engine_tech_1 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = armor_tech_2 }
+				}
+				set_technology = { armor_tech_2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = engine_tech_2 }
+				}
+				set_technology = { engine_tech_2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = electronic_mechanical_engineering }
+				}
+				set_technology = { electronic_mechanical_engineering = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = radio }
+				}
+				set_technology = { radio = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = improved_radio }
+				}
+				set_technology = { improved_radio = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_logistics_company }
+				}
+				set_technology = { tech_logistics_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_maintenance_company }
+				}
+				set_technology = { tech_maintenance_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_maintenance_company2 }
+				}
+				set_technology = { tech_maintenance_company2 = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_field_hospital }
+				}
+				set_technology = { tech_field_hospital = 1 }
+			}
+			cjc_eng_medium_tank_40_design_A = yes
+			set_country_flag = cjc_eng_ai_got_40_armor_design_flag
+			division_template = {
+				name = "Great British Armor Division"
+				#is_locked = yes
+				regiments = {
+					medium_armor = { x = 0 y = 0 }
+					medium_armor = { x = 0 y = 1 }
+					medium_armor = { x = 0 y = 2 }
+					medium_armor = { x = 0 y = 3 }
+					medium_armor = { x = 1 y = 0 }
+					medium_armor = { x = 1 y = 1 }
+					medium_armor = { x = 1 y = 2 }
+					medium_armor = { x = 1 y = 3 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					infantry = { x = 2 y = 3 }
+					infantry = { x = 3 y = 0 }
+					infantry = { x = 3 y = 1 }
+					infantry = { x = 3 y = 2 }
+					infantry = { x = 4 y = 0 }
+					infantry = { x = 4 y = 1 }
+					infantry = { x = 4 y = 2 }
+				}
+				regimental_support = {
+					medium_tank_destroyer_support = { x = 0 y = 0 }
+					medium_tank_destroyer_support = { x = 1 y = 0 }
+					anti_air_battery = { x = 2 y = 0 }
+					anti_air_battery = { x = 3 y = 0 }
+					anti_air_battery = { x = 4 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+					field_hospital = { x = 0 y = 2 }
+					logistics_company = { x = 0 y = 3 }
+					maintenance_company = { x = 0 y = 4 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 126 }
+				create_unit = {
+					division = "name = \"Great British Armor Division\" division_template = \"Great British Armor Division\" start_experience_factor = 0.2"
+					owner = ENG
+				}
+			}
+			
+			if = {
+				limit = {
+					has_country_flag = cjc_eng_ai_armor_strengthen_flag
+					has_global_flag = cjc_debug_flag #移动到下面
+				}
+				if = {
+					limit = {
+						not = { has_global_flag = cjc_global_panzer_strengthen_level_1_flag }
+					}
+					set_global_flag = cjc_global_panzer_strengthen_level_1_flag
+				}
+				if = {
+					limit = {
+						has_country_flag = cjc_eng_ai_armor_strengthen_extra_1_flag
+					}
+					if = {
+						limit = { has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag }
+						add_ideas = CJC_idea_common_armor_strengthen_2_ar
+					}
+					else = {
+						add_ideas = CJC_idea_common_armor_strengthen_2
+					}
+					add_offsite_building = { type = industrial_complex level = 20 }
+					add_offsite_building = { type = arms_factory level = 20 }
+					add_manpower = 1500000
+				}
+				else = {
+					if = {
+						limit = { has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag }
+						add_ideas = CJC_idea_common_armor_strengthen_1_ar
+					}
+					else = {
+						add_ideas = CJC_idea_common_armor_strengthen_1
+					}
+					add_offsite_building = { type = industrial_complex level = 10 }
+					add_offsite_building = { type = arms_factory level = 10 }
+					add_manpower = 1000000
+				}
+				division_template = {
+					name = "Great_British_Armor"
+					is_locked = yes
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						medium_armor = { x = 0 y = 1 }
+						medium_armor = { x = 0 y = 2 }
+						medium_armor = { x = 0 y = 3 }
+						medium_armor = { x = 1 y = 0 }
+						medium_armor = { x = 1 y = 1 }
+						medium_armor = { x = 1 y = 2 }
+						medium_armor = { x = 1 y = 3 }
+						motorized = { x = 2 y = 0 }
+						motorized = { x = 2 y = 1 }
+						motorized = { x = 2 y = 2 }
+						motorized = { x = 2 y = 3 }
+						motorized = { x = 3 y = 0 }
+						motorized = { x = 3 y = 1 }
+						motorized = { x = 3 y = 2 }
+						motorized = { x = 4 y = 0 }
+						motorized = { x = 4 y = 1 }
+						motorized = { x = 4 y = 2 }
+					}
+					regimental_support = {
+						medium_tank_destroyer_support = { x = 0 y = 0 }
+						medium_tank_destroyer_support = { x = 1 y = 0 }
+						anti_air_battery = { x = 2 y = 0 }
+						anti_air_battery = { x = 3 y = 0 }
+						anti_air_battery = { x = 4 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						field_hospital = { x = 0 y = 2 }
+						logistics_company = { x = 0 y = 3 }
+						maintenance_company = { x = 0 y = 4 }
+					}
+				}
+				hidden_effect = {
+					random_owned_controlled_state = {
+						limit = { ROOT = { has_full_control_of_state = PREV } }
+						prioritize = { 126 }
+						create_unit = {
+							division = "name = \"Great_British_Armor\" division_template = \"Great_British_Armor\" start_experience_factor = 0.3"
+							owner = ENG
+							count = 12
+						}
+						if = {
+							limit = {
+								ENG = {
+									has_country_flag = cjc_eng_ai_armor_strengthen_extra_1_flag
+								}
+							}
+							create_unit = {
+								division = "name = \"Great_British_Armor\" division_template = \"Great_British_Armor\" start_experience_factor = 0.8"
+								owner = ENG
+								count = 12
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_eng_ai_armor_strength_start_decision = {
+
+		icon = generic_independence
+
+		available = {
+			date > 1939.1.1
+			has_country_flag = cjc_eng_ai_armor_strengthen_flag
+			has_country_flag = cjc_eng_ai_got_40_armor_design_flag
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_global_flag = cjc_global_panzer_strengthen_level_1_flag }
+				}
+				set_global_flag = cjc_global_panzer_strengthen_level_1_flag
+			}
+			
+			if = {
+				limit = {
+					not = { has_country_flag = cjc_eng_ai_armor_strengthen_starts_flag }
+				}
+				set_country_flag = cjc_eng_ai_armor_strengthen_starts_flag
+			}
+			
+			if = {
+				limit = {
+					not = { has_country_flag = cjc_this_country_got_panzer_strengthen_flag }
+				}
+				set_country_flag = cjc_this_country_got_panzer_strengthen_flag
+			}
+			
+			if = {
+				limit = {
+					has_country_flag = cjc_eng_ai_armor_strengthen_extra_2_flag
+				}
+				if = {
+					limit = { has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag }
+					add_ideas = CJC_idea_common_armor_strengthen_3_ar
+				}
+				else = {
+					add_ideas = CJC_idea_common_armor_strengthen_3
+				}
+				add_offsite_building = { type = industrial_complex level = 20 }
+				add_offsite_building = { type = arms_factory level = 20 }
+				add_manpower = 1500000
+				if = {
+					limit = {
+						not = { has_tech = mechanised_infantry }
+					}
+					set_technology = { mechanised_infantry = 1 }
+				}
+				if = {
+					limit = {
+						not = { has_tech = mechanised_infantry2 }
+					}
+					set_technology = { mechanised_infantry2 = 1 }
+				}
+				create_equipment_variant = {
+					name = "Mechanized Type 1942"
+					type = mechanized_equipment_2
+					parent_version = 0
+					upgrades = {
+						mech_cost_upgrade = 5
+						tank_reliability_upgrade = 4
+					}
+				}
+				add_equipment_to_stockpile = { type = mechanized_equipment amount = 1000 }
+				if = {
+					limit = {
+						not = { has_global_flag = cjc_global_panzer_strengthen_level_2_flag }
+					}
+					set_global_flag = cjc_global_panzer_strengthen_level_2_flag
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = cjc_eng_ai_armor_strengthen_extra_1_flag
+				}
+				if = {
+					limit = { has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag }
+					add_ideas = CJC_idea_common_armor_strengthen_2_ar
+				}
+				else = {
+					add_ideas = CJC_idea_common_armor_strengthen_2
+				}
+				add_offsite_building = { type = industrial_complex level = 20 }
+				add_offsite_building = { type = arms_factory level = 20 }
+				add_manpower = 1500000
+			}
+			else = {
+				if = {
+					limit = { has_global_flag = ar_this_is_armor_rebalanced_mod_identity_flag }
+					add_ideas = CJC_idea_common_armor_strengthen_1_ar
+				}
+				else = {
+					add_ideas = CJC_idea_common_armor_strengthen_1
+				}
+				add_offsite_building = { type = industrial_complex level = 10 }
+				add_offsite_building = { type = arms_factory level = 10 }
+				add_manpower = 1000000
+			}
+			create_equipment_variant = {
+				name = "Flame Tank Type I"
+				type = medium_tank_flame_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = flamethrower
+					turret_type_slot = tank_light_one_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = easy_maintenance
+					special_type_slot_2 = expanded_fuel_tank
+					special_type_slot_3 = expanded_fuel_tank
+					special_type_slot_4 = expanded_fuel_tank
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 6
+					tank_nsb_armor_upgrade = 0
+				}
+			}
+			add_equipment_to_stockpile = { type = medium_tank_flame_chassis_1 amount = 300 }
+			
+			if = {
+				limit = {
+					has_country_flag = cjc_eng_ai_armor_strengthen_extra_2_flag
+				}
+				division_template = {
+					name = "Great_British_Armor"
+					is_locked = yes
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						medium_armor = { x = 0 y = 1 }
+						medium_armor = { x = 0 y = 2 }
+						medium_armor = { x = 0 y = 3 }
+						medium_armor = { x = 1 y = 0 }
+						medium_armor = { x = 1 y = 1 }
+						medium_armor = { x = 1 y = 2 }
+						medium_armor = { x = 1 y = 3 }
+						mechanized = { x = 2 y = 0 }
+						mechanized = { x = 2 y = 1 }
+						mechanized = { x = 2 y = 2 }
+						mechanized = { x = 2 y = 3 }
+						mechanized = { x = 3 y = 0 }
+						mechanized = { x = 3 y = 1 }
+						mechanized = { x = 3 y = 2 }
+						mechanized = { x = 4 y = 0 }
+						mechanized = { x = 4 y = 1 }
+						mechanized = { x = 4 y = 2 }
+					}
+					regimental_support = {
+						medium_tank_destroyer_support = { x = 0 y = 0 }
+						medium_tank_destroyer_support = { x = 1 y = 0 }
+						anti_air_battery = { x = 2 y = 0 }
+						anti_air_battery = { x = 3 y = 0 }
+						anti_air_battery = { x = 4 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						field_hospital = { x = 0 y = 2 }
+						logistics_company = { x = 0 y = 3 }
+						medium_flame_tank = { x = 0 y = 4 }
+					}
+				}
+			}
+			else = {
+				division_template = {
+					name = "Great_British_Armor"
+					is_locked = yes
+					regiments = {
+						medium_armor = { x = 0 y = 0 }
+						medium_armor = { x = 0 y = 1 }
+						medium_armor = { x = 0 y = 2 }
+						medium_armor = { x = 0 y = 3 }
+						medium_armor = { x = 1 y = 0 }
+						medium_armor = { x = 1 y = 1 }
+						medium_armor = { x = 1 y = 2 }
+						medium_armor = { x = 1 y = 3 }
+						motorized = { x = 2 y = 0 }
+						motorized = { x = 2 y = 1 }
+						motorized = { x = 2 y = 2 }
+						motorized = { x = 2 y = 3 }
+						motorized = { x = 3 y = 0 }
+						motorized = { x = 3 y = 1 }
+						motorized = { x = 3 y = 2 }
+						motorized = { x = 4 y = 0 }
+						motorized = { x = 4 y = 1 }
+						motorized = { x = 4 y = 2 }
+					}
+					regimental_support = {
+						medium_tank_destroyer_support = { x = 0 y = 0 }
+						medium_tank_destroyer_support = { x = 1 y = 0 }
+						anti_air_battery = { x = 2 y = 0 }
+						anti_air_battery = { x = 3 y = 0 }
+						anti_air_battery = { x = 4 y = 0 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						recon = { x = 0 y = 1 }
+						field_hospital = { x = 0 y = 2 }
+						logistics_company = { x = 0 y = 3 }
+						medium_flame_tank = { x = 0 y = 4 }
+					}
+				}
+			}
+			
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 126 }
+					create_unit = {
+						division = "name = \"Great_British_Armor\" division_template = \"Great_British_Armor\" start_experience_factor = 0.3"
+						owner = ENG
+						count = 12
+					}
+					if = {
+						limit = {
+							ENG = {
+								has_country_flag = cjc_eng_ai_armor_strengthen_extra_1_flag
+							}
+						}
+						create_unit = {
+							division = "name = \"Great_British_Armor\" division_template = \"Great_British_Armor\" start_experience_factor = 0.8"
+							owner = ENG
+							count = 12
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_eng_ai_division_production_1942 = {
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1942.2.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			eng_ai_build_army_1942 = yes #600in+450ar
+		}
+	}
+	
+	cjc_eng_ai_division_production_1943 = {
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1943.6.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			eng_ai_build_army_1943 = yes #1200in+900ar
+		}
+	}
+	
+	cjc_eng_ai_armor_strengthen_decision = {
+
+		icon = generic_independence
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			has_war = yes
+			surrender_progress < 0.90
+			any_enemy_country = {
+				or = {
+					has_country_flag = cjc_this_country_got_panzer_strengthen_flag
+					is_ai = no
+				}
+				num_of_factories > 75
+			}
+			has_country_flag = cjc_eng_ai_armor_strengthen_starts_flag
+			not = {
+				has_country_flag = cjc_eng_stop_armor_strengthen_flag
+			}
+		}
+		visible = {
+			is_ai = yes
+			#has_country_flag = cjc_eng_ai_got_40_armor_design_flag
+			#has_country_flag = cjc_eng_ai_armor_strengthen_flag
+		}
+		cost = 0
+		fire_only_once = no
+		days_remove = 30
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			production_factory_efficiency_gain_factor = 0.3
+			production_factory_start_efficiency_factor = 0.1
+			line_change_production_efficiency_factor = 0.1
+		}
+		complete_effect = {
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 126 }
+					create_unit = {
+						division = "name = \"Great_British_Armor\" division_template = \"Great_British_Armor\" start_experience_factor = 0.3"
+						owner = ENG
+					}
+					if = {
+						limit = {
+							ENG = {
+								has_country_flag = cjc_eng_ai_armor_strengthen_extra_1_flag
+							}
+						}
+						create_unit = {
+							division = "name = \"Great_British_Armor\" division_template = \"Great_British_Armor\" start_experience_factor = 0.8"
+							owner = ENG
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_eng_ai_armor_strength_get_43_armor_decision = {
+
+		icon = generic_independence
+
+		available = {
+			has_country_flag = cjc_eng_ai_armor_strengthen_starts_flag
+			or = {
+				has_tech = advanced_medium_tank_chassis
+				date > 1943.1.1
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_tech = sp_armored_advanced_flamethrower_tech }
+				}
+				set_technology = { sp_armored_advanced_flamethrower_tech = 1 }
+			}
+			if = {
+				limit = { not = { has_tech = advanced_medium_tank_chassis } }
+				set_technology = { advanced_medium_tank_chassis = 1 }
+			}
+			if = {
+				limit = {
+					has_country_flag = cjc_eng_ai_armor_strengthen_extra_2_flag
+				}
+				if = {
+					limit = { not = { has_tech = mechanised_infantry3 } }
+					set_technology = { mechanised_infantry3 = 1 }
+				}
+				create_equipment_variant = {
+					name = "Mechanized Type 1944"
+					type = mechanized_equipment_3
+					parent_version = 0
+					upgrades = {
+						mech_cost_upgrade = 5
+						tank_reliability_upgrade = 4
+					}
+				}
+			}
+			cjc_eng_medium_tank_43_design_A = yes
+		}
+	}
+	
+	cjc_eng_ai_get_43_armor_design_decision = {
+
+		icon = generic_independence
+
+		available = {
+			has_tech = advanced_medium_tank_chassis
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			cjc_eng_medium_tank_43_design_A = yes
+		}
+	}
+	
+	cjc_eng_buff_to_production = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			date > 1936.3.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			#add_ideas = cjc_common_idea_ai_production_buff_1
+			#add_ideas = cjc_common_idea_ai_attrition_buff_1
+			army_experience = 25
+			add_manpower = 300000
+		}	
+	}
+	
+	cjc_eng_get_standart_infantry_template_decision = {
+		
+		icon = generic_independence
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			is_ai = yes
+			date > 1939.6.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_tech = tech_field_hospital }
+				}
+				set_technology = { tech_field_hospital = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_logistics_company }
+				}
+				set_technology = { tech_logistics_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = interwar_antitank }
+				}
+				set_technology = { interwar_antitank = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = interwar_antiair }
+				}
+				set_technology = { interwar_antiair = 1 }
+			}
+			cjc_britain_standard_infantry_35_template_A = yes
+			every_country_division = {
+				limit = {
+					division_has_majority_template = infantry
+					#is_unit_template_reserves = no
+					#division_has_battalion_in_template = artillery
+					division_has_battalion_in_template = artillery_brigade
+				}
+				change_division_template = {
+					division_template = "British Standard Infatry Division" 
+				}
+			}
+		}
+	}
+	
+	cjc_eng_support_tech_1 = {
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1939.1.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_1 = yes
+		}	
+	}
+	
+	cjc_eng_support_tech_2 = {
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1941.1.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_2 = yes
+		}	
+	}
+	
+	cjc_eng_support_tech_3 = {
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1943.1.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_3 = yes
+		}	
+	}
+	
+	cjc_eng_support_tech_4_a = {
+		icon = generic_independence
+		allowed = {
+		
+		}
+		available = {
+			date > 1944.6.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_4_a = yes
+		}
+	}
+
+}
+
+eng_common_functions_cat = {
+
+	cjc_eng_decision_support_kmt = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			not = {
+				has_government = communism
+			}
+			or = {
+				JAP = { has_war_with = CHI }
+				PRC = { has_war_with = CHI }
+			}
+		}
+		visible = {
+			or = {
+				JAP = { has_war_with = CHI }
+				PRC = { has_war_with = CHI }
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 200
+		}
+		complete_effect = {
+			country_event = { id = cjc_common.8 }
+		}
+	}
+	
+	eng_cjc_release_vichy_france = {
+		
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			has_full_control_of_state = 16
+			not = {
+				country_exists = FRA
+			}
+		}
+		visible = {
+			has_full_control_of_state = 16
+		}
+		fire_only_once = yes
+		cost = 30
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			set_country_flag = cjc_british_france_established_flag
+			every_controlled_state = {
+				limit = {
+					is_core_of = FRA
+				}
+				FRA = {
+					transfer_state = PREV
+				}
+			}
+			ENG = {
+				hidden_effect = {
+					transfer_state = 14
+				}
+				set_autonomy = { target = FRA autonomy_state = autonomy_puppet }
+			}
+			hidden_effect = {
+				FRA = {
+					set_popularities = {
+						democratic = 2
+						fascism = 22
+						neutrality = 76
+					}
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					add_country_leader_role = {
+						character = FRA_philippe_petain
+						country_leader = {
+							ideology = despotism 
+							expire = "1965.1.1.1"
+							id = -1
+						}
+						promote_leader = yes 
+					}
+				}
+			}
+			add_ideas = FRA_goods_to_our_allies
+			every_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					not = {
+						original_tag = FRA
+					}
+				}
+				add_ideas = FRA_goods_to_our_allies
+			}
+			unlock_decision_tooltip = eng_cjc_get_france_resources
+			
+			
+		}
+	}
+	
+	eng_cjc_get_france_resources = {
+		
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			
+		}
+		visible = {
+			has_country_flag = cjc_british_france_established_flag
+		}
+		fire_only_once = yes
+		cost = 30
+		days_remove = 5
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		remove_effect = {
+			FRA = {
+				give_resource_rights = {
+					receiver = ROOT
+					state = 29
+				}
+				give_resource_rights = {
+					receiver = ROOT
+					state = 785
+				}
+				give_resource_rights = {
+					receiver = ROOT
+					state = 15
+				}
+				give_resource_rights = {
+					receiver = ROOT
+					state = 19
+				}
+				give_resource_rights = {
+					receiver = ROOT
+					state = 23
+				}
+				give_resource_rights = {
+					receiver = ROOT
+					state = 20
+				}
+				give_resource_rights = {
+					receiver = ROOT
+					state = 21
+				}
+				give_resource_rights = {
+					receiver = ROOT
+					state = 22
+				}
+				give_resource_rights = {
+					receiver = ROOT
+					state = 32
+				}
+				give_resource_rights = {
+					receiver = GER
+					state = 17
+				}
+				give_resource_rights = {
+					receiver = GER
+					state = 27
+				}
+			}
+			
+			
+		}
+	}
+	
+	eng_cjc_interrupt_canada_civilwar = {
+		
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			CAN = {
+				not = {
+					has_country_flag = cjc_eng_cannot_interrupt_canada_civilwar_flag
+				}
+			}
+		}
+		visible = {
+			CAN = {
+				has_civil_war = yes
+				has_government = communism
+				not = {
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+		fire_only_once = yes
+		cost = 15
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 5
+		}
+		complete_effect = {
+			every_country = {
+				limit = {
+					not = {
+						has_government = communism
+						has_war_with = ROOT
+						is_in_faction_with = ROOT
+					}
+					original_tag = CAN
+					has_civil_war = yes
+				}
+				ROOT = { add_to_faction = PREV }
+			}
+		}
+	}
+	
+	eng_cjc_give_pressure_to_hol = {
+		
+		icon = generic_independence
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			surrender_progress < 0.10
+			is_in_faction_with = GER
+			GER = {
+				surrender_progress < 0.10
+			}
+			or = {
+				FRA = {
+					surrender_progress > 0.3
+				}
+				POL = {
+					has_capitulated = yes
+				}
+			}
+			HOL = {
+				or = {
+					has_war = no
+					has_war_with = ROOT
+				}
+				exists = yes
+				is_puppet = no
+				is_in_faction = no
+			}
+		}
+		visible = {
+			is_in_faction_with = GER
+			is_puppet = no
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			HOL = {
+				country_event = cjc_ENG.2
+			}
+		}
+	}
+	
+	eng_cjc_take_over_cog = {
+		
+		icon = generic_independence
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			6 = {
+				controller = {
+					or = {
+						tag = ENG
+						is_in_faction_with = ENG
+					}
+				}
+			}
+			COG = {
+				or = {
+					has_war = no
+					has_war_with = ROOT
+				}
+				exists = yes
+				is_puppet = no
+				is_in_faction = no
+			}
+		}
+		visible = {
+			is_puppet = no
+			6 = {
+				controller = {
+					or = {
+						tag = ENG
+						is_in_faction_with = ENG
+					}
+				}
+			}
+			COG = {
+				or = {
+					has_war = no
+					has_war_with = ROOT
+				}
+				exists = yes
+				is_puppet = no
+				is_in_faction = no
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			COG = {
+				country_event = cjc_ENG.6
+			}
+		}
+	}
+	
+	cjc_eng_let_fra_surrend = {
+		
+		icon = generic_independence
+
+		allowed = {
+			original_tag = ENG
+		}
+		available = {
+			has_war_with = FRA
+			surrender_progress < 0.10
+			is_in_faction_with = GER
+			not = {
+				has_war_with = ITA
+				has_war_with = SOV
+			}
+			FRA = {
+				surrender_progress > 0.85
+				is_faction_leader = yes
+				has_government = democratic
+			}
+		}
+		visible = {
+			has_completed_focus = ENG_alliance_with_germany
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			FRA = {
+				country_event = cjc_common.43
+			}
+		}
+	}
+
+}
+
+ast_eng_common_functions_cat = {
+	
+	ast_cjc_back_to_britain_family = {
+		
+		icon = generic_independence
+		allowed = {
+			tag = AST
+		}
+		available = {
+			not = {
+				is_subject_of = ENG
+			}
+			ENG = { has_completed_focus = ENG_the_kings_party }
+			date < 1941.6.1
+		}
+		visible = {
+			not = {
+				has_government = communism
+			}
+			date < 1941.6.1
+			has_war = no
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			ENG = {
+				set_autonomy = { target = ROOT autonomy_state = autonomy_puppet }
+			}
+			news_event = { id = cjc_news.35 }
+		}
+	}
+
+}
+
+can_eng_common_functions_cat = {
+	
+	can_cjc_back_to_britain_family = {
+		
+		icon = generic_independence
+		allowed = {
+			tag = CAN
+		}
+		available = {
+			not = {
+				is_subject_of = ENG
+			}
+			ENG = { has_completed_focus = ENG_the_kings_party }
+			date < 1941.6.1
+		}
+		visible = {
+			not = {
+				has_government = communism
+			}
+			not = {
+				has_completed_focus = CAN_no_more_tragedies
+			}
+			date < 1941.6.1
+			has_war = no
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			ENG = {
+				set_autonomy = { target = ROOT autonomy_state = autonomy_puppet }
+			}
+			news_event = { id = cjc_news.35 }
+		}
+	}
+
+}
+
+nzl_eng_common_functions_cat = {
+	
+	nzl_cjc_back_to_britain_family = {
+		
+		icon = generic_independence
+		allowed = {
+			tag = NZL
+		}
+		available = {
+			not = {
+				is_subject_of = ENG
+			}
+			ENG = { has_completed_focus = ENG_the_kings_party }
+			date < 1941.6.1
+		}
+		visible = {
+			not = {
+				# has_war_with = ENG
+				has_government = communism
+			}
+			date < 1941.6.1
+			has_war = no
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			ENG = {
+				set_autonomy = { target = ROOT autonomy_state = autonomy_puppet }
+			}
+			news_event = { id = cjc_news.35 }
+		}
+	}
+
+}
+
+saf_eng_common_functions_cat = {
+	
+	saf_cjc_back_to_britain_family = {
+		
+		icon = generic_independence
+		allowed = {
+			tag = SAF
+		}
+		available = {
+			not = {
+				is_subject_of = ENG
+				is_in_faction_with = ENG
+			}
+			ENG = { has_completed_focus = ENG_the_kings_party }
+			is_faction_leader = yes
+			date < 1941.6.1
+		}
+		visible = {
+			not = {
+				has_government = communism
+			}
+			date < 1941.6.1
+			has_war = no
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 50
+		}
+		complete_effect = {
+			leave_faction = yes
+		}
+	}
+
+}
+
+CJC_eng_get_cores_category = {
+
+	CJC_eng_integrate_cores_decision = {
+		#cost = 30
+		ai_hint_pp_cost = 1
+		custom_cost_trigger = {
+			if = {
+				limit = { is_ai = yes }
+				has_political_power > 0
+			}
+			else = {
+				has_political_power > 30
+			}
+		}
+		custom_cost_text = decision_cost_pp_30
+		days_remove = 30
+		available = {
+			FROM = {
+				compliance > 30
+			}
+		}
+		
+		state_target = yes
+		on_map_mode = map_only
+		#targets = {  }
+		target_array = controlled_states
+		
+		target_trigger = {
+			from = {
+				NOT = {
+					is_core_of = ROOT
+				}
+				is_controlled_by = ROOT
+				has_state_flag = CJC_eng_can_core_this_state_flag
+			}
+		}
+		complete_effect = {
+			hidden_effect = {
+				if = {
+					limit = { is_ai = no }
+					add_political_power = -30
+				}
+				
+			}
+		}
+		remove_effect = {
+			FROM = {
+				add_core_of = ROOT
+			}
+			transfer_state = FROM
+		}
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+}

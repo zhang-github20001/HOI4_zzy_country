@@ -1,0 +1,153 @@
+PRC_historical_plan = {
+	name = "Communist China historical plan"
+	desc = "Historical behavior for Communist China"
+
+	allowed = {
+		original_tag = PRC
+	}
+	enable = {
+		OR = {
+			has_game_rule = {
+				rule = PRC_ai_behavior
+				option = DEFAULT
+			}
+			has_country_flag = PRC_AI_RANDOM_HISTORICAL
+			has_country_flag = PRC_AI_RANDOM_ALTERNATE_1
+			has_game_rule = {
+				rule = PRC_ai_behavior
+				option = HISTORICAL
+			}
+			has_game_rule = {
+				rule = PRC_ai_behavior
+				option = ALTERNATE
+			}
+			has_country_flag = PRC_AI_RANDOM_ALTERNATE_2
+		}
+	}
+	abort = {
+		
+	}
+
+	ai_national_focuses = {
+		# 1936
+		PRC_merge_our_armys #35, skip auto
+		PRC_displace_base_to_zhangbei #35 转移总部至冀北
+		PRC_strengthen_the_control_of_dongbei #35 即将到来的危机
+		PRC_enforce_the_three_rules #35
+		PRC_get_the_road_of_suiyuan #21
+		PRC_revolutionary_military_commission #35
+		PRC_shorten_the_frontline #35
+		PRC_prepare_for_the_attact_from_kmt #35
+		
+		PRC_Internationale_volunteers #35
+		
+		PRC_invite_foreign_investors #35
+		PRC_agrarian_socialism #35
+		PRC_reinforce_army_construction #35
+		
+		#1937
+		
+		PRC_untilize_northeast_industry #35
+		PRC_maoism #35
+		PRC_comintern_advisor #35
+		PRC_recover_from_long_march #35, as soon as possible
+		PRC_mobile_warfare_2 #35
+		
+		#1938
+		PRC_focus_on_today #35
+		PRC_eastasia_communistunion #35
+		PRC_peoples_war_2 #35
+		PRC_exploit_the_weak_neighbours_2 #35
+		PRC_our_back_is_strong #21
+		
+		PRC_liberating_war #35
+		PRC_literacy_programs #35
+		PRC_continue_the_social_reform #35
+		PRC_wake_up_village_area #35
+		
+		PRC_liberating_war_2 #21
+		PRC_to_the_ultimate_revolution #35
+		
+		
+		#1939--350d
+		
+		PRC_free_women #35
+		
+		PRC_education_politics #35
+		PRC_proletariat_arts #35
+		PRC_united_workers_and_farmers #35
+		PRC_proclaim_the_peoples_republic #35
+		PRC_free_thought #35
+		PRC_form_the_academy_of_sciences #35
+		PRC_three_main_reformation #35
+		PRC_start_industrilization #35
+		
+		PRC_committee_communism #35
+		
+		#1940
+		
+		PRC_156_proj #35
+		PRC_156_industry_support #35
+		PRC_156_research_support #35
+		PRC_handicraft_collectivization #35
+		PRC_basic_rural_commune #35
+		PRC_basic_reinforce_collectivization #35
+		PRC_workers_soviet_control_factories #35
+		PRC_completely_industry_nationalize #35
+		PRC_three_reformation_finished #35
+		PRC_basic_industry #35
+		
+		#1941
+		
+		PRC_moderate_industrialization #35
+		PRC_land_agency #35
+		PRC_resources_research #35
+		PRC_shennong_project #35
+		PRC_light_industry #35
+		PRC_realism_industrialization #35
+		PRC_chemical_plant #35
+		PRC_heavy_industry #35
+		PRC_support_agriculture_goods #35
+		PRC_expand_railway_net #35
+		
+		
+		PRC_army_theory #35
+		PRC_army_strategy #35
+		
+		#1942 --350d
+		
+		PRC_south_resources_expand #35
+		PRC_east_resources_expand #35
+		PRC_north_resources_expand #35
+		PRC_sov_tank_factory #35
+		PRC_improve_industry_organization #35
+		PRC_training_arimy #35
+		PRC_air_fighter_factory #35
+		PRC_training_air #35
+		PRC_dalian_naval_factory #35
+		
+		#1943
+		PRC_training_navy #35
+		PRC_modern_army #35
+		PRC_fund_to_national_defence #35
+		
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

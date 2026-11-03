@@ -1,0 +1,103 @@
+characters={
+	CAN_harry_white={
+		name=CAN_harry_white
+		portraits={
+			army={
+				small="GFX_idea_USA_harry_white"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = CAN_harry_white
+			allowed  = {
+				original_tag  = CAN
+			}
+			available  = {
+				has_country_flag = CAN_United_Communist_Party_of_America.flag
+			}
+			visible  = {
+				has_dlc = "Man the Guns"
+			}
+			traits  = {
+				financial_expert 
+			}
+			cost  = 0.000
+			do_effect  = {
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+	}
+
+	CAN_victor_perlo={
+		name=CAN_victor_perlo
+		portraits={
+			army={
+				small=GFX_portrait_USA_victor_perlo_small
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = CAN_victor_perlo
+			allowed  = {
+				original_tag  = CAN
+			}
+			available  = {
+				has_country_flag = CAN_United_Communist_Party_of_America.flag
+			}
+			visible  = {
+				
+			}
+			traits  = {
+				economist 
+			}
+			cost  = 0.000
+			do_effect  = {
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+		allowed_civil_war  = {
+			has_government  = communism 
+		}
+	}
+
+	CAN_whittaker_chambers={
+		name=CAN_whittaker_chambers
+		portraits={
+			army={
+				small="GFX_idea_USA_whittaker_chambers"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = CAN_whittaker_chambers
+			allowed  = {
+				original_tag  = CAN
+			}
+			available  = {
+				has_country_flag = CAN_United_Communist_Party_of_America.flag
+			}
+			visible  = {
+				
+			}
+			traits  = {
+				editor 
+			}
+			cost  = 0.000
+			do_effect  = {
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+		allowed_civil_war  = {
+			has_government  = communism 
+		}
+	}
+}

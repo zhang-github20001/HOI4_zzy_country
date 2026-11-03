@@ -1,0 +1,72 @@
+spriteTypes = {	
+################################################################################
+    spriteType = {
+	    name = "GFX_idea_ENG_Industry"  
+	    textureFile = "gfx/interface/ideas/ENG_Industry.dds"
+    } 
+    spriteType = {
+	    name = "GFX_idea_ENG_Army"  
+	    textureFile = "gfx/interface/ideas/ENG_Army.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_ENG_Navy"  
+	    textureFile = "gfx/interface/ideas/ENG_Navy.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_ENG_Air"  
+	    textureFile = "gfx/interface/ideas/ENG_Air.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_ENG_UCL"  
+	    textureFile = "gfx/interface/ideas/ENG_UCL.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_ENG_Paresy_Hobert"  
+	    textureFile = "gfx/interface/ideas/ENG_Paresy_Hobert.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_ENG_Ai_War_1"  
+	    textureFile = "gfx/interface/ideas/ENG_Ai_War_1.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_ENG_Ai_War_2"  
+	    textureFile = "gfx/interface/ideas/ENG_Ai_War_2.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_ENG_Ai_War_3"  
+	    textureFile = "gfx/interface/ideas/ENG_Ai_War_3.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_ENG_aneurin_bevan"  
+	    textureFile = "gfx/interface/ideas/ENG_aneurin_bevan.dds"
+    }
+	spriteType = {
+	    name = "GFX_idea_ENG_herbert_morrison"  
+	    textureFile = "gfx/interface/ideas/ENG_herbert_morrison.dds"
+    }
+	spriteType = {
+	    name = "GFX_idea_ENG_Edward_Halifax"  
+	    textureFile = "gfx/interface/ideas/ENG_Edward_Halifax.dds"
+    }
+	spriteType = {
+	    name = "GFX_idea_ENG_dorman_long"  
+	    textureFile = "gfx/interface/ideas/ENG_dorman_long.dds"
+    }
+	##################################################################
+	spriteType = {
+	    name = "GFX_idea_Commonwealth_Mobilization_Act_manpower"  
+	    textureFile = "gfx/interface/ideas/Commonwealth_Mobilization_Act_manpower.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_Commonwealth_trading_system_trade_laws"  
+	    textureFile = "gfx/interface/ideas/Commonwealth_trading_system_trade_laws.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_Commonwealth_Integration_of_the_Civil_Economy_economy"  
+	    textureFile = "gfx/interface/ideas/Commonwealth_Integration_of_the_Civil_Economy_economy.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_Commonwealth_Integration_of_the_Wartime_Economy_economy"  
+	    textureFile = "gfx/interface/ideas/Commonwealth_Integration_of_the_Wartime_Economy_economy.dds"
+    } 
+}

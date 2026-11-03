@@ -1,0 +1,989 @@
+infantry_cjc_common = {
+
+	available_for = {
+		SOV
+		GER
+		USA
+		ITA
+		ENG
+		#PRC
+		#JAP
+		#CAN
+		#GUA
+	}
+
+	role = infantry
+
+	upgrade_prio = {
+		base = 10
+	}
+
+	infantry_default_cjc_common = {
+		upgrade_prio = {
+			base = 40
+		}
+
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				fire_support = 3
+				anti_tank_battery = 1
+				anti_air_battery = 1
+			}
+
+			regiments = {
+				infantry = 14
+				artillery_brigade = 2
+				anti_air_brigade = 1
+				anti_tank_brigade = 1
+			}
+		}
+	}
+
+}
+
+infantry_Amrc = {
+
+	available_for = {
+		CAN
+		GUA
+	}
+	
+	role = infantry
+	
+	upgrade_prio = {
+		factor = 80
+	}
+	
+	infantry_default_Amrc = {
+	
+		upgrade_prio = {
+			factor = 10
+
+			modifier = {
+				factor = 0
+				date > 1940.1.1
+				num_of_military_factories > 99
+			}
+		}
+		
+		target_template = {
+		
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				fire_support = 3
+			}
+			
+			regiments = {
+				infantry = 10
+				artillery_brigade = 1
+				anti_air_brigade = 1
+				anti_tank_brigade = 1
+			}
+		}
+		
+		#replace_at_match = 0.6
+		#replace_with = infantry_Amrc_2
+		#target_min_match = 0.5
+	}	
+
+	infantry_Amrc_2 = {
+	
+		upgrade_prio = {
+			factor = 40
+
+			modifier = {
+				factor = 0
+				date < 1940.1.1
+				num_of_military_factories < 100
+			}
+		}
+		
+		# more expensive infantry template. we save it for later
+		enable = {
+			date > 1940.1.1
+			num_of_military_factories > 99
+		}
+
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				fire_support = 3
+				anti_tank_battery = 1
+				anti_air_battery = 1
+			}
+
+			regiments = {
+				infantry = 14
+				artillery_brigade = 2
+				anti_air_brigade = 1
+				anti_tank_brigade = 1
+			}
+		}
+		
+	}	
+}
+
+infantry_PRC = {
+
+	available_for = {
+		PRC
+	}
+	
+	role = infantry
+	
+	upgrade_prio = {
+		factor = 80
+	}
+	
+	infantry_default_PRC = {
+	
+		upgrade_prio = {
+			factor = 5
+
+			modifier = {
+				factor = 2
+				OR = {
+					CHI = { has_capitulated = no }
+					country_exists = CHI
+				}
+			}
+		}
+		
+		target_template = {
+		
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+			}
+			
+			regimental_support = {
+				fire_support = 3
+			}
+			
+			regiments = {
+				infantry = 9
+			}
+		}
+		
+		#replace_at_match = 0.6
+		#replace_with = infantry_PRC_2
+		#target_min_match = 0.5
+	}	
+
+	infantry_PRC_2 = {
+	
+		upgrade_prio = {
+			factor = 40
+
+			modifier = {
+				factor = 0
+				
+				date < 1940.1.1
+				CHI = {
+					is_ai = yes
+					has_capitulated = no
+					exists = yes
+					NOT = { is_subject_of = PRC	}
+				}
+			}
+		}
+		
+		# more expensive infantry template. we save it for later
+		enable = {
+			#date > 1940.1.1
+			CHI = {
+				OR = {
+					is_ai = no
+					has_capitulated = yes
+					exists = no
+					is_subject_of = PRC
+				}
+			}
+		}
+
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				fire_support = 3
+				anti_tank_battery = 1
+				anti_air_battery = 1
+			}
+
+			regiments = {
+				infantry = 14
+				artillery_brigade = 2
+				anti_air_brigade = 1
+				anti_tank_brigade = 1
+			}
+		}
+		
+	}	
+}
+
+infantry_JAP = {
+
+	available_for = {
+		JAP
+	}
+	
+	role = infantry
+	
+	upgrade_prio = {
+		factor = 2
+
+		modifier = {
+			factor = 80
+		}
+	}
+
+	infantry_default_JAP = {
+	
+		upgrade_prio = {
+			factor = 5
+
+			modifier = {
+				factor = 2
+				OR = {
+					CHI = { has_capitulated = no }
+					country_exists = CHI
+				}
+			}
+		}
+		
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				fire_support = 2
+			}
+			
+			regiments = {
+				infantry = 10
+				artillery_brigade = 1
+			}
+		}
+
+		#replace_at_match = 0.6
+		#replace_with = infantry_JAP_2
+		#target_min_match = 0.5
+	}	
+
+	infantry_JAP_2 = {
+	
+		upgrade_prio = {
+			factor = 20
+
+			modifier = {
+				factor = 0
+				
+				date < 1940.1.1
+				CHI = {
+					is_ai = yes
+					has_capitulated = no
+					exists = yes
+					NOT = { is_subject_of = JAP	}
+				}
+			}
+		}
+		
+		# more expensive infantry template. we save it for later
+		enable = {
+			#date > 1940.1.1
+			CHI = {
+				OR = {
+					is_ai = no
+					has_capitulated = yes
+					exists = no
+					is_subject_of = JAP
+				}
+			}
+		}
+		
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				fire_support = 3
+				anti_tank_battery = 1
+				anti_air_battery = 1
+			}
+
+			regiments = {
+				infantry = 14
+				artillery_brigade = 2
+				anti_air_brigade = 1
+				anti_tank_brigade = 1
+			}
+		}
+	}	
+}
+
+
+armored_cjc_common = {
+
+	available_for = {
+		#SOV
+		GER
+		USA
+		ITA
+		ENG
+		PRC
+		JAP
+		CAN
+		GUA
+	}
+	
+	role = armor
+	
+	upgrade_prio = {
+		base = 2
+
+		modifier = {
+			factor = 4
+			OR = {
+				has_tech = basic_medium_tank
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+		
+		modifier = {
+			factor = 2
+			OR = {
+				has_tech = main_battle_tank
+				has_tech = main_battle_tank_chassis
+			}
+		}
+	}
+
+	light_armor_early_cjc_common = {
+	
+		upgrade_prio = {
+			base = 2
+		}
+		
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				anti_air_battery = 2
+			}
+			
+			regiments = {
+				light_armor = 5
+				infantry = 8
+			}
+		}
+		
+		replace_at_match = 0.8
+		replace_with = medium_armor_early_cjc_common
+		target_min_match = 0.5
+	}
+
+	medium_armor_early_cjc_common = {
+	
+		upgrade_prio = {
+			base = 1
+
+			modifier = {
+				factor = 3
+				OR = {
+					has_tech = basic_medium_tank
+					has_tech = basic_medium_tank_chassis
+				}
+			}
+		}
+
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				field_hospital = 1
+				logistics_company = 1
+				maintenance_company = 1
+			}
+			
+			regimental_support = {
+				anti_air_battery = 2
+			}
+			
+			regiments = {
+				medium_armor = 4
+				light_armor = 2
+				infantry = 9
+			}
+		}
+		
+		replace_at_match = 0.8
+		replace_with = medium_armor_default_cjc_common
+		target_min_match = 0.5
+	}
+
+	medium_armor_default_cjc_common = {
+	
+		upgrade_prio = {
+			base = 1
+			
+			modifier = {
+				factor = 5
+				OR = {
+					has_tech = improved_medium_tank
+					has_tech = improved_medium_tank_chassis
+				}
+			}
+		}
+
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				field_hospital = 1
+				logistics_company = 1
+				maintenance_company = 1
+			}
+			
+			regimental_support = {
+				medium_tank_destroyer_support = 2
+				anti_air_battery = 3
+			}
+			
+			regiments = {
+				medium_armor = 8
+				infantry = 10
+			}
+		}
+		
+		#replace_at_match = 0.95
+		#replace_with = modern_armor_default_cjc_common
+		#target_min_match = 0.5
+	}
+
+	#modern_armor_default_cjc_common = {
+	#
+	#	upgrade_prio = {
+	#		base = 1
+	#
+	#		modifier = {
+	#			factor = 10
+	#			OR = {
+	#				has_tech = main_battle_tank
+	#				has_tech = main_battle_tank_chassis
+	#			}
+	#		}
+	#	}
+	#
+	#	target_template = {
+	#		
+	#		support = {
+	#			engineer = 1
+	#			recon = 1
+	#			field_hospital = 1
+	#			logistics_company = 1
+	#			maintenance_company = 1
+	#		}
+	#		
+	#		regimental_support = {
+	#			medium_tank_destroyer_support = 2
+	#			anti_air_battery = 3
+	#		}
+	#		
+	#		regiments = {
+	#			medium_armor = 8
+	#			infantry = 10
+	#		}
+	#	}
+	#}
+}
+
+armored_cjc_SOV = {
+
+	available_for = {
+		SOV
+	}
+	
+	role = armor
+	
+	upgrade_prio = {
+		base = 2
+
+		modifier = {
+			factor = 4
+			OR = {
+				has_tech = basic_medium_tank
+				has_tech = basic_medium_tank_chassis
+			}
+		}
+		
+		modifier = {
+			factor = 2
+			OR = {
+				has_tech = main_battle_tank
+				has_tech = main_battle_tank_chassis
+			}
+		}
+	}
+
+	light_armor_early_cjc_SOV = {
+	
+		upgrade_prio = {
+			base = 2
+		}
+		
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				anti_air_battery = 2
+			}
+			
+			regiments = {
+				light_armor = 5
+				infantry = 8
+			}
+		}
+	}
+
+	medium_armor_default_cjc_SOV = {
+	
+		upgrade_prio = {
+			base = 1
+			
+			modifier = {
+				factor = 5
+				OR = {
+					has_tech = improved_medium_tank
+					has_tech = improved_medium_tank_chassis
+				}
+			}
+		}
+
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				field_hospital = 1
+				logistics_company = 1
+				maintenance_company = 1
+			}
+			
+			regimental_support = {
+				medium_tank_destroyer_support = 2
+				anti_air_battery = 3
+			}
+			
+			regiments = {
+				medium_armor = 8
+				infantry = 10
+			}
+		}
+	}
+}
+
+
+garrison_cjc_common = {
+
+	available_for = {
+		SOV
+		GER
+		USA
+		ITA
+		ENG
+		PRC
+		JAP
+		CAN
+		GUA
+	}
+
+	role = garrison
+
+	upgrade_prio = {
+		base = 0.5
+
+		modifier = {
+			factor = 20
+			NOT = { ai_has_role_template = garrison }
+		}
+	}
+
+
+	garrison_cjc_common = {
+		reinforce_prio = 0
+		custom_icon = 7
+
+		upgrade_prio = {
+			base = 2
+
+			modifier = {
+				factor = 1
+			}
+		}
+
+		target_template = {
+
+			support = {
+				military_police = 1
+			}
+
+			regiments = {
+				# cavalry = 4
+				infantry = 6 # default NKVD template
+			}
+		}
+	}
+}
+
+
+mountaineers_cjc_common = {
+
+	available_for = {
+		SOV
+		GER
+		USA
+		ITA
+		ENG
+		PRC
+		JAP
+		CAN
+		GUA
+	}
+
+	role = mountaineers
+
+	upgrade_prio = {
+		base = 2
+
+		modifier = {
+			factor = 0
+			NOT = {
+				has_tech = tech_mountaineers
+			}
+		}
+	}
+
+	mountaineers_default_cjc_common = {
+
+		upgrade_prio = {
+			base = 1
+
+			modifier = {
+				factor = 1
+			}
+		}
+
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				anti_tank_battery = 1
+				fire_support = 2
+			}
+
+			regiments = {
+				mountaineers = 11
+				artillery_brigade = 2
+				anti_air_brigade = 1
+				anti_tank_brigade = 1
+			}
+		}
+	}
+}
+
+cjc_paratrooper_generic = {
+
+	available_for = {
+		GER
+		JAP
+		ENG
+		USA
+		ITA
+		SOV
+	}
+
+	role = paratroopers
+	
+	upgrade_prio = {
+		base = 1
+
+		modifier = {
+			factor = 0
+			NOT = {
+				has_tech = paratroopers
+			}
+		}
+	}
+	
+	paratrooper_default = {
+	
+		upgrade_prio = {
+			base = 1
+
+			modifier = {
+				factor = 1
+			}
+		}
+
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+			}
+
+			regimental_support = {
+				fire_support = 2
+			}
+			
+			regiments = {
+				paratrooper = 9
+			}
+		}
+	}
+}
+
+marines_cjc_common = {
+
+	available_for = {
+		SOV
+		GER
+		USA
+		ITA
+		ENG
+		PRC
+		JAP
+		CAN
+		GUA
+	}
+
+	role = marines
+
+	upgrade_prio = {
+		base = 1
+
+		modifier = {
+			factor = 0
+			NOT = {
+				has_tech = marines
+			}
+		}
+	}
+
+	marine_default_cjc_common = {
+
+		upgrade_prio = {
+			base = 1
+
+			modifier = {
+				factor = 1
+			}
+		}
+
+		target_template = {
+
+			support = {
+				recon = 1
+				logistics_company = 1
+				engineer = 1
+				artillery = 1
+			}
+
+			regimental_support = {
+				anti_air_battery = 1
+				anti_tank_battery = 1
+			}
+
+			regiments = {
+				marine = 10
+			}
+		}
+	}
+}
+
+
+anti_armor_cjc_common = {
+	# This is relatively similar to the anti_armor_GER in Germany's file
+
+	available_for = {
+		SOV
+		GER
+		USA
+		ITA
+		ENG
+		PRC
+		JAP
+		CAN
+		GUA
+	}
+
+	role = motorized
+
+	upgrade_prio = {
+		base = 2
+
+		modifier = {
+			factor = 3
+			any_enemy_country = {
+				ROOT = {
+					estimated_intel_max_armor = {
+						tag = PREV
+						value > 20
+					}
+				}
+			}
+		}
+
+		modifier = {
+			factor = 0
+			NOT = { has_tech = interwar_antitank }
+		}
+	}
+
+	infantry_anti_armor_cjc_common = {
+		custom_icon = 28
+
+		upgrade_prio = {
+			base = 1.1
+
+			modifier = {
+				factor = 2
+				has_tech = interwar_antitank
+			}
+		}
+
+		target_template = {
+			
+			support = {
+				engineer = 1
+				recon = 1
+				artillery = 1
+				field_hospital = 1
+				logistics_company = 1
+			}
+			
+			regimental_support = {
+				fire_support = 3
+				anti_tank_battery = 1
+				anti_air_battery = 1
+			}
+
+			regiments = {
+				infantry = 14
+				artillery_brigade = 2
+				anti_air_brigade = 1
+				anti_tank_brigade = 1
+			}
+		}
+	}
+}
+
+
+
+# Non-complete list of sub-units
+
+# REGIMENTS:
+# - infantry
+# - light_armor
+# - medium_armor
+# - heavy_armor
+# - super_heavy_armor
+# - modern_armor
+# - cavalry
+# - motorized
+# - mechanized
+# - marine
+# - mountaineers
+# - paratrooper
+# - artillery_brigade
+# - anti_air_brigade
+# - anti_tank_brigade
+# - light_tank_destroyer_brigade
+# - medium_tank_destroyer_brigade
+# - heavy_tank_destroyer_brigade
+# - super_heavy_tank_destroyer_brigade
+# - modern_tank_destroyer_brigade
+# - light_sp_anti_air_brigade
+# - light_sp_artillery_brigade
+
+# SUPPORT:
+# - engineer
+# - recon
+# - signal_company
+# - maintenance_company
+# - artillery
+# - field_hospital
+# - logistics_company
+# - military_police
+# - rocket_artillery
+
+# SUPPORT (REGIMENTAL):
+# - anti_air
+# - anti_tank
+# - field_guns
+# - fire_support
+# - mot_fire_support
+# - rocket_battery

@@ -1,0 +1,270 @@
+spriteTypes = {	
+	spriteType = {
+		name = "GFX_idea_extreme_unstable_future"
+		texturefile = "gfx/interface/ideas/extreme_unstable_future.png"
+	}
+	spriteType = {
+		name = "GFX_idea_jap_idea_generic_army"
+		texturefile = "gfx/interface/ideas/jap_idea_generic_army.png"
+	}
+	spriteType = {
+		name = "GFX_idea_jap_idea_re_education"
+		texturefile = "gfx/interface/ideas/jap_idea_re_education.png"
+	}
+	spriteType = {
+		name = "GFX_idea_jap_idea_red_army"
+		texturefile = "gfx/interface/ideas/jap_idea_red_army.png"
+	}
+	spriteType = {
+		name = "GFX_idea_moscow_leadership"
+		texturefile = "gfx/interface/ideas/moscow_leadership.png"
+	}
+	spriteType = {
+		name = "GFX_idea_unstable_future"
+		texturefile = "gfx/interface/ideas/unstable_future.png"
+	}
+	spriteType = {
+		name = "GFX_idea_jap_idea_collective_agriculture"
+		texturefile = "gfx/interface/ideas/jap_idea_collective_agriculture.png"
+	}
+	spriteType = {
+		name = "GFX_idea_jap_idea_economy_collapse"
+		texturefile = "gfx/interface/ideas/jap_idea_economy_collapse.png"
+	}
+	spriteType = {
+		name = "GFX_idea_jap_idea_people_airforce"
+		texturefile = "gfx/interface/ideas/jap_idea_people_airforce.png"
+	}
+	spriteType = {
+		name = "GFX_idea_jap_idea_television"
+		texturefile = "gfx/interface/ideas/jap_idea_television.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_generic_communism_1"
+		texturefile = "gfx/interface/ideas/cjc_generic_communism_1.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_idea_five_years_plan_1"
+		texturefile = "gfx/interface/ideas/cjc_idea_five_years_plan_1.png"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_156"
+		texturefile = "gfx/interface/ideas/prc_156.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_armor_produce"
+		texturefile = "gfx/interface/ideas/prc_armor_produce.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_chemical_plant"
+		texturefile = "gfx/interface/ideas/prc_chemical_plant.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_five_year_plan"
+		texturefile = "gfx/interface/ideas/prc_five_year_plan.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_heavy_industry_fundation"
+		texturefile = "gfx/interface/ideas/prc_heavy_industry_fundation.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_heavy_weapon_produce"
+		texturefile = "gfx/interface/ideas/prc_heavy_weapon_produce.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_industrial_complementarity"
+		texturefile = "gfx/interface/ideas/prc_industrial_complementarity.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_inward_economy"
+		texturefile = "gfx/interface/ideas/prc_inward_economy.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_light_weapon_produce"
+		texturefile = "gfx/interface/ideas/prc_light_weapon_produce.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_medicine_complex"
+		texturefile = "gfx/interface/ideas/prc_medicine_complex.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_metal_shortage"
+		texturefile = "gfx/interface/ideas/prc_metal_shortage.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_metal_shortage_1"
+		texturefile = "gfx/interface/ideas/prc_metal_shortage_1.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_military_produce"
+		texturefile = "gfx/interface/ideas/prc_military_produce.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_moderate_industrialization"
+		texturefile = "gfx/interface/ideas/prc_moderate_industrialization.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_rapid_militarize"
+		texturefile = "gfx/interface/ideas/prc_rapid_militarize.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_realism_industrialization"
+		texturefile = "gfx/interface/ideas/prc_realism_industrialization.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_rural_support"
+		texturefile = "gfx/interface/ideas/prc_rural_support.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_rural_chaos"
+		texturefile = "gfx/interface/ideas/prc_rural_chaos.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_tighten_belt"
+		texturefile = "gfx/interface/ideas/prc_tighten_belt.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_urban_chaos"
+		texturefile = "gfx/interface/ideas/prc_urban_chaos.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_prc_urban_support"
+		texturefile = "gfx/interface/ideas/prc_urban_support.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_ger_waffen_ss"
+		texturefile = "gfx/interface/ideas/cjc_ger_waffen_ss.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_prussia"
+		texturefile = "gfx/interface/ideas/cjc_prussia.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_chuanqi"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_chuanqi.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_dongzhi"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_dongzhi.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_fengtian"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_fengtian.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_mazida"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_mazida.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_new_japan_raiway"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_new_japan_raiway.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_kawanishi"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_kawanishi.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_nakajima"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_nakajima.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_nikang"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_nikang.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_rili"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_rili.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_songxia"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_songxia.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_wushiling"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_wushiling.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_poor"
+		texturefile = "gfx/interface/ideas/idea_cjc_poor.png"
+	}
+	spriteType = {
+		name = "GFX_idea_yamakawa_hitoshi"
+		texturefile = "gfx/interface/leaders/PRJ/idea_yamakawa_hitoshi.png"
+	}
+	spriteType = {
+		name = "GFX_idea_fukumoto"
+		texturefile = "gfx/interface/leaders/PRJ/idea_fukumoto.png"
+	}
+	spriteType = {
+		name = "GFX_idea_prj_akizuma_inejirou"
+		texturefile = "gfx/interface/leaders/PRJ/idea_prj_akizuma_inejirou.png"
+	}
+	spriteType = {
+		name = "GFX_idea_prj_sugihara_chune"
+		texturefile = "gfx/interface/leaders/PRJ/idea_prj_sugihara_chune.png"
+	}
+	spriteType = {
+		name = "GFX_idea_prj_ozaki_hitsumi"
+		texturefile = "gfx/interface/leaders/PRJ/idea_prj_ozaki_hitsumi.png"
+	}
+	spriteType = {
+		name = "GFX_idea_prj_saionjikinkazu"
+		texturefile = "gfx/interface/leaders/PRJ/idea_prj_saionjikinkazu.png"
+	}
+	spriteType = {
+		name = "GFX_idea_prj_kobayashi"
+		texturefile = "gfx/interface/leaders/PRJ/idea_prj_kobayashi.png"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_Chengfei"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_Chengfei.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_chinese_weapon"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_chinese_weapon.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_dalian_dockyard"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_dalian_dockyard.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_first_car"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_first_car.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_hanyang_equipments"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_hanyang_equipments.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_jiangnan_dockyard"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_jiangnan_dockyard.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_shengfei"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_shengfei.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_cjc_taiyuan_industry"
+		texturefile = "gfx/interface/ideas/cjc_companies/cjc_taiyuan_industry.dds"
+	}
+	spriteType = {
+	    name = "GFX_idea_CAN_CanadianArsenals"   #加拿大兵工厂
+	    textureFile = "gfx/interface/ideas/CAN_CanadianArsenals.dds"
+    } 
+    spriteType = {
+	    name = "GFX_idea_CAN_DAVIE"   #戴维造船厂
+	    textureFile = "gfx/interface/ideas/CAN_DAVIE.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_CAN_MLW"  #蒙特利尔机车厂
+	    textureFile = "gfx/interface/ideas/CAN_MLW.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_CAN_Stelco"  #加拿大钢铁公司
+	    textureFile = "gfx/interface/ideas/CAN_Stelco.dds"
+    } 
+	spriteType = {
+	    name = "GFX_idea_CAN_AvroCanada"  #阿芙罗加拿大
+	    textureFile = "gfx/interface/ideas/CAN_AvroCanada.dds"
+    }
+}

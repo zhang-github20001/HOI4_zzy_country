@@ -1,0 +1,51 @@
+SOV_railway_plan = {
+	allowed = {
+		original_tag = SOV
+	}
+	visible = {
+		has_government = communism
+	}
+}
+
+SOV_okb_equipment_design_cat = {
+	allowed = {
+		original_tag = SOV
+	}
+	visible = {
+		has_government = communism
+	}
+}
+
+SOV_strategy_plan = {
+	allowed = {
+		original_tag = SOV
+	}
+	visible = {
+		has_government = communism
+	}
+}
+
+SOV_emergency_manufacture = {
+	allowed = {
+	
+	}
+	visible = {
+		has_government = communism
+		has_country_flag = cjc_emergency_manufacture_for_sov
+		
+	}
+}
+
+SOV_improve_officers_cat = {
+	allowed = {
+		original_tag = SOV
+	}
+	visible = {
+		# has_government = communism
+		or = {
+			has_dynamic_modifier = { modifier = cjc_sov_dmi_lack_officers }
+			has_dynamic_modifier = { modifier = cjc_sov_dmi_expert_officers }
+		}
+		
+	}
+}

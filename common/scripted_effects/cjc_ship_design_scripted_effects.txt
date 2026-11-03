@@ -1,0 +1,950 @@
+cjc_jap_yamato_design_eng_effect = {
+	create_equipment_variant = {
+		name = "Yamato Class"
+		type = ship_hull_super_heavy_1
+		name_group = JAP_BB_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_super_heavy_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_engine_slot = heavy_ship_engine_2
+			fixed_ship_secondaries_slot = ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_shbb
+			front_1_custom_slot = ship_anti_air_2
+			front_2_custom_slot = empty
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = ship_secondaries_2
+			mid_3_custom_slot = ship_secondaries_2
+			rear_1_custom_slot = ship_super_heavy_battery_1
+			rear_2_custom_slot = ship_airplane_launcher_2
+		}
+		design_team = mio:JAP_kure_naval_arsenal_organization
+	}
+	custom_effect_tooltip = JAP_yamato_tt
+	hidden_effect = {
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_super_heavy_1
+				creator = "JAP" 
+				version_name = "Yamato Class"
+			}
+			name = "Yamato" 
+			requested_factories = 1
+			progress = 0.75
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_super_heavy_1
+				creator = "JAP" 
+				version_name = "Yamato Class"
+			}
+			name = "Musashi" 
+			requested_factories = 1
+			progress = 0.5
+			amount = 1
+		}
+	}
+
+}
+
+cjc_jap_yamato_design_cn_effect = {
+	create_equipment_variant = {
+		name = "大和级"
+		role_icon_index = 7
+		type = ship_hull_super_heavy_1
+		name_group = JAP_BB_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_super_heavy_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_engine_slot = heavy_ship_engine_2
+			fixed_ship_secondaries_slot = ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_shbb
+			front_1_custom_slot = ship_anti_air_2
+			front_2_custom_slot = empty
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = ship_secondaries_2
+			mid_3_custom_slot = ship_secondaries_2
+			rear_1_custom_slot = ship_super_heavy_battery_1
+			rear_2_custom_slot = ship_airplane_launcher_2
+		}
+		design_team = mio:JAP_kure_naval_arsenal_organization
+	}
+	custom_effect_tooltip = JAP_yamato_tt
+	hidden_effect = {
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_super_heavy_1
+				creator = "JAP" 
+				version_name = "大和级"
+			}
+			name = "大和" 
+			requested_factories = 1
+			progress = 0.75
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_super_heavy_1
+				creator = "JAP" 
+				version_name = "大和级"
+			}
+			name = "武藏" 
+			requested_factories = 1
+			progress = 0.5
+			amount = 1
+		}
+	}
+
+}
+
+vnr_cjc_jap_yamato_design_eng_effect = {
+	create_equipment_variant = {
+		name = "Yamato Class"
+		role_icon_index = 7
+		type = vnr_ship_hull_super_heavy_1
+		name_group = JAP_BB_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_super_heavy_battery_2_triple
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_engine_slot = super_heavy_ship_engine_3
+			fixed_ship_secondaries_slot = ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_shbb
+			fixed_ship_armor_scheme_slot = ship_scheme_mixed
+			fixed_ship_torpedo_defense_system_slot = torpedo_belt
+			front_1_custom_slot = ship_anti_air_2
+			front_2_custom_slot = ship_super_heavy_battery_1_triple
+			mid_1_custom_slot = ship_secondaries_2
+			mid_2_custom_slot = ship_secondaries_2
+			rear_1_custom_slot = ship_super_heavy_battery_1_triple
+			rear_2_custom_slot = ship_airplane_launcher_2
+		}
+		design_team = mio:JAP_kure_naval_arsenal_organization
+	}
+	custom_effect_tooltip = JAP_yamato_tt
+	hidden_effect = {
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_super_heavy_1
+				creator = "JAP" 
+				version_name = "Yamato Class"
+			}
+			name = "Yamato" 
+			requested_factories = 1
+			progress = 0.75
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_super_heavy_1
+				creator = "JAP" 
+				version_name = "Yamato Class"
+			}
+			name = "Musashi" 
+			requested_factories = 1
+			progress = 0.5
+			amount = 1
+		}
+	}
+
+}
+
+vnr_cjc_jap_yamato_design_cn_effect = {
+	create_equipment_variant = {
+		name = "大和级"
+		type = vnr_ship_hull_super_heavy_1
+		name_group = JAP_BB_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_super_heavy_battery_2_triple
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_radar_slot = ship_radar_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_engine_slot = super_heavy_ship_engine_3
+			fixed_ship_secondaries_slot = ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_shbb
+			fixed_ship_armor_scheme_slot = ship_scheme_mixed
+			fixed_ship_torpedo_defense_system_slot = torpedo_belt
+			front_1_custom_slot = ship_anti_air_2
+			front_2_custom_slot = ship_super_heavy_battery_1_triple
+			mid_1_custom_slot = ship_secondaries_2
+			mid_2_custom_slot = ship_secondaries_2
+			rear_1_custom_slot = ship_super_heavy_battery_1_triple
+			rear_2_custom_slot = ship_airplane_launcher_2
+		}
+		design_team = mio:JAP_kure_naval_arsenal_organization
+	}
+	custom_effect_tooltip = JAP_yamato_tt
+	hidden_effect = {
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_super_heavy_1
+				creator = "JAP" 
+				version_name = "大和级"
+			}
+			name = "大和" 
+			requested_factories = 1
+			progress = 0.75
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_super_heavy_1
+				creator = "JAP" 
+				version_name = "大和级"
+			}
+			name = "武藏" 
+			requested_factories = 1
+			progress = 0.5
+			amount = 1
+		}
+	}
+
+}
+
+cjc_jap_reburn_pacific_design_en_effect = {
+	create_equipment_variant = {
+		name = "Kyusanshugi Class"
+		type = ship_hull_carrier_2
+		name_group = JAP_CV_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_deck_slot_1 = ship_deck_space
+			fixed_ship_deck_slot_2 = ship_deck_space
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = carrier_ship_engine_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_2
+			front_1_custom_slot = ship_deck_space
+			mid_1_custom_slot = ship_deck_space
+			mid_2_custom_slot = ship_deck_space
+		}
+		design_team = mio:JAP_yokosuka_naval_arsenal_organization
+	}
+	create_equipment_variant = {
+		name = "Nippon Class"
+		type = ship_hull_heavy_3
+		name_group = JAP_BB_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = heavy_ship_engine_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_bb_2
+			front_1_custom_slot = ship_heavy_battery_2
+			mid_1_custom_slot = dp_ship_secondaries_2
+			mid_2_custom_slot = ship_airplane_launcher_2
+			rear_1_custom_slot = ship_heavy_battery_2
+		}
+		design_team = mio:JAP_sasebo_naval_arsenal_organization
+	}
+	create_equipment_variant = {
+		name = "Akahata Class"
+		type = ship_hull_cruiser_3
+		#name_group = JAP_BC_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_medium_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = cruiser_ship_engine_3
+			fixed_ship_armor_slot = ship_armor_cruiser_2
+			fixed_ship_secondaries_slot = dp_ship_secondaries_2
+			front_1_custom_slot = ship_medium_battery_2
+			mid_1_custom_slot = ship_torpedo_2
+			mid_2_custom_slot = dp_ship_secondaries_2
+			rear_1_custom_slot = ship_airplane_launcher_2
+		}
+		design_team = mio:JAP_sasebo_naval_arsenal_organization
+	}
+	custom_effect_tooltip = jap_build_big_fleet_tt
+	hidden_effect = {
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_carrier_2
+				creator = "JAP" 
+				version_name = "Kyusanshugi Class"
+			}
+			name = "Heiwa"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_carrier_2
+				creator = "JAP" 
+				version_name = "Kyusanshugi Class"
+			}
+			name = "Gakumei"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_heavy_3
+				creator = "JAP" 
+				version_name = "Nippon Class"
+			}
+			name = "Tokyo"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_heavy_3
+				creator = "JAP" 
+				version_name = "Nippon Class"
+			}
+			name = "Osaka"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_cruiser_3
+				creator = "JAP" 
+				version_name = "Akahata Class"
+			}
+			name = "Tangetsu"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_cruiser_3
+				creator = "JAP" 
+				version_name = "Akahata Class"
+			}
+			name = "Sakubana"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_cruiser_3
+				creator = "JAP" 
+				version_name = "Akahata Class"
+			}
+			name = "Mamoru"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_cruiser_3
+				creator = "JAP" 
+				version_name = "Akahata Class"
+			}
+			name = "Utagoe"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+	}
+}
+
+cjc_jap_reburn_pacific_design_cn_effect = {
+	create_equipment_variant = {
+		name = "共产主义级"
+		type = ship_hull_carrier_2
+		name_group = JAP_CV_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_deck_slot_1 = ship_deck_space
+			fixed_ship_deck_slot_2 = ship_deck_space
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = carrier_ship_engine_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_2
+			front_1_custom_slot = ship_deck_space
+			mid_1_custom_slot = ship_deck_space
+			mid_2_custom_slot = ship_deck_space
+		}
+		design_team = mio:JAP_yokosuka_naval_arsenal_organization
+	}
+	create_equipment_variant = {
+		name = "日本级"
+		type = ship_hull_heavy_3
+		name_group = JAP_BB_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = heavy_ship_engine_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_bb_2
+			front_1_custom_slot = ship_heavy_battery_2
+			mid_1_custom_slot = dp_ship_secondaries_2
+			mid_2_custom_slot = ship_airplane_launcher_2
+			rear_1_custom_slot = ship_heavy_battery_2
+		}
+		design_team = mio:JAP_sasebo_naval_arsenal_organization
+	}
+	create_equipment_variant = {
+		name = "赤旗级"
+		type = ship_hull_cruiser_3
+		#name_group = JAP_BC_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_medium_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = cruiser_ship_engine_3
+			fixed_ship_armor_slot = ship_armor_cruiser_2
+			fixed_ship_secondaries_slot = dp_ship_secondaries_2
+			front_1_custom_slot = ship_medium_battery_2
+			mid_1_custom_slot = ship_torpedo_2
+			mid_2_custom_slot = dp_ship_secondaries_2
+			rear_1_custom_slot = ship_airplane_launcher_2
+		}
+		design_team = mio:JAP_sasebo_naval_arsenal_organization
+	}
+	custom_effect_tooltip = jap_build_big_fleet_tt
+	hidden_effect = {
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_carrier_2
+				creator = "JAP" 
+				version_name = "共产主义级"
+			}
+			name = "和平"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_carrier_2
+				creator = "JAP" 
+				version_name = "共产主义级"
+			}
+			name = "革命"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_heavy_3
+				creator = "JAP" 
+				version_name = "日本级"
+			}
+			name = "东京"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_heavy_3
+				creator = "JAP" 
+				version_name = "日本级"
+			}
+			name = "大阪"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_cruiser_3
+				creator = "JAP" 
+				version_name = "赤旗级"
+			}
+			name = "团结"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_cruiser_3
+				creator = "JAP" 
+				version_name = "赤旗级"
+			}
+			name = "自由"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_cruiser_3
+				creator = "JAP" 
+				version_name = "赤旗级"
+			}
+			name = "守护"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = ship_hull_cruiser_3
+				creator = "JAP" 
+				version_name = "赤旗级"
+			}
+			name = "信念"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+	}
+}
+
+vnr_cjc_jap_reburn_pacific_design_en_effect = {
+	create_equipment_variant = {
+		name = "Kyusanshugi Class"
+		type = vnr_ship_hull_carrier_2
+		name_group = JAP_CV_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_deck_slot_1 = ship_deck_space_open
+			fixed_ship_deck_slot_2 = ship_deck_space_open
+			fixed_ship_anti_air_slot = ship_anti_air
+			fixed_ship_engine_slot = carrier_ship_engine_3
+			fixed_ship_secondaries_slot = ship_secondaries_2
+			fixed_ship_radar_slot = ship_radar_2
+			front_1_custom_slot = ship_deck_space_open
+			front_2_custom_slot = side_lift
+			mid_1_custom_slot = ship_deck_space_open
+			#mid_2_custom_slot = dp_ship_secondaries_2
+		}
+		design_team = mio:JAP_yokosuka_naval_arsenal_organization
+	}
+	create_equipment_variant = {
+		name = "Nippon Class"
+		type = vnr_ship_hull_heavy_4
+		name_group = JAP_BB_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_3_triple
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = heavy_ship_engine_4
+			fixed_ship_secondaries_slot = ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_bb_3
+			fixed_ship_airplane_launcher_slot = ship_airplane_launcher_2
+			fixed_ship_armor_scheme_slot = ship_scheme_mixed
+			fixed_ship_torpedo_defense_system_slot = torpedo_belt_enhanced
+			front_1_custom_slot = ship_heavy_battery_3_triple
+			mid_1_custom_slot = ship_secondaries_2
+			mid_2_custom_slot = ship_anti_air_3
+			mid_3_custom_slot = ship_secondaries_2
+			rear_1_custom_slot = empty #ship_heavy_battery_3_triple
+			rear_2_custom_slot = ship_heavy_battery_3_triple
+		}
+		design_team = mio:JAP_sasebo_naval_arsenal_organization
+	}
+	create_equipment_variant = {
+		name = "Akahata Class"
+		type = vnr_ship_hull_cruiser_4
+		#name_group = JAP_BC_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_medium_battery_3
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_engine_slot = cruiser_ship_engine_4
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_armor_slot = ship_armor_cruiser_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_2
+			front_1_custom_slot = ship_medium_battery_3
+			front_2_custom_slot = ship_medium_battery_3
+			mid_1_custom_slot = ship_anti_air_3
+			mid_2_custom_slot = ship_torpedo_3
+			mid_3_custom_slot = ship_airplane_launcher_2
+			rear_1_custom_slot = empty #ship_medium_battery_3
+			rear_2_custom_slot = ship_medium_battery_3
+		}
+		design_team = mio:JAP_sasebo_naval_arsenal_organization
+	}
+	custom_effect_tooltip = jap_build_big_fleet_tt
+	hidden_effect = {
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_carrier_2
+				creator = "JAP" 
+				version_name = "Kyusanshugi Class"
+			}
+			name = "Heiwa"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_carrier_2
+				creator = "JAP" 
+				version_name = "Kyusanshugi Class"
+			}
+			name = "Gakumei"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_heavy_4
+				creator = "JAP" 
+				version_name = "Nippon Class"
+			}
+			name = "Tokyo"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_heavy_4
+				creator = "JAP" 
+				version_name = "Nippon Class"
+			}
+			name = "Osaka"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_cruiser_4
+				creator = "JAP" 
+				version_name = "Akahata Class"
+			}
+			name = "Tangetsu"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_cruiser_4
+				creator = "JAP" 
+				version_name = "Akahata Class"
+			}
+			name = "Sakubana"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_cruiser_4
+				creator = "JAP" 
+				version_name = "Akahata Class"
+			}
+			name = "Mamoru"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_cruiser_4
+				creator = "JAP" 
+				version_name = "Akahata Class"
+			}
+			name = "Utagoe"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+	}
+}
+
+vnr_cjc_jap_reburn_pacific_design_cn_effect = {
+	create_equipment_variant = {
+		name = "共产主义级"
+		type = vnr_ship_hull_carrier_2
+		name_group = JAP_CV_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_deck_slot_1 = ship_deck_space_open
+			fixed_ship_deck_slot_2 = ship_deck_space_open
+			fixed_ship_anti_air_slot = ship_anti_air
+			fixed_ship_engine_slot = carrier_ship_engine_3
+			fixed_ship_secondaries_slot = ship_secondaries_2
+			fixed_ship_radar_slot = ship_radar_2
+			front_1_custom_slot = ship_deck_space_open
+			front_2_custom_slot = side_lift
+			mid_1_custom_slot = ship_deck_space_open
+			#mid_2_custom_slot = dp_ship_secondaries_2
+		}
+		design_team = mio:JAP_yokosuka_naval_arsenal_organization
+	}
+	create_equipment_variant = {
+		name = "日本级"
+		type = vnr_ship_hull_heavy_4
+		name_group = JAP_BB_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_3_triple
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = heavy_ship_engine_4
+			fixed_ship_secondaries_slot = ship_secondaries_2
+			fixed_ship_armor_slot = ship_armor_bb_3
+			fixed_ship_airplane_launcher_slot = ship_airplane_launcher_2
+			fixed_ship_armor_scheme_slot = ship_scheme_mixed
+			fixed_ship_torpedo_defense_system_slot = torpedo_belt_enhanced
+			front_1_custom_slot = ship_heavy_battery_3_triple
+			mid_1_custom_slot = ship_secondaries_2
+			mid_2_custom_slot = ship_anti_air_3
+			mid_3_custom_slot = ship_secondaries_2
+			rear_1_custom_slot = empty #ship_heavy_battery_3_triple
+			rear_2_custom_slot = ship_heavy_battery_3_triple
+		}
+		design_team = mio:JAP_sasebo_naval_arsenal_organization
+	}
+	create_equipment_variant = {
+		name = "赤旗级"
+		type = vnr_ship_hull_cruiser_4
+		#name_group = JAP_BC_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_medium_battery_3
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_engine_slot = cruiser_ship_engine_4
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_armor_slot = ship_armor_cruiser_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_2
+			front_1_custom_slot = ship_medium_battery_3
+			front_2_custom_slot = ship_medium_battery_3
+			mid_1_custom_slot = ship_anti_air_3
+			mid_2_custom_slot = ship_torpedo_3
+			mid_3_custom_slot = ship_airplane_launcher_2
+			rear_1_custom_slot = empty #ship_medium_battery_3
+			rear_2_custom_slot = ship_medium_battery_3
+		}
+		design_team = mio:JAP_sasebo_naval_arsenal_organization
+	}
+	custom_effect_tooltip = jap_build_big_fleet_tt
+	hidden_effect = {
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_carrier_2
+				creator = "JAP" 
+				version_name = "共产主义级"
+			}
+			name = "和平"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_carrier_2
+				creator = "JAP" 
+				version_name = "共产主义级"
+			}
+			name = "革命"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_heavy_4
+				creator = "JAP" 
+				version_name = "日本级"
+			}
+			name = "东京"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_heavy_4
+				creator = "JAP" 
+				version_name = "日本级"
+			}
+			name = "大阪"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_cruiser_4
+				creator = "JAP" 
+				version_name = "赤旗级"
+			}
+			name = "团结"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_cruiser_4
+				creator = "JAP" 
+				version_name = "赤旗级"
+			}
+			name = "自由"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_cruiser_4
+				creator = "JAP" 
+				version_name = "赤旗级"
+			}
+			name = "守护"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+		add_equipment_production = {
+			equipment = {
+				type = vnr_ship_hull_cruiser_4
+				creator = "JAP" 
+				version_name = "赤旗级"
+			}
+			name = "信念"
+			requested_factories = 1
+			progress = 0.95
+			amount = 1
+		}
+	}
+}
+
+cjc_jap_shimakaze_design_effect = {
+	create_equipment_variant = {
+		name = "岛风级"
+		type = ship_hull_light_3
+		name_group = JAP_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_3
+			front_1_custom_slot = dp_light_battery_3
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = light_ship_engine_3
+			fixed_ship_torpedo_slot = ship_torpedo_3
+			mid_1_custom_slot = ship_torpedo_3
+			rear_1_custom_slot = ship_torpedo_3
+		}
+		design_team = mio:JAP_maizuru_naval_arsenal_organization
+	}
+}
+
+cjc_jap_kagero_design_effect = {
+	create_equipment_variant = {
+		name = "阳炎级"
+		type = ship_hull_light_3
+		name_group = JAP_DD_HISTORICAL
+		parent_version = 0
+		role_icon_index = 2
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_2
+			front_1_custom_slot = ship_depth_charge_2
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = ship_sonar_2
+			fixed_ship_engine_slot = light_ship_engine_3
+			fixed_ship_torpedo_slot = ship_torpedo_3
+			mid_1_custom_slot = ship_depth_charge_2
+			rear_1_custom_slot = empty
+		}
+		design_team = mio:JAP_maizuru_naval_arsenal_organization
+	}
+}
+
+cjc_jap_kagero_2_design_effect = {
+	create_equipment_variant = {
+		name = "阳炎级"
+		type = ship_hull_light_3
+		name_group = JAP_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_2
+			front_1_custom_slot = empty
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_3
+			fixed_ship_torpedo_slot = ship_torpedo_2
+			mid_1_custom_slot = ship_mine_layer_1
+			rear_1_custom_slot = ship_mine_sweeper_1
+		}
+		design_team = mio:JAP_maizuru_naval_arsenal_organization
+	}
+}
+
+vnr_cjc_jap_shimakaze_design_effect = {
+	create_equipment_variant = {
+		name = "岛风级"
+		type = vnr_ship_hull_light_4
+		name_group = JAP_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_3_double
+			fixed_ship_anti_air_slot = ship_anti_air_3
+			fixed_ship_fire_control_system_slot = ship_torpedo_fire_control_2
+			fixed_ship_radar_slot = ship_radar_2
+			fixed_ship_engine_slot = light_ship_engine_4
+			fixed_ship_torpedo_slot = ship_torpedo_3
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = ship_torpedo_3
+			rear_1_custom_slot = ship_torpedo_3
+			rear_2_custom_slot = dp_light_battery_3
+			front_1_custom_slot = dp_light_battery_3
+			front_2_custom_slot = ship_anti_air_3
+		}
+		design_team = mio:JAP_maizuru_naval_arsenal_organization
+	}
+}
+
+vnr_cjc_jap_kagero_design_effect = {
+	create_equipment_variant = {
+		name = "阳炎级"
+		type = vnr_ship_hull_light_4
+		name_group = JAP_DD_HISTORICAL
+		parent_version = 0
+		role_icon_index = 35
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_2_double
+			fixed_ship_anti_air_slot = ship_anti_air_2
+			fixed_ship_fire_control_system_slot = empty
+			fixed_ship_radar_slot = ship_sonar_2
+			fixed_ship_engine_slot = light_ship_engine_3
+			fixed_ship_torpedo_slot = ship_torpedo_3
+			mid_1_custom_slot = ship_depth_charge_2
+			mid_2_custom_slot = ship_depth_charge_2
+			rear_1_custom_slot = empty
+			rear_2_custom_slot = empty
+			front_1_custom_slot = empty
+			front_2_custom_slot = empty
+		}
+		design_team = mio:JAP_maizuru_naval_arsenal_organization
+	}
+}

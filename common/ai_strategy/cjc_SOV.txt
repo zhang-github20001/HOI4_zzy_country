@@ -1,0 +1,796 @@
+CJC_SOV_AI_army_building_strategy_infantry_1_base = { #保底200个步兵师
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1940.1.1
+		has_tech = improved_medium_tank_chassis
+	}
+
+	abort = {
+		always = no
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 200
+	}
+	
+	ai_strategy = { #空降师一个执行任务就够了
+		type = build_army
+		id = paratroopers
+		value = 1
+	}
+	
+	ai_strategy = { #山地师一点就够了
+		type = build_army
+		id = mountaineers
+		value = 10
+	}
+}
+
+CJC_SOV_AI_army_building_strategy_armor_1_base = { #保底60个装甲师
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1940.1.1
+		has_tech = improved_medium_tank_chassis
+	}
+
+	abort = {
+		always = no
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 60
+	}
+}
+
+CJC_SOV_AI_army_building_strategy_infantry_2 = { #装备够，就额外再造100个步兵师
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1940.1.1
+		has_tech = improved_medium_tank_chassis
+		or = {
+			has_equipment = { infantry_equipment > 60000 }
+			has_army_manpower = { size < 4000000 } #不造兵的前提是确保部队足够大来填线
+			has_war = no #战前确保扩张
+		}
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+		has_army_manpower = { size > 4000000 } #不造兵的前提是确保部队足够大来填线
+		has_war = yes #战前确保扩张
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 100
+	}
+}
+
+CJC_SOV_AI_army_building_strategy_armor_2 = { #装备够，就额外再造90个装甲师
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1940.1.1
+		has_tech = improved_medium_tank_chassis
+		or = { #中坦多的话，没枪也尝试造一造
+			has_equipment = { infantry_equipment > 60000 }
+			has_equipment = { medium_tank_chassis > 3000 }
+			has_army_manpower = { size < 4000000 } #不造兵的前提是确保部队足够大来填线
+			has_war = no #战前确保扩张
+		}
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+		has_equipment = { medium_tank_chassis < 10 }
+		has_army_manpower = { size > 4000000 } #不造兵的前提是确保部队足够大来填线
+		has_war = yes #战前确保扩张
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 90
+	}
+}
+
+#############  300in 150ar
+
+CJC_SOV_AI_army_building_strategy_infantry_3 = { #42年之后，装备够，就额外再造300个步兵师
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1942.6.1
+		has_equipment = { infantry_equipment > 60000 }
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 300
+	}
+}
+
+CJC_SOV_AI_army_building_strategy_armor_3 = { #42年之后，装备够，就额外再造170个装甲师
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1942.6.1
+		has_tech = improved_medium_tank_chassis
+		or = { #没枪有坦克也试着造一造
+			has_equipment = { infantry_equipment > 60000 }
+			has_equipment = { medium_tank_chassis > 5000 }
+		}
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+		has_equipment = { medium_tank_chassis < 10 }
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 170
+	}
+}
+
+CJC_SOV_AI_army_building_strategy_armor_3_base = { #42年之后，增加40装甲师保底
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1942.4.1
+	}
+
+	abort = {
+		always = no
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 40
+	}
+}
+
+#############  600in 360ar，保底200in，100ar
+
+CJC_SOV_AI_army_building_strategy_infantry_4 = { #44年之后，装备够，就额外再造400个步兵师
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1944.3.1
+		has_equipment = { infantry_equipment > 80000 }
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 400
+	}
+}
+
+CJC_SOV_AI_army_building_strategy_armor_4 = { #44年之后，装备够，就额外再造280个装甲师
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1944.3.1
+		has_tech = improved_medium_tank_chassis
+		has_equipment = { infantry_equipment > 80000 }
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment < 100 }
+	}
+
+
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 280
+	}
+}
+
+#############  1000in 640ar，保底200in，100ar
+
+###########################################
+
+SOV_cjc_dont_support_kmt = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_government = communism
+		or = {
+			country_exists = CHI
+			country_exists = XSM
+			country_exists = SHX
+			country_exists = GXC
+			country_exists = YUN
+			country_exists = SIK
+		}
+	}
+	abort = {
+		not = {
+			country_exists = CHI
+			country_exists = XSM
+			country_exists = SHX
+			country_exists = GXC
+			country_exists = YUN
+			country_exists = SIK
+		}
+	}
+	
+	ai_strategy = {
+		type = pp_spend_priority
+		id = guarantee
+		value = -9999
+	}
+	
+	ai_strategy = {
+		type = antagonize
+		id = "CHI"			
+		value = 100
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "XSM"			
+		value = 100
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "GXC"			
+		value = 100
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "SHX"			
+		value = 100
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "YUN"			
+		value = 100
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "SIK"			
+		value = 100
+	}
+	
+	ai_strategy = {
+		type = diplo_action_desire
+		id = SIK
+		target = guarantee
+		value = -750
+	}
+}
+
+SOV_cjc_ignore_jap_border = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_government = communism
+		is_in_faction_with = JAP
+		surrender_progress > 0.20
+	}
+	abort = {
+		surrender_progress < 0.19
+	}
+	
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = "JAP"
+		value = 100
+	}
+	
+}
+
+SOV_cjc_ignore_gua_border = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_government = communism
+		is_in_faction_with = GUA
+		surrender_progress > 0.20
+	}
+	abort = {
+		surrender_progress < 0.19
+	}
+	
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = "GUA"
+		value = 100
+	}
+	
+}
+
+SOV_cjc_ignore_prc_border = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_government = communism
+		is_in_faction_with = PRC
+		surrender_progress > 0.20
+	}
+	abort = {
+		surrender_progress < 0.19
+	}
+	
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = "PRC"
+		value = 100
+	}
+	
+}
+
+SOV_cjc_ignore_sia_border = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_government = communism
+		is_in_faction_with = SIA
+		surrender_progress > 0.20
+	}
+	abort = {
+		surrender_progress < 0.19
+	}
+	
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = "SIA"
+		value = 100
+	}
+	
+}
+
+SOV_cjc_we_shall_focus_on_europe = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		is_in_faction_with = JAP
+		is_in_faction_with = PRC
+		surrender_progress > 0.10
+		or = {
+			date < 1945.6.1
+			surrender_progress > 0.25
+		}
+	}
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = GER
+		value = 60
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		area = cjc_india_sub_continent
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = cjc_indo_china_peninsula
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = burma
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = east_indies
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = pacific
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = oceania
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = south_america
+		value = -50
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = north_america
+		value = -50
+	}
+	
+	ai_strategy = {
+		type = area_priority
+		id = cjc_india_sub_continent
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = cjc_indo_china_peninsula
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = burma
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = east_indies
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = pacific
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = oceania
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = south_america
+		value = -200
+	}
+	ai_strategy = {
+		type = area_priority
+		id = north_america
+		value = -200
+	}
+}
+
+SOV_dont_waste_pp_on_relation = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_political_power < 200
+		tag = SOV
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = pp_spend_priority
+		id = relation
+		value = -2000
+	}
+}
+
+cjc_sov_dont_claims_on_finland = { #不要手动造宣称
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_completed_focus = SOV_secure_leningrad
+		country_exists = FIN
+		NOT = { controls_state = 146 } #Karelija
+		date > 1940.6.1
+	}
+	abort = {
+		OR = {
+			NOT = {
+				country_exists = FIN
+			}
+			FIN = {
+				has_government = ROOT
+			}
+			controls_state = 146 #Karelija
+		}
+	}
+
+	ai_strategy = {
+		type = antagonize
+		id = FIN
+		value = -200
+	}
+	ai_strategy = {
+		type = conquer
+		id = FIN
+		value = -200
+	}
+}
+
+cjc_sov_dont_claims_on_poland = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		country_exists = POL
+		date < 1941.6.1
+	}
+	abort = {
+		or = {
+			NOT = {
+				country_exists = POL
+			}
+			date > 1941.6.1
+		}
+	}
+
+	ai_strategy = {
+		type = antagonize
+		id = POL
+		value = -200
+	}
+	ai_strategy = {
+		type = conquer
+		id = POL
+		value = -200
+	}
+}
+
+SOV_cjc_AI_abandon_light_tank_plz = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_template_majority_unit = medium_armor
+		date > 1939.8.1
+		#has_global_flag = cjc_debug_flag
+	}
+	abort = {
+		always = no  # once we start we never go back to light armor
+	}
+
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_chassis
+		value = -100
+	}
+	
+}
+
+SOV_cjc_AI_upgrade_equipments_plz = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		num_of_military_factories > 100
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = production_upgrade_desire_offset
+		id = anti_air_equipment_3
+		value = 100
+	}
+	
+	ai_strategy = {
+		type = production_upgrade_desire_offset
+		id = anti_tank_equipment_3
+		value = 100
+	}
+	
+}
+
+SOV_halt_light_armor_production_in_transitioning = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_template_majority_unit = medium_armor
+		OR = {
+			has_equipment = { light_tank_chassis > 10 }
+			date > 1938.8.1
+		}
+	}
+	abort = {
+		always = no  # once we start we never go back to light armor
+	}
+
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = light_tank_chassis
+		value = -100
+	}
+	
+	ai_strategy = {
+		type = equipment_variant_production_factor
+		id = medium_tank_chassis
+		value = 50
+	}
+	
+	#ai_strategy = {
+	#	type = equipment_production_factor
+	#	id = artillery
+	#	value = -50 #downprio this for some more tanks
+	#}
+	
+}
+
+# 随机将大量装甲师堆在一起吃补给，别的地方都是薄弱填线师，是愚蠢的行为。
+SOV_aifc_linear_offence_strategy = {
+	allowed = { original_tag = SOV }
+	enable = {
+		date > 1940.1.1 #马上与苏联开战
+	}
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = force_concentration_factor
+		value = -200  #-100 Just don't
+	}
+}
+
+SOV_build_industrial_complex_first = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date < 1938.8.1
+		num_of_civilian_factories < 120
+	}
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = 999
+	}
+}
+
+SOV_cjc_dont_invite_plf_too_early = {
+	allowed = { 
+		original_tag = SOV
+	}
+	enable = {
+		JAP = {
+			is_in_faction_with = PRC
+		}
+		or = {
+			not = { is_in_faction_with = JAP }
+			not = { is_in_faction_with = PRC }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = alliance
+		id = "PRC"
+		value = -1000
+	}
+	ai_strategy = {
+		type = alliance
+		id = "JAP"
+		value = -1000
+	}
+}
+
+FER_home_land_is_safe = {
+	allowed = {
+		original_tag = FER
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = garrison
+		value = -50
+	}
+	
+}
+
+FER_finish_neighbor_first = {
+	allowed = {
+		original_tag = FER
+	}
+	enable = {
+		country_exists = MAN
+		has_war_with = MAN
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = MAN
+		value = 100
+	}
+	
+}
+
+FER_main_enemy_is_kmt = {
+	allowed = {
+		original_tag = FER
+	}
+	enable = {
+		not = { country_exists = MAN }
+		is_in_faction_with = PRC
+		has_war_with = CHI
+	}
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+		type = garrison
+		value = -50
+	}
+	
+	ai_strategy = {
+		type = front_unit_request
+		tag = CHI
+		value = 200
+	}
+	
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = "PRC"
+		value = 100
+	}
+	
+}
+
+SOV_cjc_dont_build_more_infantry_if_lack_many_guns = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_global_flag = cjc_test_flag
+		has_global_flag = cjc_debug_flag
+		has_war = yes
+		date > 1941.6.1
+		has_equipment = { infantry_equipment < 1 }
+	}
+
+	abort = {
+		has_equipment = { infantry_equipment > 30000 }
+	}
+
+
+	ai_strategy = { 
+		type = build_army
+		id = infantry
+		value = -5000
+	}
+}

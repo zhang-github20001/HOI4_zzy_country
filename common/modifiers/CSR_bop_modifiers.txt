@@ -1,0 +1,7 @@
+NKVD_bop_great_purge_modiffier = {
+	power_balance_weekly = 0.01
+}
+
+NKVD_bop_yezhov_modiffier = {
+	power_balance_weekly = 0.01
+}

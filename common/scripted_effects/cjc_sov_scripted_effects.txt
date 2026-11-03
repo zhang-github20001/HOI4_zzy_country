@@ -1,0 +1,806 @@
+sov_ai_build_army_infantry_50 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 50
+		}
+	}
+}
+
+sov_ai_build_army_infantry_100 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 100
+		}
+	}
+}
+
+sov_ai_build_army_infantry_200 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 200
+		}
+	}
+}
+
+sov_ai_build_army_infantry_1000 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 1000
+		}
+	}
+}
+
+sov_ai_build_army_infantry_3000 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 3000
+		}
+	}
+}
+
+sov_ai_build_army_armor_50 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 50
+		}
+	}
+}
+
+sov_ai_build_army_armor_100 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 100
+		}
+	}
+}
+
+sov_ai_build_army_armor_200 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 200
+		}
+	}
+}
+
+sov_ai_build_army_armor_500 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 500
+		}
+	}
+}
+
+sov_ai_build_army_armor_800 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 800
+		}
+	}
+}
+
+sov_ai_build_army_armor_1000 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 1000
+		}
+	}
+}
+
+sov_ai_build_army_standard_200_A = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 200
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 100
+		}
+	}
+}
+
+sov_ai_build_army_standard_200_B = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 200
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 70
+		}
+	}
+}
+
+sov_ai_build_army_standard_200_C = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 200
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 50
+		}
+	}
+}
+
+sov_ai_build_army_standard_300_A = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 300
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 150
+		}
+	}
+}
+
+sov_ai_build_army_standard_400_A = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 400
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 200
+		}
+	}
+}
+
+sov_ai_build_army_standard_400_B = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 400
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 100
+		}
+	}
+}
+
+sov_ai_build_army_standard_400_C = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 400
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 80
+		}
+	}
+}
+
+sov_ai_build_army_standard_600_A = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 600
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 300
+		}
+	}
+}
+
+sov_ai_build_army_standard_600_B = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 600
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 150
+		}
+	}
+}
+
+sov_ai_build_army_standard_600_C = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 600
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 100
+		}
+	}
+}
+
+sov_ai_build_army_standard_1000_A = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 1000
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 500
+		}
+	}
+}
+
+sov_ai_build_army_standard_1000_B = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 1000
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 250
+		}
+	}
+}
+
+sov_ai_build_army_standard_1000_C = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 1000
+		}
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 150
+		}
+	}
+}
+
+sov_ai_build_army_motorized_1 = {
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = motorized
+			value = 1
+		}
+	}
+}
+
+sov_ai_build_army_paratroopers_1 = { #苏联ai别造空降部队了
+	SOV = {
+		add_ai_strategy = {
+			type = build_army
+			id = paratroopers
+			value = 1
+		}
+	}
+}
+
+sov_get_reserved_force_type_1_effect = {
+	hidden_effect = {
+		division_template = {
+			name = "Reserved Force"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+			support = {
+				
+			}
+		}
+		random_owned_controlled_state = {
+			limit = { ROOT = { has_full_control_of_state = PREV } }
+			prioritize = { 252 }
+			if = {
+				limit = {
+					SOV = {
+						check_variable = { cjc_sov_war_prepare_var > 4 }
+					}
+				}
+				create_unit = {
+					division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0 start_equipment_factor = 0.7 start_manpower_factor = 0.7" 
+					owner = SOV
+					count = 200
+				}
+			}
+			else_if = {
+				limit = {
+					SOV = {
+						check_variable = { cjc_sov_war_prepare_var > 3 }
+					}
+				}
+				create_unit = {
+					division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0 start_equipment_factor = 0.7 start_manpower_factor = 0.7" 
+					owner = SOV
+					count = 160
+				}
+			}
+			else_if = {
+				limit = {
+					SOV = {
+						check_variable = { cjc_sov_war_prepare_var > 2 }
+					}
+				}
+				create_unit = {
+					division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0 start_equipment_factor = 0.7 start_manpower_factor = 0.7" 
+					owner = SOV
+					count = 120
+				}
+			}
+			else_if = {
+				limit = {
+					SOV = {
+						check_variable = { cjc_sov_war_prepare_var > 1 }
+					}
+				}
+				create_unit = {
+					division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0 start_equipment_factor = 0.7 start_manpower_factor = 0.7" 
+					owner = SOV
+					count = 80
+				}
+			}
+			else = {
+				create_unit = {
+					division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0 start_equipment_factor = 0.7 start_manpower_factor = 0.7" 
+					owner = SOV
+					count = 40
+				}
+			}
+			
+		}
+	}
+}
+
+sov_get_reserved_force_type_2_effect = {
+	hidden_effect = {
+		division_template = {
+			name = "Reserved Force"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = { ROOT = { has_full_control_of_state = PREV } }
+			prioritize = { 252 }
+			if = {
+				limit = {
+					SOV = {
+						check_variable = { cjc_sov_war_prepare_var > 4 }
+					}
+				}
+				create_unit = {
+					division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0 start_equipment_factor = 0.7 start_manpower_factor = 0.7" 
+					owner = SOV
+					count = 100
+				}
+			}
+			else_if = {
+				limit = {
+					SOV = {
+						check_variable = { cjc_sov_war_prepare_var > 3 }
+					}
+				}
+				create_unit = {
+					division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0 start_equipment_factor = 0.7 start_manpower_factor = 0.7" 
+					owner = SOV
+					count = 80
+				}
+			}
+			else_if = {
+				limit = {
+					SOV = {
+						check_variable = { cjc_sov_war_prepare_var > 2 }
+					}
+				}
+				create_unit = {
+					division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0 start_equipment_factor = 0.7 start_manpower_factor = 0.7" 
+					owner = SOV
+					count = 60
+				}
+			}
+			else_if = {
+				limit = {
+					SOV = {
+						check_variable = { cjc_sov_war_prepare_var > 1 }
+					}
+				}
+				create_unit = {
+					division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0 start_equipment_factor = 0.7 start_manpower_factor = 0.7" 
+					owner = SOV
+					count = 40
+				}
+			}
+			else = {
+				create_unit = {
+					division = "name = \"Reserved Force\" division_template = \"Reserved Force\" start_experience_factor = 0.0 start_equipment_factor = 0.7 start_manpower_factor = 0.7" 
+					owner = SOV
+					count = 20
+				}
+			}
+		}
+	}
+}
+
+cjc_sov_is_3_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "IS-3"
+			type = heavy_tank_chassis_3
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_cannon_3
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = additional_machine_guns
+				special_type_slot_3 = sloped_armor
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 13
+				tank_nsb_armor_upgrade = 15
+			}
+			# icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+			design_team = mio:SOV_kirov_organization
+		}
+		custom_effect_tooltip = cjc_will_use_kirov_as_tank_designer_tt
+	}
+	else = {
+		create_equipment_variant = {
+			name = "IS-3"
+			type = heavy_tank_chassis_3
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_cannon_3
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = additional_machine_guns
+				special_type_slot_3 = sloped_armor
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 13
+				tank_nsb_armor_upgrade = 15
+			}
+			# icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+		}
+	}
+}
+
+cjc_sov_is_4_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "IS-4"
+			type = heavy_tank_chassis_3
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_cannon_3
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = additional_machine_guns
+				special_type_slot_3 = sloped_armor
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 12
+				tank_nsb_armor_upgrade = 16
+			}
+			# icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+			design_team = mio:SOV_kirov_organization
+		}
+		custom_effect_tooltip = cjc_will_use_kirov_as_tank_designer_tt
+	}
+	else = {
+		create_equipment_variant = {
+			name = "IS-4"
+			type = heavy_tank_chassis_3
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_heavy_cannon_3
+				turret_type_slot = tank_heavy_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = additional_machine_guns
+				special_type_slot_3 = sloped_armor
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 12
+				tank_nsb_armor_upgrade = 16
+			}
+			# icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+		}
+	}
+}
+
+cjc_sov_t_44_design_effect = {
+	if = {
+		limit = {
+			has_dlc = "Arms Against Tyranny"
+		}
+		create_equipment_variant = {
+			name = "T-44/100"
+			type = medium_tank_chassis_3
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_high_velocity_cannon_2
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = additional_machine_guns
+				special_type_slot_3 = sloped_armor
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 15
+				tank_nsb_armor_upgrade = 14
+			}
+			design_team = mio:SOV_okmo_organization
+		}
+		custom_effect_tooltip = cjc_will_use_okmo_as_tank_designer_tt
+	}
+	else = {
+		create_equipment_variant = {
+			name = "T-44/100"
+			type = medium_tank_chassis_3
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_medium_cannon_2
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = additional_machine_guns
+				special_type_slot_3 = sloped_armor
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 15
+				tank_nsb_armor_upgrade = 14
+			}
+		}
+	}
+}
+
+cjc_sov_establish_the_far_eastern_front = { #远东战区
+    release_autonomy = { #放傀儡
+	    target = FER
+		autonomy_state = autonomy_puppet
+		freedom_level = 0.5
+	}
+
+	hidden_effect = { #远东设置新cosmetic_tag、添加地图外工厂、刷兵
+		FER = {
+		    set_politics = {
+			    ruling_party = communism
+			    elections_allowed = no
+		    }
+			set_popularities = {
+			    communism = 100
+			}
+			set_cosmetic_tag = FER_cjc_far_eastern_front
+			add_offsite_building = { type = industrial_complex level = 4 }
+			add_offsite_building = { type = arms_factory level = 6 }
+			inherit_technology = SOV
+			division_template = {
+				name = "Far Eastern Front"
+				is_locked = no
+				priority = 2
+				template_counter = 69
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 0 y = 3 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					artillery_brigade = { x = 3 y = 0 }
+					artillery_brigade = { x = 3 y = 1 }
+				}
+				regimental_support = {
+					fire_support = { x = 0 y = 0 }
+					fire_support = { x = 1 y = 0 }
+					fire_support = { x = 2 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+					artillery = { x = 0 y = 2 }
+				}
+			}
+			random_owned_controlled_state={ #首都刷12个10步2炮师
+				prioritize = { 408 }
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+				create_unit = {
+					division = "name = \"Soviet Far Eastern Red Army\" division_template = \"Far Eastern Front\" start_experience_factor = 0.7 start_equipment_factor = 1 start_manpower_factor = 1"
+					owner = FER
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 10000
+				producer = SOV
+			}
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 500 }
+		}
+	}
+
+	hidden_effect = { #独立
+	    set_autonomy = {
+            target = FER
+            autonomy_state = autonomy_free
+        }
+	}
+	
+	FER = { #加入日共或中共阵营
+        leave_faction = yes
+        if = {
+            limit = { 
+                PRC = {
+                    is_faction_leader = yes
+                }
+            }
+            PRC = {
+                add_to_faction = FER
+            }
+        }
+        else_if = {
+            limit = { 
+                JAP = {
+                    is_faction_leader = yes
+                }
+            }
+            JAP = {
+                add_to_faction = FER
+            }
+        }
+    }
+	hidden_effect = { #加入战争，向日共中共的敌人作战
+	    every_country = {
+			limit = {
+			    has_war_with = PRC
+				NOT = { has_government = communism }
+				NOT = { has_war_with = FER }
+			}
+			FER = { add_to_war = { targeted_alliance = PRC enemy = PREV hostility_reason = asked_to_join } }
+		}
+		every_country = {
+			limit = {
+			    has_war_with = JAP
+				NOT = { has_government = communism }
+				NOT = { has_war_with = FER }
+			}
+			FER = { add_to_war = { targeted_alliance = JAP enemy = PREV hostility_reason = asked_to_join } }
+		}
+	}
+}

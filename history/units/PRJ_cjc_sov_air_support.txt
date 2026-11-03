@@ -1,0 +1,10 @@
+air_wings = {
+
+	282 = {
+		fighter_equipment_1 = {		
+			owner = "JAP" 
+			amount = 100
+		}
+		name = "1. Soren Kokutai"
+	}
+}

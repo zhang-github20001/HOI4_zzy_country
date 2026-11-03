@@ -1,0 +1,712 @@
+GBR_Parliament_investors = {
+	if = {
+		limit = {
+			NOT = {
+				has_dynamic_modifier = { modifier = GBR_investors_dynamic_modifier }
+			}
+		}
+		add_dynamic_modifier = { modifier = GBR_investors_dynamic_modifier }
+	}
+	set_temp_variable = { GBR_investors_take_up_temp = num_of_civilian_factories }
+	divide_temp_variable = { GBR_investors_take_up_temp = 30 }
+	set_temp_variable = { GBR_investors_take_up_or_temp = GBR_investors_take_up_temp }
+	round_temp_variable = GBR_investors_take_up_or_temp
+	subtract_from_temp_variable = { GBR_investors_take_up_or_temp = GBR_investors_take_up_temp }
+	if = {
+		limit = {
+			check_variable = { GBR_investors_take_up_or_temp > 0 }
+		}
+		subtract_from_temp_variable = { GBR_investors_take_up_temp = 1 }
+	}
+	round_temp_variable = GBR_investors_take_up_temp
+	set_temp_variable = { GBR_investors_ind_temp = GBR_investors_take_up_temp }
+	set_temp_variable = { GBR_investors_arm_temp = GBR_investors_take_up_temp }
+	set_temp_variable = { GBR_investors_doc_temp = GBR_investors_take_up_temp }
+	add_to_temp_variable = { GBR_investors_ind_temp = GBR_investors_ind_more }
+	add_to_temp_variable = { GBR_investors_arm_temp = GBR_investors_arm_more }
+	add_to_temp_variable = { GBR_investors_doc_temp = GBR_investors_doc_more }
+	add_offsite_building = {
+		type = industrial_complex
+		level = GBR_investors_ind_temp
+	}
+	add_offsite_building = {
+		type = arms_factory
+		level = GBR_investors_arm_temp
+	}
+	add_offsite_building = {
+		type = dockyard
+		level = GBR_investors_doc_temp
+	}
+}
+GBR_Parliament_icon_frames = {
+	clamp_variable = {
+		var = GBR_lords_support
+		min = 0
+		max = GBR_lords_total
+	}
+	set_variable = { GBR_lords_percent = GBR_lords_support }
+	divide_variable = { GBR_lords_percent = GBR_lords_total }
+	set_temp_variable = { GBR_lords_temp = GBR_lords_percent }
+	multiply_temp_variable = { GBR_lords_temp = 21 }
+	if = {
+		limit = {
+			check_variable = { GBR_lords_temp > 0 }
+		}
+		clamp_temp_variable = {
+			var = GBR_lords_temp
+			min = 1
+			max = 21
+		}
+	}
+	else_if = {
+		set_temp_variable = {
+			GBR_lords_temp = 1
+		}
+	}
+	set_variable = { GBR_lords_icon_frame = GBR_lords_temp }
+	set_variable = { GBR_parliament_lords_dynamic_modifier = GBR_lords_temp }
+	divide_variable = { GBR_parliament_lords_dynamic_modifier = 84 }
+	subtract_from_variable = { GBR_parliament_lords_dynamic_modifier = 0.1 }
+	clamp_variable = {
+		var = GBR_commons_support
+		min = 0
+		max = GBR_commons_total
+	}
+	set_variable = { GBR_commons_percent = GBR_commons_support }
+	divide_variable = { GBR_commons_percent = GBR_commons_total }
+	set_temp_variable = { GBR_commons_temp = GBR_commons_percent }
+	multiply_temp_variable = { GBR_commons_temp = 21 }
+	if = {
+		limit = {
+			check_variable = { GBR_commons_temp > 0 }
+		}
+		clamp_temp_variable = {
+			var = GBR_commons_temp
+			min = 1
+			max = 21
+		}
+	}
+	else_if = {
+		set_temp_variable = { GBR_commons_temp = 1 }
+	}
+	set_variable = { GBR_commons_icon_frame = GBR_commons_temp }
+	set_variable = { GBR_parliament_commons_dynamic_modifier = GBR_commons_temp }
+	divide_variable = { GBR_parliament_commons_dynamic_modifier = -84 }
+	add_to_variable = { GBR_parliament_commons_dynamic_modifier = 0.1 }
+}
+GBR_Parliament_dynamic_loyalty_frames = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = GBR_Parliament_BAN }
+		}
+		set_temp_variable = { GBR_eng_loyalty_temp = GBR_eng_loyalty }
+		add_to_temp_variable = { GBR_loyalty_temp = GBR_eng_loyalty_temp }
+		clamp_variable = {
+			var = GBR_eng_loyalty
+			min = 0
+			max = 1
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_wls
+			NOT = { has_country_flag = GBR_Parliament_BAN }
+		}
+		set_temp_variable = { GBR_wls_loyalty_temp = GBR_wls_loyalty }
+		subtract_from_temp_variable = { GBR_wls_loyalty_temp = 0.5 }
+		set_variable = { GBR_wls_loyalty_dynamic_modifier = GBR_wls_loyalty_temp }
+		divide_variable = { GBR_wls_loyalty_dynamic_modifier = 2 }
+		add_to_temp_variable = { GBR_loyalty_temp = GBR_wls_loyalty_temp }
+		clamp_variable = {
+			var = GBR_wls_loyalty
+			min = 0
+			max = 1
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_sco
+			NOT = { has_country_flag = GBR_Parliament_BAN }
+		}
+		set_temp_variable = { GBR_sco_loyalty_temp = GBR_sco_loyalty }
+		subtract_from_temp_variable = { GBR_sco_loyalty_temp = 0.5 }
+		set_variable = { GBR_sco_loyalty_dynamic_modifier = GBR_sco_loyalty_temp }
+		divide_variable = { GBR_sco_loyalty_dynamic_modifier = 2 }
+		add_to_temp_variable = { GBR_loyalty_temp = GBR_sco_loyalty_temp }
+		clamp_variable = {
+			var = GBR_sco_loyalty
+			min = 0
+			max = 1
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_nir
+			NOT = { has_country_flag = GBR_Parliament_BAN }
+		}
+		set_temp_variable = { GBR_nir_loyalty_temp = GBR_nir_loyalty }
+		subtract_from_temp_variable = { GBR_nir_loyalty_temp = 0.5 }
+		set_variable = { GBR_nir_loyalty_dynamic_modifier = GBR_nir_loyalty_temp }
+		divide_variable = { GBR_nir_loyalty_dynamic_modifier = 2 }
+		add_to_temp_variable = { GBR_loyalty_temp = GBR_nir_loyalty_temp }
+		clamp_variable = {
+			var = GBR_nir_loyalty
+			min = 0
+			max = 1
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_ire
+			NOT = { has_country_flag = GBR_Parliament_BAN }
+		}
+		set_temp_variable = { GBR_ire_loyalty_temp = GBR_ire_loyalty }
+		subtract_from_temp_variable = { GBR_ire_loyalty_temp = 0.5 }
+		set_variable = { GBR_ire_loyalty_dynamic_modifier = GBR_ire_loyalty_temp }
+		divide_variable = { GBR_ire_loyalty_dynamic_modifier = 2 }
+		add_to_temp_variable = { GBR_loyalty_temp = GBR_ire_loyalty_temp }
+		clamp_variable = {
+			var = GBR_ire_loyalty
+			min = 0
+			max = 1
+		}
+	}
+	set_variable = { GBR_parliament_loyalty_dynamic_modifier = GBR_loyalty_temp }
+	divide_variable = { GBR_parliament_loyalty_dynamic_modifier = 10 }
+	if = {
+		limit = {
+			check_variable = { GBR_loyalty_temp > 2 }
+		}
+		set_variable = { GBR_parliament_better_dynamic_modifier = 0.001 }
+	}
+	else_if = {
+		clear_variable = GBR_parliament_better_dynamic_modifier
+	}
+}
+GBR_Parliament_dynamic_popularity_all = {
+	if = {
+		limit = {
+			check_variable = { GBR_eng_popularity > 1 }
+		}
+		clamp_variable = {
+			var = GBR_eng_popularity
+			min = 0
+			max = 1
+		}
+		clear_variable = GBR_wls_popularity
+		clear_variable = GBR_sco_popularity
+		clear_variable = GBR_nir_popularity
+		clear_variable = GBR_ire_popularity
+	}
+	else_if = {
+		limit = {
+			check_variable = { GBR_wls_popularity > 1 }
+		}
+		clamp_variable = {
+			var = GBR_wls_popularity
+			min = 0
+			max = 1
+		}
+		clear_variable = GBR_eng_popularity
+		clear_variable = GBR_sco_popularity
+		clear_variable = GBR_nir_popularity
+		clear_variable = GBR_ire_popularity
+	}
+	else_if = {
+		limit = {
+			check_variable = { GBR_sco_popularity > 1 }
+		}
+		clamp_variable = {
+			var = GBR_sco_popularity
+			min = 0
+			max = 1
+		}
+		clear_variable = GBR_eng_popularity
+		clear_variable = GBR_wls_popularity
+		clear_variable = GBR_nir_popularity
+		clear_variable = GBR_ire_popularity
+	}
+	else_if = {
+		limit = {
+			check_variable = { GBR_nir_popularity > 1 }
+		}
+		clamp_variable = {
+			var = GBR_nir_popularity
+			min = 0
+			max = 1
+		}
+		clear_variable = GBR_eng_popularity
+		clear_variable = GBR_wls_popularity
+		clear_variable = GBR_sco_popularity
+		clear_variable = GBR_ire_popularity
+	}
+	else_if = {
+		limit = {
+			check_variable = { GBR_ire_popularity > 1 }
+		}
+		clamp_variable = {
+			var = GBR_ire_popularity
+			min = 0
+			max = 1
+		}
+		clear_variable = GBR_eng_popularity
+		clear_variable = GBR_wls_popularity
+		clear_variable = GBR_sco_popularity
+		clear_variable = GBR_nir_popularity
+	}
+	if = {
+		limit = {
+			AND = {
+				check_variable = { GBR_eng_popularity < 0 }
+				NOT = {
+					check_variable = { GBR_eng_popularity = 0 }
+				}
+			}
+		}
+		clear_variable = GBR_eng_popularity
+	}
+	if = {
+		limit = {
+			AND = {
+				check_variable = { GBR_wls_popularity < 0 }
+				NOT = {
+					check_variable = { GBR_wls_popularity = 0 }
+				}
+			}
+		}
+		clear_variable = GBR_wls_popularity
+	}
+	if = {
+		limit = {
+			AND = {
+				check_variable = { GBR_sco_popularity < 0 }
+				NOT = {
+					check_variable = { GBR_sco_popularity = 0 }
+				}
+			}
+		}
+		clear_variable = GBR_sco_popularity
+	}
+	if = {
+		limit = {
+			AND = {
+				check_variable = { GBR_nir_popularity < 0 }
+				NOT = {
+					check_variable = { GBR_nir_popularity = 0 }
+				}
+			}
+		}
+		clear_variable = GBR_nir_popularity
+	}
+	if = {
+		limit = {
+			AND = {
+				check_variable = { GBR_ire_popularity < 0 }
+				NOT = {
+					check_variable = { GBR_ire_popularity = 0 }
+				}
+			}
+		}
+		clear_variable = GBR_ire_popularity
+	}
+	set_variable = { GBR_parliament_popularity_dynamic_modifier = GBR_eng_popularity }
+	divide_variable = { GBR_parliament_popularity_dynamic_modifier = 2 }
+	subtract_from_variable = { GBR_parliament_popularity_dynamic_modifier = 0.3 }
+	set_variable = { GBR_wls_popularity_dynamic_modifier = GBR_wls_popularity }
+	divide_variable = { GBR_wls_popularity_dynamic_modifier = 2 }
+	set_variable = { GBR_sco_popularity_dynamic_modifier = GBR_sco_popularity }
+	divide_variable = { GBR_sco_popularity_dynamic_modifier = 2 }
+	set_variable = { GBR_nir_popularity_dynamic_modifier = GBR_nir_popularity }
+	divide_variable = { GBR_nir_popularity_dynamic_modifier = 2 }
+	set_variable = { GBR_ire_popularity_dynamic_modifier = GBR_ire_popularity }
+	divide_variable = { GBR_ire_popularity_dynamic_modifier = 2 }
+}
+GBR_Parliament_dynamic_popularity_frames = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = GBR_Parliament_BAN }
+		}
+		add_to_temp_variable = { GBR_all_popularity_temp = GBR_eng_popularity }
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_wls
+			NOT = { has_country_flag = GBR_Parliament_BAN }
+		}
+		add_to_temp_variable = { GBR_popularity_assign_temp = 1 }
+		add_to_temp_variable = { GBR_all_popularity_temp = GBR_wls_popularity }
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_sco
+			NOT = { has_country_flag = GBR_Parliament_BAN }
+		}
+		add_to_temp_variable = { GBR_popularity_assign_temp = 1 }
+		add_to_temp_variable = { GBR_all_popularity_temp = GBR_sco_popularity }
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_nir
+			NOT = { has_country_flag = GBR_Parliament_BAN }
+		}
+		add_to_temp_variable = { GBR_popularity_assign_temp = 1 }
+		add_to_temp_variable = { GBR_all_popularity_temp = GBR_nir_popularity }
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_ire
+			NOT = { has_country_flag = GBR_Parliament_BAN }
+		}
+		add_to_temp_variable = { GBR_popularity_assign_temp = 1 }
+		add_to_temp_variable = { GBR_all_popularity_temp = GBR_ire_popularity }
+	}
+	if = {
+		limit = {
+			NOT = {
+				check_variable = { GBR_change_eng_popularity = 0 }
+				has_country_flag = GBR_Parliament_BAN
+			}
+		}
+		add_to_variable = { GBR_eng_popularity = GBR_change_eng_popularity }
+		add_to_temp_variable = { GBR_all_popularity_temp = GBR_change_eng_popularity }
+		subtract_from_temp_variable = { GBR_all_popularity_temp = 1 }
+		divide_temp_variable = { GBR_all_popularity_temp = GBR_popularity_assign_temp }
+		clear_variable = GBR_change_eng_popularity
+		if = {
+			limit = {
+				has_country_flag = GBR_union_wls
+			}
+			subtract_from_variable = { GBR_wls_popularity = GBR_all_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_sco
+			}
+			subtract_from_variable = { GBR_sco_popularity = GBR_all_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_nir
+			}
+			subtract_from_variable = { GBR_nir_popularity = GBR_all_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_ire
+			}
+			subtract_from_variable = { GBR_ire_popularity = GBR_all_popularity_temp }
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				check_variable = { GBR_change_wls_popularity = 0 }
+			}
+		}
+		add_to_variable = { GBR_wls_popularity = GBR_change_wls_popularity }
+		add_to_temp_variable = { GBR_all_popularity_temp = GBR_change_wls_popularity }
+		subtract_from_temp_variable = { GBR_all_popularity_temp = 1 }
+		divide_temp_variable = { GBR_all_popularity_temp = GBR_popularity_assign_temp }
+		clear_variable = GBR_change_wls_popularity
+		subtract_from_variable = { GBR_eng_popularity = GBR_all_popularity_temp }
+		if = {
+			limit = {
+				has_country_flag = GBR_union_sco
+			}
+			subtract_from_variable = { GBR_sco_popularity = GBR_all_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_nir
+			}
+			subtract_from_variable = { GBR_nir_popularity = GBR_all_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_ire
+			}
+			subtract_from_variable = { GBR_ire_popularity = GBR_all_popularity_temp }
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				check_variable = { GBR_change_sco_popularity = 0 }
+				has_country_flag = GBR_Parliament_BAN
+			}
+		}
+		add_to_variable = { GBR_sco_popularity = GBR_change_sco_popularity }
+		add_to_temp_variable = { GBR_all_popularity_temp = GBR_change_sco_popularity }
+		subtract_from_temp_variable = { GBR_all_popularity_temp = 1 }
+		divide_temp_variable = { GBR_all_popularity_temp = GBR_popularity_assign_temp }
+		clear_variable = GBR_change_sco_popularity
+		subtract_from_variable = { GBR_eng_popularity = GBR_all_popularity_temp }
+		if = {
+			limit = {
+				has_country_flag = GBR_union_wls
+			}
+			subtract_from_variable = { GBR_wls_popularity = GBR_all_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_nir
+			}
+			subtract_from_variable = { GBR_nir_popularity = GBR_all_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_ire
+			}
+			subtract_from_variable = { GBR_ire_popularity = GBR_all_popularity_temp }
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				check_variable = { GBR_change_nir_popularity = 0 }
+				has_country_flag = GBR_Parliament_BAN
+			}
+		}
+		add_to_variable = { GBR_nir_popularity = GBR_change_nir_popularity }
+		add_to_temp_variable = { GBR_all_popularity_temp = GBR_change_nir_popularity }
+		subtract_from_temp_variable = { GBR_all_popularity_temp = 1 }
+		divide_temp_variable = { GBR_all_popularity_temp = GBR_popularity_assign_temp }
+		clear_variable = GBR_change_nir_popularity
+		subtract_from_variable = { GBR_eng_popularity = GBR_all_popularity_temp }
+		if = {
+			limit = {
+				has_country_flag = GBR_union_wls
+			}
+			subtract_from_variable = { GBR_wls_popularity = GBR_all_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_sco
+			}
+			subtract_from_variable = { GBR_sco_popularity = GBR_all_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_ire
+			}
+			subtract_from_variable = { GBR_ire_popularity = GBR_all_popularity_temp }
+		}
+	}
+	if = {
+		limit = {
+			NOT = {
+				check_variable = { GBR_change_ire_popularity = 0 }
+				has_country_flag = GBR_Parliament_BAN
+			}
+		}
+		add_to_variable = { GBR_ire_popularity = GBR_change_ire_popularity }
+		add_to_temp_variable = { GBR_all_popularity_temp = GBR_change_ire_popularity }
+		subtract_from_temp_variable = { GBR_all_popularity_temp = 1 }
+		divide_temp_variable = { GBR_all_popularity_temp = GBR_popularity_assign_temp }
+		clear_variable = GBR_change_ire_popularity
+		subtract_from_variable = { GBR_eng_popularity = GBR_all_popularity_temp }
+		if = {
+			limit = {
+				has_country_flag = GBR_union_wls
+			}
+			subtract_from_variable = { GBR_ire_popularity = GBR_wls_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_sco
+			}
+			subtract_from_variable = { GBR_sco_popularity = GBR_all_popularity_temp }
+		}
+		if = {
+			limit = {
+				has_country_flag = GBR_union_nir
+			}
+			subtract_from_variable = { GBR_nir_popularity = GBR_all_popularity_temp }
+		}
+	}
+	GBR_Parliament_dynamic_popularity_all = yes
+}
+GBR_Parliament_BAN_ON = {
+	set_country_flag = GBR_Parliament_BAN
+	remove_dynamic_modifier = {
+		modifier = GBR_parliament_dynamic_modifier
+	}
+	every_owned_state = {
+		remove_dynamic_modifier = {
+			modifier = GBR_wls_decentralization_dynamic_modifier
+		}
+		remove_dynamic_modifier = {
+			modifier = GBR_sco_decentralization_dynamic_modifier
+		}
+		remove_dynamic_modifier = {
+			modifier = GBR_nir_decentralization_dynamic_modifier
+		}
+		remove_dynamic_modifier = {
+			modifier = GBR_ire_decentralization_dynamic_modifier
+		}
+	}
+}
+GBR_Parliament_BAN_OFF = {
+	clr_country_flag = GBR_Parliament_BAN
+	if = {
+		limit = {
+			has_dynamic_modifier = { modifier = GBR_investors_dynamic_modifier }
+		}
+		remove_dynamic_modifier = { modifier = GBR_investors_dynamic_modifier }
+	}
+	add_dynamic_modifier = { modifier = GBR_parliament_dynamic_modifier }
+	if = {
+		limit = {
+			has_country_flag = GBR_union_wls
+		}
+		every_owned_state = {
+			if = {
+				limit = {
+					is_fully_controlled_by = ENG
+					is_core_of = WLS
+				}
+				add_dynamic_modifier = {
+					modifier = GBR_wls_decentralization_dynamic_modifier
+					scope = ENG
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_sco
+		}
+		every_owned_state = {
+			if = {
+				limit = {
+					is_fully_controlled_by = ENG
+					is_core_of = SCO
+				}
+				add_dynamic_modifier = {
+					modifier = GBR_sco_decentralization_dynamic_modifier
+					scope = ENG
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_nir
+		}
+		every_owned_state = {
+			if = {
+				limit = {
+					is_fully_controlled_by = ENG
+					is_core_of = NIR
+				}
+				add_dynamic_modifier = {
+					modifier = GBR_nir_decentralization_dynamic_modifier
+					scope = ENG
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = GBR_union_ire
+		}
+		every_owned_state = {
+			if = {
+				limit = {
+					is_fully_controlled_by = ENG
+					is_core_of = IRE
+					NOT = { is_core_of = NIR }
+				}
+				add_dynamic_modifier = {
+					modifier = GBR_ire_decentralization_dynamic_modifier
+					scope = ENG
+				}
+			}
+		}
+	}
+}
+GBR_Parliament_OFF_wls = {
+	clr_country_flag = GBR_union_wls
+	every_owned_state = {
+		remove_dynamic_modifier = { modifier = GBR_wls_decentralization_dynamic_modifier }
+	}
+}
+GBR_Parliament_ON_wls = {
+	set_country_flag = GBR_union_wls
+	every_owned_state = {
+		if = {
+			limit = {
+				is_fully_controlled_by = ENG
+				is_core_of = WLS
+			}
+			add_dynamic_modifier = {
+				modifier = GBR_wls_decentralization_dynamic_modifier
+				scope = ENG
+			}
+		}
+	}
+}
+GBR_Parliament_OFF_sco = {
+	clr_country_flag = GBR_union_sco
+	every_owned_state = {
+		remove_dynamic_modifier = { modifier = GBR_sco_decentralization_dynamic_modifier }
+	}
+}
+GBR_Parliament_ON_sco = {
+	set_country_flag = GBR_union_sco
+	every_owned_state = {
+		if = {
+			limit = {
+				is_fully_controlled_by = ENG
+				is_core_of = SCO
+			}
+			add_dynamic_modifier = {
+				modifier = GBR_sco_decentralization_dynamic_modifier
+				scope = ENG
+			}
+		}
+	}
+}
+GBR_Parliament_OFF_nir = {
+	clr_country_flag = GBR_union_nir
+	every_owned_state = {
+		remove_dynamic_modifier = { modifier = GBR_nir_decentralization_dynamic_modifier }
+	}
+}
+GBR_Parliament_ON_nir = {
+	set_country_flag = GBR_union_nir
+	every_owned_state = {
+		if = {
+			limit = {
+				is_fully_controlled_by = ENG
+				is_core_of = NIR
+			}
+			add_dynamic_modifier = {
+				modifier = GBR_nir_decentralization_dynamic_modifier
+				scope = ENG
+			}
+		}
+	}
+}
+GBR_Parliament_OFF_ire = {
+	clr_country_flag = GBR_union_ire
+	every_owned_state = {
+		remove_dynamic_modifier = { modifier = GBR_ire_decentralization_dynamic_modifier }
+	}
+}
+GBR_Parliament_ON_ire = {
+	set_country_flag = GBR_union_ire
+	every_owned_state = {
+		if = {
+			limit = {
+				is_fully_controlled_by = ENG
+				is_core_of = IRE
+				NOT = { is_core_of = NIR }
+			}
+			add_dynamic_modifier = {
+				modifier = GBR_ire_decentralization_dynamic_modifier
+				scope = ENG
+			}
+		}
+	}
+}

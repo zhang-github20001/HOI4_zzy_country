@@ -1,0 +1,26 @@
+SOV = {
+	generate_character = {
+		token_base = SOV_mihayier_yiliqi_keshijin
+		name = SOV_mihayier_yiliqi_keshijin
+		portraits = {
+			army = {
+				large = GFX_portrait_SOV_mihayier_keliqi_keshijin
+			}
+		}
+		scientist = {
+
+			traits = { scientist_trait_armored_specialist scientist_trait_gifted_engineer }
+
+			skills = {
+				specialization_land = 2
+			}
+
+			visible = {
+				owner = {
+					has_completed_focus = SOV_pc_of_mechanical_engineering
+				}
+			}
+		}
+	}
+
+}

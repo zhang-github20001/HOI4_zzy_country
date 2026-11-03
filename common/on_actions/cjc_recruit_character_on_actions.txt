@@ -1,0 +1,226 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			
+			GUA = {
+				set_portraits = {
+					character = GUA_Jacobo_Arbenz_Guzman
+					civilian = {
+						large = "gfx/leaders/Dom/Portrait_GUA_jacobo_arbenz_guzman.dds"
+					}
+				}
+				set_portraits = {
+					character = GUA_jorge_torriello_garrido
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_jorge_torriello_garrido
+					name = GUA_council_of_navy_chief_decisive_battle
+				}
+				set_portraits = {
+					character = GUA_carlos_diaz_de_leon
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_carlos_diaz_de_leon
+					name = GUA_council_of_army_armored
+				}
+				remove_trait = {						#！！！！！！
+					character = GUA_carlos_diaz_de_leon
+					slot = high_command
+					trait = army_infantry_2
+				}
+				add_trait = {						#！！！！！！
+					character = GUA_carlos_diaz_de_leon
+					slot = high_command
+					trait = army_armored_2
+				}
+				set_portraits = {
+					character = GUA_jacopo_arbenz_guzman
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_jacopo_arbenz_guzman
+					name = GUA_council_of_army_chief_offensive
+				}
+				set_portraits = {
+					character = GUA_w_tesch_orlando
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_w_tesch_orlando
+					name = GUA_council_of_naval_theorist
+				}
+				set_portraits = {
+					character = GUA_r_buenaventure_pineda
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_r_buenaventure_pineda
+					name = GUA_council_of_air_chief_ground_support
+				}
+				set_portraits = {
+					character = GUA_tomas_mendoza_urribe
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_tomas_mendoza_urribe
+					name = GUA_council_of_navy_chief_commerce_raiding
+				}
+				set_portraits = {
+					character = GUA_miguel_garcia_granados
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_miguel_garcia_granados
+					name = GUA_council_of_air_strategic_bombing
+				}
+				set_portraits = {
+					character = GUA_jose_ezuira_abel
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_jose_ezuira_abel
+					name = GUA_council_of_navy_fleet_logistics
+				}
+				set_portraits = {
+					character = GUA_m_ydigaras_fuentes
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_m_ydigaras_fuentes
+					name = GUA_council_of_military_theorist
+				}
+				set_portraits = {
+					character = GUA_federico_ponce_vaides
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_federico_ponce_vaides
+					name = GUA_council_of_council_of_theorists
+				}
+				set_portraits = {
+					character = GUA_manuel_orellana
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_manuel_orellana
+					name = GUA_council_of_army_entrenchment
+				}
+				set_portraits = {
+					character = GUA_francisco_javier_arana
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_francisco_javier_arana
+					name = GUA_council_of_air_chief_reform
+				}
+				set_portraits = {
+					character = GUA_juan_arevalo_bermejo
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_juan_arevalo_bermejo
+					name = GUA_council_of_war_industrialist
+				}
+				set_portraits = {
+					character = GUA_eduardo_villagran_ariza
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_eduardo_villagran_ariza
+					name = GUA_council_of_smooth_talking_charmer
+				}
+				set_portraits = {
+					character = GUA_manuel_arroyo
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = GUA_manuel_arroyo
+					name = GUA_council_of_quartermaster_general
+				}
+				set_portraits = {
+					character = generic_communist_revolutionary
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = generic_communist_revolutionary
+					name = GUA_council_of_generic_communist_revolutionary
+				}
+				set_portraits = {
+					character = generic_head_of_intelligence
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = generic_head_of_intelligence
+					name = GUA_council_of_generic_head_of_intelligence
+				}
+				set_portraits = {
+					character = generic_democratic_reformer
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = generic_democratic_reformer
+					name = GUA_council_of_generic_democratic_reformer
+				}
+				add_trait = {						#！！！！！！
+					character = generic_democratic_reformer
+					slot = political_advisor
+					trait = Dom_trait_NIC_USA
+				}
+				set_portraits = {
+					character = generic_fascist_demagogue
+					army = {
+						small="GFX_idea_SPR_anarchist_council"
+					}
+				}
+				set_character_name = {
+					character = generic_fascist_demagogue
+					name = GUA_council_of_generic_fascist_demagogue
+				}
+				add_trait = {						#！！！！！！
+					character = generic_fascist_demagogue
+					slot = political_advisor
+					trait = Dom_trait_NIC_GER
+				}
+				
+			}
+		}
+	}
+}

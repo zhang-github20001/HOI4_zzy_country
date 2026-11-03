@@ -1,0 +1,186 @@
+prc_ai_build_army_infantry_50 = { #三马开打
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 50
+		}
+	}
+}
+
+prc_ai_build_army_infantry_100 = { #晋系开打
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 100
+		}
+	}
+}
+
+prc_ai_build_army_infantry_200 = { #人民解放军 - 解放战争
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 200
+		}
+	}
+}
+
+prc_ai_build_army_infantry_1000 = { #标准步兵师编制
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 1000
+		}
+	}
+}
+
+prc_ai_build_army_infantry_3000 = { #第一波装甲师
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = infantry
+			value = 3000
+		}
+	}
+}
+
+prc_ai_build_army_armor_50 = {
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 50
+		}
+	}
+}
+
+prc_ai_build_army_armor_100 = {
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 100
+		}
+	}
+}
+
+prc_ai_build_army_armor_200 = {
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 200
+		}
+	}
+}
+
+prc_ai_build_army_armor_500 = { #工业提升增加装甲师
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 500
+		}
+	}
+}
+
+prc_ai_build_army_armor_800 = {
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 800
+		}
+	}
+}
+
+prc_ai_build_army_armor_1000 = { #第一波装甲师
+	PRC = {
+		add_ai_strategy = {
+			type = build_army
+			id = armor
+			value = 1000
+		}
+	}
+}
+
+#Important to put LOWEST first
+PRC_low_popular_support_level_down_cjc = {
+	if = {
+		limit = { has_idea = PRC_low_popular_support_1_cjc }
+		#Makes the tooltip clearer if player looks at the effect early in the game
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = PRC_low_popular_support_2_cjc
+				add_idea = PRC_low_popular_support_1_cjc
+			}
+		}
+		hidden_effect = { remove_ideas = PRC_low_popular_support_1_cjc }
+	}
+	if = {
+		limit = { has_idea = PRC_low_popular_support_2_cjc }
+		swap_ideas = {
+			remove_idea = PRC_low_popular_support_2_cjc
+			add_idea = PRC_low_popular_support_1_cjc
+		}
+	}
+	if = {
+		limit = { has_idea = PRC_low_popular_support_3_cjc }
+		swap_ideas = {
+			remove_idea = PRC_low_popular_support_3_cjc
+			add_idea = PRC_low_popular_support_2_cjc
+		}
+	}
+	if = {
+		limit = { has_idea = PRC_low_popular_support_4_cjc }
+		swap_ideas = {
+			remove_idea = PRC_low_popular_support_4_cjc
+			add_idea = PRC_low_popular_support_3_cjc
+		}
+	}
+	if = {
+		limit = { has_idea = PRC_low_popular_support_5_cjc }
+		swap_ideas = {
+			remove_idea = PRC_low_popular_support_5_cjc
+			add_idea = PRC_low_popular_support_4_cjc
+		}
+	}
+}
+
+#prc_start_border_war_621 = { #边境冲突——察哈尔向绥远
+#	start_border_war = {
+#		change_state_after_war = no #建议写为胜利/失败后触发事件决定地区归属变化
+#		combat_width = 180 #战斗的战宽（建议写为tg六个师的宽度）
+#		attacker = {
+#		    state = 611 #察哈尔
+#			num_provinces = 2
+#		    on_win = cjc_prc_border_conflict.1  #tg胜利/失败后的事件
+#			on_lose = cjc_prc_border_conflict.2
+#			# on_cancel = 
+#			leader_score = { #优先让高等级的将领带兵
+#				base = 1
+#				modifier = {
+#				    skill > 2
+#				    factor = 5
+#				}
+#				modifier = {
+#				    skill > 3
+#				    factor = 10
+#				}
+#			}
+#			dig_in_factor = 0
+#			terrain_factor = 0
+#		}	
+#		defender = {
+#			state = 621 #绥远
+#			num_provinces = 2
+#			on_win = cjc_prc_border_conflict.4 #阎老西胜利/失败后的事件
+#			on_lose = cjc_prc_border_conflict.3
+#			# on_cancel = 
+#		}
+#	}
+#}

@@ -3,4 +3,4 @@ tags={
 	"Balance"
 }
 name="zzy_rigong"
-supported_version="1.16.0"
+supported_version="1.19.4.1.99a5(f584)"

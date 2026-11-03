@@ -1,0 +1,509 @@
+
+add_namespace = ENG_New_event
+
+news_event = {
+	id = ENG_New_event.1
+	title = ENG_New_event.1.t
+	desc =ENG_New_event.1.d
+	picture = GFX_ENG_New_event_1
+	
+	major = yes
+	
+	trigger = {
+		ENG = { is_in_faction_with = FRA }
+		785 = { is_controlled_by = GER }
+		785 = { is_owned_by = FRA }
+		FRA = { has_war_with = GER }
+		NOT = { has_global_flag = ENG_New_event.1.flag }
+	}
+	
+	immediate = {
+		set_global_flag = ENG_New_event.1.flag
+	}
+	
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = ENG_New_event.1.a
+		trigger = {
+			TAG = ENG
+			TAG = CAN
+			TAG = SAF
+			TAG = RAJ
+			TAG = MAL
+			TAG = AST
+			TAG = NZL
+		}
+	}
+
+	option = {
+		name = ENG_New_event.1.b
+		trigger = {
+			NOT = {
+				TAG = ENG
+				TAG = CAN
+				TAG = SAF
+				TAG = RAJ
+				TAG = MAL
+				TAG = AST
+				TAG = NZL
+			}
+		}
+	}
+}
+
+news_event = {
+	id = ENG_New_event.2
+	title = ENG_New_event.2.t
+	desc =ENG_New_event.2.d
+	picture = GFX_ENG_New_event_2
+	
+	major = yes
+	#fire_only_once = yes
+	is_triggered_only = yes
+	
+	immediate = {
+		set_global_flag = ENG_New_event.2.flag
+	}
+	
+	#mean_time_to_happen = {
+	#	days = 2
+	#}
+	
+	option = {
+		name = ENG_New_event.2.a
+		trigger = {
+			TAG = ENG
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = ENG_New_event.2.b
+		trigger = {
+			TAG = CAN
+			TAG = SAF
+			TAG = RAJ
+			TAG = MAL
+			TAG = AST
+			TAG = NZL
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+
+	option = {
+		name = ENG_New_event.2.c
+		trigger = {
+			NOT = {
+				TAG = ENG
+				TAG = CAN
+				TAG = SAF
+				TAG = RAJ
+				TAG = MAL
+				TAG = AST
+				TAG = NZL
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+news_event = {
+	id =  ENG_New_event.3
+	title = ENG_New_event.3.t
+	desc = ENG_New_event.3.d
+	picture = GFX_news_event_003
+
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name =  ENG_New_event.3.a
+	}
+
+}
+
+news_event = {
+	id =  ENG_New_event.4
+	title = ENG_New_event.4.t
+	desc = ENG_New_event.4.d
+	picture = GFX_news_event_fighters
+
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		ENG = {
+			is_in_faction_with = FRA
+			has_war_with = GER
+	    }
+		FRA = { has_capitulated = yes }
+		NOT = { has_global_flag = ENG_New_event.4.flag }
+		date > 1940.7.10
+	}
+
+	immediate = {
+		set_global_flag = ENG_New_event.4.flag
+	}
+	
+	option = {
+		name =  ENG_New_event.4.a
+		trigger = {
+			NOT = { TAG = GER }
+		}
+	}
+
+	option = {
+		name =  ENG_New_event.4.b
+		trigger = {
+			TAG = GER
+		}
+	}
+
+}
+
+news_event = {
+	id =  ENG_New_event.5
+	title = ENG_New_event.5.t
+	desc = ENG_New_event.5.d
+	picture = GFX_news_event_canada_treaty
+
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		ENG = {
+			is_in_faction_with = FRA
+			is_in_faction_with = USA
+			has_war_with = GER
+			has_war_with = JAP
+	    }
+		CHI = {
+			has_war_with = JAP
+		}
+		SOV = {
+			has_war_with = GER
+		}
+		NOT = { has_global_flag = ENG_New_event.5.flag }
+		date > 1942.2.1
+	}
+
+	immediate = {
+		set_global_flag = ENG_New_event.5.flag
+	}
+	
+	option = {
+		name =  ENG_New_event.5.a
+		trigger = {
+			NOT = { TAG = GER }
+		}
+	}
+
+	option = {
+		name =  ENG_New_event.5.b
+		trigger = {
+			TAG = GER
+		}
+	}
+
+}
+
+news_event = {
+	id =  ENG_New_event.6
+	title = ENG_New_event.6.t
+	desc = ENG_New_event.6.d
+	picture = GFX_news_event_churchill_degaulle
+
+	major = yes
+	fire_only_once = yes
+	
+	trigger = {
+		ENG = {
+			is_in_faction_with = FRA
+			has_war_with = GER
+	    }
+		FRA = { 
+			has_capitulated = yes 
+			has_war_with = GER
+		}
+		NOT = { has_global_flag = ENG_New_event.6.flag }
+		date > 1940.1.1
+	}
+
+	immediate = {
+		set_global_flag = ENG_New_event.6.flag
+	}
+	
+	option = {
+		name =  ENG_New_event.6.a
+		trigger = {
+			NOT = {
+				TAG = FRA
+				TAG = GER
+				TAG = ITA
+			}
+		}
+	}
+
+	option = {
+		name =  ENG_New_event.6.b
+		trigger = {
+			TAG = FRA
+			TAG = GER
+			TAG = ITA
+		}
+	}
+
+	option = {
+		name =  ENG_New_event.6.c
+		trigger = {
+			TAG = FRA
+		}
+	}
+
+}
+
+news_event = {
+	id =  ENG_New_event.7
+	title = ENG_New_event.7.t
+	desc = ENG_New_event.7.d
+	picture = GFX_news_event_churchill_ruins
+	
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		CHI = { has_war_with = JAP }
+		ENG = { has_war_with = JAP }
+		USA = { has_war_with = JAP }
+		NOT = { has_global_flag = ENG_New_event.7.flag }
+		date > 1943.1.1
+	}
+
+	immediate = {
+		set_global_flag = ENG_New_event.7.flag
+	}
+	
+	option = {
+		name = ENG_New_event.7.a
+		trigger = {
+			TAG = ENG
+			TAG = FRA
+			TAG = ENG
+			TAG = CHI
+		}
+	}
+
+	option = {
+		name = ENG_New_event.7.b
+		trigger = {
+			NOT = {
+				TAG = ENG
+			    TAG = FRA
+			    TAG = ENG
+			    TAG = CHI
+				TAG = GER
+				TAG = ITA
+				TAG = JAP
+			}
+		}
+	}
+
+	option = {
+		name = ENG_New_event.7.c
+		trigger = {
+			TAG = GER
+			TAG = ITA
+			TAG = JAP
+		}
+	}
+
+}
+
+news_event = {
+	id =  ENG_New_event.8
+	title = ENG_New_event.8.t
+	desc = ENG_New_event.8.d
+	picture = GFX_news_event_ETH_selassie_league_of_nations
+
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		SOV = { has_war_with = GER }
+		ENG = { has_war_with = GER }
+		USA = { has_war_with = GER }
+		NOT = { has_global_flag = ENG_New_event.8.flag }
+		date > 1943.2.1
+	}
+
+	immediate = {
+		set_global_flag = ENG_New_event.8.flag
+	}
+	
+	option = {
+		name =  ENG_New_event.8.a
+		trigger = {
+			TAG = ENG
+			TAG = USA
+			TAG = SOV
+		}
+	}
+
+	option = {
+		name =  ENG_New_event.8.b
+		trigger = {
+			NOT = {
+				TAG = ENG
+			    TAG = FRA
+			    TAG = ENG
+			    TAG = CHI
+				TAG = GER
+				TAG = ITA
+				TAG = JAP
+			}
+		}
+	}
+
+	option = {
+		name =  ENG_New_event.8.c
+		trigger = {
+			TAG = GER
+			TAG = ITA
+		}
+	}
+
+}
+
+news_event = {
+	id =  ENG_New_event.9
+	title = ENG_New_event.9.t
+	desc = ENG_New_event.9.d
+	picture = GFX_news_event_generic_rally
+
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		ENG = {
+			is_in_faction_with = FRA
+			is_in_faction_with = USA
+			has_war_with = JAP
+		}
+		GER = { 
+			OR = { 
+				has_government = democratic
+				has_government = communism	
+			} 
+		}
+		NOT = { has_global_flag = ENG_New_event.9.flag }
+		date > 1943.3.1
+	}
+
+	immediate = {
+		set_global_flag = ENG_New_event.9.flag
+	}
+	
+	option = {
+		name =  ENG_New_event.9.a
+		trigger = {
+			TAG = ENG
+			TAG = USA
+			TAG = FRA
+			TAG = SOV
+			TAG = CHI
+		}
+	}
+
+	option = {
+		name =  ENG_New_event.9.b
+		trigger = {
+			NOT = {
+				TAG = ENG
+				TAG = USA
+				TAG = FRA
+				TAG = SOV
+				TAG = CHI
+			}
+		}
+	}
+
+}
+
+news_event = {
+	id =  ENG_New_event.10
+	title = ENG_New_event.10.t
+	desc = ENG_New_event.10.d
+	picture = GFX_news_event_polish_resistance_warsaw
+
+	major = yes
+	fire_only_once = yes
+	trigger = {
+		has_global_flag = ENG_New_event.1.flag
+		NOT = { has_global_flag = ENG_New_event.10.flag }
+	}
+
+	immediate = {
+		set_global_flag = ENG_New_event.10.flag
+	}
+	
+	option = {
+		name =  ENG_New_event.10.a
+		trigger = {
+			TAG = GER
+		}
+	}
+
+	option = {
+		name =  ENG_New_event.10.b
+		trigger = {
+			TAG = ENG
+			TAG = FRA
+		}
+	}
+
+	option = {
+		name =  ENG_New_event.10.c
+		trigger = {
+			NOT = { 
+				TAG = ENG
+			    TAG = FRA
+				TAG = GER
+			}
+		}
+	}
+}
+
+news_event = {
+	id =  ENG_New_event.11
+	title = ENG_New_event.11.t
+	desc = ENG_New_event.11.d
+	picture = GFX_news_event_eng_imperial_federation_india
+
+	major = yes
+	
+	is_triggered_only = yes
+
+	immediate = {
+		
+	}
+	
+	option = {
+		name =  ENG_New_event.11.a
+		trigger = {
+			TAG = ENG
+		}
+	}
+
+	option = {
+		name =  ENG_New_event.11.b
+		trigger = {
+			NOT = { TAG = ENG }
+		}
+	}
+
+}

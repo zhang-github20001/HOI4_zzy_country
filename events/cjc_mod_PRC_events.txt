@@ -1,0 +1,3444 @@
+add_namespace = cjc_mod_PRC
+add_namespace = PRC_mod
+add_namespace = PRC_union
+
+
+country_event = {
+	id = cjc_mod_PRC.1
+	title = cjc_mod_PRC.1.t
+	desc = cjc_mod_PRC.1.d
+	picture = GFX_report_event_chinese_soldiers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.1.a
+		custom_effect_tooltip = PRC_army_from_chi_tt
+		hidden_effect = {
+			division_template = {
+				name = "KMT rise army"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 0 y = 3 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 1 y = 3 }
+					infantry = { x = 2 y = 0 }
+					artillery_brigade = { x = 3 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 622 }
+				create_unit = {
+					division = "name = \"KMT rise army1\" division_template = \"KMT rise army\" start_experience_factor = 0.1" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"KMT rise army2\" division_template = \"KMT rise army\" start_experience_factor = 0.1" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"KMT rise army3\" division_template = \"KMT rise army\" start_experience_factor = 0.1" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"KMT rise army4\" division_template = \"KMT rise army\" start_experience_factor = 0.1" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"KMT rise army5\" division_template = \"KMT rise army\" start_experience_factor = 0.1" 
+					owner = PRC
+				}
+			}
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+
+country_event = { #请求蒙古公投
+	id = cjc_mod_PRC.2
+	title = cjc_mod_PRC.2.t
+	desc = cjc_mod_PRC.2.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.2.a
+		MON = { country_event = { id = cjc_mod_PRC.201 days = 1 } }
+		PRC = { country_event = { id = cjc_mod_PRC.202 days = 1 } }
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.2.b
+		
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #蒙古公投
+	id = cjc_mod_PRC.201
+	title = cjc_mod_PRC.201.t
+	desc = cjc_mod_PRC.201.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.201.a
+		
+		PRC = { country_event = { id = cjc_mod_PRC.203 days = 1 } }
+		ai_chance = {
+		factor = 20
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.201.b
+		
+		PRC = { country_event = { id = cjc_mod_PRC.204 days = 1 } }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #PRC收到消息
+	id = cjc_mod_PRC.202
+	title = cjc_mod_PRC.202.t
+	desc = cjc_mod_PRC.202.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.202.a
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #同意
+	id = cjc_mod_PRC.203
+	title = cjc_mod_PRC.203.t
+	desc = cjc_mod_PRC.203.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.203.a
+		every_state = {
+			limit = {
+				is_core_of = MON
+			}
+			add_core_of = PRC
+		}
+		if = {
+			limit = {
+				country_exists = MON
+			}
+			PRC = {
+				annex_country = {
+					target = MON
+					transfer_troops = yes
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = MON
+				is_fully_controlled_by = MON
+			}
+			PRC = { transfer_state = PREV }
+		}
+		every_state = {
+			limit = {
+				is_core_of = TAN
+				is_fully_controlled_by = TAN
+			}
+			add_core_of = PRC
+			PRC = { transfer_state = PREV }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #拒绝
+	id = cjc_mod_PRC.204
+	title = cjc_mod_PRC.204.t
+	desc = cjc_mod_PRC.204.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.204.a
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.204.b
+		every_state = {
+			limit = {
+				is_core_of = MON
+			}
+			add_core_of = PRC
+		}
+		if = {
+			limit = {
+				country_exists = MON
+			}
+			PRC = {
+				annex_country = {
+					target = MON
+					transfer_troops = yes
+				}
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = MON
+				is_fully_controlled_by = MON
+			}
+			PRC = { transfer_state = PREV }
+		}
+		every_state = {
+			limit = {
+				is_core_of = TAN
+				is_fully_controlled_by = TAN
+			}
+			add_core_of = PRC
+			PRC = { transfer_state = PREV }
+		}
+		custom_effect_tooltip = mon_back_cheating_option_tt
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #AI赠送坦克编制
+	id = cjc_mod_PRC.4
+	title = cjc_mod_PRC.4.t
+	desc = cjc_mod_PRC.4.d
+	picture = GFX_report_event_chinese_soldiers
+	
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.4.a
+		if = {
+			limit = {
+				not = { has_tech = basic_medium_tank_chassis }
+			}
+			set_technology = { basic_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_medium_tank_chassis }
+			}
+			set_technology = { improved_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery1 }
+			}
+			set_technology = { artillery1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery2 }
+			}
+			set_technology = { artillery2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery3 }
+			}
+			set_technology = { artillery3 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank1 }
+			}
+			set_technology = { antitank1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank2 }
+			}
+			set_technology = { antitank2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = electronic_mechanical_engineering }
+			}
+			set_technology = { electronic_mechanical_engineering = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = radio }
+			}
+			set_technology = { radio = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_radio }
+			}
+			set_technology = { improved_radio = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_logistics_company }
+			}
+			set_technology = { tech_logistics_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company }
+			}
+			set_technology = { tech_maintenance_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company2 }
+			}
+			set_technology = { tech_maintenance_company2 = 1 }
+		}
+		cjc_prc_medium_tank_40_design_A = yes
+		if = {
+			limit = {
+				has_tech = advanced_medium_tank_chassis
+			}
+			add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 400 }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 400 }
+		}
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 400 }
+		hidden_effect = {
+			cjc_red_army_armor_medium_35_template_A = yes
+				
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 622 }
+				create_unit = {
+					division = "name = \"Expiremental Armor Dvision 00\" division_template = \"Red Army Armor Division\" start_experience_factor = 0.5" 
+					owner = PRC
+				}
+			}
+		}
+		set_country_flag = prc_got_decision_pla_template_armor_flag
+		
+		prc_ai_build_army_infantry_3000 = yes
+		prc_ai_build_army_armor_1000 = yes
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_PRC.401
+	title = cjc_mod_PRC.401.t
+	desc = cjc_mod_PRC.401.d
+	picture = GFX_report_event_chinese_soldiers
+	
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = PRC
+		is_ai = yes
+		date > 1940.1.1
+		has_equipment = { infantry_equipment > 100000 }
+		CHI = {
+			OR = {
+				has_capitulated = yes
+				exists = no
+				is_subject_of = PRC
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.401.a
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company }
+			}
+			set_technology = { tech_maintenance_company = 1 }
+		}
+		hidden_effect = {
+			cjc_red_army_standard_infantry_35_template_A = yes
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 622 }
+				create_unit = {
+					division = "name = \"Red Army 1st Division\" division_template = \"Red Army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+			}
+		}
+		
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = { #AI赠送师团数量
+	id = cjc_mod_PRC.5
+	title = cjc_mod_PRC.5.t
+	desc = cjc_mod_PRC.5.d
+	picture = GFX_report_event_chinese_soldiers
+	
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = PRC
+		has_army_manpower = { size > 229999 }
+		is_ai = yes
+		not = {
+			has_war_with = SHX
+			has_war_with = XSM
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.5.a
+		if = {
+			limit = { NOT = { has_tech = tech_engineers } }
+			set_technology = { tech_engineers = 1 }
+		}
+		if = {
+			limit = { NOT = { has_tech = interwar_antitank } }
+			set_technology = { interwar_antitank = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_logistics_company }
+			}
+			set_technology = { tech_logistics_company = 1 }
+		}
+		if = {
+			limit = { NOT = { has_tech = tech_recon } }
+			set_technology = { tech_recon = 1 }
+		}
+		if = {
+			limit = { NOT = { has_tech = motorised_infantry } }
+			set_technology = { motorised_infantry = 1 }
+		}
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 200 }
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = { #AI打阎锡山
+	id = cjc_mod_PRC.503
+	title = cjc_mod_PRC.503.t
+	desc = cjc_mod_PRC.503.d
+	picture = GFX_report_event_chinese_soldiers
+	
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.503.a
+		if = {
+			limit = {
+				not = {
+					has_war_with = SHX
+				}
+			}
+			declare_war_on = {
+				type = annex_everything
+				target = SHX
+			}
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = { #共和国陆军
+	id = cjc_mod_PRC.6
+	title = cjc_mod_PRC.6.t
+	desc = cjc_mod_PRC.6.d
+	picture = GFX_report_event_soviet_tank_parade
+	
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.6.a
+		#add_ideas = PRC_republic_army1
+		add_to_variable = { cjc_prc_var_redarmy_experience_gain_army = 0.1 }
+		add_to_variable = { cjc_prc_var_redarmy_army_speed_factor = 0.10 }
+		add_to_variable = { cjc_prc_var_redarmy_org_loss_when_moving = -0.10 }
+		custom_effect_tooltip = cjc_prc_dmi_redarmy_train_army_1_tt
+		
+		ai_chance = {
+			factor = 20
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.6.b
+		#add_ideas = PRC_republic_army2
+		add_to_variable = { cjc_prc_var_redarmy_experience_gain_army = 0.1 }
+		add_to_variable = { cjc_prc_var_redarmy_attrition = -0.05 }
+		add_to_variable = { cjc_prc_var_redarmy_supply_consumption_factor = -0.05 }
+		custom_effect_tooltip = cjc_prc_dmi_redarmy_train_army_2_tt
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { #共和国空军
+	id = cjc_mod_PRC.601
+	title = cjc_mod_PRC.601.t
+	desc = cjc_mod_PRC.601.d
+	picture = GFX_report_event_generic_bombers
+	
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.601.a
+		add_ideas = PRC_republic_airforce
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = { #共和国海军
+	id = cjc_mod_PRC.602
+	title = cjc_mod_PRC.602.t
+	desc = cjc_mod_PRC.602.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.602.a
+		add_ideas = PRC_republic_navy
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = { #共和国的国际环境
+	id = cjc_mod_PRC.7
+	title = cjc_mod_PRC.7.t
+	desc = cjc_mod_PRC.7.d
+	picture = GFX_report_cjc_break_chains_1
+	
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.7.a
+		add_political_power = 50
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = { #公审蒋介石
+	id = cjc_mod_PRC.8
+	title = cjc_mod_PRC.8.t
+	desc = cjc_mod_PRC.8.d
+	picture = GFX_report_event_soviet_purge_speech
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.8.a
+		add_political_power = 25
+		add_stability = 0.05
+		CHI = {
+			kill_country_leader = yes
+		}
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.8.b
+		add_political_power = 25
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #购买战舰
+	id = cjc_mod_PRC.9
+	title = cjc_mod_PRC.9.t
+	desc = cjc_mod_PRC.9.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.9.a
+			PRC = { country_event = cjc_mod_PRC.901 }
+			custom_effect_tooltip = jap_if_we_sell_fleets_tt
+			effect_tooltip = {
+				PRC = {
+					add_timed_idea = {
+						idea = PRC_idea_bought_fleets
+						days = 120
+					}
+				}
+				add_timed_idea = {
+					idea = JAP_idea_sold_fleets
+					days = 120
+				}
+			}
+			PRC = {
+				custom_effect_tooltip = PRC_purchase_warships_tt
+			}
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.9.b
+		PRC = { country_event = cjc_mod_PRC.902 }
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #购买战舰
+	id = cjc_mod_PRC.901
+	title = cjc_mod_PRC.901.t
+	desc = cjc_mod_PRC.901.d
+	picture = GFX_report_cjc_full_scale_navy_1 #GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.901.a
+			add_timed_idea = {
+				idea = PRC_idea_bought_fleets
+				days = 120
+			}
+			JAP = {
+				add_timed_idea = {
+					idea = JAP_idea_sold_fleets
+					days = 120
+				}
+			}
+			create_equipment_variant = {
+				name = "Red Flag I Class"
+				type = ship_hull_cruiser_2
+				#name_group = SOV_BC_HISTORICAL
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_medium_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+					fixed_ship_radar_slot = ship_radar_1
+					fixed_ship_engine_slot = cruiser_ship_engine_2
+					fixed_ship_armor_slot = ship_armor_cruiser_2
+					fixed_ship_secondaries_slot = ship_secondaries_2
+					front_1_custom_slot = ship_medium_battery_2
+					mid_1_custom_slot = ship_torpedo_2
+					mid_2_custom_slot = ship_torpedo_2
+					rear_1_custom_slot = ship_airplane_launcher_2
+				}
+			}
+			
+			create_equipment_variant = {
+				name = "Red Flag II Class"
+				type = ship_hull_cruiser_2
+				#name_group = JAP_CA_HISTORICAL
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_light_medium_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+					fixed_ship_radar_slot = ship_radar_1
+					fixed_ship_engine_slot = cruiser_ship_engine_2
+					fixed_ship_armor_slot = ship_armor_cruiser_1
+					fixed_ship_secondaries_slot = ship_secondaries_2
+					front_1_custom_slot = ship_light_medium_battery_2
+					mid_1_custom_slot = ship_torpedo_2
+					mid_2_custom_slot = ship_torpedo_2
+					rear_1_custom_slot = ship_airplane_launcher_2
+				}
+			}
+			
+			### Destroyer Variants
+			create_equipment_variant = {
+				name = "Worker Class" #collection of various WWI and early interwar ships with similiar capabilities
+				type = ship_hull_light_2
+				#name_group = JAP_DD_HISTORICAL
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_light_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+					fixed_ship_radar_slot = ship_radar_1
+					fixed_ship_engine_slot = light_ship_engine_2
+					fixed_ship_torpedo_slot = ship_torpedo_2
+					mid_1_custom_slot = ship_torpedo_2
+					rear_1_custom_slot = ship_depth_charge_1
+				}
+			}
+			custom_effect_tooltip = PRC_purchase_warships_tt
+			hidden_effect = {
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_cruiser_2
+						creator = "PRC" 
+						version_name = "Red Flag I Class"
+					}
+					name = "Red Flag I 01" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_cruiser_2
+						creator = "PRC" 
+						version_name = "Red Flag I Class"
+					}
+					name = "Red Flag I 02" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_cruiser_2
+						creator = "PRC" 
+						version_name = "Red Flag II Class"
+					}
+					name = "Red Flag II 01" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_cruiser_2
+						creator = "PRC" 
+						version_name = "Red Flag II Class"
+					}
+					name = "Red Flag II 02" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_cruiser_2
+						creator = "PRC" 
+						version_name = "Red Flag II Class"
+					}
+					name = "Red Flag II 03" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_cruiser_2
+						creator = "PRC" 
+						version_name = "Red Flag II Class"
+					}
+					name = "Red Flag II 04" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_light_2
+						creator = "PRC" 
+						version_name = "Worker Class"
+					}
+					name = "Worker 01" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_light_2
+						creator = "PRC" 
+						version_name = "Worker Class"
+					}
+					name = "Worker 02" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_light_2
+						creator = "PRC" 
+						version_name = "Worker Class"
+					}
+					name = "Worker 03" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_light_2
+						creator = "PRC" 
+						version_name = "Worker Class"
+					}
+					name = "Worker 04" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_light_2
+						creator = "PRC" 
+						version_name = "Worker Class"
+					}
+					name = "Worker 05" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_light_2
+						creator = "PRC" 
+						version_name = "Worker Class"
+					}
+					name = "Worker 06" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_light_2
+						creator = "PRC" 
+						version_name = "Worker Class"
+					}
+					name = "Worker 07" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_light_2
+						creator = "PRC" 
+						version_name = "Worker Class"
+					}
+					name = "Worker 08" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_light_2
+						creator = "PRC" 
+						version_name = "Worker Class"
+					}
+					name = "Worker 09" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+				add_equipment_production = {
+					equipment = {
+						type = ship_hull_light_2
+						creator = "PRC" 
+						version_name = "Worker Class"
+					}
+					name = "Worker 10" 
+					requested_factories = 1
+					progress = 0.95
+					amount = 1
+				}
+			}
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.901.b
+		add_political_power = -20
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #购买战舰
+	id = cjc_mod_PRC.902
+	title = cjc_mod_PRC.902.t
+	desc = cjc_mod_PRC.902.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.902.a
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = { #速胜持久
+	id = cjc_mod_PRC.11
+	title = cjc_mod_PRC.11.t
+	desc = cjc_mod_PRC.11.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	option = { #持久战
+		name = cjc_mod_PRC.11.a
+		set_country_flag = PRC_protracted_plan_flag
+		add_political_power = 20
+		add_doctrine_cost_reduction = {
+			name = land_doc_bonus
+			cost_reduction = 0.35
+			uses = 1
+			category = land_doctrine
+		}
+		#custom_effect_tooltip = prc_unlock_protracted_focus_tt
+		complete_national_focus = PRC_protracted_warfare_2
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	option = { #运动战
+		name = cjc_mod_PRC.11.b
+		set_country_flag = PRC_mobile_plan_flag
+		add_political_power = 20
+		add_doctrine_cost_reduction = {
+			name = land_doc_bonus
+			cost_reduction = 0.35
+			uses = 1
+			category = land_doctrine
+		}
+		#custom_effect_tooltip = prc_unlock_mobile_focus_tt
+		complete_national_focus = PRC_mobile_warfare_2
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #支援火车
+	id = cjc_mod_PRC.12
+	title = cjc_mod_PRC.12.t
+	desc = cjc_mod_PRC.12.d
+	picture = GFX_report_event_generic_train
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.12.a
+		add_political_power = 10
+		PRC = { country_event = cjc_mod_PRC.1201 }
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.12.b
+		PRC = { country_event = cjc_mod_PRC.1202 }
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #支援火车
+	id = cjc_mod_PRC.1201
+	title = cjc_mod_PRC.1201.t
+	desc = cjc_mod_PRC.1201.d
+	picture = GFX_report_event_generic_train
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.1201.a
+		add_equipment_to_stockpile = {
+			type = train_equipment
+			amount = 5
+			producer = SOV
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #支援火车
+	id = cjc_mod_PRC.1202
+	title = cjc_mod_PRC.1202.t
+	desc = cjc_mod_PRC.1202.d
+	picture = GFX_report_event_generic_train
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.1202.a
+		add_political_power = -5
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #支援卡车
+	id = cjc_mod_PRC.13
+	title = cjc_mod_PRC.13.t
+	desc = cjc_mod_PRC.13.d
+	picture = GFX_report_event_generic_train
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.13.a
+		add_political_power = 10
+		PRC = { country_event = cjc_mod_PRC.1301 }
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.13.b
+		PRC = { country_event = cjc_mod_PRC.1302 }
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #支援卡车
+	id = cjc_mod_PRC.1301
+	title = cjc_mod_PRC.1301.t
+	desc = cjc_mod_PRC.1301.d
+	picture = GFX_report_event_generic_train
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.1301.a
+		add_equipment_to_stockpile = {
+			type = motorized_equipment
+			amount = 100
+			producer = SOV
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #支援卡车
+	id = cjc_mod_PRC.1302
+	title = cjc_mod_PRC.1302.t
+	desc = cjc_mod_PRC.1302.d
+	picture = GFX_report_event_generic_train
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.1302.a
+		add_political_power = -5
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #支援步枪
+	id = cjc_mod_PRC.14
+	title = cjc_mod_PRC.14.t
+	desc = cjc_mod_PRC.14.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.14.a
+		add_political_power = 15
+		effect_tooltip = {
+			SOV = {
+				send_equipment = {
+					target = PRC
+					equipment = infantry_equipment
+					amount = 3000
+					old_prioritised = yes
+				}
+			}
+		}
+		PRC = { country_event = cjc_mod_PRC.1401 }
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.14.b
+		PRC = { country_event = cjc_mod_PRC.1402 }
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #支援步枪
+	id = cjc_mod_PRC.1401
+	title = cjc_mod_PRC.1401.t
+	desc = cjc_mod_PRC.1401.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.1401.a
+		hidden_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+		}
+		custom_effect_tooltip = cjc_prc_we_got_3000_guns_from_sov_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #支援步枪
+	id = cjc_mod_PRC.1402
+	title = cjc_mod_PRC.1402.t
+	desc = cjc_mod_PRC.1402.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.1402.a
+		add_political_power = -5
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #支援运输船
+	id = cjc_mod_PRC.15
+	title = cjc_mod_PRC.15.t
+	desc = cjc_mod_PRC.15.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.15.a
+		add_political_power = 25
+		JAP = { 
+			send_equipment = {
+				target = PRC
+				equipment = convoy
+				amount = 30
+			}
+		}
+		PRC = { country_event = cjc_mod_PRC.1501 }
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.14.b
+		PRC = { country_event = cjc_mod_PRC.1502 }
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #支援运输船
+	id = cjc_mod_PRC.1501
+	title = cjc_mod_PRC.1501.t
+	desc = cjc_mod_PRC.1501.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.1401.a
+		add_equipment_to_stockpile = { type = convoy amount = 30 }
+		custom_effect_tooltip = cjc_prc_we_got_30_convoys_from_jap_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #支援运输船
+	id = cjc_mod_PRC.1502
+	title = cjc_mod_PRC.1502.t
+	desc = cjc_mod_PRC.1502.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.1402.a
+		add_political_power = -5
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #三大改造
+	id = cjc_mod_PRC.16
+	title = cjc_mod_PRC.16.t
+	desc = cjc_mod_PRC.16.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.16.a
+		add_political_power = 15
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #红军会师
+	id = cjc_mod_PRC.17
+	title = cjc_mod_PRC.17.t
+	desc = cjc_mod_PRC.17.d
+	picture = GFX_report_event_nationalist_china_machinegun_firing
+	
+	#is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = PRC
+		date > 1936.3.1
+	}
+	
+	option = {
+		name = cjc_mod_PRC.17.a
+		remove_ideas = PRC_army_on_the_road
+		custom_effect_tooltip = cjc_prc_merge_red_armys_tt
+		complete_national_focus = PRC_merge_our_armys
+		if = {
+			limit = { has_global_flag = cjc_english_version_flag }
+			division_template = {
+				name = "4th Aspect Red Army"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 622 }
+				create_unit = {
+					division = "name = \"4th Aspect Red Army\" division_template = \"4th Aspect Red Army\" start_experience_factor = 0.3"
+					owner = PRC
+					count = 3
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+			division_template = {
+				name = "2th Aspect Red Army"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 622 }
+				create_unit = {
+					division = "name = \"2th Aspect Red Army\" division_template = \"2th Aspect Red Army\" start_experience_factor = 0.3"
+					owner = PRC
+					count = 1
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		else = {
+			division_template = {
+				name = "红四方面军"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 622 }
+				create_unit = {
+					division = "name = \"红四方面军\" division_template = \"红四方面军\" start_experience_factor = 0.3"
+					owner = PRC
+					count = 3
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+			division_template = {
+				name = "红二方面军"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 622 }
+				create_unit = {
+					division = "name = \"红二方面军\" division_template = \"红二方面军\" start_experience_factor = 0.3"
+					owner = PRC
+					count = 1
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.17.b
+		remove_ideas = PRC_army_on_the_road
+		custom_effect_tooltip = cjc_prc_merge_red_armys_2_tt
+		complete_national_focus = PRC_merge_our_armys
+		if = {
+			limit = { has_global_flag = cjc_english_version_flag }
+			division_template = {
+				name = "4th Aspect Red Army"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 611 }
+				create_unit = {
+					division = "name = \"4th Aspect Red Army\" division_template = \"4th Aspect Red Army\" start_experience_factor = 0.3"
+					owner = PRC
+					count = 3
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+			division_template = {
+				name = "2th Aspect Red Army"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 611 }
+				create_unit = {
+					division = "name = \"2th Aspect Red Army\" division_template = \"2th Aspect Red Army\" start_experience_factor = 0.3"
+					owner = PRC
+					count = 1
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		else = {
+			division_template = {
+				name = "红四方面军"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 611 }
+				create_unit = {
+					division = "name = \"红四方面军\" division_template = \"红四方面军\" start_experience_factor = 0.3"
+					owner = PRC
+					count = 3
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+			division_template = {
+				name = "红二方面军"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 611 }
+				create_unit = {
+					division = "name = \"红二方面军\" division_template = \"红二方面军\" start_experience_factor = 0.3"
+					owner = PRC
+					count = 1
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+}
+
+country_event = { #国民党降军 - 傅作义部队
+	id = cjc_mod_PRC.18
+	title = cjc_mod_PRC.18.t
+	desc = cjc_mod_PRC.18.d
+	picture = GFX_report_event_nationalist_china_machinegun_firing
+	fire_only_once = yes
+	trigger = {
+		tag = PRC
+		has_war_with = CHI
+		controls_state = 608
+		#has_completed_focus = PRC_get_generals_from_kmt
+	}
+	
+	option = {
+		name = cjc_mod_PRC.18.a
+		CHI = {
+			retire_character = CHI_fu_zuoyi
+		}
+		custom_effect_tooltip = cjc_spawn_36_37_army_in_beijing_tt
+		hidden_effect = {
+			division_template = {
+				name = "36th Army"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+				}
+			}
+			division_template = {
+				name = "37th Army"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+				}
+			}
+			
+			random_owned_controlled_state = {
+				prioritize = { 608 }
+				create_unit = {
+					division = "name = \"36th Army\" division_template = \"36th Army\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+					owner = PRC
+					count = 2
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 608 }
+				create_unit = {
+					division = "name = \"37th Army\" division_template = \"37th Army\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+					owner = PRC
+					count = 2
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+}
+
+country_event = { #国民党降军 - 杜聿明部队
+	id = cjc_mod_PRC.1801
+	title = cjc_mod_PRC.1801.t
+	desc = cjc_mod_PRC.1801.d
+	picture = GFX_report_event_nationalist_china_machinegun_firing
+	fire_only_once = yes
+	trigger = {
+		tag = PRC
+		has_war_with = CHI
+		controls_state = 598
+		controls_state = 606
+		controls_state = 607
+		#has_completed_focus = PRC_get_generals_from_kmt
+	}
+	
+	option = {
+		name = cjc_mod_PRC.1801.a
+		CHI = {
+			retire_character = CHI_tu_yuming
+		}
+		custom_effect_tooltip = cjc_spawn_tu_yuming_army_tt
+		hidden_effect = {
+			division_template = {
+				name = "42th Army"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+				}
+			}
+			
+			random_owned_controlled_state = {
+				prioritize = { 622 }
+				create_unit = {
+					division = "name = \"42th Army\" division_template = \"42th Army\" start_experience_factor = 0.1 start_equipment_factor = 0.5"
+					owner = PRC
+					count = 4
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+}
+
+country_event = { #国民党降军 - 投降80%
+	id = cjc_mod_PRC.1802
+	title = cjc_mod_PRC.1802.t
+	desc = cjc_mod_PRC.1802.d
+	picture = GFX_report_event_nationalist_china_machinegun_firing
+	fire_only_once = yes
+	is_triggered_only = yes #废弃
+	
+	option = {
+		name = cjc_mod_PRC.1802.a
+		
+		custom_effect_tooltip = cjc_spawn_surrended_kmt_army_tt
+		hidden_effect = {
+			division_template = {
+				name = "45th Army"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+				}
+			}
+			
+			random_owned_controlled_state = {
+				prioritize = { 622 }
+				create_unit = {
+					division = "name = \"45th Army\" division_template = \"45th Army\" start_experience_factor = 0.1"
+					owner = PRC
+					count = 4
+					allow_spawning_on_enemy_provs = yes
+				}
+			}
+		}
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+}
+
+country_event = { #黄河救灾
+	id = cjc_mod_PRC.19
+	title = cjc_mod_PRC.19.t
+	desc = cjc_mod_PRC.19.d
+	picture = GFX_report_cjc_generic_2
+	fire_only_once = yes
+	trigger = {
+		tag = PRC
+		has_government = communism
+		has_global_flag = chi_yellow_river_blown
+		controls_state = 607
+	}
+	
+	option = {
+		name = cjc_mod_PRC.19.a
+		add_war_support = 0.05
+		add_political_power = 20
+		add_timed_idea = {
+			idea = PRC_idea_help_people_yellow_river
+			days = 120
+		}
+		607 = {
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = yellow_river_blown_cjc }
+				}
+				remove_dynamic_modifier = {
+					modifier = yellow_river_blown_cjc
+				}
+			}
+		}
+		set_country_flag = cjc_prc_help_people_yellow_river_flag
+		custom_effect_tooltip = cjc_other_yellow_river_blown_will_removed_if_control_tt
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	option = {
+		name = cjc_mod_PRC.19.b
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #我们的回报
+	id = cjc_mod_PRC.21
+	title = cjc_mod_PRC.21.t
+	desc = cjc_mod_PRC.21.d
+	#picture = GFX_report_cjc_generic_2
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.21.a
+		add_war_support = 0.05
+		add_stability = 0.05
+		add_political_power = 100
+		random_owned_controlled_state = {
+			limit = {
+				industrial_complex > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = industrial_complex
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				industrial_complex > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = industrial_complex
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				arms_factory > 2
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = arms_factory
+				level = 3
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				arms_factory > 2
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = arms_factory
+				level = 3
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				dockyard > 1
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = dockyard
+				level = 2
+			}
+		}
+		PRC = {
+			country_event = cjc_mod_PRC.2101
+			add_political_power = 100
+			add_war_support = 0.05
+			add_stability = 0.05
+			add_offsite_building = { type = industrial_complex level = 20 }
+			add_offsite_building = { type = arms_factory level = 15 }
+			add_offsite_building = { type = dockyard level = 5 }
+		}
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	option = {
+		name = cjc_mod_PRC.19.b
+		PRC = {
+			country_event = cjc_mod_PRC.2102
+		}
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #我们的回报 工厂
+	id = cjc_mod_PRC.2101
+	title = cjc_mod_PRC.2101.t
+	desc = cjc_mod_PRC.2101.d
+	#picture = GFX_report_cjc_generic_2
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.2101.a
+		effect_tooltip = {
+			add_political_power = 50
+			add_war_support = 0.05
+			add_stability = 0.05
+			add_offsite_building = { type = industrial_complex level = 20 }
+			add_offsite_building = { type = arms_factory level = 15 }
+			add_offsite_building = { type = dockyard level = 5 }
+			FROM = {
+				add_war_support = 0.05
+				add_stability = 0.05
+				add_political_power = 100
+				random_owned_controlled_state = {
+					limit = {
+						industrial_complex > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						industrial_complex > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 2
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = arms_factory
+						level = 3
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 2
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = arms_factory
+						level = 3
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						dockyard > 1
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = dockyard
+						level = 2
+					}
+				}
+			}
+		}
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+country_event = { #我们的回报 拒绝
+	id = cjc_mod_PRC.2102
+	title = cjc_mod_PRC.2102.t
+	desc = cjc_mod_PRC.2102.d
+	#picture = GFX_report_cjc_generic_2
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.2102.a
+		
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+country_event = { #解放战争弱保软
+	id = cjc_mod_PRC.22
+	title = cjc_mod_PRC.22.t
+	desc = cjc_mod_PRC.22.d
+	trigger = {
+		tag = PRC
+		has_war_with = CHI
+		surrender_progress > 0.35
+	}
+	fire_only_once = yes
+	
+	option = {
+		name = cjc_mod_PRC.22.a
+		division_template = {
+			name = "Emergent Millitia"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+			}
+			regimental_support = {
+				fire_support = { x = 0 y = 0 }
+				fire_support = { x = 1 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+			}
+		}
+		random_owned_controlled_state = {
+			limit = { ROOT = { has_full_control_of_state = PREV } }
+			prioritize = { 622 }
+			create_unit = {
+				division = "name = \"Emergent Millitia\" division_template = \"Emergent Millitia\" start_experience_factor = 0.1 start_equipment_factor = 0.5" 
+				owner = PRC
+				count = 12
+			}
+		}
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+country_event = { #拿下东北换首都
+	id = cjc_mod_PRC.23
+	title = cjc_mod_PRC.23.t
+	desc = cjc_mod_PRC.23.d
+	picture = GFX_report_event_soviet_tanks
+	trigger = {
+		tag = PRC
+		has_full_control_of_state = 716
+		has_war_with = CHI
+		not = {
+			has_completed_focus = PRC_proclaim_the_peoples_republic
+		}
+	}
+	fire_only_once = yes
+	
+	option = {
+		name = cjc_mod_PRC.23.a
+		if = {
+			limit = {
+				not = { owns_state = 716 }
+			}
+			set_state_owner = 716
+		}
+		set_capital = {
+			state = 716
+			remember_old_capital = no
+		}
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.23.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #窑洞里的未来战争
+	id = cjc_mod_PRC.24
+	title = cjc_mod_PRC.24.t
+	desc = cjc_mod_PRC.24.d
+	picture = GFX_report_cjc_prc_future_war_board
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.24.a
+		add_tech_bonus = {
+			name = touhou_secret_weapons
+			bonus = 1.0
+			uses = 1
+			category = light_fighter
+		}
+		add_tech_bonus = {
+			name = USA_carrier_primacy
+			bonus = 2.0
+			uses = 1
+			category = cv_tech
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+country_event = { #工作队进城
+	id = cjc_mod_PRC.25
+	title = cjc_mod_PRC.25.t
+	desc = cjc_mod_PRC.25.d
+	#picture = GFX_report_cjc_prc_future_war_board
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.25.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+country_event = { #流水线尽头
+	id = cjc_mod_PRC.26
+	title = cjc_mod_PRC.26.t
+	desc = cjc_mod_PRC.26.d
+	#picture = GFX_report_cjc_prc_future_war_board
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.26.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+country_event = { #新的秩序
+	id = cjc_mod_PRC.27
+	title = cjc_mod_PRC.27.t
+	desc = cjc_mod_PRC.27.d
+	#picture = GFX_report_cjc_prc_future_war_board
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_PRC.27.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+country_event = { #改装渔船
+	id = cjc_mod_PRC.28
+	title = cjc_mod_PRC.28.t
+	desc = cjc_mod_PRC.28.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	fire_only_once = yes
+	trigger = {
+		any_controlled_state = {
+			is_coastal = yes
+			naval_base > 0
+		}
+	}
+	
+	option = {
+		name = cjc_mod_PRC.28.a
+		add_equipment_to_stockpile = { type = convoy amount = 10 }
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+############################
+country_event = {
+	id = PRC_mod.1
+	title = PRC_mod.1.t
+	desc = PRC_mod.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.1.a
+		PRC = { transfer_state = 434 }
+		PRC = { country_event = {id = PRC_mod.2 }}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 79 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 109 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 139 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 169 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 199 }
+			}
+		}
+	}
+	option = {
+		name = PRC_mod.1.b
+		PRC = { country_event = {id = PRC_mod.3 }}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.6
+				has_war = yes
+			}
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+	}
+	
+}
+
+country_event = {
+	id = PRC_mod.2
+	title = PRC_mod.2.t
+	desc = PRC_mod.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.2.a
+	}
+	
+}
+
+country_event = {
+	id = PRC_mod.3
+	title = PRC_mod.3.t
+	desc = PRC_mod.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.3.a
+		434 = {
+			controller = {
+				PRC = {
+					create_wargoal = {
+						type = take_state_focus
+						target = PREV
+						generator = { 434 }
+					}
+				}
+			}
+		}
+	}
+	
+}
+
+country_event = {
+	id = PRC_mod.4
+	title = PRC_mod.4.t
+	desc = PRC_mod.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.4.a
+		custom_effect_tooltip = cjc_jap_return_terr_for_all_next_tt
+	}
+	
+}
+
+
+
+country_event = {
+	id = PRC_mod.21
+	title = PRC_mod.21.t
+	desc = PRC_mod.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.21.a
+		PRC = { transfer_state = 326 }
+		PRC = { country_event = {id = PRC_mod.22 }}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 89 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 119 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 149 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 179 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 209 }
+			}
+		}
+	}
+	option = {
+		name = PRC_mod.21.b
+		PRC = { country_event = {id = PRC_mod.23 }}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.6
+				has_war = yes
+			}
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+	}
+	
+}
+
+country_event = {
+	id = PRC_mod.31
+	title = PRC_mod.31.t
+	desc = PRC_mod.31.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.31.a
+		PRC = { transfer_state = 729 }
+		PRC = { country_event = {id = PRC_mod.22 }}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 89 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 119 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 149 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 179 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 209 }
+			}
+		}
+	}
+	option = {
+		name = PRC_mod.31.b
+		PRC = { country_event = {id = PRC_mod.33 }}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.6
+				has_war = yes
+			}
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+	}
+	
+}
+
+country_event = {
+	id = PRC_mod.41
+	title = PRC_mod.41.t
+	desc = PRC_mod.41.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.41.a
+		PRC = { transfer_state = 728 }
+		PRC = { country_event = {id = PRC_mod.22 }}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 89 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 119 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 149 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 179 }
+			}
+			modifier = {
+				factor = 1.5
+				PRC = { num_of_factories > 209 }
+			}
+		}
+	}
+	option = {
+		name = PRC_mod.41.b
+		PRC = { country_event = {id = PRC_mod.43 }}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 0.6
+				has_war = yes
+			}
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+	}
+	
+}
+
+
+
+country_event = {
+	id = PRC_mod.22
+	title = PRC_mod.22.t
+	desc = PRC_mod.22.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.22.a
+	}
+	
+}
+
+country_event = {
+	id = PRC_mod.23
+	title = PRC_mod.23.t
+	desc = PRC_mod.23.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.23.a
+		326 = {
+			controller = {
+				PRC = {
+					create_wargoal = {
+						type = take_state_focus
+						target = PREV
+						generator = { 326 }
+					}
+				}
+			}
+		}
+	}
+	
+}
+
+country_event = {
+	id = PRC_mod.33
+	title = PRC_mod.33.t
+	desc = PRC_mod.33.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.33.a
+		729 = {
+			controller = {
+				PRC = {
+					create_wargoal = {
+						type = take_state_focus
+						target = PREV
+						generator = { 729 }
+					}
+				}
+			}
+		}
+	}
+	
+}
+
+country_event = {
+	id = PRC_mod.43
+	title = PRC_mod.43.t
+	desc = PRC_mod.43.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = PRC_mod.43.a
+		728 = {
+			controller = {
+				PRC = {
+					create_wargoal = {
+						type = take_state_focus
+						target = PREV
+						generator = { 728 }
+					}
+				}
+			}
+		}
+	}
+	
+}
+
+country_event = {
+	id = PRC_mod.5
+	title = PRC_mod.5.t
+	desc = PRC_mod.5.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		TIB = {
+			is_subject_of = PRC
+		
+		}
+
+	}
+	option = {
+		name = PRC_mod.5.a
+		PRC = { transfer_state = 322 }
+		PRC = { transfer_state = 757 }
+		PRC = { transfer_state = 758 }
+		PRC = { add_state_core = 322 }
+		PRC = { add_state_core = 757 }
+		PRC = { add_state_core = 758 }
+		
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = PRC_mod.5.b
+		ai_chance = {
+			factor = 0
+
+		}
+	}
+	
+}
+
+
+country_event = {
+	id = PRC_mod.6
+	title = PRC_mod.6.t
+	desc = PRC_mod.6.d
+	picture = GFX_report_event_generic_read_write
+	fire_only_once = yes
+	trigger = {
+		MON = {
+			is_subject_of = PRC
+		
+		}
+
+	}
+	option = {
+		name = PRC_mod.6.a
+		PRC = { transfer_state = 330 }
+		PRC = { add_state_core = 330 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = PRC_mod.6.b
+		ai_chance = {
+			factor = 0
+
+		}
+	}
+	
+}
+
+
+country_event = {
+	id = PRC_mod.7
+	title = PRC_mod.7.t
+	desc = PRC_mod.7.d
+	picture = GFX_report_cjc_maozedong_1
+	
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_mod.7.a
+		
+		add_political_power = 100
+		
+		add_tech_bonus = {
+			name = PRC_qianxuesen
+			bonus = 1.0
+			uses = 1
+			category = nuclear
+		}
+		
+		if = {
+			limit = { NOT = { has_tech = motorised_infantry } }
+			set_technology = { motorised_infantry = 1 }
+		}
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 500 }
+		if = {
+			limit = { 
+				has_dlc = "By Blood Alone"
+				NOT = { has_tech = iw_small_airframe }
+			}
+			set_technology = { iw_small_airframe = 1 }
+		}
+		else_if = {
+			limit = { 
+				NOT = { has_tech = early_fighter }
+				NOT = { has_dlc = "By Blood Alone" }
+			}
+			set_technology = { early_fighter = 1 }
+		}
+		if = {
+			limit = { NOT = { has_dlc = "By Blood Alone" } }
+			if = {
+				limit = { has_tech = fighter2 }
+				add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 300 }
+			}
+			else_if = {
+				limit = { has_tech = fighter1 }
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 300 }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_0 amount = 300 }
+			}
+		}
+		else_if = {
+			limit = { has_dlc = "By Blood Alone" }
+			create_equipment_variant = {
+				name = "Yak-3"
+				type = small_plane_airframe_1
+				modules = {
+					fixed_main_weapon_slot = light_mg_4x
+					fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_1x
+					engine_type_slot = engine_2_1x
+					special_type_slot_1 = drop_tanks
+					special_type_slot_2 = empty
+				}
+				icon = "GFX_JAP_cv_fighter2_medium"
+			}
+			custom_effect_tooltip = cjc_get_200_small_fighters_of_this_type_tt
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "Yak-3" }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = PRC_mod.8
+	title = PRC_mod.8.t
+	desc = PRC_mod.8.d
+	picture = GFX_report_event_generic_read_write
+	
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = PRC
+		num_of_military_factories > 12
+	}
+	
+	option = {
+		name = PRC_mod.8.a
+		remove_ideas = PRC_get_enemies_equipment
+		random_owned_state = {
+			limit = {
+				is_core_of = ROOT
+				is_controlled_by = ROOT
+				free_building_slots = {
+					building = arms_factory
+					size > 1
+					include_locked = yes
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = { #阎锡山要求和平
+	id = PRC_mod.9
+	title = PRC_mod.9.t
+	desc = PRC_mod.9.d
+	picture = GFX_report_event_chinese_soldiers_mountain
+	
+	is_triggered_only = yes
+	
+	option = { #阎老西，识大体啊
+		name = PRC_mod.9.a	
+		
+		add_stability = 0.05
+		
+		transfer_state = 621
+		transfer_state = 746
+		
+		white_peace = {
+			tag = SHX
+		}
+        
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+	option = { #把阎锡山彻底消灭
+		name = PRC_mod.9.b
+		add_war_support = 0.05
+		
+		custom_effect_tooltip = cjc_PRC_mod_9b_tt
+		add_days_mission_timeout = {
+			mission = PRC_attack_from_kmt_mission
+			days = -20
+		}
+		set_country_flag = cjc_PRC_mod_9b_flag
+		XSM = {
+		    country_event = {
+				days = 3
+				id = PRC_mod.901  #西北三马宣战tg
+			}
+		}
+
+        
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+country_event = { #西北三马警觉
+	id = PRC_mod.901
+	title = PRC_mod.901.t
+	desc = PRC_mod.901.d
+	picture = GFX_report_event_chinese_soldiers_mountain
+
+	
+	is_triggered_only = yes 
+	
+	
+	option = {
+		name = PRC_mod.901.a
+		
+        XSM = {
+		    give_military_access = GSM
+			give_military_access = NXM
+
+		}
+		GSM = {
+		    give_military_access = XSM
+			give_military_access = NXM
+
+		}
+		NXM = {
+		    give_military_access = GSM
+			give_military_access = XSM
+
+		}
+        
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+}
+
+country_event = { #一个军阀即将入战
+	id = PRC_mod.11
+	title = PRC_mod.11.t
+	desc = PRC_mod.11.d
+	picture = GFX_report_event_chinese_soldiers
+
+	
+	is_triggered_only = yes 
+	
+	
+	option = {
+		name = PRC_mod.11.a
+        
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+}
+
+country_event = { #一个军阀即将入战
+	id = PRC_mod.1101
+	title = PRC_mod.1101.t
+	desc = PRC_mod.1101.d
+	picture = GFX_report_event_chinese_soldiers
+
+	
+	is_triggered_only = yes 
+	
+	
+	option = {
+		name = PRC_mod.1101.a
+		
+		PRC = {
+			 country_event = { id = PRC_mod.11 }
+		}
+        
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+}
+
+country_event = { #国民党的全面进攻
+	id = PRC_mod.12
+	title = PRC_mod.12.t
+	desc = PRC_mod.12.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+
+	
+	is_triggered_only = yes 
+	
+	immediate = {
+		hidden_effect = {
+			activate_mission = PRC_attack_from_kmt_mission
+		}
+	}
+	
+	option = {
+		name = PRC_mod.12.a
+		add_war_support = 0.05
+		effect_tooltip = {
+		    activate_mission = PRC_attack_from_kmt_mission
+		}
+		#unlock_decision_tooltip = PRC_cjc_buy_time
+		
+		hidden_effect = {
+		    if = {
+		        limit = {
+			        has_country_flag = cjc_PRC_mod_9b_flag
+			    }
+			    add_days_mission_timeout = {
+			        mission = PRC_attack_from_kmt_mission
+			        days = -20
+		        }
+		    }
+		}
+        
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+}
+
+country_event = { #现状
+	id = PRC_mod.13
+	title = PRC_mod.13.t
+	desc = PRC_mod.13.d
+	picture = GFX_report_event_chinese_soldiers_01
+	
+    trigger = {
+		tag = PRC
+		has_government = communism
+	}
+	
+	fire_only_once = yes
+	
+	option = {
+		name = PRC_mod.13.a
+		add_political_power = 20
+        
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+}
+
+
+country_event = { #朝鲜同志回国
+	id = PRC_mod.14
+	title = PRC_mod.14.t
+	desc = PRC_mod.14.d
+	picture = GFX_report_event_chinese_soldiers_01
+	
+    trigger = {
+		tag = PRC
+		has_government = communism
+		OR = {
+		    has_completed_focus = PRC_the_yanan_base_area_2
+			has_completed_focus = PRC_displace_base_to_zhangbei
+			has_completed_focus = PRC_agrarian_socialism
+			has_completed_focus = PRC_invite_foreign_investors
+		}
+	}
+	
+	fire_only_once = yes
+	
+	option = {
+		name = PRC_mod.14.a
+		
+		hidden_effect = {
+		    MuJong_returns_to_Korea = yes
+		}
+		
+		effect_tooltip = {
+		    KOR = {
+			    promote_character = KOR_mu_jong
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = KOR
+				has_resistance = yes
+			}
+			add_resistance = 5
+			add_compliance = -10
+		}
+        
+		ai_chance = {
+			factor = 10
+		}
+	}
+
+}
+
+############################
+country_event = {
+	id = PRC_union.1
+	title = PRC_union.1.t
+	desc = PRC_union.1.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_union.1.a
+		add_timed_idea = {
+			idea = union_consumption
+			days = 120
+		}
+		PRC = {
+			#add_offsite_building = { type = industrial_complex level = 5 }
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.1 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = PRC_union.1.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = PRC_union.2
+	title = PRC_union.2.t
+	desc = PRC_union.2.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_union.2.a
+		random_owned_controlled_state = {
+			limit = {
+				dockyard > 1
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = dockyard
+				level = 2
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				dockyard > 1
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = dockyard
+				level = 2
+			}
+		}
+		PRC = {
+			#add_offsite_building = { type = dockyard level = 5 }
+			745 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+			613 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.1 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = PRC_union.2.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = PRC_union.3
+	title = PRC_union.3.t
+	desc = PRC_union.3.d
+	picture = GFX_report_event_chinese_soldiers_01
+
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_union.3.a
+		army_experience = 25
+		air_experience = 25
+		navy_experience = 25
+		if = {
+			limit = { is_ai = yes }
+			add_political_power = 20
+		}
+		add_political_power = -30
+		PRC = {
+			army_experience = 25
+			air_experience = 25
+			navy_experience = 25
+			add_political_power = -30
+		}
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.106 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = PRC_union.3.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = PRC_union.4
+	title = PRC_union.4.t
+	desc = PRC_union.4.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_union.4.a
+		#custom_effect_tooltip = union_army_special_tt
+		
+		JAP = { country_event = { id = PRC_union.401 days = 1 } }
+		custom_effect_tooltip = cjc_if_jap_agree_we_will_have_econ_united_1_tt
+		effect_tooltip = {
+			add_ideas = union_army_specialized
+			JAP = {
+				add_ideas = union_navy_specialized
+			}
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = PRC_union.4.b
+		#custom_effect_tooltip = union_navy_special_tt
+		
+		JAP = { country_event = { id = PRC_union.402 days = 1 } }
+		custom_effect_tooltip = cjc_if_jap_agree_we_will_have_econ_united_1_tt
+		effect_tooltip = {
+			add_ideas = union_navy_specialized
+			JAP = {
+				add_ideas = union_army_specialized
+			}
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = PRC_union.401
+	title = PRC_union.401.t
+	desc = PRC_union.401.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_union.401.a
+		add_ideas = union_navy_specialized
+		PRC = {
+			add_ideas = union_army_specialized
+		}
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.108 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = PRC_union.401.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = PRC_union.402
+	title = PRC_union.402.t
+	desc = PRC_union.402.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_union.402.a
+		add_ideas = union_army_specialized
+		PRC = {
+			add_ideas = union_navy_specialized
+		}
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.109 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = PRC_union.402.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = PRC_union.5
+	title = PRC_union.5.t
+	desc = PRC_union.5.d
+	picture = GFX_report_event_generic_bombers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_union.5.a
+		add_ideas = united_jet_production
+		PRC = {
+			add_ideas = united_jet_production
+		}
+		custom_effect_tooltip = cjc_effect_will_be_reinforced_when_comintern_merge_tt
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.107 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = PRC_union.5.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = PRC_union.6
+	title = PRC_union.6.t
+	desc = PRC_union.6.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_union.6.a
+		add_ideas = united_economy_system
+		add_power_balance_value = {
+			id = JAP_power_balance
+			value = -0.02
+		}
+		PRC = {
+			add_ideas = united_economy_system
+		}
+		unlock_decision_tooltip = JAP_coop_mission_7
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.101 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = PRC_union.6.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = PRC_union.7
+	title = PRC_union.7.t
+	desc = PRC_union.7.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_union.7.a
+		swap_ideas = {
+			remove_idea = united_economy_system
+			add_idea = united_economy_system2
+		}
+		add_power_balance_value = {
+			id = JAP_power_balance
+			value = -0.02
+		}
+		PRC = {
+			swap_ideas = {
+				remove_idea = united_economy_system
+				add_idea = united_economy_system2
+			}
+		}
+		custom_effect_tooltip = cjc_effect_will_be_reinforced_when_comintern_merge_tt
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.102 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = PRC_union.7.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #阵营合并
+	id = PRC_union.8
+	title = PRC_union.8.t
+	desc = PRC_union.8.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = PRC_union.8.a
+		SOV = { country_event = { id = cjc_common.3 days = 1 } }
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.301 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = PRC_union.8.b
+		
+		hidden_effect = {
+			PRC = { country_event = { id = cjc_common.302 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}

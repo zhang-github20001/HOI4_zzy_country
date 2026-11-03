@@ -1,0 +1,958 @@
+ita_ai_common_functions = {
+	cjc_ita_get_standart_infantry_template_decision = {
+		
+		icon = generic_independence
+		allowed = {
+			original_tag = ITA
+		}
+		available = {
+			is_ai = yes
+			date > 1940.6.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = { has_tech = tech_field_hospital }
+				}
+				set_technology = { tech_field_hospital = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_logistics_company }
+				}
+				set_technology = { tech_logistics_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = interwar_antitank }
+				}
+				set_technology = { interwar_antitank = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = interwar_antiair }
+				}
+				set_technology = { interwar_antiair = 1 }
+			}
+			cjc_italian_standard_infantry_35_template_A = yes
+		}
+	}
+	
+	cjc_ita_ai_get_aircraft_design_decision = {
+		icon = generic_independence
+		allowed = {
+			original_tag = ITA
+		}
+		available = {
+			date > 1937.3.1
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 90
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					date > 1945.5.1
+				}
+				cjc_ai_get_standard_air_tech_1945 = yes
+				cjc_ita_fighter_1945_design_effect = yes
+			}
+			else_if = {
+				limit = {
+					date > 1944.3.1
+				}
+				cjc_ai_get_standard_air_tech_1944 = yes
+				cjc_ita_fighter_1944_design_effect = yes
+			}
+			else_if = {
+				limit = {
+					date > 1940.3.1
+				}
+				cjc_ai_get_standard_air_tech_1940 = yes
+				cjc_ita_fighter_1940_design_effect = yes
+			}
+			else = {
+				cjc_ai_get_standard_air_tech_1936 = yes
+				cjc_ita_fighter_1936_design_effect = yes
+			}
+			
+		}
+	}
+	
+	cjc_ita_support_tech_1 = {
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1939.1.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_1 = yes
+		}	
+	}
+	
+	cjc_ita_support_tech_2 = {
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1941.1.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_2 = yes
+		}	
+	}
+	
+	cjc_ita_support_tech_3 = {
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1943.1.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_3 = yes
+		}	
+	}
+	
+	cjc_ita_support_tech_4_a = {
+		icon = generic_independence
+		allowed = {
+		
+		}
+		available = {
+			date > 1944.6.1
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			cjc_ai_support_tech_4_a = yes
+		}
+	}
+	
+	cjc_ita_buff_to_production = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1936.3.1
+			not = {
+				has_global_flag = cjc_im_freshman_flag
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_ideas = cjc_common_idea_ai_production_buff_1
+			add_ideas = cjc_common_idea_ai_attrition_buff_1
+			army_experience = 25
+			add_manpower = 200000
+		}	
+	}
+
+}
+
+ita_cjc_common_functions = {
+	cjc_ita_annex_eth = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			date > 1936.5.1
+			841 = {
+				is_owned_by = ETH
+				is_fully_controlled_by = ROOT
+			}
+			842 = {
+				is_owned_by = ETH
+				is_fully_controlled_by = ROOT
+			}
+			843 = {
+				is_owned_by = ETH
+				is_fully_controlled_by = ROOT
+			}
+			840 = {
+				is_owned_by = ETH
+				is_fully_controlled_by = ROOT
+			}
+			839 = {
+				is_owned_by = ETH
+				is_fully_controlled_by = ROOT
+			}
+			838 = {
+				is_owned_by = ETH
+				is_fully_controlled_by = ROOT
+			}
+			837 = {
+				is_owned_by = ETH
+				is_fully_controlled_by = ROOT
+			}
+			836 = {
+				is_owned_by = ETH
+				is_fully_controlled_by = ROOT
+			}
+			835 = {
+				is_owned_by = ETH
+				is_fully_controlled_by = ROOT
+			}
+			271 = {
+				is_owned_by = ETH
+				is_fully_controlled_by = ROOT
+			}
+			ENG = {
+				not = { has_government = democratic }
+			}
+			has_government = fascism
+		}
+		visible = {
+			ENG = {
+				not = { has_government = democratic }
+			}
+			has_government = fascism
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			annex_country = {
+				target = ETH
+			}
+			set_country_flag = cjc_ita_annexed_eth_flag
+		}	
+	}
+	
+	cjc_ita_forced_to_join_axis = {
+		
+		icon = generic_independence
+
+		allowed = {
+			
+		}
+		available = {
+			GER = { has_government = fascism }
+		}
+		visible = {
+			has_country_flag = cjc_ita_annexed_eth_flag
+			date > 1939.1.1
+			or = {
+				date > 1940.1.1
+				and = {
+					FRA = {
+						surrender_progress > 0.50
+						has_war_with = GER
+						is_faction_leader = yes
+						has_government = democratic
+					}
+				}
+			}
+			not = {
+				is_in_faction_with = GER
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			GER = { country_event = generic.2 }
+		}	
+	}
+	
+	cjc_ita_ensure_num_of_factories_2 = {
+		
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			or = {
+				and = {
+					date > 1941.1.1
+					num_of_factories < 130
+				}
+				and = {
+					date > 1941.6.1
+					num_of_factories < 150
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_offsite_building = { type = industrial_complex level = 3 }
+			add_offsite_building = { type = arms_factory level = 3 }
+			add_offsite_building = { type = dockyard level = 3 }
+		}
+	}
+	
+	cjc_ita_ensure_num_of_factories_3 = {
+		
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			or = {
+				and = {
+					date > 1942.1.1
+					num_of_factories < 160
+				}
+				and = {
+					date > 1942.6.1
+					num_of_factories < 180
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_offsite_building = { type = industrial_complex level = 3 }
+			add_offsite_building = { type = arms_factory level = 3 }
+			add_offsite_building = { type = dockyard level = 3 }
+		}
+	}
+	
+	cjc_ita_ensure_num_of_factories_4 = {
+		
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			or = {
+				and = {
+					date > 1943.1.1
+					num_of_factories < 170
+				}
+				and = {
+					date > 1943.6.1
+					num_of_factories < 190
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_offsite_building = { type = industrial_complex level = 3 }
+			add_offsite_building = { type = arms_factory level = 3 }
+			add_offsite_building = { type = dockyard level = 3 }
+		}
+	}
+	
+	cjc_ita_ensure_num_of_factories_5 = {
+		
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			or = {
+				and = {
+					date > 1944.1.1
+					num_of_factories < 180
+				}
+				and = {
+					date > 1944.6.1
+					num_of_factories < 200
+				}
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_offsite_building = { type = industrial_complex level = 3 }
+			add_offsite_building = { type = arms_factory level = 3 }
+			add_offsite_building = { type = dockyard level = 3 }
+		}
+	}
+	
+	cjc_ita_join_ally_ger_war_with_sov = {
+		
+		icon = generic_independence
+		allowed = {
+			
+		}
+		available = {
+			date > 1941.2.1
+			is_in_faction_with = GER
+			not = {
+				has_war_with = SOV
+			}
+			GER = {
+				has_war_with = SOV
+			}
+		}
+		visible = {
+			is_ai = yes
+		}
+		fire_only_once = yes
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		complete_effect = {
+			add_to_war = { targeted_alliance = GER enemy = SOV hostility_reason = asked_to_join}
+		}
+	}
+
+}
+
+greater_italy_category = {
+	
+	cjc_ita_we_shall_unify_together = {
+		
+		icon = generic_independence
+		allowed = {
+			original_tag = ITA
+		}
+		available = {
+			or = {
+				has_completed_focus = ITA_towards_a_greater_italy
+				has_completed_focus = ITA_mare_nostrum_bba
+			}
+			or = {
+				1 = {
+					is_fully_controlled_by = ROOT
+					not = { is_core_of = ROOT }
+				}
+				846 = {
+					is_fully_controlled_by = ROOT
+					not = { is_core_of = ROOT }
+				}
+				735 = {
+					is_fully_controlled_by = ROOT
+					not = { is_core_of = ROOT }
+				}
+				163 = {
+					is_fully_controlled_by = ROOT
+					not = { is_core_of = ROOT }
+				}
+				103 = {
+					is_fully_controlled_by = ROOT
+					not = { is_core_of = ROOT }
+				}
+				853 = {
+					is_fully_controlled_by = ROOT
+					not = { is_core_of = ROOT }
+				}
+				116 = {
+					is_fully_controlled_by = ROOT
+					not = { is_core_of = ROOT }
+				}
+				182 = {
+					is_fully_controlled_by = ROOT
+					not = { is_core_of = ROOT }
+				}
+				164 = {
+					is_fully_controlled_by = ROOT
+					not = { is_core_of = ROOT }
+				}
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 1
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 20
+		}
+		complete_effect = {
+			every_controlled_state = {
+				limit = {
+					has_state_flag = cjc_ita_great_italy_needed_state_flag
+					is_fully_controlled_by = ROOT
+					not = { is_core_of = ROOT }
+				}
+				add_core_of = ITA
+				ITA = {
+					transfer_state = PREV
+					add_political_power = -30
+				}
+			}
+		}
+		
+		remove_effect = {
+			
+		}
+	}
+	
+	cjc_ita_request_states_from_allies = {
+		
+		icon = generic_independence
+		allowed = {
+			original_tag = ITA
+		}
+		available = {
+			has_completed_focus = ITA_towards_a_greater_italy
+			is_puppet = no
+			or = {
+				1 = {
+					controller = {
+						is_in_faction_with = ITA
+						not = { original_tag = ITA }
+					}
+				}
+				846 = {
+					controller = {
+						is_in_faction_with = ITA
+						not = { original_tag = ITA }
+					}
+				}
+				735 = {
+					controller = {
+						is_in_faction_with = ITA
+						not = { original_tag = ITA }
+					}
+				}
+				163 = {
+					controller = {
+						is_in_faction_with = ITA
+						not = { original_tag = ITA }
+					}
+				}
+				103 = {
+					controller = {
+						is_in_faction_with = ITA
+						not = { original_tag = ITA }
+					}
+				}
+				853 = {
+					controller = {
+						is_in_faction_with = ITA
+						not = { original_tag = ITA }
+					}
+				}
+				116 = {
+					controller = {
+						is_in_faction_with = ITA
+						not = { original_tag = ITA }
+					}
+				}
+				182 = {
+					controller = {
+						is_in_faction_with = ITA
+						not = { original_tag = ITA }
+					}
+				}
+				164 = {
+					controller = {
+						is_in_faction_with = ITA
+						not = { original_tag = ITA }
+					}
+				}
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = no
+		cost = 0
+		days_remove = 90
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 20
+			modifier = {
+				factor = 0
+				has_country_flag = cjc_ita_great_italy_rejected_by_allies_flag #ai被拒绝的话就别烦了
+			}
+		}
+		
+		complete_effect = {
+			1 = {
+				controller = {
+					if = {
+						limit = {
+							is_in_faction_with = ITA
+							not = { original_tag = ITA }
+						}
+						country_event = cjc_common.62
+					}
+				}
+			}
+			846 = {
+				controller = {
+					if = {
+						limit = {
+							is_in_faction_with = ITA
+							not = { original_tag = ITA }
+						}
+						country_event = cjc_common.62
+					}
+				}
+			}
+			735 = {
+				controller = {
+					if = {
+						limit = {
+							is_in_faction_with = ITA
+							not = { original_tag = ITA }
+						}
+						country_event = cjc_common.62
+					}
+				}
+			}
+			163 = {
+				controller = {
+					if = {
+						limit = {
+							is_in_faction_with = ITA
+							not = { original_tag = ITA }
+						}
+						country_event = cjc_common.62
+					}
+				}
+			}
+			103 = {
+				controller = {
+					if = {
+						limit = {
+							is_in_faction_with = ITA
+							not = { original_tag = ITA }
+						}
+						country_event = cjc_common.62
+					}
+				}
+			}
+			853 = {
+				controller = {
+					if = {
+						limit = {
+							is_in_faction_with = ITA
+							not = { original_tag = ITA }
+						}
+						country_event = cjc_common.62
+					}
+				}
+			}
+			116 = {
+				controller = {
+					if = {
+						limit = {
+							is_in_faction_with = ITA
+							not = { original_tag = ITA }
+						}
+						country_event = cjc_common.62
+					}
+				}
+			}
+			182 = {
+				controller = {
+					if = {
+						limit = {
+							is_in_faction_with = ITA
+							not = { original_tag = ITA }
+						}
+						country_event = cjc_common.62
+					}
+				}
+			}
+			164 = {
+				controller = {
+					if = {
+						limit = {
+							is_in_faction_with = ITA
+							not = { original_tag = ITA }
+						}
+						country_event = cjc_common.62
+					}
+				}
+			}
+		}
+	}
+	
+	cjc_ita_our_friends_should_help_us_dec = {
+		
+		icon = generic_independence
+		allowed = {
+			original_tag = ITA
+		}
+		available = {
+			or = {
+				and = {
+					is_in_faction_with = GER
+					GER = {
+						has_manpower > 50000
+					}
+				}
+				and = {
+					is_in_faction_with = ENG
+					ENG = {
+						has_manpower > 50000
+					}
+				}
+			}
+		}
+		visible = {
+			
+		}
+		fire_only_once = no
+		cost = 30
+		days_remove = 90
+		modifier = {
+			
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = {
+			custom_effect_tooltip = cjc_ita_our_friends_should_help_us_tt
+			if = {
+				limit = {
+					is_in_faction_with = GER
+					GER = {
+						has_manpower > 50000
+					}
+				}
+				GER = {
+					add_manpower = -50000
+					random_owned_controlled_state = {
+						limit = {
+							industrial_complex > 0
+							is_core_of = GER
+						}
+						remove_building = {
+							type = industrial_complex
+							level = 1
+						}
+					}
+					random_owned_controlled_state = {
+						limit = {
+							arms_factory > 0
+							is_core_of = GER
+						}
+						remove_building = {
+							type = arms_factory
+							level = 1
+						}
+					}
+					ITA = {
+						add_manpower = 50000
+						add_offsite_building = { type = industrial_complex level = 1 }
+						add_offsite_building = { type = arms_factory level = 1 }
+					}
+					custom_effect_tooltip = cjc_ita_our_friends_should_help_us_ger_tt
+					if = {
+						limit = { has_equipment = { infantry_equipment > 2000 } }
+						add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 }
+						ITA = { add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 } }
+					}
+					if = {
+						limit = { has_equipment = { artillery_equipment > 500 } }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = -500 }
+						ITA = { add_equipment_to_stockpile = { type = artillery_equipment amount = 500 } }
+					}
+					if = {
+						limit = { has_equipment = { support_equipment > 500 } }
+						add_equipment_to_stockpile = { type = support_equipment amount = -500 }
+						ITA = { add_equipment_to_stockpile = { type = support_equipment amount = 500 } }
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_in_faction_with = ENG
+					ENG = {
+						has_manpower > 50000
+					}
+				}
+				ENG = {
+					add_manpower = -50000
+					random_owned_controlled_state = {
+						limit = {
+							industrial_complex > 0
+							is_core_of = ENG
+						}
+						remove_building = {
+							type = industrial_complex
+							level = 1
+						}
+					}
+					random_owned_controlled_state = {
+						limit = {
+							arms_factory > 0
+							is_core_of = ENG
+						}
+						remove_building = {
+							type = arms_factory
+							level = 1
+						}
+					}
+					ITA = {
+						add_manpower = 50000
+						add_offsite_building = { type = industrial_complex level = 1 }
+						add_offsite_building = { type = arms_factory level = 1 }
+					}
+					custom_effect_tooltip = cjc_ita_our_friends_should_help_us_eng_tt
+					if = {
+						limit = { has_equipment = { infantry_equipment > 2000 } }
+						add_equipment_to_stockpile = { type = infantry_equipment amount = -2000 }
+						ITA = { add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 } }
+					}
+					if = {
+						limit = { has_equipment = { artillery_equipment > 500 } }
+						add_equipment_to_stockpile = { type = artillery_equipment amount = -500 }
+						ITA = { add_equipment_to_stockpile = { type = artillery_equipment amount = 500 } }
+					}
+					if = {
+						limit = { has_equipment = { support_equipment > 500 } }
+						add_equipment_to_stockpile = { type = support_equipment amount = -500 }
+						ITA = { add_equipment_to_stockpile = { type = support_equipment amount = 500 } }
+					}
+				}
+			}
+		}
+		
+		remove_effect = {
+			
+		}
+	}
+	
+}

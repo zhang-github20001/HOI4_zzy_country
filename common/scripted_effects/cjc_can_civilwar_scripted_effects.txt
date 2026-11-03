@@ -1,0 +1,524 @@
+
+can_civilwar_more_states_little_size = {
+	ENG = {
+		set_autonomy = { target = CAN autonomy_state = autonomy_free }
+	}
+	custom_effect_tooltip = cjc_the_monarchist_will_start_small_civilwar_tt
+	hidden_effect = {
+	    set_cosmetic_tag = CAN_FREE
+		start_civil_war = {
+			ruling_party = communism
+			ideology = neutrality
+			size = 0.3
+			capital = 276
+			states = { 276 }
+			keep_all_characters = yes
+		}
+		division_template = { name = "Canadian People's Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		468 = {
+			create_unit = { 
+				division = "name = \"1. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"2. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"3. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"4. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+		}
+		random_other_country = {
+			limit = {
+				original_tag = CAN
+				not = {
+					has_government = communism
+				}
+			}
+			division_template = { name = "Canadian Loyalist Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+			276 = {
+				create_unit = { 
+					division = "name = \"1. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+				create_unit = { 
+					division = "name = \"2. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+				create_unit = { 
+					division = "name = \"3. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+				create_unit = { 
+					division = "name = \"4. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_get_buff_in_civilwar_flag
+		}
+		add_ideas = can_cjc_idea_buff_in_civilwar
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_more_guns_in_civilwar_flag
+		}
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_more_fighters_in_civilwar_flag
+		}
+		if = {
+			limit = {
+				NOT = { has_dlc = "By Blood Alone" }
+			}
+			if = {
+				limit = {
+					has_tech = fighter1
+				}
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 40 producer = SOV }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_0 amount = 40 producer = SOV }
+			}
+		}
+		else_if = {
+			limit = {
+				has_dlc = "By Blood Alone"
+			}
+			create_equipment_variant = {
+				name = "Hurricane Mk1"
+				type = small_plane_airframe_1
+				allow_without_tech = yes
+				modules = {
+					fixed_main_weapon_slot = light_mg_4x
+					fixed_auxiliary_weapon_slot_1 = light_mg_4x
+					engine_type_slot = engine_1_1x
+					special_type_slot_1 = empty
+					special_type_slot_2 = empty
+				}
+				icon = "GFX_JAP_cv_fighter2_medium"
+			}
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 40 variant_name = "Hurricane Mk1" }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_debuff_to_civilwar_enemy_flag
+		}
+		every_country = {
+			limit = {
+				original_tag = CAN
+				not = {
+					has_government = communism
+				}
+				has_war_with = ROOT
+			}
+			add_ideas = can_cjc_idea_debuff_to_civilwar_enemy
+		}
+	}
+	
+}
+
+can_civilwar_more_states_large_size = {
+	ENG = {
+		set_autonomy = { target = CAN autonomy_state = autonomy_free }
+	}
+	custom_effect_tooltip = cjc_the_monarchist_will_start_small_civilwar_tt
+	hidden_effect = {
+	    set_cosmetic_tag = CAN_FREE
+		start_civil_war = {
+			ruling_party = communism
+			ideology = neutrality
+			size = 0.4
+			capital = 276
+			states = { 276 }
+			keep_all_characters = yes
+		}
+		division_template = { name = "Canadian People's Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		468 = {
+			create_unit = { 
+				division = "name = \"1. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"2. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"3. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"4. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+		}
+		random_other_country = {
+			limit = {
+				original_tag = CAN
+				not = {
+					has_government = communism
+				}
+			}
+			division_template = { name = "Canadian Loyalist Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+			276 = {
+				create_unit = { 
+					division = "name = \"1. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+				create_unit = { 
+					division = "name = \"2. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+				create_unit = { 
+					division = "name = \"3. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+				create_unit = { 
+					division = "name = \"4. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_get_buff_in_civilwar_flag
+		}
+		add_ideas = can_cjc_idea_buff_in_civilwar
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_more_guns_in_civilwar_flag
+		}
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_more_fighters_in_civilwar_flag
+		}
+		if = {
+			limit = {
+				NOT = { has_dlc = "By Blood Alone" }
+			}
+			if = {
+				limit = {
+					has_tech = fighter1
+				}
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 40 producer = SOV }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_0 amount = 40 producer = SOV }
+			}
+		}
+		else_if = {
+			limit = {
+				has_dlc = "By Blood Alone"
+			}
+			create_equipment_variant = {
+				name = "Hurricane Mk1"
+				type = small_plane_airframe_1
+				allow_without_tech = yes
+				modules = {
+					fixed_main_weapon_slot = light_mg_4x
+					fixed_auxiliary_weapon_slot_1 = light_mg_4x
+					engine_type_slot = engine_1_1x
+					special_type_slot_1 = empty
+					special_type_slot_2 = empty
+				}
+				icon = "GFX_JAP_cv_fighter2_medium"
+			}
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 40 variant_name = "Hurricane Mk1" }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_debuff_to_civilwar_enemy_flag
+		}
+		every_country = {
+			limit = {
+				original_tag = CAN
+				not = {
+					has_government = communism
+				}
+				has_war_with = ROOT
+			}
+			add_ideas = can_cjc_idea_debuff_to_civilwar_enemy
+		}
+	}
+	
+}
+
+can_civilwar_less_states_little_size = {
+	ENG = {
+		set_autonomy = { target = CAN autonomy_state = autonomy_free }
+	}
+	custom_effect_tooltip = cjc_the_monarchist_will_start_small_civilwar_tt
+	hidden_effect = {
+	    set_cosmetic_tag = CAN_FREE
+		start_civil_war = {
+			ruling_party = communism
+			ideology = neutrality
+			size = 0.3
+			capital = 276
+			states = { 276 682 473 }
+			keep_all_characters = yes
+		}
+		division_template = { name = "Canadian People's Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		468 = {
+			create_unit = { 
+				division = "name = \"1. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"2. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"3. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"4. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+		}
+		random_other_country = {
+			limit = {
+				original_tag = CAN
+				not = {
+					has_government = communism
+				}
+			}
+			division_template = { name = "Canadian Loyalist Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+			276 = {
+				create_unit = { 
+					division = "name = \"1. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+				create_unit = { 
+					division = "name = \"2. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+				create_unit = { 
+					division = "name = \"3. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+			}
+			473 = {
+				create_unit = { 
+					division = "name = \"4. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_get_buff_in_civilwar_flag
+		}
+		add_ideas = can_cjc_idea_buff_in_civilwar
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_more_guns_in_civilwar_flag
+		}
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_more_fighters_in_civilwar_flag
+		}
+		if = {
+			limit = {
+				NOT = { has_dlc = "By Blood Alone" }
+			}
+			if = {
+				limit = {
+					has_tech = fighter1
+				}
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 40 producer = SOV }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_0 amount = 40 producer = SOV }
+			}
+		}
+		else_if = {
+			limit = {
+				has_dlc = "By Blood Alone"
+			}
+			create_equipment_variant = {
+				name = "Hurricane Mk1"
+				type = small_plane_airframe_1
+				allow_without_tech = yes
+				modules = {
+					fixed_main_weapon_slot = light_mg_4x
+					fixed_auxiliary_weapon_slot_1 = light_mg_4x
+					engine_type_slot = engine_1_1x
+					special_type_slot_1 = empty
+					special_type_slot_2 = empty
+				}
+				icon = "GFX_JAP_cv_fighter2_medium"
+			}
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 40 variant_name = "Hurricane Mk1" }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_debuff_to_civilwar_enemy_flag
+		}
+		every_country = {
+			limit = {
+				original_tag = CAN
+				not = {
+					has_government = communism
+				}
+				has_war_with = ROOT
+			}
+			add_ideas = can_cjc_idea_debuff_to_civilwar_enemy
+		}
+	}
+	
+}
+
+can_civilwar_less_states_large_size = {
+	ENG = {
+		set_autonomy = { target = CAN autonomy_state = autonomy_free }
+	}
+	custom_effect_tooltip = cjc_the_monarchist_will_start_small_civilwar_tt
+	hidden_effect = {
+	    set_cosmetic_tag = CAN_FREE
+		start_civil_war = {
+			ruling_party = communism
+			ideology = neutrality
+			size = 0.4
+			capital = 276
+			states = { 276 682 473 }
+			keep_all_characters = yes
+		}
+		division_template = { name = "Canadian People's Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		468 = {
+			create_unit = { 
+				division = "name = \"1. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"2. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"3. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"4. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+		}
+		random_other_country = {
+			limit = {
+				original_tag = CAN
+				not = {
+					has_government = communism
+				}
+			}
+			division_template = { name = "Canadian Loyalist Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+			276 = {
+				create_unit = { 
+					division = "name = \"1. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+				create_unit = { 
+					division = "name = \"2. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+				create_unit = { 
+					division = "name = \"3. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+			}
+			473 = {
+				create_unit = { 
+					division = "name = \"4. Canadian Loyalist Regiment\" division_template = \"Canadian Loyalist Regiment\" start_experience_factor = 0" 
+					owner = PREV
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_get_buff_in_civilwar_flag
+		}
+		add_ideas = can_cjc_idea_buff_in_civilwar
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_more_guns_in_civilwar_flag
+		}
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 }
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_more_fighters_in_civilwar_flag
+		}
+		if = {
+			limit = {
+				NOT = { has_dlc = "By Blood Alone" }
+			}
+			if = {
+				limit = {
+					has_tech = fighter1
+				}
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 40 producer = SOV }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_0 amount = 40 producer = SOV }
+			}
+		}
+		else_if = {
+			limit = {
+				has_dlc = "By Blood Alone"
+			}
+			create_equipment_variant = {
+				name = "Hurricane Mk1"
+				type = small_plane_airframe_1
+				allow_without_tech = yes
+				modules = {
+					fixed_main_weapon_slot = light_mg_4x
+					fixed_auxiliary_weapon_slot_1 = light_mg_4x
+					engine_type_slot = engine_1_1x
+					special_type_slot_1 = empty
+					special_type_slot_2 = empty
+				}
+				icon = "GFX_JAP_cv_fighter2_medium"
+			}
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 40 variant_name = "Hurricane Mk1" }
+		}
+	}
+	if = {
+		limit = {
+			has_country_flag = can_cjc_debuff_to_civilwar_enemy_flag
+		}
+		every_country = {
+			limit = {
+				original_tag = CAN
+				not = {
+					has_government = communism
+				}
+				has_war_with = ROOT
+			}
+			add_ideas = can_cjc_idea_debuff_to_civilwar_enemy
+		}
+	}
+	
+}

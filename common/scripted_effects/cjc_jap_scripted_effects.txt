@@ -1,0 +1,3247 @@
+
+JAP_revo_rounouha_plan_effect = {
+			if = {
+				limit = {
+					MEN = { is_subject_of = ROOT }
+				}
+				set_autonomy = { target = MEN autonomy_state = autonomy_free }
+			}
+			if = {
+				limit = {
+					MAN = { is_subject_of = ROOT }
+				}
+				set_autonomy = { target = MAN autonomy_state = autonomy_free } 
+				
+			}
+			if = {
+				limit = {
+					MAN = { has_idea = MAN_kwantung_veto }
+				}
+				MAN = { remove_ideas = MAN_kwantung_veto }
+			}
+			if = {
+				limit = {
+					country_exists = CHI
+				}
+				CHI = { transfer_state = 609 }
+			}
+			MAN = { transfer_state = 745 }
+			set_capital = { state = 531 }
+			start_civil_war = {
+				ruling_party = communism
+				ideology = ROOT
+				size = 0.6
+				capital = 282
+				states = { 282 533 536 555 524 648 646 647 684 633 609 745 527 525 532 534 529 }
+				keep_unit_leaders = {
+					750 751 752 1999 1998 1997 1996 1995
+				}
+			}
+			
+			if = {
+				limit = {
+					has_country_flag = JAP_revo_more_enemey_troop
+				}
+				every_army_leader = {
+					limit = {
+						not = {
+							has_trait = JAP_communist_sympathizer
+						}
+					}
+					remove_unit_leader = yes
+				}
+				hidden_effect = {
+					retire_character = JAP_hitoshi_imamura
+				}
+			}
+			
+			hidden_effect = {
+				division_template = { name = "Japanese People's Regiment" division_names_group = JAP_INF_01 is_locked = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 2 y = 0 } } }
+				535 = {
+					create_unit = { 
+						division = "name = \"1. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"2. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"3. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+				531 = {
+					create_unit = { 
+						division = "name = \"6. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"7. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"8. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"9. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"10. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+				530 = {
+					create_unit = { 
+						division = "name = \"11. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"12. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"4. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"5. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+				528 = {
+					create_unit = { 
+						division = "name = \"13. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"14. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"15. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+			}
+			hidden_effect = {
+				random_other_country = {
+					limit = {
+						original_tag = JAP
+						has_government = fascism
+					}
+					hidden_effect = {
+						division_template = { name = "Japanese Loyalist Regiment" division_names_group = JAP_INF_01 is_locked = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 2 y = 0 } } }
+						532 = {
+							create_unit = {
+								division = "name = \"1. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"2. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = {
+								division = "name = \"3. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = {
+								division = "name = \"4. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+						}
+						282 = {
+							create_unit = { 
+								division = "name = \"6. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"7. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+						}
+						533 = {
+							create_unit = { 
+								division = "name = \"8. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+						}
+						529 = {
+							create_unit = { 
+								division = "name = \"5. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+						}
+						if = {
+							limit = {
+								JAP = {
+									has_country_flag = JAP_revo_more_enemey_troop
+									is_ai = no
+									has_government = communism
+								}
+							}
+							282 = {
+								create_unit = { 
+									division = "name = \"9. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"10. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"11. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"12. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"13. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"14. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"15. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+							}
+							529 = {
+								create_unit = { 
+									division = "name = \"16. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"17. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"18. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"19. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"20. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+							}
+						}
+						
+					}
+				}
+			}
+			add_stability = -0.1
+}
+
+JAP_revo_kouzaha_plan_effect = {
+			if = {
+				limit = {
+					MEN = { is_subject_of = ROOT }
+				}
+				set_autonomy = { target = MEN autonomy_state = autonomy_free }
+			}
+			if = {
+				limit = {
+					MAN = { is_subject_of = ROOT }
+				}
+				set_autonomy = { target = MAN autonomy_state = autonomy_free } 
+				
+			}
+			if = {
+				limit = {
+					MAN = { has_idea = MAN_kwantung_veto }
+				}
+				MAN = { remove_ideas = MAN_kwantung_veto }
+			}
+			if = {
+				limit = {
+					country_exists = CHI
+				}
+				CHI = { transfer_state = 609 }
+			}
+			MAN = { transfer_state = 745 }
+			set_capital = { state = 532 }
+			start_civil_war = {
+				ruling_party = communism
+				ideology = ROOT
+				size = 0.6
+				capital = 282
+				states = { 282 533 536 555 529 528 526 524 645 648 646 647 684 633 609 745 527 525 }
+				keep_unit_leaders = {
+					750 751 752 1999 1998 1997 1996 1995
+				}
+			}
+			
+			if = {
+				limit = {
+					has_country_flag = JAP_revo_more_enemey_troop
+				}
+				every_army_leader = {
+					limit = {
+						not = {
+							has_trait = JAP_communist_sympathizer
+						}
+					}
+					remove_unit_leader = yes
+				}
+				hidden_effect = {
+					retire_character = JAP_hitoshi_imamura
+				}
+			}
+			
+			hidden_effect = {
+				division_template = { name = "Japanese People's Regiment" division_names_group = JAP_INF_01 is_locked = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 2 y = 0 } } }
+				532 = {
+					create_unit = { 
+						division = "name = \"1. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"2. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"3. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"4. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"5. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+				531 = {
+					create_unit = { 
+						division = "name = \"6. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"7. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"8. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"9. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"10. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+				534 = {
+					create_unit = { 
+						division = "name = \"11. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"12. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+				535 = {
+					create_unit = { 
+						division = "name = \"13. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"14. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+				537 = {
+					create_unit = { 
+						division = "name = \"15. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+			}
+			hidden_effect = {
+				random_other_country = {
+					limit = {
+						original_tag = JAP
+						has_government = fascism
+					}
+					hidden_effect = {
+						division_template = { name = "Japanese Loyalist Regiment" division_names_group = JAP_INF_01 is_locked = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 2 y = 0 } } }
+						529 = {
+							create_unit = {
+								division = "name = \"1. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"2. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = {
+								division = "name = \"3. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = {
+								division = "name = \"4. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"5. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+						}
+						282 = {
+							create_unit = { 
+								division = "name = \"6. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"7. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"16. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"17. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"18. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+						}
+						533 = {
+							create_unit = { 
+								division = "name = \"8. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"24. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+						}
+						if = {
+							limit = {
+								JAP = {
+									has_country_flag = JAP_revo_more_enemey_troop
+									is_ai = no
+									has_government = communism
+								}
+							}
+							282 = {
+								create_unit = { 
+									division = "name = \"9. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"10. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"11. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"12. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"13. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"14. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"15. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+							}
+							529 = {
+								create_unit = { 
+									division = "name = \"21. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"22. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+							}
+							533 = {
+								create_unit = { 
+									division = "name = \"23. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"19. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"20. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+							}
+						}
+						
+					}
+				}
+			}
+			add_stability = -0.1
+}
+
+JAP_revo_fukumotoha_plan_effect = {
+			if = {
+				limit = {
+					MEN = { is_subject_of = ROOT }
+				}
+				set_autonomy = { target = MEN autonomy_state = autonomy_free }
+			}
+			if = {
+				limit = {
+					MAN = { is_subject_of = ROOT }
+				}
+				set_autonomy = { target = MAN autonomy_state = autonomy_free } 
+				
+			}
+			if = {
+				limit = {
+					MAN = { has_idea = MAN_kwantung_veto }
+				}
+				MAN = { remove_ideas = MAN_kwantung_veto }
+			}
+			if = {
+				limit = {
+					country_exists = CHI
+				}
+				CHI = { transfer_state = 609 }
+			}
+			MAN = { transfer_state = 745 }
+			set_capital = { state = 532 }
+			start_civil_war = {
+				ruling_party = communism
+				ideology = ROOT
+				size = 0.6
+				capital = 282
+				states = { 282 536 529 528 526 524 648 646 647 684 633 609 745 527 525 530 535 }
+				keep_unit_leaders = {
+					750 751 752 1999 1998 1997 1996 1995
+				}
+			}
+			
+			if = {
+				limit = {
+					has_country_flag = JAP_revo_more_enemey_troop
+				}
+				every_army_leader = {
+					limit = {
+						not = {
+							has_trait = JAP_communist_sympathizer
+						}
+					}
+					remove_unit_leader = yes
+				}
+				hidden_effect = {
+					retire_character = JAP_hitoshi_imamura
+				}
+			}
+			
+			hidden_effect = {
+				division_template = { name = "Japanese People's Regiment" division_names_group = JAP_INF_01 is_locked = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 2 y = 0 } } }
+				532 = {
+					create_unit = { 
+						division = "name = \"1. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"2. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"3. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"4. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+				531 = {
+					create_unit = { 
+						division = "name = \"6. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"7. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"8. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"9. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+				534 = {
+					create_unit = { 
+						division = "name = \"11. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"12. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"13. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+				533 = {
+					create_unit = { 
+						division = "name = \"15. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"10. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"5. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"14. Japanese People's Regiment\" division_template = \"Japanese People's Regiment\" start_experience_factor = 0" 
+						owner = ROOT
+					}
+				}
+			}
+			hidden_effect = {
+				random_other_country = {
+					limit = {
+						original_tag = JAP
+						has_government = fascism
+					}
+					hidden_effect = {
+						division_template = { name = "Japanese Loyalist Regiment" division_names_group = JAP_INF_01 is_locked = yes regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 2 y = 0 } } }
+						529 = {
+							create_unit = {
+								division = "name = \"1. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"2. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = {
+								division = "name = \"3. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = {
+								division = "name = \"4. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+						}
+						282 = {
+							create_unit = { 
+								division = "name = \"6. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"7. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"5. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"16. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"17. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+						}
+						530 = {
+							create_unit = { 
+								division = "name = \"8. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"24. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+							create_unit = { 
+								division = "name = \"25. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+								owner = PREV
+							}
+						}
+						if = {
+							limit = {
+								JAP = {
+									has_country_flag = JAP_revo_more_enemey_troop
+									is_ai = no
+									has_government = communism
+								}
+							}
+							282 = {
+								create_unit = { 
+									division = "name = \"9. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"10. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"11. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"12. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"13. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"14. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"15. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+							}
+							529 = {
+								create_unit = { 
+									division = "name = \"21. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"22. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+							}
+							535 = {
+								create_unit = { 
+									division = "name = \"23. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"19. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+								create_unit = { 
+									division = "name = \"20. Japanese Loyalist Regiment\" division_template = \"Japanese Loyalist Regiment\" start_experience_factor = 0" 
+									owner = PREV
+								}
+							}
+						}
+						
+					}
+				}
+			}
+			add_stability = -0.1
+}
+
+JAP_states_submod_civilwar_transfer_states_effect = {
+	hidden_effect = {
+		if = {
+			limit = {
+				has_global_flag = cjc_jap_states_mod_identity_flag
+			}
+			random_other_country = {
+				limit = {
+					original_tag = JAP
+					has_government = fascism
+				}
+				transfer_state = 1017
+				transfer_state = 1018
+				transfer_state = 1019
+				transfer_state = 1020
+			}
+		}
+	}
+}
+
+JAP_ps_small_island_bonus_effect = {
+	add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = -0.01 }
+	add_to_variable = { cjc_jap_var_ps_night_spotting_chance = 0.01 }
+	add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.05 }
+	add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.01 }
+}
+
+JAP_ps_small_island_lose_effect = {
+	add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = 0.01 }
+	add_to_variable = { cjc_jap_var_ps_night_spotting_chance = -0.01 }
+	add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.05 }
+	add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.01 }
+}
+
+JAP_ps_lose_control_of_owned_island_effect = {
+	if = {
+		limit = {
+			or = {
+				526 = {
+					not = {
+						is_controlled_by = JAP
+					}
+				}
+				645 = {
+					not = {
+						is_controlled_by = JAP
+					}
+				}
+				648 = {
+					not = {
+						is_controlled_by = JAP
+						is_controlled_by = GUM
+					}
+				}
+				646 = {
+					not = {
+						is_controlled_by = JAP
+						is_controlled_by = GUM
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_lose_control_of_owned_island_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_ps_political_power_factor = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_stability_factor = -0.05 }
+			set_country_flag = JAP_ps_lose_control_of_owned_island_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_lose_control_of_owned_island_flag
+			}
+			clr_country_flag = JAP_ps_lose_control_of_owned_island_flag
+			add_to_variable = { cjc_jap_var_ps_political_power_factor = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_stability_factor = 0.05 }
+		}
+	}
+}
+
+JAP_ps_control_south_sea_and_at_least_one_island_effect = {
+	if = {
+		limit = {
+			or = {
+				any_state = {
+					or = {
+						is_core_of = INS
+						is_core_of = AST
+					}
+					controller = {
+						or = {
+							tag = JAP
+							is_in_faction_with = JAP
+							has_government = communism
+						}
+					}
+				}
+				333 = {
+					controller = {
+						or = {
+							tag = JAP
+							is_in_faction_with = JAP
+							has_government = communism
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_south_sea_and_at_least_one_island_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_ps_local_resources_factor = 0.1 }
+			set_country_flag = JAP_ps_control_south_sea_and_at_least_one_island_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_south_sea_and_at_least_one_island_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_south_sea_and_at_least_one_island_bonus_flag
+			add_to_variable = { cjc_jap_var_ps_local_resources_factor = -0.1 }
+		}
+	}
+}
+
+JAP_ps_control_hawaii_bonus_effect = {
+	if = {
+		limit = {
+			629 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_hawaii_bonuss_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.2 }
+			add_to_variable = { cjc_jap_var_ps_air_range_factor = 0.1 }
+			add_to_variable = { cjc_jap_var_ps_war_support_factor = 0.1 }
+			set_country_flag = JAP_ps_control_hawaii_bonuss_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_hawaii_bonuss_flag
+			}
+			clr_country_flag = JAP_ps_control_hawaii_bonuss_flag
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.2 }
+			add_to_variable = { cjc_jap_var_ps_air_range_factor = -0.1 }
+			add_to_variable = { cjc_jap_var_ps_war_support_factor = -0.1 }
+		}
+	}
+}
+
+JAP_ps_control_638_bonus_effect = {
+	if = {
+		limit = {
+			638 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_638_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_ps_political_power_factor = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_stability_factor = 0.05 }
+			set_country_flag = JAP_ps_control_638_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_638_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_638_bonus_flag
+			add_to_variable = { cjc_jap_var_ps_political_power_factor = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_stability_factor = -0.05 }
+		}
+	}
+}
+
+JAP_ps_control_phi_bonus_effect = {
+	if = {
+		limit = {
+			any_state = {
+				is_core_of = PHI
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+						has_government = communism
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_phi_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.1 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.1 }
+			set_country_flag = JAP_ps_control_phi_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_phi_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_phi_bonus_flag
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.1 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.1 }
+		}
+	}
+}
+
+JAP_ps_control_all_phi_bonus_effect = {
+	if = {
+		limit = {
+			623 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+			327 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+			624 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+			625 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+			627 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_all_phi_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_ps_industrial_capacity_factory = 0.10 }
+			add_to_variable = { cjc_jap_var_ps_repair_speed_factor = 0.15 }
+			set_country_flag = JAP_ps_control_all_phi_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_all_phi_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_all_phi_bonus_flag
+			add_to_variable = { cjc_jap_var_ps_industrial_capacity_factory = -0.10 }
+			add_to_variable = { cjc_jap_var_ps_repair_speed_factor = -0.15 }
+		}
+	}
+}
+
+JAP_ps_control_632_bonus_effect = {
+	if = {
+		limit = {
+			632 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_632_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.01 }
+			set_country_flag = JAP_ps_control_632_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_632_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_632_bonus_flag
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.01 }
+		}
+	}
+}
+
+JAP_ps_control_631_bonus_effect = {
+	if = {
+		limit = {
+			631 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_631_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.01 }
+			set_country_flag = JAP_ps_control_631_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_631_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_631_bonus_flag
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.01 }
+		}
+	}
+}
+
+JAP_ps_control_727_bonus_effect = {
+	if = {
+		limit = {
+			727 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_727_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.01 }
+			set_country_flag = JAP_ps_control_727_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_727_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_727_bonus_flag
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.01 }
+		}
+	}
+}
+
+JAP_ps_control_642_bonus_effect = {
+	if = {
+		limit = {
+			642 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_642_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.01 }
+			set_country_flag = JAP_ps_control_642_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_642_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_642_bonus_flag
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.01 }
+		}
+	}
+}
+
+JAP_ps_control_639_bonus_effect = {
+	if = {
+		limit = {
+			639 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_639_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.01 }
+			set_country_flag = JAP_ps_control_639_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_639_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_639_bonus_flag
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.01 }
+		}
+	}
+}
+
+JAP_ps_control_725_bonus_effect = {
+	if = {
+		limit = {
+			725 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_725_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.01 }
+			set_country_flag = JAP_ps_control_725_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_725_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_725_bonus_flag
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.01 }
+		}
+	}
+}
+
+JAP_ps_control_643_bonus_effect = {
+	if = {
+		limit = {
+			643 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_643_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.01 }
+			set_country_flag = JAP_ps_control_643_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_643_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_643_bonus_flag
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.01 }
+		}
+	}
+}
+
+JAP_ps_control_650_bonus_effect = {
+	if = {
+		limit = {
+			650 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_650_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.01 }
+			set_country_flag = JAP_ps_control_650_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_650_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_650_bonus_flag
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.01 }
+		}
+	}
+}
+
+JAP_ps_control_630_bonus_effect = {
+	if = {
+		limit = {
+			630 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_630_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = 0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = 0.01 }
+			set_country_flag = JAP_ps_control_630_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_630_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_630_bonus_flag
+			add_to_variable = { cjc_jap_var_navy_fuel_consumption_factor = 0.01 }
+			add_to_variable = { cjc_jap_var_ps_night_spotting_chance = -0.01 }
+			add_to_variable = { cjc_jap_var_ps_convoy_escort_efficiency = -0.05 }
+			add_to_variable = { cjc_jap_var_ps_navy_max_range_factor = -0.01 }
+		}
+	}
+}
+
+JAP_ps_control_649_bonus_effect = {
+	if = {
+		limit = {
+			649 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_649_bonus_flag
+				}
+			}
+			JAP_ps_small_island_bonus_effect = yes
+			set_country_flag = JAP_ps_control_649_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_649_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_649_bonus_flag
+			JAP_ps_small_island_lose_effect = yes
+		}
+	}
+}
+
+JAP_ps_control_734_bonus_effect = {
+	if = {
+		limit = {
+			734 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_734_bonus_flag
+				}
+			}
+			JAP_ps_small_island_bonus_effect = yes
+			set_country_flag = JAP_ps_control_734_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_734_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_734_bonus_flag
+			JAP_ps_small_island_lose_effect = yes
+		}
+	}
+}
+
+JAP_ps_control_635_bonus_effect = {
+	if = {
+		limit = {
+			635 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_635_bonus_flag
+				}
+			}
+			JAP_ps_small_island_bonus_effect = yes
+			set_country_flag = JAP_ps_control_635_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_635_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_635_bonus_flag
+			JAP_ps_small_island_lose_effect = yes
+		}
+	}
+}
+
+JAP_ps_control_636_bonus_effect = {
+	if = {
+		limit = {
+			636 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_636_bonus_flag
+				}
+			}
+			JAP_ps_small_island_bonus_effect = yes
+			set_country_flag = JAP_ps_control_636_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_636_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_636_bonus_flag
+			JAP_ps_small_island_lose_effect = yes
+		}
+	}
+}
+
+JAP_ps_control_726_bonus_effect = {
+	if = {
+		limit = {
+			726 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_726_bonus_flag
+				}
+			}
+			JAP_ps_small_island_bonus_effect = yes
+			set_country_flag = JAP_ps_control_726_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_726_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_726_bonus_flag
+			JAP_ps_small_island_lose_effect = yes
+		}
+	}
+}
+
+JAP_ps_control_641_bonus_effect = {
+	if = {
+		limit = {
+			641 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_641_bonus_flag
+				}
+			}
+			JAP_ps_small_island_bonus_effect = yes
+			set_country_flag = JAP_ps_control_641_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_641_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_641_bonus_flag
+			JAP_ps_small_island_lose_effect = yes
+		}
+	}
+}
+
+JAP_ps_control_270_bonus_effect = {
+	if = {
+		limit = {
+			270 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_270_bonus_flag
+				}
+			}
+			JAP_ps_small_island_bonus_effect = yes
+			set_country_flag = JAP_ps_control_270_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_270_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_270_bonus_flag
+			JAP_ps_small_island_lose_effect = yes
+		}
+	}
+}
+
+JAP_ps_control_all_south_islands_bonus_effect = {
+	if = {
+		limit = {
+			672 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+			335 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+			334 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+			333 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_all_south_islands_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_ps_local_resources_factor = 0.1 }
+			add_to_variable = { cjc_jap_var_ps_industrial_capacity_factory = 0.10 }
+			add_to_variable = { cjc_jap_var_ps_industrial_capacity_dockyard = 0.10 }
+			add_to_variable = { cjc_jap_var_ps_production_factory_efficiency_gain_factor = 0.10 }
+			set_country_flag = JAP_ps_control_all_south_islands_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_all_south_islands_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_all_south_islands_bonus_flag
+			add_to_variable = { cjc_jap_var_ps_local_resources_factor = -0.1 }
+			add_to_variable = { cjc_jap_var_ps_industrial_capacity_factory = -0.10 }
+			add_to_variable = { cjc_jap_var_ps_industrial_capacity_dockyard = -0.10 }
+			add_to_variable = { cjc_jap_var_ps_production_factory_efficiency_gain_factor = -0.10 }
+		}
+	}
+}
+
+JAP_ps_control_owned_islands_for_supply_bonus_effect = {
+	if = {
+		limit = {
+			647 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+			684 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+			633 = {
+				controller = {
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_owned_islands_for_supply_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_ps_no_supply_grace = 24 }
+			set_country_flag = JAP_ps_control_owned_islands_for_supply_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_owned_islands_for_supply_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_owned_islands_for_supply_bonus_flag
+			add_to_variable = { cjc_jap_var_ps_no_supply_grace = -24 }
+		}
+	}
+}
+
+JAP_ps_control_ast_arrounded_islands_bonus_effect = {
+	if = {
+		limit = {
+			or = {
+				523 = {
+					controller = {
+						or = {
+							tag = JAP
+							is_in_faction_with = JAP
+						}
+					}
+				}
+				737 = {
+					controller = {
+						or = {
+							tag = JAP
+							is_in_faction_with = JAP
+						}
+					}
+				}
+				634 = {
+					controller = {
+						or = {
+							tag = JAP
+							is_in_faction_with = JAP
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					has_country_flag = JAP_ps_control_ast_arrounded_islands_bonus_flag
+				}
+			}
+			add_to_variable = { cjc_jap_var_naval_invasion_division_cap = 2 }
+			add_to_variable = { cjc_jap_var_naval_invasion_plan_cap = 1 }
+			set_country_flag = JAP_ps_control_ast_arrounded_islands_bonus_flag
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				has_country_flag = JAP_ps_control_ast_arrounded_islands_bonus_flag
+			}
+			clr_country_flag = JAP_ps_control_ast_arrounded_islands_bonus_flag
+			add_to_variable = { cjc_jap_var_naval_invasion_division_cap = -2 }
+			add_to_variable = { cjc_jap_var_naval_invasion_plan_cap = -1 }
+		}
+	}
+}
+
+cjc_JAP_A6M2b_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "A6M2b Zero-Sen type 21"
+			type = cv_small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_fighter2_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "A6M2b 零战二一型"
+			type = cv_small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_fighter2_medium"
+		}
+	}
+}
+
+cjc_JAP_A6M2b_design_mio_effect = {
+	
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "A6M2b Zero-Sen type 21"
+			type = cv_small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_fighter2_medium"
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "A6M2b 零战二一型"
+			type = cv_small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_fighter2_medium"
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_mitsubishi_mio_tt
+}
+
+cjc_JAP_A6M5a_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "A6M5a Zero-Sen type 52"
+			type = cv_small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_fighter2_medium"
+			model = JAP_light_plane_4_entity
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "A6M5a 零战五二型甲"
+			type = cv_small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_fighter2_medium"
+			model = JAP_light_plane_4_entity
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_mitsubishi_mio_tt
+}
+
+cjc_JAP_A6M5a_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "A6M5a Zero-Sen type 52"
+			type = cv_small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_fighter2_medium"
+			model = JAP_light_plane_4_entity
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "A6M5a 零战五二型甲"
+			type = cv_small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_fighter2_medium"
+			model = JAP_light_plane_4_entity
+		}
+	}
+}
+
+cjc_JAP_ki_43_III_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Ki-43-III Mark.3b"
+			type = small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				# fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = drop_tanks
+			}
+			icon = "GFX_JAP_fighter2_medium"
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-43-III 一式战 隼 三型"
+			type = small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				# fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = drop_tanks
+			}
+			icon = "GFX_JAP_fighter2_medium"
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_mitsubishi_mio_tt #JAP_mitsubishi_organization
+}
+
+cjc_JAP_ki_43_III_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Ki-43-III Mark.3b"
+			type = small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				# fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = drop_tanks
+			}
+			icon = "GFX_JAP_fighter2_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-43-III 一式战 隼 三型"
+			type = small_plane_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				# fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = drop_tanks
+			}
+			icon = "GFX_JAP_fighter2_medium"
+		}
+	}
+}
+
+cjc_JAP_ki_61_II_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Ki-61-II Flying Swallow"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				# fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = drop_tanks
+			}
+			icon = "GFX_GER_fighter1_medium"
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-61-II 三式战 飞燕改"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				# fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = drop_tanks
+			}
+			icon = "GFX_GER_fighter1_medium"
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_kawanishi_mio_tt #JAP_mitsubishi_organization
+}
+
+cjc_JAP_ki_61_II_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Ki-61-II Flying Swallow"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				# fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = drop_tanks
+			}
+			icon = "GFX_GER_fighter1_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-61-II 三式战 飞燕改"
+			type = small_plane_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				# fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = drop_tanks
+			}
+			icon = "GFX_GER_fighter1_medium"
+		}
+	}
+}
+
+cjc_JAP_N1K2_J_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "N1K2-J Shitenkai"
+			type = small_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+			}
+			icon = "GFX_JAP_fighter3_medium"
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "N1K2-J 紫电局地战二一型/紫电改"
+			type = small_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+			}
+			icon = "GFX_JAP_fighter3_medium"
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_mitsubishi_mio_tt #JAP_mitsubishi_organization
+}
+
+cjc_JAP_N1K2_J_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "N1K2-J Shitenkai"
+			type = small_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+			}
+			icon = "GFX_JAP_fighter3_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "N1K2-J 紫电局地战二一型/紫电改"
+			type = small_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+			}
+			icon = "GFX_JAP_fighter3_medium"
+		}
+	}
+}
+
+cjc_JAP_ki_84_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Ki-84 Hayate"
+			type = small_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+			}
+			icon = "GFX_JAP_fighter3_medium"
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-84 四式战 疾风"
+			type = small_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+			}
+			icon = "GFX_JAP_fighter3_medium"
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_kawanishi_mio_tt #JAP_mitsubishi_organization
+}
+
+cjc_JAP_ki_84_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Ki-84 Hayate"
+			type = small_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+			}
+			icon = "GFX_JAP_fighter3_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-84 四式战 疾风"
+			type = small_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+			}
+			icon = "GFX_JAP_fighter3_medium"
+		}
+	}
+}
+
+cjc_JAP_J7W1_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "J7W1 Shinden"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = large_aircraft_cannon_2x
+				fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_2x
+				#fixed_auxiliary_weapon_slot_2 = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+			}
+			icon = "GFX_JAP_light_plane_2_medium"
+			model = JAP_light_plane_7_entity
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "J7W1 震电"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = large_aircraft_cannon_2x
+				fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_2x
+				#fixed_auxiliary_weapon_slot_2 = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+			}
+			icon = "GFX_JAP_light_plane_2_medium"
+			model = JAP_light_plane_7_entity
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_kawanishi_mio_tt #JAP_mitsubishi_organization
+}
+
+cjc_JAP_J7W1_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "J7W1 Shinden"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = large_aircraft_cannon_2x
+				fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_2x
+				#fixed_auxiliary_weapon_slot_2 = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+			}
+			icon = "GFX_JAP_light_plane_2_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "J7W1 震电"
+			type = small_plane_airframe_3
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = large_aircraft_cannon_2x
+				fixed_auxiliary_weapon_slot_1 = large_aircraft_cannon_2x
+				#fixed_auxiliary_weapon_slot_2 = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+			}
+			icon = "GFX_JAP_light_plane_2_medium"
+			model = JAP_light_plane_7_entity
+		}
+	}
+}
+
+cjc_JAP_ki44_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Ki-44 Shoki"
+			type = medium_plane_fighter_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_aircraft_cannon_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				engine_type_slot = engine_3_2x
+				special_type_slot_1 = armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+			}
+			icon = "GFX_JAP_heavy_fighter3_medium"
+			design_team = mio:JAP_kawasaki_aircraft_industries_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-44二型乙 锺馗"
+			type = medium_plane_fighter_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_aircraft_cannon_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				engine_type_slot = engine_3_2x
+				special_type_slot_1 = armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+			}
+			icon = "GFX_JAP_heavy_fighter3_medium"
+			design_team = mio:JAP_kawasaki_aircraft_industries_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_kawasaki_mio_tt #JAP_kawasaki_aircraft_industries_organization
+}
+
+cjc_JAP_ki44_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Ki-44 Shoki"
+			type = medium_plane_fighter_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_aircraft_cannon_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				engine_type_slot = engine_3_2x
+				special_type_slot_1 = armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+			}
+			icon = "GFX_JAP_heavy_fighter3_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-44二型乙 锺馗"
+			type = medium_plane_fighter_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_aircraft_cannon_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				engine_type_slot = engine_3_2x
+				special_type_slot_1 = armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+			}
+			icon = "GFX_JAP_heavy_fighter3_medium"
+		}
+	}
+}
+
+cjc_JAP_ki51_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Mitsubishi Ki-51"
+			type = small_plane_cas_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = small_bomb_bay
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = dive_brakes_small
+			}
+			icon = "GFX_JAP_cv_CAS2_medium"
+			design_team = mio:JAP_aichi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-51 九九式袭击机"
+			type = small_plane_cas_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = small_bomb_bay
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = dive_brakes_small
+			}
+			icon = "GFX_JAP_cv_CAS2_medium"
+			design_team = mio:JAP_aichi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_aichi_mio_tt #JAP_aichi_organization
+}
+
+cjc_JAP_ki51_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Mitsubishi Ki-51"
+			type = small_plane_cas_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = small_bomb_bay
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = dive_brakes_small
+			}
+			icon = "GFX_JAP_cv_CAS2_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki-51 九九式袭击机"
+			type = small_plane_cas_airframe_2
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = small_bomb_bay
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = dive_brakes_small
+			}
+			icon = "GFX_JAP_cv_CAS2_medium"
+		}
+	}
+}
+
+cjc_JAP_B7A2_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "B7A2 Aichi"
+			type = cv_small_plane_naval_bomber_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting_2 #torpedo_mounting
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = self_sealing_fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_naval_bomber2_medium"
+			design_team = mio:JAP_yokosuka_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "B7A2 流星一一型/流星改"
+			type = cv_small_plane_naval_bomber_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting_2 #torpedo_mounting
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = self_sealing_fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_naval_bomber2_medium"
+			design_team = mio:JAP_yokosuka_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_yokosuka_mio_tt #JAP_yokosuka_organization
+}
+
+cjc_JAP_B7A2_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "B7A2 Aichi"
+			type = cv_small_plane_naval_bomber_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting_2 #torpedo_mounting
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = self_sealing_fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_naval_bomber2_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "B7A2 流星一一型/流星改"
+			type = cv_small_plane_naval_bomber_airframe_2
+			allow_without_tech = yes
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting_2 #torpedo_mounting
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = self_sealing_fuel_tanks_small
+			}
+			icon = "GFX_JAP_cv_naval_bomber2_medium"
+		}
+	}
+}
+
+cjc_JAP_Ki200_J8M_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Ki200/J8M Mitsubishi"
+			type = small_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				engine_type_slot = rocket_engine_3
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			icon = "GFX_jet_plane_1_medium"
+			model = JAP_light_plane_7_entity
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki200/J8M 秋水"
+			type = small_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				engine_type_slot = rocket_engine_3
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			icon = "GFX_jet_plane_1_medium"
+			model = JAP_light_plane_7_entity
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_mitsubishi_mio_tt #JAP_mitsubishi_organization
+}
+
+cjc_JAP_Ki200_J8M_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Ki200/J8M Mitsubishi"
+			type = small_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				engine_type_slot = rocket_engine_3
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			icon = "GFX_jet_plane_1_medium"
+			model = JAP_light_plane_7_entity
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "Ki200/J8M 秋水"
+			type = small_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				engine_type_slot = rocket_engine_3
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+			}
+			icon = "GFX_jet_plane_1_medium"
+			model = JAP_light_plane_7_entity
+		}
+	}
+}
+
+cjc_JAP_P1Y_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "P1Y Yokosuka"
+			type = medium_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = torpedo_mounting_2 #torpedo_mounting
+				engine_type_slot = engine_4_2x
+				special_type_slot_1 = fuel_tanks_medium #armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+				#special_type_slot_4 = cannon_defense_turret_1x
+			}
+			icon = "GFX_JAP_tactical_bomber3_medium"
+			design_team = mio:JAP_aichi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "P1Y 银河陆爆"
+			type = medium_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = torpedo_mounting_2 #torpedo_mounting
+				engine_type_slot = engine_4_2x
+				special_type_slot_1 = fuel_tanks_medium #armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+				#special_type_slot_4 = cannon_defense_turret_1x
+			}
+			icon = "GFX_JAP_tactical_bomber3_medium"
+			design_team = mio:JAP_aichi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_aichi_mio_tt #JAP_aichi_organization
+}
+
+cjc_JAP_P1Y_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "P1Y Yokosuka"
+			type = medium_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = torpedo_mounting_2 #torpedo_mounting
+				engine_type_slot = engine_4_2x
+				special_type_slot_1 = fuel_tanks_medium #armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+				#special_type_slot_4 = cannon_defense_turret_1x
+			}
+			icon = "GFX_JAP_tactical_bomber3_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "P1Y 银河陆爆"
+			type = medium_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = torpedo_mounting_2 #torpedo_mounting
+				engine_type_slot = engine_4_2x
+				special_type_slot_1 = fuel_tanks_medium #armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+				#special_type_slot_4 = cannon_defense_turret_1x
+			}
+			icon = "GFX_JAP_tactical_bomber3_medium"
+		}
+	}
+}
+
+cjc_JAP_G8N_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "G8N Renzan"
+			type = large_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				engine_type_slot = engine_4_4x
+				special_type_slot_1 = fuel_tanks_large #armor_plate_large
+				special_type_slot_2 = self_sealing_fuel_tanks_large
+				special_type_slot_3 = cannon_defense_turret_2x
+				special_type_slot_4 = cannon_defense_turret_2x #hmg_defense_turret_2x
+				special_type_slot_5 = cannon_defense_turret_2x
+			}
+			icon = "GFX_JAP_strategic_bomber3_medium"
+			design_team = mio:JAP_nakajima_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "G8N 连山战略爆击机"
+			type = large_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				engine_type_slot = engine_4_4x
+				special_type_slot_1 = fuel_tanks_large #armor_plate_large
+				special_type_slot_2 = self_sealing_fuel_tanks_large
+				special_type_slot_3 = cannon_defense_turret_2x
+				special_type_slot_4 = cannon_defense_turret_2x #hmg_defense_turret_2x
+				special_type_slot_5 = cannon_defense_turret_2x
+			}
+			icon = "GFX_JAP_strategic_bomber3_medium"
+			design_team = mio:JAP_nakajima_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_nakajima_mio_tt #JAP_nakajima_organization
+}
+
+cjc_JAP_G8N_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "G8N Renzan"
+			type = large_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				engine_type_slot = engine_4_4x
+				special_type_slot_1 = fuel_tanks_large #armor_plate_large
+				special_type_slot_2 = self_sealing_fuel_tanks_large
+				special_type_slot_3 = cannon_defense_turret_2x
+				special_type_slot_4 = cannon_defense_turret_2x #hmg_defense_turret_2x
+				special_type_slot_5 = cannon_defense_turret_2x
+			}
+			icon = "GFX_JAP_strategic_bomber3_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "G8N 连山战略爆击机"
+			type = large_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				engine_type_slot = engine_4_4x
+				special_type_slot_1 = fuel_tanks_large #armor_plate_large
+				special_type_slot_2 = self_sealing_fuel_tanks_large
+				special_type_slot_3 = cannon_defense_turret_2x
+				special_type_slot_4 = cannon_defense_turret_2x #hmg_defense_turret_2x
+				special_type_slot_5 = cannon_defense_turret_2x
+			}
+			icon = "GFX_JAP_strategic_bomber3_medium"
+		}
+	}
+}
+
+cjc_JAP_G10N_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "G10N Fugaku"
+			type = large_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				fixed_auxiliary_weapon_slot_2 = large_bomb_bay
+				fixed_auxiliary_weapon_slot_3 = large_bomb_bay
+				engine_type_slot = engine_4_6x
+				special_type_slot_1 = fuel_tanks_large #armor_plate_large
+				special_type_slot_2 = self_sealing_fuel_tanks_large
+				special_type_slot_3 = fuel_tanks_large
+				special_type_slot_4 = cannon_defense_turret_2x
+				special_type_slot_5 = cannon_defense_turret_2x
+				special_type_slot_6 = cannon_defense_turret_2x
+			}
+			icon = "GFX_advanced_large_airframe_medium"
+			design_team = mio:JAP_nakajima_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "G10N 富岳战略爆击机"
+			type = large_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				fixed_auxiliary_weapon_slot_2 = large_bomb_bay
+				fixed_auxiliary_weapon_slot_3 = large_bomb_bay
+				engine_type_slot = engine_4_6x
+				special_type_slot_1 = fuel_tanks_large #armor_plate_large
+				special_type_slot_2 = self_sealing_fuel_tanks_large
+				special_type_slot_3 = fuel_tanks_large
+				special_type_slot_4 = cannon_defense_turret_2x
+				special_type_slot_5 = cannon_defense_turret_2x
+				special_type_slot_6 = cannon_defense_turret_2x
+			}
+			icon = "GFX_advanced_large_airframe_medium"
+			design_team = mio:JAP_nakajima_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_nakajima_mio_tt #JAP_nakajima_organization
+}
+
+cjc_JAP_G10N_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "G10N Fugaku"
+			type = large_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				fixed_auxiliary_weapon_slot_2 = large_bomb_bay
+				fixed_auxiliary_weapon_slot_3 = large_bomb_bay
+				engine_type_slot = engine_4_6x
+				special_type_slot_1 = fuel_tanks_large #armor_plate_large
+				special_type_slot_2 = self_sealing_fuel_tanks_large
+				special_type_slot_3 = fuel_tanks_large
+				special_type_slot_4 = cannon_defense_turret_2x
+				special_type_slot_5 = cannon_defense_turret_2x
+				special_type_slot_6 = cannon_defense_turret_2x
+			}
+			icon = "GFX_advanced_large_airframe_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "G10N 富岳战略爆击机"
+			type = large_plane_airframe_3
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = large_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = large_bomb_bay
+				fixed_auxiliary_weapon_slot_2 = large_bomb_bay
+				fixed_auxiliary_weapon_slot_3 = large_bomb_bay
+				engine_type_slot = engine_4_6x
+				special_type_slot_1 = fuel_tanks_large #armor_plate_large
+				special_type_slot_2 = self_sealing_fuel_tanks_large
+				special_type_slot_3 = fuel_tanks_large
+				special_type_slot_4 = cannon_defense_turret_2x
+				special_type_slot_5 = cannon_defense_turret_2x
+				special_type_slot_6 = cannon_defense_turret_2x
+			}
+			icon = "GFX_advanced_large_airframe_medium"
+		}
+	}
+}
+
+cjc_JAP_kikka_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Nakajima Kikka"
+			type = small_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = bomb_locks
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+				special_type_slot_4 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_jet_plane_1_medium"
+			model = JAP_jet_plane_1_entity
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "试制菊花战斗攻击机"
+			type = small_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = bomb_locks
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+				special_type_slot_4 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_jet_plane_1_medium"
+			model = JAP_jet_plane_1_entity
+			design_team = mio:JAP_mitsubishi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_mitsubishi_mio_tt #JAP_mitsubishi_organization
+}
+
+cjc_JAP_kikka_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Nakajima Kikka"
+			type = small_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = bomb_locks
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+				special_type_slot_4 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_jet_plane_1_medium"
+			model = JAP_jet_plane_1_entity
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "试制菊花战斗攻击机"
+			type = small_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = bomb_locks
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = drop_tanks
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+				special_type_slot_4 = fuel_tanks_small
+			}
+			icon = "GFX_JAP_jet_plane_1_medium"
+			model = JAP_jet_plane_1_entity
+		}
+	}
+}
+
+cjc_JAP_R2Y2_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "R2Y2"
+			type = medium_plane_fighter_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = jet_engine_3x
+				special_type_slot_1 = armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+			}
+			icon = "GFX_JAP_heavy_fighter2_medium"
+			design_team = mio:JAP_aichi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "R2Y2 景云改"
+			type = medium_plane_fighter_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = jet_engine_3x
+				special_type_slot_1 = armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+			}
+			icon = "GFX_JAP_heavy_fighter2_medium"
+			design_team = mio:JAP_aichi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_aichi_mio_tt #JAP_aichi_organization
+}
+
+cjc_JAP_R2Y2_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "R2Y2"
+			type = medium_plane_fighter_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = jet_engine_3x
+				special_type_slot_1 = armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+			}
+			icon = "GFX_JAP_heavy_fighter2_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "R2Y2 景云改"
+			type = medium_plane_fighter_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = jet_engine_3x
+				special_type_slot_1 = armor_plate_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+			}
+			icon = "GFX_JAP_heavy_fighter2_medium"
+		}
+	}
+}
+
+cjc_JAP_tenga_design_mio_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Experimental Tenga Jet Bomber"
+			type = medium_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = torpedo_mounting_3 #torpedo_mounting
+				fixed_auxiliary_weapon_slot_2 = medium_bomb_bay
+				engine_type_slot = jet_engine_4x
+				special_type_slot_1 = fuel_tanks_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+				special_type_slot_4 = cannon_defense_turret_2x
+			}
+			icon = "GFX_medium_plane_1_medium"
+			design_team = mio:JAP_aichi_organization
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "试制天河喷射轰炸机"
+			type = medium_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = torpedo_mounting_3 #torpedo_mounting
+				fixed_auxiliary_weapon_slot_2 = medium_bomb_bay
+				engine_type_slot = jet_engine_4x
+				special_type_slot_1 = fuel_tanks_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+				special_type_slot_4 = cannon_defense_turret_2x
+			}
+			icon = "GFX_medium_plane_1_medium"
+			design_team = mio:JAP_aichi_organization
+		}
+	}
+	custom_effect_tooltip = jap_air_design_use_aichi_mio_tt #JAP_aichi_organization
+}
+
+cjc_JAP_tenga_design_effect = {
+	if = {
+		limit = {
+			has_country_flag = cjc_english_version_flag
+		}
+		create_equipment_variant = {
+			name = "Experimental Tenga Jet Bomber"
+			type = medium_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = torpedo_mounting_3 #torpedo_mounting
+				fixed_auxiliary_weapon_slot_2 = medium_bomb_bay
+				engine_type_slot = jet_engine_4x
+				special_type_slot_1 = fuel_tanks_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+				special_type_slot_4 = cannon_defense_turret_2x
+			}
+			icon = "GFX_medium_plane_1_medium"
+		}
+	}
+	else = {
+		create_equipment_variant = {
+			name = "试制天河喷射轰炸机"
+			type = medium_plane_airframe_4
+			allow_without_tech = yes #Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = torpedo_mounting_3 #torpedo_mounting
+				fixed_auxiliary_weapon_slot_2 = medium_bomb_bay
+				engine_type_slot = jet_engine_4x
+				special_type_slot_1 = fuel_tanks_medium
+				special_type_slot_2 = self_sealing_fuel_tanks_medium
+				special_type_slot_3 = fuel_tanks_medium
+				special_type_slot_4 = cannon_defense_turret_2x
+			}
+			icon = "GFX_medium_plane_1_medium"
+		}
+	}
+}
+
+cjc_JAP__design_mio_effect = {
+
+}
+
+cjc_JAP__design_effect = {
+
+}

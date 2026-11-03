@@ -1,0 +1,111 @@
+cjc_GUA_dec_bop_balance_of_power_category = { #权力平衡
+	icon = generic_prepare_civil_war
+	allowed = {
+		tag = GUA
+	}
+	visible = {
+		
+	}
+	priority = 7
+}
+cjc_GUA_dec_Central_American_Revolution = { #中美洲革命
+	icon = GFX_decision_category_sov_great_patriotic_war
+	allowed = {
+		tag = GUA
+	}
+	visible = {
+		
+	}
+	priority = 7
+}
+cjc_GUA_dec_Northern_infrastructure = { #北方基础建设
+	icon = GFX_decision_category_generic_industry
+	allowed = {
+		tag = GUA
+	}
+	visible = {
+		or = {
+			has_global_flag = cjc_GUA_debug_flag #调试
+			has_completed_focus = cjc_GUA_foc_Northern_infrastructure #北方基础建设
+		}
+	}
+	priority = 7
+}
+cjc_GUA_dec_Southern_infrastructure = { #南方基础建设
+	icon = GFX_decision_category_generic_industry
+	allowed = {
+		tag = GUA
+	}
+	visible = {
+		or = {
+			has_global_flag = cjc_GUA_debug_flag #调试
+			has_completed_focus = cjc_GUA_foc_Southern_infrastructure #南方基础建设
+		}
+	}
+	priority = 7
+}
+cjc_GUA_dec_Expansion_of_plantation = { #扩建种植园
+	icon = GFX_decision_category_generic_economy
+	allowed = {
+		tag = GUA
+	}
+	visible = {
+		or = {
+			has_global_flag = cjc_GUA_debug_flag #调试
+			has_completed_focus = cjc_GUA_foc_Expansion_of_plantation #扩建种植园
+		}
+	}
+	priority = 7
+}
+cjc_GUA_dec_Bridge_of_America = { #美洲之桥
+	icon = GFX_decision_category_generic_prospect_for_resources
+	allowed = {
+		tag = GUA
+	}
+	visible = {
+		or = {
+			has_global_flag = cjc_GUA_debug_flag #调试
+			has_completed_focus = cjc_GUA_foc_Bridge_of_America #美洲之桥
+		}
+	}
+	on_map_area = {
+		target_array = controlled_states
+		target_trigger = {
+			FROM = {
+				is_controlled_by = ROOT
+				is_core_of = ROOT
+				not = {
+					has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥 
+					has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+				}
+			}
+		}
+		name = cjc_GUA_dec_Bridge_of_America_tt_1
+		zoom = 550
+	}
+	priority = 7
+}
+cjc_GUA_dec_Form_an_alliance_under_the_red_flag = { #在红色的旗帜下缔结联盟
+	icon = GFX_decision_category_SOV_civil_puppet_interaction
+	allowed = {
+		tag = GUA
+	}
+	visible = {
+		or = {
+			has_global_flag = cjc_GUA_debug_flag #调试
+			has_completed_focus = cjc_GUA_foc_Form_an_alliance_under_the_red_flag #在红色的旗帜下缔结联盟
+		}
+	}
+	on_map_area = {
+		target_array = global.cjc_GUA_arr_Central_America
+		target_trigger = {
+			FROM = {
+				not = { is_core_of = root }
+				is_in_array = { global.cjc_GUA_arr_Central_America = THIS } #中美洲
+			}
+		}
+		name = cjc_GUA_dec_Form_an_alliance_under_the_red_flag_tt
+		zoom = 550
+	}
+	priority = 7
+}

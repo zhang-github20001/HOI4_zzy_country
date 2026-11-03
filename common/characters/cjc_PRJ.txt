@@ -1,0 +1,897 @@
+characters={
+	JAP_leader_combined_commune={
+		name=JAP_leader_combined_commune
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/cjc_japan_communist_committee.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+	}
+	
+	JAP_leader_communist_committee={
+		name=JAP_leader_communist_committee
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/cjc_japan_communist_committee.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+	}
+	
+	JAP_leader_yamakawa_hitoshi={
+		name=JAP_yamakawa_hitoshi
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/portrait_yamakawa_hitoshi.png"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+	}
+	
+	JAP_leader_fukumoto={
+		name=JAP_fukumoto_hefu
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/portrait_fukumoto.png"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+	}
+	
+	JAP_zhuyujin_nanxiong={
+		name=JAP_zhuyujin_nanxiong
+		portraits={
+			army={
+				small="GFX_idea_generic_army_asia_2"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = JAP_zhuyujin_nanxiong
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				has_completed_focus = JAP_rounouha_road
+			}
+			traits = {
+				Japan_econ_and_agri_specialist
+			}
+			ai_will_do = {
+				factor = 3
+			}
+		}
+	}
+	
+	JAP_yamakawa_hitoshi={ #山川均，劳农创始人
+		name=JAP_yamakawa_hitoshi
+		portraits={
+			army={
+				small="gfx/leaders/PRJ/idea_yamakawa_hitoshi.png"
+				#small="GFX_idea_yamakawa_hitoshi"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = JAP_yamakawa_hitoshi
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				#has_completed_focus = JAP_rounouha_road
+				not = {
+					has_country_leader = {
+						ruling_only = yes
+						character = JAP_yamakawa_hitoshi
+					}
+				}
+			}
+			traits = {
+				Japan_organizer_of_commune
+			}
+			ai_will_do = {
+				factor = 3
+			}
+		}
+	}
+	
+	JAP_yelv_rongtailang={
+		name=JAP_yelv_rongtailang
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_asia_3"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = JAP_yelv_rongtailang
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				has_completed_focus = JAP_kouzaha_road
+			}
+			traits = {
+				economist
+			}
+			ai_will_do = {
+				factor = 3
+			}
+		}
+	}
+	
+	JAP_fukumoto_hefu={
+		name=JAP_fukumoto_hefu
+		portraits={
+			army={
+				small="gfx/leaders/PRJ/idea_fukumoto.png"
+				large="gfx/leaders/PRJ/portrait_fukumoto.png"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = JAP_fukumoto_hefu
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				#has_completed_focus = JAP_fukumotoha_road
+				not = {
+					has_country_leader = {
+						ruling_only = yes
+						character = JAP_fukumoto_hefu
+					}
+				}
+			}
+			traits = {
+				#captain_of_industry_cjc
+				#JAP_marxist_theoretician
+				cjc_marxist_theorist
+			}
+			ai_will_do = {
+				factor = 3
+			}
+		}
+	}
+	
+	JAP_kondo_magara={ #近藤真柄
+		name=JAP_kondo_magara
+		portraits={
+			army={
+				small="GFX_idea_generic_army_female_asia"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = JAP_kondo_magara
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+			}
+			traits = {
+				Japan_women_rights_socialist
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+	
+	JAP_xiaolin_duoxier={
+		name=JAP_xiaolin_duoxier
+		portraits={
+			army={
+				small="gfx/leaders/PRJ/idea_prj_kobayashi.png"
+				#small="GFX_idea_prj_kobayashi"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 50
+			slot = political_advisor
+			idea_token = JAP_xiaolin_duoxier
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				has_completed_focus = JAP_everything_is_done
+			}
+			traits = {
+				jap_revolutionary_novelist
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+	
+	JAP_asamura_inejiro={
+		name=JAP_asamura_inejiro
+		portraits={
+			army={
+				small="gfx/leaders/PRJ/idea_prj_akizuma_inejirou.png"
+				#small="GFX_idea_prj_akizuma_inejirou"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = JAP_asamura_inejiro
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				has_completed_focus = JAP_everything_is_done
+			}
+			traits = {
+				Japan_conflicts_solver
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	
+	JAP_xiyuansi_gongyi={
+		name=JAP_xiyuansi_gongyi
+		portraits={
+			army={
+				small="gfx/leaders/PRJ/idea_prj_saionjikinkazu.png"
+				#small="GFX_idea_prj_saionjikinkazu"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = JAP_xiyuansi_gongyi
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				has_completed_focus = JAP_everything_is_done
+			}
+			traits = {
+				war_industrialist
+			}
+			ai_will_do = {
+				factor = 2
+			}
+		}
+	}
+	
+	JAP_rebuild_and_development_committee={
+		name=JAP_rebuild_and_development_committee
+		portraits={
+			army={
+				small="GFX_idea_SOV_fourth_five_year_plan"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 50
+			slot = political_advisor
+			idea_token = JAP_rebuild_and_development_committee
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				has_completed_focus = JAP_five_years_plan
+			}
+			traits = {
+				all_range_developement_industry
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	
+	JAP_nakanishi_tsutomu={ #中西功，改名为尾崎秀实，中西功去当间谍
+		name=JAP_nakanishi_tsutomu
+		portraits={
+			army={
+				small="gfx/leaders/PRJ/idea_prj_ozaki_hitsumi.png"
+				#small="GFX_idea_prj_ozaki_hitsumi"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 75
+			slot = political_advisor
+			idea_token = JAP_nakanishi_tsutomu
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				has_completed_focus = JAP_information_agency
+			}
+			traits = {
+				jap_revolutionary_agent
+			}
+			ai_will_do = {
+				factor = 0
+			}
+		}
+	}
+	
+	dazhong_youzhang={
+		name=dazhong_youzhang
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_3"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 100
+			slot = army_chief
+			idea_token = dazhong_youzhang
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				#has_completed_focus = JAP_meet_maozedong
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			ai_will_do = {
+				factor = 2
+			}
+		}
+	}
+	
+	ludao_zonger={
+		name=ludao_zonger
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_2"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 100
+			slot = air_chief
+			idea_token = ludao_zonger
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				has_completed_focus = JAP_new_air_officers
+			}
+			traits = {
+				#air_air_combat_training_3
+				air_air_combat_training_3_cjc
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	
+	linmi_irou={
+		name=linmi_irou
+		portraits={
+			army={
+				small="GFX_idea_generic_air_asia_1"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 100
+			slot = air_chief
+			idea_token = linmi_irou
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+				has_completed_focus = JAP_new_air_officers
+			}
+			traits = {
+				air_chief_all_weather_3
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+	
+	JAP_sanzo_nosaka_cjc={
+		name=JAP_sanzo_nosaka
+		portraits = {
+			army = {
+				large = "gfx/leaders/PRJ/portrait_JAP_sanzo_nosaka.dds" #GFX_portrait_JAP_sanzo_nosaka
+				small = GFX_portrait_JAP_sanzo_nosaka_military_small
+			}
+			civilian = {
+			    large = "gfx/leaders/PRJ/portrait_JAP_sanzo_nosaka.dds"
+				small = GFX_portrait_JAP_sanzo_nosaka_civilian_small
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = sanzo_nosaka_cjc
+			available = {
+				#has_completed_focus = JAP_the_unthinkable_option
+				not = {
+					has_country_leader = {
+						ruling_only = yes
+						character = JAP_sanzo_nosaka_cjc
+					}
+				}
+			}
+			allowed = {
+				original_tag = JAP
+			}
+			traits = {
+				cjc_communist_revolutionary 
+			}
+			do_effect = {
+				NOT = {
+					has_government = communism 
+				}
+			}
+			ai_will_do = {
+				factor = 0.000
+			}
+		}
+	}
+	
+	JAP_general_hasegawa_shigeru = {
+		name = hasegawa_shigeru_name
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/Portrait_PRJ_general_1.png"
+				small="gfx/leaders/PRJ/idea_PRJ_general_1.png"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		corps_commander={
+			traits = { JAP_communist_sympathizer trait_engineer fortress_buster}
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			skill = 3
+			legacy_id=-1
+			visible = { has_country_flag = jap_communist_generals_flag }
+		}
+		advisor={
+			cost = 100
+			slot = army_chief
+			idea_token = JAP_general_hasegawa_shigeru
+			#ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+			}
+			traits = {
+				cjc_local_mili_minist
+			}
+			ai_will_do = {
+				factor = 2
+			}
+		}
+	}
+	
+	JAP_general_yoshijiro_ogasawara = {
+		name = yoshijiro_ogasawara_name
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/Portrait_PRJ_general_4.png"
+				small="gfx/leaders/PRJ/idea_PRJ_general_4.png"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		corps_commander={
+			traits = { JAP_communist_sympathizer commando naval_liason }
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 5
+			skill = 4
+			legacy_id=-1
+			visible = { has_country_flag = jap_communist_generals_flag }
+		}
+	}
+	
+	JAP_general_shita_shigeo = {
+		name = shita_shigeo_name
+		portraits={
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Generic_land_1.dds"
+				small="gfx/interface/ideas/idea_JAP_generic_land_1.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		corps_commander={
+			traits = { JAP_communist_sympathizer winter_specialist adaptable }
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 3
+			skill = 3
+			legacy_id=-1
+			visible = { has_country_flag = jap_communist_generals_flag }
+		}
+		advisor={
+			slot = high_command
+			idea_token = JAP_general_shita_shigeo
+			ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+			}
+			traits = {
+				cjc_head_of_mili_committee
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	
+	JAP_general_kashima_soji = {
+		name = kashima_soji_name
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/Portrait_PRJ_general_2.png"
+				small="gfx/leaders/PRJ/idea_PRJ_general_2.png"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		corps_commander={
+			traits = { JAP_communist_sympathizer trait_mountaineer trait_cautious}
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			skill = 2
+			legacy_id=-1
+			visible = { has_country_flag = jap_communist_generals_flag }
+		}
+	}
+	
+	JAP_general_konno_yojirou = {
+		name = konno_yojirou_name
+		portraits={
+			army={
+				large="gfx/leaders/JAP/Portrait_Japan_Generic_1.dds"
+				small="gfx/interface/ideas/idea_JAP_generic_land_3.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		corps_commander={
+			traits = { JAP_communist_sympathizer organizer trickster}
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 4
+			skill = 4
+			legacy_id=-1
+			visible = { has_country_flag = jap_communist_generals_flag }
+		}
+	}
+	
+	JAP_general_kimi_iijima = {
+		name = kimi_iijima_name
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/Portrait_PRJ_general_3.png"
+				small="gfx/leaders/PRJ/idea_PRJ_general_3.png"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		corps_commander={
+			traits = { JAP_communist_sympathizer trait_reckless politically_connected}
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			skill = 3
+			legacy_id=-1
+			visible = { has_country_flag = jap_communist_generals_flag }
+		}
+	}
+	
+	JAP_prince_mikasa={
+		name=JAP_prince_mikasa
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/cjc_japan_princes_mikasa.dds"
+				small="GFX_idea_minoru_genda"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 75
+			slot = theorist
+			idea_token = JAP_prince_mikasa
+			ledger = army
+			allowed = {
+				original_tag = JAP
+			}
+			available = {
+				has_government = communism
+			}
+			traits = { military_theorist mao_warfare_expert }
+		}
+		field_marshal={
+			traits = { JAP_communist_sympathizer politically_connected }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id=-1
+			visible = { has_country_flag = jap_communist_generals_flag }
+		}
+	}
+	
+	JAP_kakuji_kakuta={
+		name=JAP_kakuji_kakuta
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_generic_land_5.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			slot = high_command
+			idea_token = kakuji_kakuta
+			ledger = air
+			allowed = {
+				original_tag = JAP
+			}
+			traits = {
+				navy_carrier_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	
+	JAP_tamon_yamaguchi_cjc={
+		name=JAP_tamon_yamaguchi
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_JAP_generic_land_2.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = tamon_yamaguchi
+			allowed = {
+				original_tag = JAP
+			}
+			traits = {
+				naval_carrier_air_aid_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 0.200
+			}
+		}
+	}
+	
+	#彩蛋模式：日本超人高中生
+	JAP_general_itsuka_shido = { #五河士道
+		name = itsuka_shido_name
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/cjc_jap_itsuka_shido.dds"
+				small="gfx/leaders/PRJ/cjc_idea_jap_itsuka_shido.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		corps_commander={
+			traits = { JAP_communist_sympathizer media_personality JAP_trait_super_student organizer }
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			skill = 1
+			legacy_id=-1
+			visible = { has_country_flag = jap_super_gakusei_flag }
+		}
+	}
+	
+	JAP_general_itsuka_shiori = { #五河士织
+		name = itsuka_shiori_name
+		portraits={
+			army={
+				large="gfx/leaders/PRJ/cjc_jap_itsuka_shiori.dds"
+				small="gfx/leaders/PRJ/cjc_idea_jap_itsuka_shiori.dds"
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		corps_commander={
+			traits = { JAP_communist_sympathizer media_personality JAP_trait_super_student trickster }
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 3
+			skill = 1
+			legacy_id=-1
+			visible = { has_country_flag = jap_super_gakusei_flag }
+		}
+	}
+	
+	JAP_isoroku_yamamoto_communist={
+		name=JAP_isoroku_yamamoto
+		portraits={
+			navy = {
+				large = GFX_portrait_JAP_isoroku_yamamoto
+				small = GFX_idea_isoroku_yamamoto
+			}
+			civilian = {
+				large = GFX_portrait_JAP_isoroku_yamamoto_scientist
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+		advisor={
+			cost = 150
+			slot = theorist
+			idea_token = isoroku_yamamoto_communist
+			ledger = navy
+			allowed = {
+				original_tag = JAP
+			}
+			
+			traits = {
+				naval_aviation_pioneer
+			}
+			visible = { 
+				has_government = communism 
+				has_global_flag = cjc_debug_flag
+			}
+		}
+		
+		navy_leader={
+			traits={ bold aviation_enthusiast superior_tactician spotter air_controller flight_deck_manager }
+			skill=5
+			attack_skill=5
+			defense_skill=2
+			maneuvering_skill=3
+			coordination_skill=6
+			legacy_id=0
+			visible = { 
+				has_government = communism 
+				has_global_flag = cjc_debug_flag
+			}
+		}
+		scientist = {
+			traits = { scientist_trait_submarine_specialist }
+			skills = {
+				specialization_naval = 2
+			}
+			visible = {
+				owner = {
+					has_government = communism
+					has_global_flag = cjc_debug_flag
+				}
+			}
+		}
+	}
+	
+	JAP_temporary_committee_of_revolution = { #日本革命临时委员会
+		name = JAP_temporary_committee_of_revolution
+		portraits={
+		    army = { 
+				large = GFX_portrait_cjc_japan_temporary_committee
+			}
+			civilian={
+				large = GFX_portrait_cjc_japan_temporary_committee
+			}
+		}
+		allowed_civil_war = {
+			has_government = communism 
+		}
+
+	}
+}

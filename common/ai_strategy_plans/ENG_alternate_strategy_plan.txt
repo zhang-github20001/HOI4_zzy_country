@@ -1,0 +1,540 @@
+ENG_alternate_democratic_plan = {
+	name = "United Kingdom Anti-German Interventionist Democratic plan"
+	desc = "UK comes after the continental warmongerers. No more appeasement!"
+
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		OR = {
+			AND = {
+				has_completed_focus = ENG_steady_as_she_goes
+				NOT = { has_completed_focus = ENG_home_defence }
+				GER = { has_war = yes }
+				GER = { has_government = fascism }
+			}
+			OR = {
+				has_country_flag = ENG_AI_RANDOM_DEMOCRATIC_ALTERNATE
+				has_game_rule = {
+					rule = ENG_ai_behavior 
+					option = DEMOCRATIC_ALTERNATE
+				}
+			}
+		}
+		has_game_rule = { #新轴心世界线判定
+			rule = cjc_new_axis_rule
+			option = DEFAULT
+		}
+	}
+	abort = {
+
+	}
+
+	ai_national_focuses = { #终止绥靖政策
+	ENG_steady_as_she_goes #平稳航行
+	ENG_no_further_appeasement #终止绥靖政策
+	ENG_Condemn_the_March_into_the_Rhineland #谴责进军莱茵兰
+	ENG_The_legacy_of_the_Industrial_Revolution #工业革命的遗产
+	ENG_Keynesian_economic_theory #凯恩斯经济理论
+	ENG_Government_intervention #政府干预
+	limited_rearmament_focus #有限的军备重整
+	royal_ordinance_focus #皇家兵工厂
+	shadow_scheme_focus #影子计划
+	general_rearmament_focus #常规的军备重整
+	ENG_every_man_will_do_his_duty #人尽其责
+	ENG_Total_rearmament #全面军备重整
+	ENG_Increase_military_spending #增加军费开支
+	ENG_Defense_contractor #国防承包商
+	ENG_Attach_importance_to_economy #重视经济
+	ENG_motion_of_no_confidence #动议不信任投票
+	ENG_Sanctions_against_Germany #制裁德国
+	ENG_War_Propaganda #战争宣传
+	ENG_Armament_expansion #军备扩张
+	ENG_secure_the_oil_imports #保障石油进口安全
+	ENG_kickstart_the_war_industry #启动战争工业
+	ENG_Army_Reform #陆军改革
+	ENG_Reformist #革新派
+	ENG_Fire_Coverage #火力覆盖
+	ENG_University_College_London #伦敦大学学院
+	ENG_Research_Funds #为科学研究拨款
+	#uk_extra_tech_slot #增加科研槽
+	ENG_National_Scientific_Research_Center #组建国家科研中心
+	ENG_Implementation_of_the_Treaty_of_Versailles #执行凡尔赛条约
+	ENG_tank_focus #皇家坦克团
+	uk_small_arms_focus #伯明翰轻武器公司
+	ENG_Territorial_Army #本土军队
+	ENG_Military_mobilization #军事动员
+	ENG_continental_intervention #干涉欧陆
+	ENG_enforce_the_naval_treaties #强迫执行海军条约
+	ENG_Prepare_for_all_out_war #准备全面战争
+	ENG_Flying_over_the_Empire_Route #飞跃帝国航线
+	air_rearmament_focus #重整空军军备
+	fighter_command_focus #战斗机司令部
+	aircraft_production_focus#飞机生产集团
+	ENG_Increase_military_expenditure_on_aviation #增加航空军费开支
+	ENG_Formation_Operation #编队飞行
+	ENG_Fighter_Escort #战斗机护航
+	ENG_Royal_Air_Force_College_Cromwell#克伦威尔皇家空军学院
+	ENG_special_air_service #特种空勤团
+	ENG_Royal_Military_College_Sandhurst #桑赫斯特皇家军事学院
+	ENG_Intervention_in_East_Asia #干涉亚洲
+	ENG_Technology_Sharing #科技共享
+	ENG_Sheltering_exiled_scientists #庇护流亡科学家
+	ENG_Destroy_the_fascists #消灭法西斯
+	ENG_Air_Detection #对空探测
+	ENG_King_of_the_Sky #天空之王
+	ENG_Centennial_Navy #百年海军
+	naval_rearmament_focus #重整海军军备
+	uk_convoy_focus #重视护航运输
+	ENG_secure_the_imperial_shipping_routes #确保帝国航线
+	uk_waves_focus #不列颠统治海洋 
+	ENG_Scattered_attack #分散袭击
+	ENG_Greenwich_Naval_Academy #格林威治皇家海军学院
+	ENG_Naval_Reform #海军改革
+	ENG_anti_submarine_training_school #反潜训练学校
+	uk_carrier_focus #重视航母
+	ENG_Naval_Air_Force #海军航空兵
+	ENG_Attacking_the_Origin_of_Communism #打击共产主义起源地
+	ENG_Eliminate_Communism #消灭共产主义
+	ENG_Army_Air_Force #陆军航空队
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}
+
+ENG_alternate_communist_plan = {#共产
+	name = "United Kingdom Communist plan"
+	desc = "UK becomes communist and will spread the Revolution!"
+
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		OR = {
+			has_completed_focus = ENG_concessions_to_the_trade_unions
+			has_country_flag = ENG_AI_RANDOM_COMMUNIST
+			has_game_rule = {
+				rule = ENG_ai_behavior 
+				option = COMMUNIST
+			}
+		}
+		has_game_rule = { #新轴心世界线判定
+			rule = cjc_new_axis_rule
+			option = DEFAULT
+		}
+	}
+	abort = {
+
+	}
+
+	ai_national_focuses = { 
+		ENG_a_change_in_course #调整航线
+		ENG_concessions_to_the_trade_unions #向工会妥协
+		ENG_The_legacy_of_the_Industrial_Revolution #工业革命的遗产
+		ENG_Keynesian_economic_theory #凯恩斯经济理论
+		ENG_Government_intervention #政府干预
+		ENG_University_College_London #伦敦大学学院
+		ENG_Research_Funds #为科学研究拨款
+		#uk_extra_tech_slot #增加科研槽
+		ENG_National_Scientific_Research_Center #组建国家科研中心
+		ENG_Resource_Migration #资源迁移
+		ENG_Promote_public_ownership_of_means_of_production #生产资料公有制
+		ENG_Strengthen_trade_unions #强化工会
+		ENG_Legal_equality #法律平等
+		ENG_Amend_the_constitution #修订宪法
+		ENG_spirit_of_the_industrial_revolution #工业革命精神
+		ENG_Construction_of_the_motherland #建设祖国
+		ENG_Start_the_first_three_year_plan #三年计划
+		ENG_Industrial_nationalization #工业国有化
+		ENG_Attach_importance_to_economy #重视经济
+		ENG_Army_Reform #陆军改革
+		ENG_Flying_over_the_Empire_Route #飞跃帝国航线
+		ENG_Centennial_Navy #百年海军
+		ENG_eight_hour_day #八小时工作制
+		ENG_When_the_red_star_in_western_Europe_shines #西欧红星闪耀时
+		ENG_Communist_haven #共产主义避风港
+		ENG_Implement_compulsory_education #实行义务教育
+		ENG_Establish_the_Political_Bureau_of_communist_party #成立共产党政治局
+		ENG_Workers_country #工人国家
+		limited_rearmament_focus #有限的军备重整
+		royal_ordinance_focus #皇家兵工厂
+		shadow_scheme_focus #影子计划
+		limited_rearmament_focus #常规的军备重整
+		ENG_Increase_military_spending #增加军费开支
+		ENG_Defense_contractor #国防承包商
+		ENG_Fighter_Escort #战斗机护航
+		ENG_Air_Detection #对空探测
+		ENG_King_of_the_Sky #天空之王
+		ENG_secure_the_imperial_shipping_routes #确保帝国航线
+		uk_waves_focus #不列颠统治海洋
+		ENG_Scattered_attack #分散袭击
+		ENG_Greenwich_Naval_Academy #格林威治皇家海军学院
+		ENG_Naval_Reform #海军改革
+		naval_rearmament_focus #重整海军军备
+		uk_convoy_focus #重视护航运输
+		ENG_anti_submarine_training_school #反潜训练学校
+		uk_carrier_focus #重视航母
+		ENG_Naval_Air_Force #海军航空兵
+		ENG_The_old_school #守旧派
+		ENG_Defense_and_Planning #防御与计划
+		ENG_tank_focus #皇家坦克团
+		uk_small_arms_focus #伯明翰轻武器公司
+		ENG_Territorial_Army #本土军队
+		ENG_Military_mobilization #军事动员
+		ENG_special_air_service #特种空勤团
+		ENG_Royal_Military_College_Sandhurst #桑赫斯特皇家军事学院
+		ENG_Army_Air_Force #陆军航空队
+		ENG_Fourth_International #第四国际
+		ENG_Aid_overseas_international_struggle #援助海外共产主义盟友
+		ENG_Incite_the_communist_trend_of_thought_in_Europe #煽动欧洲共产主义思潮
+		ENG_Global_class_struggle #全球阶级斗争
+		ENG_follow_moscow #追随莫斯科
+		ENG_tackle_fascism #解决法西斯
+		ENG_preparing_the_second_front #准备第二战线
+		ENG_liberate_the_home_of_marx #解放马克思故乡
+		ENG_Integration_of_the_wartime_economy_in_the_Commonwealth #英联邦整合战时经济
+		ENG_Steelmaking_Plant #炼钢厂
+		ENG_Synthetic_rubber #合成橡胶
+		ENG_Refinery #炼油厂
+		ENG_Economy_and_Trade #工业援助
+		ENG_Economy_and_Trade #经济贸易
+		ENG_Electronics #电子学
+		ENG_Atomics #原子学
+		ENG_Alloy_Pipe_Program #合金管计划
+		ENG_Fight_imperialism #打击帝国主义
+		ENG_Launch_a_global_revolution #发动全球革命
+
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}
+
+ENG_alternate_unaligned_plan = { #王党
+	name = "United Kingdom Monarchist plan"
+	desc = "UK becomes an authoritarian monarchy and will reconquer the Empire!"
+
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		OR = {
+			has_country_flag = ENG_abdication_crisis_morganatic_marriage
+			has_country_flag = ENG_abdication_crisis_normal_marriage
+			has_country_flag = ENG_AI_RANDOM_NEUTRALITY
+			has_game_rule = {
+				rule = ENG_ai_behavior
+				option = NEUTRALITY
+			}
+			has_game_rule = { #新轴心世界线判定
+				rule = cjc_new_axis_rule
+				option = cjc_new_axis_established_rule
+			}
+		}
+	}
+	abort = {
+
+	}
+
+	ai_national_focuses = {
+		#1936 350
+		ENG_a_change_in_course #调整航线 35
+		ENG_The_legacy_of_the_Industrial_Revolution #工业革命的遗产 70
+		ENG_the_kings_party #王党 35
+		ENG_Development_of_military_industry #发展军事工业 35
+		ENG_Dictatorship_of_the_king #国王独裁 35
+		ENG_god_save_the_king #天佑国王 35
+		ENG_maintaining_imperial_integrity #维持帝国完整 35
+		ENG_Promulgate_a_new_constitution #颁布新宪法 35
+		ENG_Improve_peoples_livelihood #改善民生 35
+		
+		
+		#1937 350
+		ENG_Form_a_new_cabinet #组建内阁 35
+		ENG_Deliver_a_speech #发表演讲 35
+		ENG_reassess_continental_commitments #重新评估对欧陆的承诺 35
+		ENG_Britain_First #不列颠优先 35
+		ENG_Keynesian_economic_theory #凯恩斯经济理论 35
+		ENG_Government_intervention #政府干预 35
+		ENG_University_College_London #伦敦大学学院 35
+		ENG_Research_Funds #为科学研究拨款 35
+		ENG_National_Scientific_Research_Center #组建国家科研中心 70
+		
+		#1938 385
+		limited_rearmament_focus #有限的军备重整 35
+		shadow_scheme_focus #影子计划 35
+		royal_ordinance_focus #皇家兵工厂 35
+		general_rearmament_focus #常规的军备重整 70
+		ENG_alliance_with_germany #与德国结盟 35
+		ENG_Supply_Germany #供给德国 35
+		ENG_Aid_Italy #援助意大利 35
+		ENG_London_Berlin_Rome_axis #伦敦柏林罗马轴心 35
+		ENG_Increase_military_spending #增加军费开支 35
+		ENG_Integration_of_the_wartime_economy_in_the_Commonwealth #英联邦整合战时经济 35
+		
+		#1939 350
+		ENG_Defense_contractor #国防承包商 35
+		ENG_consolidate_the_british_isles #巩固不列颠群岛 35
+		ENG_Army_Reform #陆军改革 35
+		ENG_Hundred_years_of_friendship_between_Britain_and_France #英法百年友谊 35
+		ENG_wartime_industrial_company #战时工业企业 35
+		ENG_Resource_Migration #资源迁移 35
+		ENG_Industrial_Assistance #工业援助 35
+		ENG_Flying_over_the_Empire_Route #飞跃帝国航线 35
+		ENG_Centennial_Navy #百年海军 35
+		#陆军
+		ENG_The_old_school #守旧派 35
+		
+		#1940 385
+		ENG_Human_Sea_Charge #密集攻势 35
+		ENG_tank_focus #皇家坦克 35
+		uk_small_arms_focus #伯明翰轻武器公司 35
+		#ENG_Federal_Army #联邦军队 70
+		ENG_Territorial_Army #本土部队 70
+		ENG_engineer_tank_force #工程坦克 35
+		ENG_Military_exercise #军事训练 35
+		ENG_fight_in_worldwide #全球服役 35
+		ENG_Military_mobilization #军事动员 35
+		#空军
+		ENG_Increase_military_expenditure_on_aviation #增加航空军费开支 35
+		ENG_Formation_Operation #编队飞行 35
+		
+		#1941 385
+		ENG_Royal_Air_Force_College_Cromwell #克伦威尔皇家空军学院 35
+		ENG_Air_Detection #对空探测 35
+		ENG_King_of_the_Sky #天空之王 35
+		air_rearmament_focus #重整空军军备 35
+		fighter_command_focus #战斗机司令部 35
+		aircraft_production_focus #飞机生产集团 35
+		ENG_Army_Air_Force #陆军航空队 35
+		#海军
+		naval_rearmament_focus #重整海军军备 35
+		uk_convoy_focus #重视护航 35
+		ENG_secure_the_imperial_shipping_routes #确保帝国航线 70
+		
+		
+		#1942 350
+		uk_waves_focus #不列颠统治海洋 35
+		ENG_Scattered_attack #分散攻击 35
+		ENG_Greenwich_Naval_Academy #海军学院 35
+		ENG_Naval_Reform #海军改革 70
+		
+		ENG_motorized_focus #摩托化 35
+		ENG_focus_on_our_supply_line #重视补给线 35
+		ENG_amphibious_warfare #重型部队两栖化 35
+		ENG_chiefs_of_staff_committee #35
+		ENG_Royal_Military_College_Sandhurst #黄金军事学院 35
+		
+		
+		#1943 385
+		ENG_Attach_importance_to_economy #重视经济 35
+		ENG_Fighter_Escort #战斗机护航 35
+		ENG_Economy_and_Trade #经济贸易 35
+		ENG_ceylon_forward_operating_base #推进锡兰前线作战基地 14
+		ENG_appeal_to_imperial_loyalists #呼吁帝国忠诚派 35
+		ENG_bring_the_dominions_back_into_the_fold #将自治领关回樊笼 35
+		ENG_reclaim_the_jewel_in_the_crown #夺回王冠上的明珠 35
+		ENG_transfer_factories_out_focus #工业疏散 35
+		ENG_Steelmaking_Plant #炼钢厂 35
+		ENG_Synthetic_rubber #35
+		ENG_Recover_the_Thirteen_States_of_North_America #收复北美十三周 35
+		ENG_National_Construction #国家建设 35
+		
+		#1944 350
+		ENG_Implementation_of_public_itineraries #公共行程 35
+		ENG_Colonial_assimilation #殖民同化 35
+		ENG_Granting_of_political_status #给予政治地位 35
+		ENG_imperial_conscription #帝国征募35
+		ENG_the_sun_never_sets #日不落 70
+		uk_destroyer_focus #35
+		ENG_a_s_warfare #反潜战争 35
+		uk_battleship_focus #战列舰 35
+		ENG_anti_non_contact_committee #反非接触性水雷委员会 35
+		
+		#1945
+		ENG_expand_the_repair_yards #扩建修理码头 35
+		ENG_Electronics #电子学 35
+		ENG_Atomics #35
+		uk_commonwealth_focus
+		uk_canada_focus
+		ENG_imperial_conference
+		ENG_imperial_federation
+		uk_australia_focus
+		uk_new_zealand_focus
+		uk_south_africa_focus
+		ENG_expand_the_secret_intelligence_service_focus #扩张秘密情报局
+		ENG_Sheltering_exiled_scientists #庇护流亡科学家
+		ENG_british_commonwealth_air_training_plan #英联邦航空训练计划
+	
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}
+
+ENG_alternate_fascist_plan = { #黑衫军
+	name = "United Kingdom Fascist plan"
+	desc = "UK becomes fascist and will reconquer the Empire!"
+
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		OR = {
+			has_completed_focus = ENG_organize_the_blackshirts
+			has_country_flag = ENG_AI_RANDOM_FASCIST
+			has_game_rule = {
+				rule = ENG_ai_behavior 
+				option = FASCIST
+			}
+		}
+		has_game_rule = { #新轴心世界线判定
+			rule = cjc_new_axis_rule
+			option = DEFAULT
+		}
+	}
+	abort = {
+
+	}
+
+	ai_national_focuses = {
+		ENG_a_change_in_course #调整航线
+		ENG_organize_the_blackshirts #组织黑衫军
+		ENG_the_british_path_to_fascism #英式法西斯道路
+		ENG_Promote_industrial_development #促进工业发展
+		ENG_stimulate_the_economy #刺激经济
+		ENG_political_propaganda #政治宣传
+		ENG_Lone_wolf #独狼
+		ENG_Unify_the_British_Isles #统一不列颠群岛
+		ENG_unite_the_anglosphere #统一英语圈
+		ENG_The_legacy_of_the_Industrial_Revolution #工业革命的遗产
+		ENG_Keynesian_economic_theory #凯恩斯经济理论
+		ENG_Government_intervention #政府干预
+		ENG_steady_as_she_goes #平稳航行
+		#Consolidate_the_Commonwealth #巩固英联邦
+		ENG_University_College_London #伦敦大学学院
+		ENG_Research_Funds #为科学研究拨款
+		#uk_extra_tech_slot #增加科研槽
+		ENG_National_Scientific_Research_Center #组建国家科研中心
+		ENG_Resource_Migration #资源迁移
+		ENG_Unified_dominion #统一自治领
+		ENG_Attach_importance_to_economy #重视经济
+		limited_rearmament_focus #有限的军备重整
+		royal_ordinance_focus #皇家兵工厂
+		shadow_scheme_focus #影子计划
+		limited_rearmament_focus #常规的军备重整
+		ENG_Increase_military_spending #增加军费开支
+		ENG_Defense_contractor #国防承包商
+		ENG_Mosley_memorandum #莫斯利备忘录
+		ENG_Priority_ofnational_interests #国家利益优先
+		ENG_Army_Reform #陆军改革
+		ENG_Flying_over_the_Empire_Route #飞跃帝国航线
+		ENG_Centennial_Navy #百年海军
+		ENG_prevent_a_continental_hegemony #阻止欧陆霸权崛起
+		air_rearmament_focus #重整空军军备
+		fighter_command_focus #战斗机司令部
+		aircraft_production_focus #飞机生产集团
+		ENG_Increase_military_expenditure_on_aviation #增加航空军费开支
+		ENG_Formation_Operation #编队飞行
+		ENG_Fighter_Escort #战斗机护航
+		ENG_Air_Detection #对空探测
+		ENG_King_of_the_Sky #天空之王
+		ENG_Destroy_Italy #摧毁意大利
+		ENG_enact_the_mosley_manifesto #推行莫斯利宣言
+		ENG_secure_the_imperial_shipping_routes #确保帝国航线
+		uk_waves_focus #不列颠统治海洋
+		ENG_Scattered_attack #分散袭击
+		ENG_Greenwich_Naval_Academy #格林威治皇家海军学院
+		ENG_Naval_Reform #海军改革
+		naval_rearmament_focus #重整海军军备
+		uk_convoy_focus #重视护航运输
+		ENG_Strike_against_France #打击法国
+		ENG_anti_submarine_training_school #反潜训练学校
+		uk_carrier_focus #重视航母
+		ENG_Naval_Air_Force #海军航空兵
+		ENG_The_old_school #守旧派
+		ENG_Defense_and_Planning #防御与计划
+		ENG_tank_focus #皇家坦克团
+		uk_small_arms_focus #伯明翰轻武器公司
+		ENG_Control_Benelux #控制比荷卢
+		ENG_Territorial_Army #本土军队
+		ENG_Military_mobilization #军事动员
+		ENG_special_air_service #特种空勤团
+		ENG_Royal_Military_College_Sandhurst #桑赫斯特皇家军事学院
+		ENG_Army_Air_Force #陆军航空队
+		ENG_March_towards_a_new_Europe #向着新欧洲前进
+		ENG_European_Communities #欧洲共同体
+		ENG_Steelmaking_Plant #炼钢厂
+		ENG_Synthetic_rubber #合成橡胶
+		ENG_Refinery #炼油厂
+		ENG_Economy_and_Trade #工业援助
+		ENG_Economy_and_Trade #经济贸易
+		ENG_Technology_Sharing #科技共享
+		ENG_Electronics #电子学
+		ENG_Atomics #原子学
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

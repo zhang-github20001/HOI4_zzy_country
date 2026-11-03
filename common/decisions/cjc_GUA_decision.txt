@@ -1,0 +1,1579 @@
+
+operations = { #行动
+	cjc_GUA_dec_Contact_United_Fruit_Company = { #联系联合果品公司
+		icon = border_war
+		days_remove = cjc_GUA_var_days_test?90
+		fire_only_once = yes
+		allowed = {
+			
+		}
+		available = {
+			
+		}
+		visible = {
+			has_civil_war = yes
+			has_war_with = GUA
+			ELS = {
+				exists = yes
+			}
+			has_country_flag = cjc_GUA_foc_Civil_war_government_troops_flag #政府军
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			GUA = {
+				country_event = { id = cjc_GUA_event.9 days = 60 }
+			}
+		}
+		remove_effect = {
+			set_autonomy = {
+				target = ELS
+				autonomy_state = autonomy_puppet
+			}
+			GUA = {
+				declare_war_on = {
+					target = ELS
+					type = take_core_state
+				}
+			}
+		}
+	}
+}
+cjc_GUA_dec_bop_balance_of_power_category = { #权力平衡
+	cjc_GUA_dec_bop_Sale_of_land = { #出售土地
+		icon = GFX_
+		cost = 30
+		days_remove = cjc_GUA_var_days_test?90
+		fire_only_once = no
+		ai_will_do = {
+			base = 0
+		}
+		available = {
+			
+		}
+		visible = {
+			
+		}
+		modifier = {
+			consumer_goods_factor = -0.2 #生活消费品工厂
+			power_balance_weekly = 0.005 #权力平衡
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = 0.05
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	cjc_GUA_dec_bop_Acquisition_of_land = { #收购土地
+		icon = GFX_
+		cost = 30
+		days_remove = cjc_GUA_var_days_test?90
+		fire_only_once = no
+		ai_will_do = {
+			base = 300
+			modifier = {
+				factor = -200
+				power_balance_value = { id = cjc_GUA_bop_power_balance value < 0.3 }
+			}
+		}
+		available = {
+			
+		}
+		visible = {
+			
+		}
+		modifier = {
+			consumer_goods_factor = 0.1 #生活消费品工厂
+			power_balance_weekly = -0.005 #权力平衡
+		}
+		complete_effect = {
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.05
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	cjc_GUA_dec_bop_Acquisition_of_United_Fruit_Company = { #收购联合果品公司
+		icon = GFX_
+		cost = 50
+		days_remove = cjc_GUA_var_days_test?90
+		fire_only_once = yes
+		ai_will_do = {
+			base = 0
+		}
+		available = {
+			
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				has_completed_focus = cjc_GUA_foc_Land_Acquisition_Act #土地收购法案
+			}
+		}
+		modifier = {
+			consumer_goods_factor = 0.1 #生活消费品工厂
+		}
+		complete_effect = {
+			cjc_GUA_eff_ide_Monroe_Doctrine_down_economy = yes #门罗主义降级_经济
+			add_power_balance_value = {
+				id = cjc_GUA_bop_power_balance
+				value = -0.1
+			}
+		}
+		remove_effect = {
+			set_country_flag = cjc_GUA_dec_bop_Acquisition_of_United_Fruit_Company_flag #收购联合果品公司
+			hidden_effect = {
+				if = {
+					limit = { has_idea = cjc_GUA_manufacturer_United_Fruit_Company }
+					add_ideas = cjc_GUA_manufacturer_United_Fruit_Company_2 
+				}
+			}
+			annex_country = { target = ELS transfer_troops = yes }
+		}
+	}
+}
+cjc_GUA_dec_Central_American_Revolution = { #中美洲革命
+	cjc_GUA_dec_Government_crackdown = { #政府围剿
+		icon = GFX_decision_SWI_consolidate_council_power
+		fire_only_once = yes
+		is_good = no                 
+		days_mission_timeout = 180
+		priority = 10
+		activation = {                         
+			
+		}                                    
+		available = {   
+			has_global_flag = cjc_GUA_foc_Civil_war_begins_flag #中美洲内战已经开始
+		}
+		timeout_effect = { #过期时触发的效果
+			load_focus_tree = generic_focus
+		}
+		complete_effect = { #完成时效果
+			
+		}
+	}
+	cjc_GUA_dec_Counter_campaign_operation = { #反围剿行动
+		icon = GFX_decision_generic_civil_support
+		cost = 30
+		days_remove = cjc_GUA_var_days_test?60
+		fire_only_once = no
+		ai_will_do = {
+			base = 0
+		}
+		available = {
+			not = {
+				has_global_flag = cjc_GUA_foc_Civil_war_begins_flag #中美洲内战已经开始
+			}
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				not = {
+					has_global_flag = cjc_GUA_foc_Civil_war_begins_flag #中美洲内战已经开始
+				}
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			army_experience = 5
+			custom_effect_tooltip = cjc_GUA_dec_Counter_campaign_operation_tt #增加抵抗力度
+			add_to_variable = { cjc_GUA_var_Guerrilla_force = 4 } #游击队力量
+			add_days_mission_timeout = {
+				mission = cjc_GUA_dec_Government_crackdown
+				days = 10
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	cjc_GUA_dec_Guerrilla_Action = { #游击行动
+		icon = GFX_decision_generic_civil_support
+		cost = 15
+		days_remove = cjc_GUA_var_days_test?90
+		priority = 8
+		fire_only_once = no
+		ai_will_do = {
+			factor = 100
+		}
+		available = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				and = {
+					has_completed_focus = cjc_GUA_foc_Guerrilla_Action #游击行动
+					not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+				}
+			}
+		}
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				or = {
+					is_in_array = { global.cjc_GUA_arr_north = THIS } #北方
+					is_in_array = { global.cjc_GUA_arr_south = THIS } #南方
+				}
+				controller = { has_war_with = root }
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			random_other_country = {
+				limit = {
+					original_tag = GUA
+					has_war_with = ROOT
+				}
+				custom_effect_tooltip = cjc_GUA_dec_Guerrilla_Action #部队损伤
+				damage_units = {
+					state = from
+					damage = 0.3
+					org_damage = 0.3
+					str_damage = 0.3
+					ratio = yes
+					army = yes
+					navy = yes
+				}
+			}
+			FROM = {
+				damage_building = {
+					type = infrastructure
+					damage = 0.5
+				}
+				damage_building = {
+					type = rail_way
+					damage = 0.5
+				}
+				damage_building = {
+					type = industrial_complex
+					damage = 0.5
+				}
+				damage_building = {
+					type = arms_factory
+					damage = 0.5
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	cjc_GUA_dec_Main_force_decisive_battle = { #主力决战
+		icon = GFX_decision_generic_civil_support
+		cost = 30
+		days_remove = cjc_GUA_var_days_test?120
+		fire_only_once = yes
+		ai_will_do = {
+			base = 200
+		}
+		available = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				and = {
+					has_completed_focus = cjc_GUA_foc_Main_force_decisive_battle #主力决战
+					not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+				}
+			}
+		}
+		modifier = {
+			army_core_attack_factor = 0.15 #陆军核心攻击
+			breakthrough_factor = 0.15 #陆军核心防御
+			combat_width_factor = -0.10 #陆军宽度
+			army_speed_factor = 0.1 #陆军速度
+			war_support_weekly = 0.002 #战争支持度
+			ai_focus_aggressive_factor = 1 #AI修正：专注进攻
+		}
+		complete_effect = {
+			# set_country_flag = cjc_GUA_dec_Main_force_decisive_battle_flag #主力决战
+		}
+		remove_effect = {
+			
+		}
+	}
+	cjc_GUA_dec_Revolutionary_propaganda = { #革命宣传
+		icon = GFX_decision_eng_propaganda_campaigns
+		cost = 30
+		days_remove = cjc_GUA_var_days_test?60
+		fire_only_once = no
+		ai_will_do = {
+			base = 200
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = cjc_GUA_dec_Revolutionary_propaganda_tt #未完成x/3次
+				check_variable = {
+					cjc_GUA_var_Revolutionary_propaganda < 3
+				}
+			}
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				and = {
+					has_completed_focus = cjc_GUA_foc_Revolutionary_propaganda #革命宣传
+					check_variable = {
+						cjc_GUA_var_Revolutionary_propaganda < 3
+					}
+				}
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			add_to_variable = { cjc_GUA_var_Guerrilla_force = 2 } #游击队力量
+			add_to_variable = { cjc_GUA_var_Revolutionary_propaganda = 1 } #计数
+			custom_effect_tooltip = cjc_GUA_dyn_The_fire_of_revolution_tt #革命之火追加效果
+			add_to_variable = { cjc_GUA_var_fire_communism_drift = 0.1 } #每日共产主义新增支持率
+			custom_effect_tooltip = cjc_GUA_dec_Revolutionary_propaganda_tt_2 #革命之火追加效果
+			add_popularity = {
+				ideology = communism
+				popularity = 0.03
+			}
+			custom_effect_tooltip = cjc_GUA_dec_Counter_campaign_operation_tt #增加抵抗力度
+			add_days_mission_timeout = {
+				mission = cjc_GUA_dec_Government_crackdown
+				days = 20
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	cjc_GUA_dec_Sneak_attack_on_the_arsenal = { #偷袭军火库
+		icon = GFX_decision_generic_industry
+		cost = 20
+		days_remove = cjc_GUA_var_days_test?60
+		fire_only_once = no
+		ai_will_do = {
+			base = 200
+		}
+		available = {
+			not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				and = {
+					has_completed_focus = cjc_GUA_foc_Sneak_attack_on_the_arsenal #偷袭军火库
+					has_global_flag = cjc_GUA_foc_Civil_war_begins_flag #中美洲内战已经开始
+					not = { has_global_flag = cjc_GUA_foc_Civil_war_ended_flag } #中美洲内战已经结束
+				}
+			}
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		complete_effect = {
+			add_equipment_to_stockpile = { 
+				type = infantry_equipment
+				amount = 1000
+				producer = root
+			}
+			random_other_country = {
+				limit = {
+					original_tag = GUA
+					has_war_with = ROOT
+				}
+				add_equipment_to_stockpile = { 
+					type = infantry_equipment
+					amount = -1000
+					producer = root
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	cjc_GUA_dec_Raid_the_United_Fruit_Company_311 = { #突袭联合果品公司
+		icon = GFX_decision_generic_prepare_civil_war
+		cost = 50
+		days_remove = cjc_GUA_var_days_test?90
+		fire_only_once = yes
+		cancel_trigger = {
+			313 = { has_border_war = no }
+			311 = { has_border_war = no }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 313
+				state = 311	
+			} 
+		}
+		ai_will_do = {
+			base = 100
+		}
+		available = {
+			313 = { is_owned_by = root }
+			311 = { is_owned_by = ELS }
+			has_border_war = no
+			divisions_in_border_state = {
+				state = 313
+				border_state = 311
+				size > 0
+			}
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				and = {
+					has_completed_focus = cjc_GUA_foc_Raid_the_United_Fruit_Company #突袭联合果品公司
+					313 = { is_owned_by = root }
+					311 = { is_owned_by = ELS }
+				}
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			hidden_effect = {
+				USA = {
+					country_event = { id = cjc_GUA_event.15 days = 1 }
+				}
+			}
+			cjc_GUA_eff_ide_Monroe_Doctrine_down_economy = yes #门罗主义降级_经济
+			add_stability = -0.05
+			start_border_war = {
+				change_state_after_war = no
+				attacker = {
+					state = 313
+					num_provinces = 4
+					on_win = GUA_border_conflict.1
+					on_lose = GUA_border_conflict.2
+					# on_cancel = 
+					modifier = 0.1
+					dig_in_factor = 0
+					terrain_factor = 0
+				}	
+				defender = {
+					state = 311
+					num_provinces = 4
+					on_win = GUA_border_conflict.2
+					on_lose = GUA_border_conflict.1
+					# on_cancel = 
+				}
+			}
+		}
+		remove_effect = {
+			finalize_border_war = {
+				attacker_win = no
+				attacker = 313
+				defender = 311
+			}
+		}
+	}
+	cjc_GUA_dec_Raid_the_United_Fruit_Company_314 = { #突袭联合果品公司
+		icon = GFX_decision_generic_prepare_civil_war
+		cost = 50
+		days_remove = cjc_GUA_var_days_test?90
+		fire_only_once = yes
+		cancel_trigger = {
+			312 = { has_border_war = no }
+			314 = { has_border_war = no }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 312
+				state = 314	
+			} 
+		}
+		ai_will_do = {
+			base = 100
+		}
+		available = {
+			312 = { is_owned_by = root }
+			314 = { is_owned_by = ELS }
+			has_border_war = no
+			divisions_in_border_state = {
+				state = 312
+				border_state = 314
+				size > 0
+			}
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				and = {
+					has_completed_focus = cjc_GUA_foc_Raid_the_United_Fruit_Company #突袭联合果品公司
+					312 = { is_owned_by = root }
+					314 = { is_owned_by = ELS }
+				}
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			hidden_effect = {
+				USA = {
+					country_event = { id = cjc_GUA_event.15 days = 1 }
+				}
+			}
+			cjc_GUA_eff_ide_Monroe_Doctrine_down_economy = yes #门罗主义降级_经济
+			add_stability = -0.05
+			start_border_war = {
+				change_state_after_war = no
+				attacker = {
+					state = 312
+					num_provinces = 4
+					on_win = GUA_border_conflict.3
+					on_lose = GUA_border_conflict.4
+					# on_cancel = 
+					modifier = 0.1
+					dig_in_factor = 0
+					terrain_factor = 0
+				}	
+				defender = {
+					state = 314
+					num_provinces = 4
+					on_win = GUA_border_conflict.4
+					on_lose = GUA_border_conflict.3
+					# on_cancel = 
+				}
+			}
+		}
+		remove_effect = {
+			finalize_border_war = {
+				attacker_win = no
+				attacker = 312
+				defender = 314
+			}
+		}
+	}
+	cjc_GUA_dec_Panama_referendum = { #在巴拿马运河发起边境冲突
+		icon = GFX_decision_generic_prepare_civil_war
+		cost = 50
+		days_remove = cjc_GUA_var_days_test?90
+		fire_only_once = no
+		cancel_trigger = {
+			304 = { has_border_war = no }
+			685 = { has_border_war = no }
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 304
+				state = 685	
+			} 
+		}
+		ai_will_do = {
+			base = 100
+			modifier = {
+				factor = 0
+				date < 1942.6.1
+			}
+		}
+		available = {
+			304 = { is_owned_by = root }
+			685 = { is_owned_by = USA }
+			has_border_war = no
+			divisions_in_border_state = {
+				state = 304
+				border_state = 685
+				size > 0
+			}
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				and = {
+					has_completed_focus = cjc_GUA_foc_Panama_referendum #巴拿马公投
+					304 = { is_owned_by = root }
+					685 = { is_owned_by = USA }
+				}
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			hidden_effect = {
+				USA = {
+					country_event = { id = cjc_GUA_event.17 days = 1 }
+				}
+			}
+			cjc_GUA_eff_ide_Monroe_Doctrine_down_politics = yes #门罗主义降级_军事
+			start_border_war = {
+				change_state_after_war = no
+				attacker = {
+					state = 304
+					num_provinces = 4
+					on_win = GUA_border_conflict.5
+					on_lose = GUA_border_conflict.6
+					# on_cancel = 
+					modifier = 0.1
+					dig_in_factor = 0
+					terrain_factor = 0
+				}	
+				defender = {
+					state = 685
+					num_provinces = 4
+					on_win = GUA_border_conflict.6
+					on_lose = GUA_border_conflict.5
+					# on_cancel = 
+				}
+			}
+		}
+		remove_effect = {
+			finalize_border_war = {
+				attacker_win = no
+				attacker = 304
+				defender = 685
+			}
+		}
+	}
+	cjc_GUA_dec_mexican_revolution = { #墨西哥革命
+		icon = GFX_decision_generic_prepare_civil_war
+		fire_only_once = yes
+		ai_will_do = {
+			base = 100
+		}
+		available = {
+			
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				and = {
+					MEX = {
+						not = { has_government = communism }
+					}
+					has_completed_focus = cjc_GUA_foc_mexican_revolution #墨西哥革命
+				}	
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					MEX = { is_ai = yes }
+					has_completed_focus = cjc_GUA_foc_Revolutionary_pioneer #革命先驱
+				}
+				MEX = {
+					add_political_power = 10
+					MEX_leon_trotsky = {
+						add_country_leader_role = {
+							promote_leader = yes
+							country_leader = {
+								ideology = leninism
+								expire = "1965.1.1.1"
+								traits = {
+									exiled_revolutionary
+								}
+							}
+						}
+					}
+					clr_country_flag = trotsky_exile_mexico
+					clr_country_flag = flag_mexico_invited_trotsky_to_government
+					cjc_GUA_eff_mexican_revolution = yes #墨西哥内战
+				}
+				random_other_country = {
+					limit = {
+						original_tag = MEX
+						has_war_with = MEX
+					}
+					root = {
+						declare_war_on = {
+							target = PREV
+							type = topple_government
+						}
+					}
+				}
+				custom_effect_tooltip = cjc_GUA_dec_mexican_revolution_tt #我们将会对墨西哥政府军开战
+			}
+			else = {
+				create_wargoal = {
+					target = MEX
+					type = topple_government
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	cjc_GUA_dec_merge_wth_mex = { #中美洲合邦
+		icon = GFX_decision_ger_mefo_bills
+		fire_only_once = yes
+		ai_will_do = {
+			base = 100
+		}
+		available = {
+			MEX = {
+				is_ai = yes
+				exists = yes
+				has_government = communism
+			}
+		}
+		visible = {
+			or = {
+				has_global_flag = cjc_GUA_debug_flag #调试
+				MEX = {
+					is_ai = yes
+					exists = yes
+					has_government = communism
+				}
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			clr_global_flag = trotsky_exile_mexico
+			clr_global_flag = flag_mexico_invited_trotsky_to_government
+			annex_country = { target = MEX transfer_troops = yes }
+			hidden_effect = {
+				every_state = {
+					limit = {
+						is_core_of = MEX
+					}
+					add_compliance = 20
+				}
+				country_event = { id = cjc_GUA_event.11 days = 1 }
+				SOV = {
+					country_event = { id = cjc_GUA_event.12 days = 5 }
+				}
+				news_event = { id = cjc_news.18 days = 2 }
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+}
+cjc_GUA_dec_Northern_infrastructure = { #北方基础建设
+	cjc_GUA_dec_Northern_infrastructure_1 = { #北方基础建设
+		icon = GFX_decision_generic_factory
+		cost = 30
+		days_remove = cjc_GUA_var_days_test?60
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		allowed = {
+			tag = GUA
+		}
+		available = {
+			FROM = {
+				or = {
+					owns_or_subject_of = yes
+					is_owned_and_controlled_by = ELS
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		visible = {
+		}
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				is_in_array = { global.cjc_GUA_arr_north = THIS } #北方
+			}
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		complete_effect = {
+
+		}
+		remove_effect = {
+			FROM = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes 
+				}
+				set_state_flag = cjc_GUA_dec_infrastructure #基础建设
+			}
+		}
+	}
+	cjc_GUA_dec_Northern_infrastructure_2 = { #北方产业升级
+		icon = GFX_decision_generic_merge_plant_materiel
+		cost = 15
+		days_remove = cjc_GUA_var_days_test?30
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		allowed = {
+			tag = GUA
+		}
+		available = {
+			FROM = {
+				or = {
+					owns_or_subject_of = yes
+					is_owned_and_controlled_by = ELS
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		visible = {
+		}
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				is_in_array = { global.cjc_GUA_arr_north = THIS } #北方
+			}
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		complete_effect = {
+
+		}
+		remove_effect = {
+			FROM = {
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+	}
+}
+cjc_GUA_dec_Southern_infrastructure = { #南方基础建设
+	cjc_GUA_dec_Southern_infrastructure_1 = { #南方基础建设
+		icon = GFX_decision_generic_factory
+		cost = 30
+		days_remove = cjc_GUA_var_days_test?60
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		allowed = {
+			tag = GUA
+		}
+		available = {
+			FROM = {
+				or = {
+					owns_or_subject_of = yes
+					is_owned_and_controlled_by = ELS
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		visible = {
+		}
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				is_in_array = { global.cjc_GUA_arr_south = THIS } #南方
+			}
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		complete_effect = {
+
+		}
+		remove_effect = {
+			FROM = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes 
+				}
+				set_state_flag = cjc_GUA_dec_infrastructure #基础建设
+			}
+		}
+	}
+	cjc_GUA_dec_Southern_infrastructure_2 = { #南方产业升级
+		icon = GFX_decision_generic_merge_plant_materiel
+		cost = 15
+		days_remove = cjc_GUA_var_days_test?30
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		allowed = {
+			tag = GUA
+		}
+		available = {
+			FROM = {
+				or = {
+					owns_or_subject_of = yes
+					is_owned_and_controlled_by = ELS
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 1
+		}
+		visible = {
+		}
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				is_in_array = { global.cjc_GUA_arr_south = THIS } #南方
+			}
+		}
+		modifier = {
+			civilian_factory_use = 2
+		}
+		complete_effect = {
+
+		}
+		remove_effect = {
+			FROM = {
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+	}
+}
+cjc_GUA_dec_Expansion_of_plantation = { #扩建种植园
+	cjc_GUA_dec_Expansion_of_plantation_1 = { #扩建种植园
+		icon = GFX_decision_generic_factory
+		cost = 30
+		days_remove = cjc_GUA_var_days_test?60
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		allowed = {
+			tag = GUA
+		}
+		available = {
+			FROM = {
+				or = {
+					owns_or_subject_of = yes
+					is_owned_and_controlled_by = ELS
+				}
+			}
+			num_of_civilian_factories_available_for_projects > 3
+		}
+		visible = {
+		}
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				or = {
+					is_in_array = { global.cjc_GUA_arr_north = THIS } #北方
+					is_in_array = { global.cjc_GUA_arr_south = THIS } #南方
+				}
+			}
+		}
+		modifier = {
+			civilian_factory_use = 4
+		}
+		complete_effect = {
+
+		}
+		remove_effect = {
+			FROM = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes 
+				}
+				add_dynamic_modifier = { modifier = cjc_GUA_dyn_Expansion_of_plantation } #扩建种植园
+			}
+		}
+	}
+}
+cjc_GUA_dec_Bridge_of_America = { #美洲之桥
+	cjc_GUA_dec_Bridge_of_America_0 = { #美洲之桥
+		icon = generic_form_nation
+		fire_only_once = no
+		is_good = yes
+		days_mission_timeout = 120
+		priority = 10
+		activation = {                         
+			or = {
+				has_idea = cjc_GUA_manufacturer_Bridge_of_America #美洲之桥
+				has_idea = cjc_GUA_manufacturer_Bridge_of_the_World #世界之桥
+			}
+		}                                    
+		available = { #完成条件
+			always = no
+		}
+		cancel_trigger = { #取消条件
+			not = {
+				has_idea = cjc_GUA_manufacturer_Bridge_of_America #美洲之桥
+				has_idea = cjc_GUA_manufacturer_Bridge_of_the_World #世界之桥
+			}
+		}
+		timeout_effect = { #过期时触发的效果
+			activate_mission = cjc_GUA_dec_Bridge_of_America_0 #美洲之桥
+			if = {
+				limit = {
+					any_controlled_state = {
+						is_core_of = root
+						is_fully_controlled_by = ROOT
+						not = {
+							has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥 
+							has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+						}
+					}
+				}
+				country_event = { id = cjc_GUA_event.7 days = 1 }
+			}
+			if = {
+				limit = {
+					check_variable = { cjc_GUA_var_Bridge_of_America_num_of_faction > 0	}
+				}
+				random_other_country = {
+					limit = {
+						is_in_faction_with = root 
+						any_controlled_state = {
+							is_core_of = PREV
+							is_fully_controlled_by = PREV
+							not = {
+								has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥 
+								has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+							}
+						}
+						not = { has_country_flag = cjc_GUA_dec_Bridge_of_America_flag } #盟友触发
+					}
+					set_country_flag = cjc_GUA_dec_Bridge_of_America_flag #盟友触发
+					country_event = { id = cjc_GUA_event.8 days = 1 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { cjc_GUA_var_Bridge_of_America_num_of_faction > 1	}
+				}
+				random_other_country = {
+					limit = {
+						is_in_faction_with = root 
+						any_controlled_state = {
+							is_core_of = PREV
+							is_fully_controlled_by = PREV
+							not = {
+								has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥 
+								has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+							}
+						}
+						not = { has_country_flag = cjc_GUA_dec_Bridge_of_America_flag } #盟友触发
+					}
+					set_country_flag = cjc_GUA_dec_Bridge_of_America_flag #盟友触发
+					country_event = { id = cjc_GUA_event.8 days = 1 }
+				}
+			}
+			if = {
+				limit = {
+					check_variable = { cjc_GUA_var_Bridge_of_America_num_of_faction > 2	}
+				}
+				random_other_country = {
+					limit = {
+						is_in_faction_with = root 
+						any_controlled_state = {
+							is_core_of = PREV
+							is_fully_controlled_by = PREV
+							not = {
+								has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥 
+								has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+							}
+						}
+						not = { has_country_flag = cjc_GUA_dec_Bridge_of_America_flag } #盟友触发
+					}
+					set_country_flag = cjc_GUA_dec_Bridge_of_America_flag #盟友触发
+					country_event = { id = cjc_GUA_event.8 days = 1 }
+				}
+			}
+		}
+		complete_effect = { #完成时效果
+			
+		}
+	}
+	cjc_GUA_dec_Bridge_of_America_1 = { #美洲之桥
+		icon = GFX_decision_generic_construction
+		cost = 50
+		days_remove = cjc_GUA_var_days_test?90
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 50
+		}
+		# on_map_mode = map_only
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				is_controlled_by = ROOT
+				is_core_of = ROOT
+				not = {
+					has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_America } #美洲之桥 
+					has_dynamic_modifier = { modifier = cjc_GUA_dyn_Bridge_of_the_World } #世界之桥
+				}
+			}
+		}
+		allowed = {
+			tag = GUA
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 3
+		}
+		visible = {
+		}
+		modifier = {
+			civilian_factory_use = 4
+		}
+		complete_effect = {
+			FROM = {
+				cjc_GUA_eff_ide_Bridge_of_America = yes
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+}
+cjc_GUA_dec_Form_an_alliance_under_the_red_flag = { #在红色的旗帜下缔结联盟
+	#我们的土地
+	cjc_GUA_dec_Coralization = { #建立全体人民委员会
+		icon = GFX_decision_eng_trade_unions_support
+		cost = 30
+		days_remove = cjc_GUA_var_days_test?60
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		# on_map_mode = map_only
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				not = { is_core_of = root }
+				is_controlled_by = root
+				is_in_array = { global.cjc_GUA_arr_Central_America = THIS } #中美洲
+			}
+		}
+		allowed = {
+			tag = GUA
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 1
+			from = { compliance > 30 }
+		}
+		visible = {
+		}
+		modifier = {
+			consumer_goods_factor = 0.05
+			political_power_gain = -0.1
+		}
+		complete_effect = {
+
+		}
+		remove_effect = {
+			FROM = {
+				add_core_of = root
+				add_dynamic_modifier = { modifier = cjc_GUA_dyn_Peoples_Committee_of_the_Whole } #全体人民委员会
+			}
+			
+		}
+	}
+	cjc_GUA_dec_Strengthen_worker_autonomy = { #强化工人自治
+		icon = GFX_decision_eng_trade_unions_support
+		cost = 50
+		days_remove = cjc_GUA_var_days_test?120
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 100
+		}
+		allowed = {
+			tag = GUA
+		}
+		available = {
+			
+		}
+		visible = {
+		}
+		modifier = {
+			compliance_growth = 0.3
+			resistance_growth = -0.3
+		}
+		complete_effect = {
+
+		}
+		remove_effect = {
+			
+		}
+	}
+}
+
+
+gua_common_functions = {
+
+	gua_merge_wth_mex = {
+
+		icon = generic_independence
+
+		available = {
+			is_puppet = no
+			has_civil_war = no
+			country_exists = MEX
+			not = {
+				has_war_with = MEX
+			}
+			MEX = {
+				has_government = communism
+				has_civil_war = no
+			}
+		}
+		visible = {
+			has_government = communism
+			has_country_flag = cjc_debug_flag
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 0 # 50
+			modifier = {
+				factor = 0
+				any_country = {
+					is_ai = no
+					is_in_faction_with = MEX
+				}
+				not = {
+					any_country = {
+						is_ai = no
+						is_in_faction_with = GUA
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				is_in_faction_with = MEX
+				MEX = {
+					is_puppet = no
+				}
+			}
+		}
+		
+		modifier = {
+			
+		}
+		complete_effect = {
+			MEX = {
+				country_event = { id = cjc_common.42 days = 1 }
+			}
+		}
+	}
+	
+	gua_get_mex_states_claim_decision = {
+
+		icon = generic_independence
+
+		available = {
+			or = {
+				has_war_with = MEX
+				any_controlled_state = {
+					is_core_of = MEX
+				}
+			}
+		}
+		visible = {
+			has_government = communism
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 1
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 0
+				not = {
+					has_war_with = MEX
+				}
+			}
+		}
+		
+		modifier = {
+			
+		}
+		complete_effect = {
+			every_state = {
+				limit = {
+					is_core_of = MEX
+				}
+				add_claim_by = GUA
+			}
+		}
+	}
+	
+	gua_fortilize_our_land_decision = {
+		icon = generic_industry
+
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+		}
+		visible = {
+			has_government = communism
+			has_country_flag = GUA_unlock_fortilize_our_land_flag
+			any_core_state = {
+				not = {
+					has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+				}
+			}
+		}
+		cost = 20
+		fire_only_once = no
+		days_remove = 15
+		ai_will_do = {
+			factor = 0 #200
+		}
+		modifier = {
+			civilian_factory_use = 5
+		}
+		complete_effect = {
+			
+		}
+		remove_effect = {
+			every_core_state = {
+				limit = {
+					not = {
+						has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = cjc_america_state_modifier_fortilized_state
+				}
+			}
+			unlock_decision_tooltip = gua_remove_fortilize_state_decision
+		}
+	}
+	
+	gua_remove_fortilize_state_decision = {
+		icon = generic_industry
+
+		available = {
+			
+		}
+		visible = {
+			has_government = communism
+			any_core_state = {
+				has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+			}
+		}
+		cost = 20
+		fire_only_once = no
+		days_remove = 1
+		ai_will_do = {
+			factor = 0 #200
+		}
+		modifier = {
+			
+		}
+		complete_effect = {
+			every_core_state = {
+				limit = {
+					has_dynamic_modifier = { modifier = cjc_america_state_modifier_fortilized_state }
+				}
+				remove_dynamic_modifier = {
+					modifier = cjc_america_state_modifier_fortilized_state
+				}
+			}
+		}
+		remove_effect = {
+			
+		}
+	}
+	
+}
+
+gua_ai_common_functions = {
+	
+	GUA_ai_usa_war_reinforce = {
+
+		icon = generic_independence
+
+		available = {
+			has_government = communism
+			has_war_with = USA
+			USA = {
+				is_ai = yes
+			}
+			#JAP = {
+			#	is_ai = yes
+			#}
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 120
+		ai_will_do = {
+			factor = 200
+		}
+		targeted_modifier = {
+			tag = USA
+			attack_bonus_against = 0.10
+			defense_bonus_against = 0.10
+			breakthrough_bonus_against = 0.10
+		}
+		targeted_modifier = {
+			tag = MEX
+			attack_bonus_against = 0.10
+			defense_bonus_against = 0.10
+			breakthrough_bonus_against = 0.10
+		}
+		modifier = {
+			army_org_factor = 0.1
+			army_morale_factor = 0.1
+			no_supply_grace = 48
+			cas_damage_reduction = 0.3
+			enemy_army_bonus_air_superiority_factor = -0.30
+			land_reinforce_rate = 0.05
+			training_time_army_factor = -0.1
+		}
+		complete_effect = {
+			if = {
+				limit = { NOT = { has_tech = tech_engineers } }
+				set_technology = {
+					tech_engineers = 1
+				}
+			}
+			if = {
+				limit = { NOT = { has_tech = interwar_antitank } }
+				set_technology = {
+					interwar_antitank = 1
+				}
+			}
+			if = {
+				limit = { NOT = { has_tech = interwar_antiair } }
+				set_technology = {
+					interwar_antiair = 1
+				}
+			}
+			if = {
+				limit = { NOT = { has_tech = motorised_infantry } }
+				set_technology = {
+					motorised_infantry = 1
+				}
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_logistics_company }
+				}
+				set_technology = { tech_logistics_company = 1 }
+			}
+			if = {
+				limit = {
+					not = { has_tech = tech_maintenance_company }
+				}
+				set_technology = { tech_maintenance_company = 1 }
+			}
+			if = {
+				limit = { NOT = { has_tech = tech_recon } }
+				set_technology = {
+					tech_recon = 1
+				}
+			}
+			cjc_ai_support_tech_1 = yes
+			cjc_ai_support_tech_2 = yes
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 1000 }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 9000 }
+			add_equipment_to_stockpile = { type = support_equipment amount = 900 }
+			add_equipment_to_stockpile = { type = anti_tank_equipment amount = 500 }
+			add_equipment_to_stockpile = { type = anti_air_equipment amount = 500 }
+			hidden_effect = {
+				cjc_final_defense_force_infantry_template_A = yes
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					prioritize = { 312 }
+					create_unit = {
+						division = "name = \"Final Defence Force1\" division_template = \"Final Defence Force\" start_experience_factor = 0.6" 
+						owner = GUA
+						count = 12
+					}
+				}
+			}
+		}
+	}
+	
+	GUA_ai_civilwar_reinforce = {
+
+		icon = generic_independence
+
+		available = {
+			has_government = communism
+			has_war_with = ELS
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 180
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			no_supply_grace = 42
+			army_strength_factor = 0.3
+			weekly_manpower = 300
+			attrition = -0.3
+			supply_node_range = 0.1
+			supply_consumption_factor = -0.05
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = {
+						has_country_flag = cjc_gua_got_civilwar_reinforce_flag
+					}
+				}
+				add_manpower = 50000
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
+				set_country_flag = cjc_gua_got_civilwar_reinforce_flag
+			}
+			
+		}
+	}
+	
+	GUA_ai_civilwar_reinforce_2 = {
+
+		icon = generic_independence
+
+		available = {
+			has_government = communism
+			date > 1938.1.1
+			has_war_with = ELS
+		}
+		visible = {
+			is_ai = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		days_remove = 180
+		ai_will_do = {
+			factor = 200
+		}
+		modifier = {
+			army_attack_factor = 0.10
+			army_defence_factor = 0.10
+			army_org_factor = 0.05
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					not = {
+						has_country_flag = cjc_gua_got_civilwar_reinforce_2_flag
+					}
+				}
+				add_manpower = 50000
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
+				set_country_flag = cjc_gua_got_civilwar_reinforce_2_flag
+			}
+		}
+	}
+
+}

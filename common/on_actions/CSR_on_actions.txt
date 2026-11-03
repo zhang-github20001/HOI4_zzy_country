@@ -1,0 +1,50 @@
+on_actions = {
+
+	on_startup = {
+		effect = {
+			set_global_flag = cjc_this_is_CSR_mod_identity_flag
+			
+			SOV = {
+				country_event = CSR_SOV_events.07
+				add_ideas = CSR_SOV_the_best_generation_idea
+			}
+			
+		}
+		
+	}
+	
+	on_weekly_SOV = {
+		effect ={
+			if = {
+				limit = {
+					has_country_flag = SOV_paranoia_system_active_flag
+					has_country_flag = SOV_paranoia_modifier_active_flag
+					power_balance_value = {
+						id = NKVD_power_balance
+						value < -0.6
+					}
+				}
+				SOV_paranoia_decrease_1_unit_effect = yes
+			}
+			
+			if = {
+				limit = {
+					has_country_flag = SOV_rebuild_the_defense_line_flag
+				}
+				every_controlled_state = {
+					limit = {
+						cjc_sov_rebuild_defence_line_target_states = yes
+						not = {
+							has_dynamic_modifier = { modifier = CSR_build_second_defence_line_modifier }
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = CSR_build_second_defence_line_modifier
+						scope = SOV
+					}
+				}
+			}
+		}
+	}
+	
+}

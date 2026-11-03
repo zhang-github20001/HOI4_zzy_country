@@ -1,0 +1,14 @@
+
+SOV_yokosuka_naval_organization = {
+	include = generic_task_force_ship_organization
+	icon = GFX_idea_yokosuka_naval_arsenal
+	allowed = {	
+		tag = SOV
+		has_dlc = "Arms Against Tyranny"
+	}
+	available = {
+		FROM = {
+			has_completed_focus = SOV_get_japan_mio_support
+		}
+	}
+}

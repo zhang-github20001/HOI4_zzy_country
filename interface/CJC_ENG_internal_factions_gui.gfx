@@ -1,0 +1,16 @@
+spriteTypes = {	
+	
+	spriteType = {
+		name = "GFX_ENG_UK_Parliament_logo"
+		texturefile = "gfx/ENG/ENG_UK_Parliament.png"
+	}
+	spriteType = {
+		name = "GFX_ENG_BAN_logo"
+		texturefile = "gfx/ENG/ENG_ban.png"
+	}
+	spriteType = {
+		name = "GFX_ENG_UK"
+		texturefile = "gfx/ENG/ENG_UK.png"
+	}
+	
+}

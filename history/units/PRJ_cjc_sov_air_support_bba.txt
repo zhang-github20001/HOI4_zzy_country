@@ -1,0 +1,11 @@
+air_wings = {
+
+	282 = {
+		small_plane_airframe_1 = {		
+			owner = "JAP" 
+			amount = 100
+			version_name = "Yak-1"
+		}
+		name = "1. Soren Kokutai"
+	}
+}

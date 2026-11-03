@@ -1,0 +1,72 @@
+ability = {	
+	cjc_ability_defend_homeland = {
+		name = CJC_ABILITY_DEFEND_HOMELAND
+		desc = CJC_ABILITY_DEFEND_HOMELAND_DESC
+		icon = GFX_ability_chi_force_attack
+		
+		sound_effect = command_power_ability_offensive
+		
+		type = army_leader
+		
+		allowed = {
+			# is_leading_army_group = no
+			# is_border_war = no
+			OWNER = {				
+				has_country_flag = cjc_unlock_ability_defend_homeland_flag
+			}
+		}
+		
+		cost = 0.05
+		duration = 504
+		cooldown = 1440
+		
+		unit_modifiers = {
+			defence = 0.1
+			combat_entrenchment = 0.10
+			org_damage_multiplier = -0.5
+			str_damage_multiplier = 0.6
+		}
+		
+		ai_will_do = {
+			factor = -1
+		}
+	}
+	
+	cjc_ability_brave_to_death = {
+		name = CJC_ABILITY_BRAVE_TO_DEATH
+		desc = CJC_ABILITY_BRAVE_TO_DEATH_DESC
+		icon = GFX_ability_chi_force_attack
+		
+		sound_effect = command_power_ability_offensive
+		
+		type = army_leader
+		
+		allowed = {
+			# is_leading_army_group = no
+			is_border_war = no
+			OWNER = {				
+				has_country_flag = cjc_unlock_ability_brave_to_death_flag
+			}
+		}
+		
+		cost = 0.12
+		duration = 168
+		cooldown = 1440
+		
+		unit_modifiers = {
+			no_supply_grace = 48
+			offence = 0.2
+			breakthrough_factor = 0.15
+			org_damage_multiplier = -0.8
+			str_damage_multiplier = 0.6
+		}
+		
+		one_time_effect = {
+			supply_units = 48
+		}
+		
+		ai_will_do = {
+			factor = -1
+		}
+	}
+}

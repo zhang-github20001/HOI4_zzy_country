@@ -1,0 +1,25 @@
+spriteTypes = {
+	#人物
+	spriteType = { #奥古斯托·塞萨尔·桑地诺
+		name = GFX_por_cjc_GUA_Augusto_Cesar_Sandino
+		textureFile = "gfx/leaders/GUA/portrait_GUA_Augusto_Cesar_Sandino.png"
+	}
+	spriteType = { #奥古斯托·塞萨尔·桑地诺_s
+		name = GFX_ide_cjc_GUA_Augusto_Cesar_Sandino
+		textureFile = "gfx/interface/ideas/idea_GUA_Augusto_Cesar_Sandino.png"
+	}
+	spriteType = { #哈科沃·阿本斯·古斯曼
+		name = GFX_ide_cjc_GUA_Jacobo_Arbenz_Guzman
+		textureFile = "gfx/interface/ideas/idea_GUA_Jacobo_Arbenz_Guzman.png"
+	}
+	spriteType = { #米格尔·安赫尔·阿斯图里亚斯
+		name = GFX_ide_cjc_GUA_Miguel_Angel_Asturias
+		textureFile = "gfx/interface/ideas/idea_GUA_Miguel_Angel_Asturias.png"
+	}
+	#将领特质
+	spriteType = { #共产主义者
+		name = GFX_trait_cjc_GUA_trait_communist
+		texturefile = "gfx/interface/traits/personal/trait_GUA_communist.dds"
+		legacy_lazy_load = no
+	}
+}

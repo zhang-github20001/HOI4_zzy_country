@@ -1,0 +1,606 @@
+leader_traits = {
+	
+	great_stratagy_thought = {
+		random = no
+		max_planning = 0.05
+		political_power_factor = 0.05
+		stability_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	marxist_economist_cjc = {
+		random = no
+		consumer_goods_factor = 0.1
+		production_factory_max_efficiency_factor = 0.05
+		industrial_capacity_factory = 0.05
+		industrial_capacity_dockyard = 0.05
+		
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	jap_committee_spirit_of_revolution = {
+		random = no
+		command_power_gain_mult = 0.1
+		army_core_defence_factor = 0.05
+		army_core_attack_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	can_fighting_strike_orgnizer = {
+		random = no
+		training_time_factor = -0.1
+		conscription = 0.005
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	JAP_trait_combined_commune = {
+		random = no
+		drift_defence_factor = 0.20
+		industrial_capacity_factory = 0.05
+		industrial_capacity_dockyard = 0.05
+		stability_factor = 0.05
+		army_morale_factor = 0.05
+		required_garrison_factor = -0.15
+		resistance_growth_on_our_occupied_states = 0.1
+		opinion_gain_monthly_same_ideology_factor = 0.15
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	JAP_trait_communist_committee = {
+		random = no
+		drift_defence_factor = 0.20
+		civilian_intel_to_others = -20
+		surrender_limit = 0.1
+		stability_factor = 0.05
+		required_garrison_factor = -0.15
+		conscription_factor = 0.10
+		max_command_power = 20
+		mobilization_speed = 0.30
+		political_advisor_cost_factor = -0.25
+		trade_laws_cost_factor = -0.25
+		mobilization_laws_cost_factor = -0.25
+		economy_cost_factor = -0.25
+		justify_war_goal_time = -0.25
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	all_for_peoples = {
+		random = no
+		production_speed_industrial_complex_factor = 0.05
+		production_speed_infrastructure_factor = 0.05
+		communism_drift = 0.1
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_marxist_theorist = {
+		random = no
+		political_power_factor = 0.05
+		research_speed_factor = 0.05
+		communism_drift = 0.1
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	jap_leader_of_concession = {
+		random = no
+		political_power_factor = -0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	iron_comrade = {
+		random = no
+		stability_factor = 0.1
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	jap_revolutionary_novelist = {
+		random = no
+		sprite = 12
+		
+		political_power_factor = 0.15
+		war_support_factor = 0.05
+		communism_drift = 0.1
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	jap_revolutionary_agent = {
+		random = no
+		army_intel_factor = 0.25
+		navy_intel_factor = 0.25
+		airforce_intel_factor = 0.25
+		civilian_intel_factor = 0.25
+		intel_network_gain = 0.2
+		agency_upgrade_time = -0.15
+		enemy_operative_recruitment_chance = 0.5
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	AI_correction_no_need_help_traits = {
+		random = no
+		ai_get_ally_desire_factor = -500
+		join_faction_tension = 100
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	mao_warfare_expert = {
+		sprite = 14
+		mass_assault_mastery_gain_factor = 0.10
+		#superior_firepower_mastery_gain_factor
+		#grand_battleplan_mastery_gain_factor
+		#new_mobile_warfare_mastery_gain_factor
+		#land_mastery_gain_factor
+		
+		#new_strategic_destruction_mastery_gain_factor
+		#new_battlefield_support_mastery_gain_factor
+		#new_operational_integrity_mastery_gain_factor
+		#new_base_strike_mastery_gain_factor
+		#new_fleet_in_being_mastery_gain_factor
+		#new_convoy_raiding_mastery_gain_factor
+		#guerilla_war_mastery_gain_factor
+		#peoples_war_mastery_gain_factor
+		#
+		#
+		#
+		#
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_head_of_mili_committee = {
+		sprite = 14
+		land_mastery_gain_factor = 0.05
+		air_mastery_gain_factor = 0.05
+		naval_mastery_gain_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_local_mili_minist = {
+		sprite = 7
+		experience_gain_army = 0.3
+		army_org_factor = 0.03
+		supply_consumption_factor = -0.05
+		max_command_power = 20
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	all_range_developement_industry = {
+		random = no
+		equipment_bonus = {
+			train_equipment = {
+				build_cost_ic = -0.15
+				instant = yes
+			}
+		}
+		political_power_cost = 0.10
+		conscription_factor = -0.50
+		consumer_goods_factor = -0.05
+		production_speed_industrial_complex_factor = 0.10
+		production_speed_infrastructure_factor = 0.10
+		production_speed_rail_way_factor = 0.15
+		production_speed_naval_base_factor = 0.1
+		industry_repair_factor = 0.25
+		production_factory_efficiency_gain_factor = 0.1
+		line_change_production_efficiency_factor = 0.1
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	Japan_railway_department = {
+		random = no
+		production_speed_infrastructure_factor = 0.1
+		production_speed_rail_way_factor = 0.4
+		production_speed_supply_node_factor = 0.4
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	Japan_organizer_of_commune = {
+		random = no
+		sprite = 13
+		
+		army_org_factor = 0.04
+		consumer_goods_factor = -0.05
+		#stability_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_trait_youangs_organizer = {
+		random = no
+		sprite = 13
+		
+		army_org_factor = 0.05
+		conscription_factor = 0.06
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_trait_university_professor = {
+		random = no
+		sprite = 13
+		
+		research_speed_factor = 0.1
+		communism_drift = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_trait_comintern_connector = {
+		random = no
+		sprite = 13
+		
+		trade_opinion_factor = 0.5
+		opinion_gain_monthly_same_ideology_factor = 0.5
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_trait_committee_of_organize = {
+		random = no
+		sprite = 13
+		
+		political_power_factor = 0.15
+		war_support_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_trait_fundation_of_law = {
+		random = no
+		sprite = 13
+		
+		consumer_goods_factor = -0.05
+		stability_factor = 0.1
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_trait_political_commissioner = {
+		random = no
+		sprite = 13
+		
+		political_power_factor = 0.05
+		max_command_power = 30
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_trait_chairman_of_trade_union = {
+		random = no
+		sprite = 10
+		
+		production_factory_efficiency_gain_factor = -0.05
+		production_factory_max_efficiency_factor = 0.05
+		production_factory_start_efficiency_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	Der_zhu_rui_artillery = {	#朱瑞_炮兵奠基者
+		sprite = 14
+		random = no
+		army_artillery_attack_factor = 0.1
+		experience_gain_artillery_combat_factor = 0.1
+		experience_gain_artillery_training_factor = 0.1
+		unit_artillery_brigade_design_cost_factor = -1
+		unit_artillery_design_cost_factor = -1
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Der_wang_xuewen_ee = {	#王学文_情报和经济学
+		sprite = 15
+		random = no
+		civilian_intel_factor = 0.5
+		enemy_operative_recruitment_chance = 0.5
+		operative_slot = 1
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Der_mao_zemin_plan = {	#毛泽民_全面计划统筹
+		sprite = 10
+		random = no
+		local_resources_factor = 0.2
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Der_nie_er_music = {	#聂耳_人民音乐家
+		sprite = 13
+		random = no
+		political_power_gain = 0.1
+		weekly_casualties_war_support = 0.005
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Der_lu_dingyi_propaganda = {	#陆定一_宣传部长
+		sprite = 13
+		random = no
+		communism_drift = 0.1
+		communism_acceptance = 100
+		stability_factor = 0.05
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	JAP_trait_fukumoto_in_charge = {
+		random = no
+		sprite = 10
+		
+		economy_cost_factor = -0.25
+		mobilization_laws_cost_factor = -0.25
+		communism_drift = 0.1
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	JAP_trait_yamakawa_hitoshi = {
+		random = no
+		sprite = 10
+		
+		mobilization_speed = 0.05
+		conscription_factor = 0.1
+		communism_drift = 0.1
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	Japan_econ_and_agri_specialist = {
+		random = no
+		sprite = 10
+		
+		consumer_goods_factor = -0.1
+		stability_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	PRC_econ_specialist = {
+		random = no
+		sprite = 10
+		
+		consumer_goods_factor = -0.1
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	Japan_women_rights_socialist = {
+		random = no
+		sprite = 10
+		
+		industrial_capacity_factory = 0.05
+		conscription_factor = 0.2
+		stability_factor = -0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	captain_of_industry_cjc = {
+		random = no
+		sprite = 10
+		
+		production_speed_buildings_factor = 0.1
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	Japan_conflicts_solver = {
+		random = no
+		sprite = 10
+		
+		stability_factor = 0.15
+		war_support_factor = 0.10
+		political_power_gain = 0.10
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	cjc_communist_revolutionary = {
+		random = no
+		sprite = 13
+		communism_drift = 0.1
+		training_time_factor = -0.1
+		war_support_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	naval_carrier_air_aid_2 = {
+		sprite = 1
+		experience_gain_navy = 0.3
+		navy_carrier_air_attack_factor = 0.08
+		navy_carrier_air_targetting_factor = 0.12
+		spotting_chance = 0.05
+		
+		command_cap_increase = 20
+		command_power = 0
+
+		#command_cap = 20
+
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0
+				command_power < 20
+			}
+		}
+	}
+	
+	air_air_combat_training_3_cjc = {
+		sprite = 1
+		air_ace_generation_chance_factor = 0.15
+		experience_gain_air = 0.4
+		
+		command_cap_increase = 20
+		command_power = 0
+		
+		#command_cap = 20
+
+		ai_will_do = {
+			factor = 3
+			modifier = {
+				factor = 0
+				command_power < 20
+			}
+		}
+	}
+	
+	CAN_An_organizer_of_the_union_movement = {
+		random = no
+		production_factory_max_efficiency_factor =0.05 #生产效率上限
+		industrial_capacity_factory =0.05 #工厂产出
+		industrial_capacity_dockyard =0.05 #海军船坞产出
+		conscription_factor =0.15 #适役人口系数
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	CAN_Americanized_communism = {
+		random = no
+		stability_factor =-0.1 #稳定度
+		political_power_gain =0.1 #每日获得的政治点数
+		drift_defence_factor = -0.5 #意识形态变化抵制力度
+		democratic_drift =0.1 #每日民主主义新增支持率
+		communism_drift =0.05 #每日共产主义新增支持率
+		democratic_acceptance = 35 #民主外交的接纳度
+		justify_war_goal_time = -0.5 #正当化战争目标所需时间
+		army_core_attack_factor	=0.05 #核心领土单位攻击
+		army_core_defence_factor = 0.1 #核心领土单位防御
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	CAN_A_staunch_Marxist = {
+		random = no
+		political_power_factor =0.1 #政治点数
+		stability_factor =-0.1 #稳定度
+		subversive_activites_upkeep =-0.5 #颠覆活动成本
+		war_support_factor =0.1 #战争支持度
+		communism_drift =0.05 #每日共产主义新增支持率
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	CAN_The_leader_of_the_labor_movement = {
+		random = no
+		conscription =0.01 #适役人口
+		production_factory_efficiency_gain_factor =0.05 #生产效率增长
+		global_building_slots_factor =0.1 #地区最大工业值 #当地最大工厂数
+		communism_drift =0.05 #每日共产主义新增支持率
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	COG_trade_unionist_cjc = { 
+		random = no
+		sprite = 10 
+		communism_drift = 0.05
+		production_factory_max_efficiency_factor = 0.05
+		production_lack_of_resource_penalty_factor = -0.10
+	}
+	
+	cjc_SIA_Sriburabha_trait = { 
+		random = no
+		sprite = 13
+		communism_drift = 0.05
+		conscription = 0.02
+		army_org_factor = 0.05
+	}
+
+}

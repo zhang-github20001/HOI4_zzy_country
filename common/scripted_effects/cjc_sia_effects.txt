@@ -1,0 +1,34 @@
+cjc_sia_Sriburabha_as_leader = { #西巫拉帕担任领袖
+    SIA = {
+		if = {
+		    limit = {
+			    has_game_rule = {
+					rule = cjc_moe_compatibility_rule
+					option = cjc_moe_compatibility_rule_on
+				}
+			}
+			create_country_leader = {
+			    name = SIA_Sriburabha
+			    #desc = " "
+			    picture = GFX_portrait_SIA_moe_1
+			    expire = "1965.1.1"
+			    ideology = marxism
+			    traits = {
+				    cjc_SIA_Sriburabha_trait
+			    }
+		    }
+		}
+		else = {
+		    create_country_leader = {
+			    name = SIA_Sriburabha
+			    #desc = " "
+			    picture = GFX_portrait_cjc_sia_Sriburabha
+			    expire = "1965.1.1"
+			    ideology = marxism
+			    traits = {
+				    cjc_SIA_Sriburabha_trait
+			    }
+		    }
+		}
+	}
+}

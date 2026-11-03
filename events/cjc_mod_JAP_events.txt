@@ -1,0 +1,7430 @@
+add_namespace = cjc_mod_JAP
+add_namespace = JAP_revo
+add_namespace = JAP_mod
+add_namespace = JAP_kourou
+add_namespace = JAP_union
+
+country_event = {
+	id = cjc_mod_JAP.1
+	title = cjc_mod_JAP.1.t
+	desc = cjc_mod_JAP.1.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.1.a
+		unlock_decision_tooltip = JAP_get_rubber_tech
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.2
+	title = cjc_mod_JAP.2.t
+	desc = cjc_mod_JAP.2.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.2.a
+		PRC = { country_event = { id = cjc_mod_JAP.201 days = 1 } }
+		SOV = { country_event = { id = cjc_mod_JAP.201 days = 1 } }
+		custom_effect_tooltip = JAP_share_rubber_tech_with_comrades_tt
+		set_country_flag = JAP_flag_share_rubber_tech_with_comrades
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.2.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.201
+	title = cjc_mod_JAP.201.t
+	desc = cjc_mod_JAP.201.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.201.a
+		modify_building_resources = {
+			building = synthetic_refinery
+			resource = rubber
+			amount = 2
+        }
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.201.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.202
+	title = cjc_mod_JAP.202.t
+	desc = cjc_mod_JAP.202.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+
+	fire_only_once = no
+	
+	trigger = {
+		has_government = communism
+		is_in_faction_with = JAP
+		not = {
+			tag = JAP
+			tag = PRC
+			tag = SOV
+			tag = ENG
+		}
+		not = {
+			has_country_flag = flag_got_rubber_tech_from_jap
+		}
+		JAP = {
+			has_country_flag = JAP_flag_share_rubber_tech_with_comrades
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.202.a
+		modify_building_resources = {
+			building = synthetic_refinery
+			resource = rubber
+			amount = 2
+        }
+		set_country_flag = flag_got_rubber_tech_from_jap
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.202.b
+		set_country_flag = flag_got_rubber_tech_from_jap
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.3
+	title = cjc_mod_JAP.3.t
+	desc = cjc_mod_JAP.3.d
+	picture = GFX_report_event_generic_bombers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.3.a
+		add_to_variable = { cjc_jap_air_var_air_range_factor = 0.25 }
+		add_to_variable = { cjc_jap_air_var_experience_gain_air = 0.1 }
+		custom_effect_tooltip = cjc_jap_dmi_airforce_peoples_air_1_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.3.c
+		add_to_variable = { cjc_jap_air_var_experience_gain_air = 0.1 }
+		add_to_variable = { cjc_jap_air_var_air_superiority_detect_factor = 0.1 }
+		add_to_variable = { cjc_jap_air_var_air_superiority_efficiency = 0.1 }
+		add_to_variable = { cjc_jap_air_var_air_agility_factor = 0.05 }
+		custom_effect_tooltip = cjc_jap_dmi_airforce_peoples_air_2_tt
+		
+		#add_ideas = JAP_peoples_air2
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.3.e
+		add_to_variable = { cjc_jap_air_var_experience_gain_air = 0.1 }
+		add_to_variable = { cjc_jap_air_var_air_accidents_factor = -0.2 }
+		add_to_variable = { cjc_jap_air_var_air_weather_penalty = -0.1 }
+		add_to_variable = { cjc_jap_air_var_air_night_penalty = -0.1 }
+		add_to_variable = { cjc_jap_air_var_air_ace_generation_chance_factor = 0.15 }
+		custom_effect_tooltip = cjc_jap_dmi_airforce_peoples_air_3_tt
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.4
+	title = cjc_mod_JAP.4.t
+	desc = cjc_mod_JAP.4.d
+	picture = GFX_report_event_soviet_tanks
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.4.a
+		add_tech_bonus = {
+			name = JAP_cruiser_modernization
+			bonus = 2.0
+			uses = 1
+			category = ca_tech	
+		}
+		add_tech_bonus = {
+			name = JAP_modern_escorts
+			bonus = 1.0
+			uses = 1
+			category = dd_tech	
+		}
+		JAP = { country_event = cjc_mod_JAP.401 }
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.4.b
+		JAP = { country_event = cjc_mod_JAP.402 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.401
+	title = cjc_mod_JAP.401.t
+	desc = cjc_mod_JAP.401.d
+	picture = GFX_report_event_soviet_tanks
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.401.a
+		if = {
+			limit = { NOT = { has_tech = basic_medium_tank_chassis } }
+			set_technology = {
+				basic_medium_tank_chassis = 1
+			}
+		}
+		if = {
+			limit = {
+				NOT = { has_tech = improved_medium_tank_chassis } 
+				is_ai = yes
+			}
+			set_technology = {
+				improved_medium_tank_chassis = 1
+			}
+		}
+		if = { #Why? You ruined your T-34
+			limit = {
+				has_tech = interwar_artillery
+			}
+			create_equipment_variant = {
+				name = "A-20"
+				type = medium_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_small_cannon_2
+					turret_type_slot = tank_medium_two_man_tank_turret
+					suspension_type_slot = tank_christie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = sloped_armor
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 8
+					tank_nsb_armor_upgrade = 4
+				}
+				icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+			}
+		}
+		else = { #Don't do this to yourself dude
+			create_equipment_variant = {
+				name = "A-20"
+				type = medium_tank_chassis_1
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_small_cannon
+					turret_type_slot = tank_medium_two_man_tank_turret
+					suspension_type_slot = tank_christie_suspension
+					armor_type_slot = tank_welded_armor
+					engine_type_slot = tank_diesel_engine
+					special_type_slot_1 = sloped_armor
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 8
+					tank_nsb_armor_upgrade = 4
+				}
+				icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+			}
+		}
+		add_tech_bonus = {
+			name = JAP_soviet_armor_tech
+			bonus = 1.0
+			uses = 1
+			category = armor	
+		}
+		add_tech_bonus = {
+			name = JAP_modern_artillery
+			bonus = 1.0
+			uses = 2
+			category = artillery	
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.402
+	title = cjc_mod_JAP.402.t
+	desc = cjc_mod_JAP.402.d
+	picture = GFX_report_event_soviet_tanks
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.402.a
+		if = {
+			limit = { NOT = { has_tech = basic_medium_tank } }
+			set_technology = {
+				basic_medium_tank = 1
+			}
+		}
+		if = {
+			limit = { NOT = { has_tech = improved_medium_tank } }
+			set_technology = {
+				improved_medium_tank = 1
+			}
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	
+}
+
+country_event = { #拉中共进国际
+	id = cjc_mod_JAP.5
+	title = cjc_mod_JAP.5.t
+	desc = cjc_mod_JAP.5.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.5.a
+		SOV = { country_event = cjc_mod_JAP.501 }
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.5.b
+		
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #拉中共进国际-苏联
+	id = cjc_mod_JAP.501
+	title = cjc_mod_JAP.501.t
+	desc = cjc_mod_JAP.501.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.501.a
+		SOV = { add_to_faction = PRC }
+		news_event = { id = cjc_news.7 days = 1 }
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.501.b
+		
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #阵营合并提示
+	id = cjc_mod_JAP.502
+	title = cjc_mod_JAP.502.t
+	desc = cjc_mod_JAP.502.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.502.a
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	
+}
+
+country_event = { #猎狼战术
+	id = cjc_mod_JAP.6
+	title = cjc_mod_JAP.6.t
+	desc = cjc_mod_JAP.6.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.6.a
+		add_ideas = JAP_anti_wolf
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	
+}
+
+country_event = { #猎狼战术ai送人力
+	id = cjc_mod_JAP.601
+	title = cjc_mod_JAP.601.t
+	desc = cjc_mod_JAP.601.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	fire_only_once = yes
+
+	trigger = {
+		tag = JAP
+		has_government = communism
+		is_ai = yes
+		or = {
+			has_war_with = GER
+			has_war_with = ENG
+			has_war_with = USA
+		}
+		
+	}
+	
+	option = {
+		name = cjc_mod_JAP.601.a
+		add_manpower = 300000
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #国有化受阻
+	id = cjc_mod_JAP.7
+	title = cjc_mod_JAP.7.t
+	desc = cjc_mod_JAP.7.d
+	picture = GFX_report_event_albanian_partisans
+	
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.7.a
+		add_political_power = 20
+		add_stability = -0.03
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.7.b
+		
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	
+}
+
+country_event = { #苏联科技援助
+	id = cjc_mod_JAP.8
+	title = cjc_mod_JAP.8.t
+	desc = cjc_mod_JAP.8.d
+	picture = GFX_report_event_generic_bombers
+	
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.8.a
+		add_timed_idea = {
+			idea = JAP_Soviet_tech_support
+			days = 180
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	
+}
+
+country_event = { #八小时工作制
+	id = cjc_mod_JAP.9
+	title = cjc_mod_JAP.9.t
+	desc = cjc_mod_JAP.9.d
+	picture = GFX_report_cjc_break_chains_1
+	
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.9.a
+		unlock_decision_tooltip = JAP_workers_benefits_priority
+		if = {
+			limit = {
+				has_country_flag = JAP_kouzaha_politics_flag
+			}
+			unlock_decision_tooltip = JAP_reinfore_the_power_of_trade_union
+		}
+		if = {
+			limit = {
+				has_country_flag = JAP_fukumotoha_politics_flag
+			}
+			unlock_decision_tooltip = JAP_encourage_production_passion
+		}
+		if = {
+			limit = {
+				has_country_flag = JAP_rounouha_politics_flag
+			}
+			unlock_decision_tooltip = JAP_expand_the_militia_orgnazation
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	
+}
+
+country_event = { #地主不满
+	id = cjc_mod_JAP.11
+	title = cjc_mod_JAP.11.t
+	desc = cjc_mod_JAP.11.d
+	picture = GFX_report_event_soviet_purge_speech
+	
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.11.a
+		add_stability = -0.02
+		add_political_power = -25
+		if = {
+			limit = {
+				is_ai = yes
+			}
+			add_stability = 0.05
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.11.b
+		add_political_power = -10
+		add_timed_idea = {
+			idea = JAP_pay_for_famers
+			days = 90
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	
+}
+
+country_event = { #地主提高要价
+	id = cjc_mod_JAP.1101
+	title = cjc_mod_JAP.1101.t
+	desc = cjc_mod_JAP.1101.d
+	picture = GFX_report_event_soviet_purge_speech
+	
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.1101.a
+		add_stability = -0.02
+		add_political_power = -25
+		if = {
+			limit = {
+				is_ai = yes
+			}
+			add_stability = 0.05
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.1101.b
+		add_political_power = -100
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	
+}
+
+country_event = { #采矿分配
+	id = cjc_mod_JAP.12
+	title = cjc_mod_JAP.12.t
+	desc = cjc_mod_JAP.12.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.12.a
+		282 = {
+			add_resource = {
+			type = steel
+			amount = 15
+			}
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.12.b
+		534 = {
+			add_resource = {
+			type = oil
+			amount = 6
+			}
+		}
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	
+}
+
+country_event = { #影响智利
+	id = cjc_mod_JAP.13
+	title = cjc_mod_JAP.13.t
+	desc = cjc_mod_JAP.13.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.13.a
+		set_country_flag = JAP_start_to_influence_chl
+		unlock_decision_tooltip = JAP_south_america_get_chl
+		add_political_power = 25
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #智利入阵营
+	id = cjc_mod_JAP.1301
+	title = cjc_mod_JAP.1301.t
+	desc = cjc_mod_JAP.1301.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	fire_only_once = no
+	
+	trigger = {
+		tag = CHL
+		is_ai = yes
+		has_government = communism
+		JAP = { has_government = communism }
+		not = {
+			has_war_with = JAP
+		}
+		not = {
+			is_in_faction_with = JAP
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.1301.a
+		every_country = {
+			limit = {
+				has_government = communism
+				is_faction_leader = yes
+				or = {
+					is_in_faction_with = JAP
+					tag = JAP
+				}
+			}
+			add_to_faction = CHL
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #朝鲜入阵营
+	id = cjc_mod_JAP.1302
+	title = cjc_mod_JAP.1302.t
+	desc = cjc_mod_JAP.1302.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	fire_only_once = no
+	
+	trigger = {
+		tag = KOR
+		is_ai = yes
+		has_government = communism
+		JAP = { has_government = communism }
+		not = {
+			has_war_with = JAP
+		}
+		not = {
+			is_in_faction_with = JAP
+		}
+		has_country_flag = KOR_flag_same_faction_jap
+	}
+	
+	option = {
+		name = cjc_mod_JAP.1302.a
+		every_country = {
+			limit = {
+				has_government = communism
+				is_faction_leader = yes
+				or = {
+					is_in_faction_with = JAP
+					tag = JAP
+				}
+			}
+			add_to_faction = KOR
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #登陆加成
+	id = cjc_mod_JAP.14
+	title = cjc_mod_JAP.14.t
+	desc = cjc_mod_JAP.14.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.14.a
+		set_technology = { engineers_landing_reinforce = 1 }
+		custom_effect_tooltip = tech_landing_reinforce_tt
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #登陆加成
+	id = cjc_mod_JAP.1401
+	title = cjc_mod_JAP.1401.t
+	desc = cjc_mod_JAP.1401.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = JAP
+		has_government = communism
+		is_ai = yes
+	}
+	
+	option = {
+		name = cjc_mod_JAP.1401.a
+		set_technology = { engineers_landing_reinforce_ai = 1 }
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #三池煤矿
+	id = cjc_mod_JAP.15
+	title = cjc_mod_JAP.15.t
+	desc = cjc_mod_JAP.15.d
+	picture = GFX_report_cjc_poster_4
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.15.a
+		528 = {
+			add_resource = {
+				type = coal
+				amount = 12
+			}
+			add_resource = {
+				type = steel
+				amount = 5
+			}
+			add_resource = {
+				type = oil
+				amount = 2
+			}
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #团结其他政党
+	id = cjc_mod_JAP.16
+	title = cjc_mod_JAP.16.t
+	desc = cjc_mod_JAP.16.d
+	picture = GFX_report_event_soviet_purge_speech
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.16.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #日共通知苏联将要革命
+	id = cjc_mod_JAP.17
+	title = cjc_mod_JAP.17.t
+	desc = cjc_mod_JAP.17.d
+	picture = GFX_report_cjc_soviet_1
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.17.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #苏日解决领土争端问题
+	id = cjc_mod_JAP.18
+	title = cjc_mod_JAP.18.t
+	desc = cjc_mod_JAP.18.d
+	picture = GFX_report_cjc_anti_war
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.18.a
+		add_political_power = 10
+		JAP = { remove_state_claim = 655 }
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.18.b
+		add_political_power = -25
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	
+}
+
+country_event = { #苏日资源开采
+	id = cjc_mod_JAP.19
+	title = cjc_mod_JAP.19.t
+	desc = cjc_mod_JAP.19.d
+	picture = GFX_report_cjc_poster_3
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.19.a
+		537 = {
+			add_resource = {
+				type = oil
+				amount = 6
+			}
+		}
+		655 = {
+			add_resource = {
+				type = oil
+				amount = 12
+			}
+		}
+		282 = {
+			add_resource = {
+				type = aluminium
+				amount = 16
+			}
+		}
+		408 = {
+			add_resource = {
+				type = aluminium
+				amount = 16
+			}
+		}
+		JAP = { country_event = cjc_mod_JAP.1901 }
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.19.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	
+}
+
+country_event = { #苏日资源开采，日本收到消息
+	id = cjc_mod_JAP.1901
+	title = cjc_mod_JAP.1901.t
+	desc = cjc_mod_JAP.1901.d
+	picture = GFX_report_cjc_poster_3
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.1901.a
+		effect_tooltip = {
+			537 = {
+				add_resource = {
+					type = oil
+					amount = 6
+				}
+			}
+			655 = {
+				add_resource = {
+					type = oil
+					amount = 12
+				}
+			}
+			282 = {
+				add_resource = {
+					type = aluminium
+					amount = 16
+				}
+			}
+			408 = {
+				add_resource = {
+					type = aluminium
+					amount = 16
+				}
+			}
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #中日资源开采
+	id = cjc_mod_JAP.21
+	title = cjc_mod_JAP.21.t
+	desc = cjc_mod_JAP.21.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.21.a
+		716 = {
+			add_resource = {
+				type = steel
+				amount = 30
+			}
+		}
+		282 = {
+			add_resource = {
+				type = steel
+				amount = 30
+			}
+		}
+		JAP = { country_event = cjc_mod_JAP.2101 }
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.21.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	
+}
+
+country_event = { #中日资源开采，日本收到消息
+	id = cjc_mod_JAP.2101
+	title = cjc_mod_JAP.2101.t
+	desc = cjc_mod_JAP.2101.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.2101.a
+		effect_tooltip = {
+			716 = {
+				add_resource = {
+					type = steel
+					amount = 30
+				}
+			}
+			282 = {
+				add_resource = {
+					type = steel
+					amount = 30
+				}
+			}
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #旧殖民地问题
+	id = cjc_mod_JAP.22
+	title = cjc_mod_JAP.22.t
+	desc = cjc_mod_JAP.22.d
+	picture = GFX_report_cjc_generic_3
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.22.a
+		set_country_flag = flag_free_korea
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.22.b
+		set_country_flag = flag_control_korea
+		if = {
+			limit = {
+				or = {
+					has_completed_focus = JAP_again_colonization
+					has_completed_focus = JAP_stand_with_korean_revolution
+				}
+			}
+			set_country_flag = flag_free_korea
+		}
+		
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				JAP = { has_completed_focus = JAP_again_colonization }
+			}
+		}
+	}
+	
+	
+}
+
+country_event = { #国际纵队事件1
+	id = cjc_mod_JAP.23
+	title = cjc_mod_JAP.23.t
+	desc = cjc_mod_JAP.23.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.23.a
+		add_political_power = 25
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #文化繁荣
+	id = cjc_mod_JAP.24
+	title = cjc_mod_JAP.24.t
+	desc = cjc_mod_JAP.24.d
+	picture = GFX_report_Alice_Casillia_cjc_1
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.24.a
+		add_political_power = 25
+		custom_effect_tooltip = cjc_jap_dmi_socialist_struggle_add
+		add_to_variable = { cjc_jap_var_socialist_weekly_manpower = 300 tooltip = weekly_manpower_tt }
+		add_to_variable = { cjc_jap_var_socialist_opinion_gain_monthly_factor = 0.2 tooltip = opinion_gain_monthly_factor_tt }
+		add_to_variable = { cjc_jap_var_socialist_enemy_justify_war_goal_time = 0.1 tooltip = enemy_justify_war_goal_time_tt }
+		add_to_variable = { cjc_jap_var_socialist_resistance_target = -0.05 tooltip = resistance_target_tt }
+		hidden_effect = {
+			news_event = { id = cjc_news.25 }
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #日共将领
+	id = cjc_mod_JAP.25
+	title = cjc_mod_JAP.25.t
+	desc = cjc_mod_JAP.25.d
+	picture = GFX_report_cjc_red_jap_2
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.25.a
+		set_country_flag = jap_communist_generals_flag
+		custom_effect_tooltip = receive_six_communist_generals_tt
+		
+		if = {
+			limit = {
+				has_global_flag = cjc_easter_egg_super_gakusei_flag
+			}
+			hidden_effect = {
+				country_event = { id = cjc_common.4602 days = 3 }
+			}
+		}
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = cjc_moe_compatibility_rule
+					option = cjc_moe_compatibility_rule_on
+				}
+			}
+			set_portraits = {
+				character = JAP_prince_mikasa
+				army = { large = "gfx/leaders/PRJ/cjc_jap_moe_mikasa.dds" }
+			}
+			set_portraits = {
+				character = JAP_general_hasegawa_shigeru
+				army = { large = "gfx/leaders/PRJ/Portrait_PRJ_moe_general_1.png" }
+			}
+			set_portraits = {
+				character = JAP_general_yoshijiro_ogasawara
+				army = { large = "gfx/leaders/PRJ/Portrait_PRJ_moe_general_4.png" }
+			}
+			set_portraits = {
+				character = JAP_general_kashima_soji
+				army = { large = "gfx/leaders/PRJ/Portrait_PRJ_moe_general_2.png" }
+			}
+			set_portraits = {
+				character = JAP_general_kimi_iijima
+				army = { large = "gfx/leaders/PRJ/Portrait_PRJ_moe_general_3.png" }
+			}
+		}
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #北京密电
+	id = cjc_mod_JAP.26
+	title = cjc_mod_JAP.26.t
+	desc = cjc_mod_JAP.26.d
+	picture = GFX_report_event_japanese_officers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.26.a
+		if = {
+			limit = {
+				PRC = {
+					not = { has_government = communism }
+				}
+			}
+			PRC = {
+				add_ideas = cjc_the_communists_rise_again
+			}
+		}
+		if = {
+			limit = {
+				CHI = {
+					exists = yes
+					not = {
+						has_government = communism
+					}
+				}
+			}
+			CHI = {
+				add_ideas = cjc_the_communists_rise_again
+			}
+		}
+		if = {
+			limit = {
+				YUN = {
+					exists = yes
+					not = {
+						has_government = communism
+					}
+				}
+			}
+			YUN = {
+				add_ideas = cjc_the_communists_rise_again
+			}
+		}
+		if = {
+			limit = {
+				GXC = {
+					exists = yes
+					not = {
+						has_government = communism
+					}
+				}
+			}
+			GXC = {
+				add_ideas = cjc_the_communists_rise_again
+			}
+		}
+		if = {
+			limit = {
+				XSM = {
+					exists = yes
+					not = {
+						has_government = communism
+					}
+				}
+			}
+			XSM = {
+				add_ideas = cjc_the_communists_rise_again
+			}
+		}
+		if = {
+			limit = {
+				SHX = {
+					exists = yes
+					not = {
+						has_government = communism
+					}
+				}
+			}
+			SHX = {
+				add_ideas = cjc_the_communists_rise_again
+			}
+		}
+		if = {
+			limit = {
+				MAN = {
+					exists = yes
+					not = {
+						has_government = communism
+					}
+				}
+			}
+			MAN = {
+				add_ideas = cjc_the_communists_rise_again
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = PRC
+				not = {
+					is_controlled_by = PRC
+					is_controlled_by = JAP
+				}
+			}
+			add_resistance_target = 40
+			add_resistance = 40
+			add_compliance = -30
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #东京急电
+	id = cjc_mod_JAP.2601
+	title = cjc_mod_JAP.2601.t
+	desc = cjc_mod_JAP.2601.d
+	picture = GFX_report_event_japanese_officers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.2601.a
+		if = {
+			limit = {
+				not = { has_tech = basic_medium_tank_chassis }
+			}
+			set_technology = { basic_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_medium_tank_chassis }
+			}
+			set_technology = { improved_medium_tank_chassis = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery1 }
+			}
+			set_technology = { artillery1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery2 }
+			}
+			set_technology = { artillery2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = artillery3 }
+			}
+			set_technology = { artillery3 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank1 }
+			}
+			set_technology = { antitank1 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = antitank2 }
+			}
+			set_technology = { antitank2 = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = electronic_mechanical_engineering }
+			}
+			set_technology = { electronic_mechanical_engineering = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = radio }
+			}
+			set_technology = { radio = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = improved_radio }
+			}
+			set_technology = { improved_radio = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_logistics_company }
+			}
+			set_technology = { tech_logistics_company = 1 }
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_maintenance_company }
+			}
+			set_technology = { tech_maintenance_company = 1 }
+		}
+		create_equipment_variant = {
+			name = "T-34/85"
+			type = medium_tank_chassis_2
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_medium_cannon_2
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = secondary_turret_hmg
+				special_type_slot_2 = tank_radio_2
+				special_type_slot_3 = additional_machine_guns
+				special_type_slot_4 = easy_maintenance
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 10
+				tank_nsb_armor_upgrade = 15
+			}
+			icon = "gfx/interface/technologies/SOV_imp_main_tank.dds"
+		}
+		if = {
+			limit = {
+				has_tech = advanced_medium_tank_chassis
+			}
+			add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 2000 }
+		}
+		else = {
+			add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 2000 }
+		}
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 1500 }
+		custom_effect_tooltip = JAP_we_are_back_give_army_tt
+		hidden_effect = {
+			cjc_final_defense_force_infantry_template_A = yes
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 282 }
+				create_unit = {
+					division = "name = \"Final Defence Force 1\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 2\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 3\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 4\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 5\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 6\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 7\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 8\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 9\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 10\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 11\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 12\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 13\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 14\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 15\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 16\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 17\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 18\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 19\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 20\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 21\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 22\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 23\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Defence Force 24\" division_template = \"Final Defence Force\" start_experience_factor = 0.8" 
+					owner = JAP
+				}
+			}
+			division_template = {
+				name = "Final Armor Guard"
+				regiments = {
+					medium_armor = { x = 0 y = 0 }
+					medium_armor = { x = 0 y = 1 }
+					medium_armor = { x = 0 y = 2 }
+					medium_armor = { x = 0 y = 3 }
+					medium_armor = { x = 1 y = 0 }
+					medium_armor = { x = 1 y = 1 }
+					medium_armor = { x = 1 y = 2 }
+					medium_armor = { x = 1 y = 3 }
+					motorized = { x = 2 y = 0 }
+					motorized = { x = 2 y = 1 }
+					motorized = { x = 2 y = 2 }
+					motorized = { x = 2 y = 3 }
+					motorized = { x = 3 y = 0 }
+					motorized = { x = 3 y = 1 }
+					motorized = { x = 3 y = 2 }
+					mot_anti_tank_brigade = { x = 3 y = 3 }
+					medium_armor = { x = 4 y = 0 }
+					medium_armor = { x = 4 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					mot_recon = { x = 0 y = 1 }
+					field_hospital = { x = 0 y = 2 }
+					logistics_company = { x = 0 y = 3 }
+					anti_air = { x = 0 y = 4 }
+				}
+			}
+				
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 282 }
+				create_unit = {
+					division = "name = \"Final Armor Guard 00\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 01\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 02\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 03\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 04\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 05\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 06\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 07\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 08\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 09\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 10\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+				create_unit = {
+					division = "name = \"Final Armor Guard 11\" division_template = \"Final Armor Guard\" start_experience_factor = 0.5" 
+					owner = JAP
+				}
+			}
+		}
+		
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #莫斯科密电
+	id = cjc_mod_JAP.2602
+	title = cjc_mod_JAP.2602.t
+	desc = cjc_mod_JAP.2602.d
+	picture = GFX_report_event_japanese_officers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.2602.a
+		if = {
+			limit = {
+				SOV = {
+					not = { has_government = communism }
+				}
+			}
+			SOV = {
+				add_ideas = cjc_the_communists_rise_again
+			}
+		}
+		every_state = {
+			limit = {
+				is_core_of = SOV
+				not = {
+					is_controlled_by = SOV
+					is_controlled_by = JAP
+				}
+			}
+			add_resistance_target = 40
+			add_resistance = 40
+			add_compliance = -30
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #大和
+	id = cjc_mod_JAP.27
+	title = cjc_mod_JAP.27.t
+	desc = cjc_mod_JAP.27.d
+	picture = GFX_report_cjc_navy_3
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.27.a
+		if = {
+			limit = {
+				not = { has_dlc = "Man the Guns" }
+			}
+			add_tech_bonus = {
+				name = JAP_the_ultimate_battleship
+				bonus = 3.0
+				uses = 1
+				category = shbb_tech	
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					not = { has_tech = ship_hull_super_heavy }
+				}
+				set_technology = {
+					ship_hull_super_heavy = 1
+				}
+			}
+			if = {
+				limit = {
+					has_global_flag = cjc_english_version_flag
+				}
+				if = {
+					limit = { has_global_flag = vnr_enabled }
+					vnr_cjc_jap_yamato_design_eng_effect = yes
+				}
+				else = {
+					cjc_jap_yamato_design_eng_effect = yes
+				}
+				
+			}
+			else = {
+				if = {
+					limit = { has_global_flag = vnr_enabled }
+					vnr_cjc_jap_yamato_design_cn_effect = yes
+				}
+				else = {
+					cjc_jap_yamato_design_cn_effect = yes
+				}
+				
+			}
+		}
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+}
+
+country_event = { #重燃太平洋
+	id = cjc_mod_JAP.28
+	title = cjc_mod_JAP.28.t
+	desc = cjc_mod_JAP.28.d
+	picture = GFX_report_cjc_navy_1
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.28.a
+		custom_effect_tooltip = jap_get_all_1940_naval_tech_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					not = { has_tech = basic_ship_hull_heavy }
+				}
+				set_technology = {
+					basic_ship_hull_heavy = 1
+				}
+			}
+			if = {
+				limit = {
+					not = { has_tech = improved_ship_hull_heavy }
+				}
+				set_technology = {
+					improved_ship_hull_heavy = 1
+				}
+			}
+			if = {
+				limit = {
+					not = { has_tech = improved_ship_hull_carrier }
+				}
+				set_technology = {
+					improved_ship_hull_carrier = 1
+				}
+			}
+			if = {
+				limit = {
+					not = { has_tech = improved_ship_hull_cruiser }
+				}
+				set_technology = {
+					improved_ship_hull_cruiser = 1
+				}
+			}
+		}
+		if = {
+			limit = { has_global_flag = cjc_english_version_flag }
+			if = {
+				limit = { has_global_flag = vnr_enabled }
+				vnr_cjc_jap_reburn_pacific_design_en_effect = yes
+			}
+			else = {
+				cjc_jap_reburn_pacific_design_en_effect = yes
+			}
+			
+		}
+		else = {
+			if = {
+				limit = { has_global_flag = vnr_enabled }
+				vnr_cjc_jap_reburn_pacific_design_cn_effect = yes
+			}
+			else = {
+				cjc_jap_reburn_pacific_design_cn_effect = yes
+			}
+			
+		}
+		
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #本土紧急要塞化
+	id = cjc_mod_JAP.29
+	title = cjc_mod_JAP.29.t
+	desc = cjc_mod_JAP.29.d
+	picture = GFX_report_cjc_full_scale_navy_1
+	fire_only_once = yes
+	trigger = {
+		has_government = communism
+		tag = JAP
+		has_civil_war = no
+		has_global_flag = cjc_jap_civilwar_ended_flag
+		or = {
+			647 = {
+				is_owned_by = JAP
+				not = {
+					is_fully_controlled_by = JAP
+				}
+			}
+			648 = {
+				is_owned_by = JAP
+				not = {
+					is_fully_controlled_by = JAP
+				}
+			}
+			any_owned_state = {
+				is_core_of = JAP
+				not = {
+					is_fully_controlled_by = JAP
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.29.a
+		add_war_support = 0.02
+		unlock_decision_tooltip = JAP_cjc_homeland_fortify
+		unlock_decision_tooltip = JAP_cjc_homeland_defense_decision
+		set_country_flag = jap_cjc_unlock_fortify_homeland_flag
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #到工人中去
+	id = cjc_mod_JAP.31
+	title = cjc_mod_JAP.31.t
+	desc = cjc_mod_JAP.31.d
+	picture = GFX_report_cjc_generic_3
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.31.a
+		add_political_power = 15
+		add_stability = 0.01
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.31.b
+		add_ideas = jap_idea_officialism
+		add_political_power = 120
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #向着美好希望的明天 - 提高社会福利
+	id = cjc_mod_JAP.32
+	title = cjc_mod_JAP.32.t
+	desc = cjc_mod_JAP.32.d
+	picture = GFX_report_Alice_Casillia_cjc_3
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.32.a
+		
+		set_country_flag = jap_build_more_schools_and_hospitals_flag
+		unlock_decision_tooltip = jap_build_more_schools_and_hospitals_decision
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #五河士织的祈祷 - 战争的阴影
+	id = cjc_mod_JAP.3201
+	title = cjc_mod_JAP.3201.t
+	desc = cjc_mod_JAP.3201.d
+	picture = GFX_report_Alice_Casillia_cjc_1
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = { # 一定要平安归来
+		name = cjc_mod_JAP.3201.a
+		custom_effect_tooltip = cjc_hope_we_all_can_back_tt
+		custom_effect_tooltip = cjc_jap_dmi_socialist_struggle_add
+		add_to_variable = { cjc_jap_var_socialist_war_support_factor = 0.10 tooltip = war_support_factor_tt }
+		add_tech_bonus = {
+			name = blood_and_steel_hospital
+			bonus = 2.0
+			uses = 1
+			category = hospital_tech
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #战争状态加贫困
+	id = cjc_mod_JAP.33
+	title = cjc_mod_JAP.33.t
+	desc = cjc_mod_JAP.33.d
+	
+	trigger = {
+		has_war = yes
+		tag = JAP
+		not = {
+			has_country_flag = cjc_bop_we_are_in_war_flag
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.33.a
+		add_power_balance_modifier = {
+			id = JAP_power_balance
+			modifier = JAP_bop_we_are_in_war_modiffier
+		}
+		custom_effect_tooltip = this_modiffier_will_be_removed_after_war_tt
+		set_country_flag = cjc_bop_we_are_in_war_flag
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #结束战争状态
+	id = cjc_mod_JAP.3301
+	title = cjc_mod_JAP.3301.t
+	desc = cjc_mod_JAP.3301.d
+	
+	trigger = {
+		has_war = no
+		tag = JAP
+		has_country_flag = cjc_bop_we_are_in_war_flag
+	}
+	
+	option = {
+		name = cjc_mod_JAP.3301.a
+		remove_power_balance_modifier = {
+			id = JAP_power_balance
+			modifier = JAP_bop_we_are_in_war_modiffier
+		}
+		clr_country_flag = cjc_bop_we_are_in_war_flag
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #暹罗傀儡
+	id = cjc_mod_JAP.34
+	title = cjc_mod_JAP.34.t
+	desc = cjc_mod_JAP.34.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.34.a
+		JAP = { country_event = { id = cjc_mod_JAP.3401 days = 1 } }
+		
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 10
+				JAP = { num_of_factories > 89 }
+			}
+			modifier = {
+				add = 10
+				JAP = {
+					has_army_manpower = { size > 999999 }
+				}
+			}
+			modifier = {
+				add = 10
+				CHI = {
+					OR = {
+						has_capitulated = yes
+						exists = no
+						has_government = communism
+					}
+				}
+			}
+			modifier = {
+				add = 50
+				JAP = {
+					is_ai = yes
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.34.b
+		JAP = { country_event = { id = cjc_mod_JAP.3402 days = 1 } }
+		
+		ai_chance = {
+			base = 30
+			modifier = {
+				factor = 2
+				JAP = {
+					or = {
+						has_war_with = USA
+						has_war_with = ENG
+					}
+				}
+			}
+		}
+	}
+	
+}
+
+country_event = { #暹罗同意
+	id = cjc_mod_JAP.3401
+	title = cjc_mod_JAP.3401.t
+	desc = cjc_mod_JAP.3401.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.3401.a
+		set_autonomy = { target = SIA autonomy_state = autonomy_puppet }
+		every_country = {
+			limit = {
+				has_government = communism
+				is_faction_leader = yes
+				or = {
+					is_in_faction_with = JAP
+					tag = JAP
+				}
+			}
+			add_to_faction = SIA
+		}
+		SIA = {
+			set_politics = { ruling_party = communism elections_allowed = yes }
+		}
+		cjc_sia_Sriburabha_as_leader = yes
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #暹罗拒绝
+	id = cjc_mod_JAP.3402
+	title = cjc_mod_JAP.3402.t
+	desc = cjc_mod_JAP.3402.d
+	picture = GFX_report_event_soldiers_marching
+	
+	is_triggered_only = yes
+	
+	option = { # 动员军队并施压
+		name = cjc_mod_JAP.3402.a
+		set_country_flag = cjc_jap_mobilized_army_flag
+		SIA = { country_event = { id = cjc_mod_JAP.3403 days = 1 } }
+		if = {
+			limit = {
+				is_ai = yes
+			}
+			add_political_power = 60
+		}
+		add_political_power = -100
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = { # 施压
+		name = cjc_mod_JAP.3402.b
+		SIA = { country_event = { id = cjc_mod_JAP.3403 days = 1 } }
+		if = {
+			limit = {
+				is_ai = yes
+			}
+			add_political_power = 30
+		}
+		add_political_power = -50
+		ai_chance = {
+		factor = 2
+		}
+	}
+	
+	option = { # 武力解决
+		name = cjc_mod_JAP.3402.c
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = SIA			
+			expire = 0
+		}
+		
+		ai_chance = {
+		factor = 1
+		}
+	}
+	
+}
+
+country_event = { #暹罗傀儡2
+	id = cjc_mod_JAP.3403
+	title = cjc_mod_JAP.3403.t
+	desc = cjc_mod_JAP.3403.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.3403.a
+		JAP = { country_event = { id = cjc_mod_JAP.3401 days = 1 } }
+		
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 10
+				JAP = { num_of_factories > 89 }
+			}
+			modifier = {
+				add = 20
+				JAP = { has_country_flag = cjc_jap_mobilized_army_flag }
+			}
+			modifier = {
+				add = 10
+				JAP = {
+					has_army_manpower = { size > 999999 }
+				}
+			}
+			modifier = {
+				add = 10
+				CHI = {
+					OR = {
+						has_capitulated = yes
+						exists = no
+						has_government = communism
+					}
+				}
+			}
+			modifier = {
+				add = 50
+				JAP = {
+					is_ai = yes
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.34.b
+		JAP = { country_event = { id = cjc_mod_JAP.3404 days = 1 } }
+		
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				JAP = {
+					or = {
+						has_war_with = USA
+						has_war_with = ENG
+					}
+				}
+			}
+		}
+	}
+	
+}
+
+country_event = { #暹罗继续拒绝
+	id = cjc_mod_JAP.3404
+	title = cjc_mod_JAP.3404.t
+	desc = cjc_mod_JAP.3404.d
+	picture = GFX_report_event_usa_heavy_cruiser
+	
+	is_triggered_only = yes
+	
+	option = { # 武力解决
+		name = cjc_mod_JAP.3404.a
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = SIA			
+			expire = 0
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #规划工业用地1
+	id = cjc_mod_JAP.35
+	title = cjc_mod_JAP.35.t
+	desc = cjc_mod_JAP.35.d
+	picture = GFX_report_event_physics_lab_02
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.35.a
+		add_timed_idea = {
+			idea = JAP_idea_utilize_industrial_space
+			days = 90
+		}
+		every_state = {
+			limit = {
+				or = {
+					is_core_of = JAP
+					is_controlled_by = JAP
+				}
+			}
+			add_dynamic_modifier = {
+				modifier = cjc_jap_perfectly_use_industrial_space
+			}
+		}
+		custom_effect_tooltip = cjc_tip_for_industrial_space_modifier_tt
+		set_country_flag = cjc_jap_industrial_space_modifier_flag
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.35.b
+		
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #规划工业用地2
+	id = cjc_mod_JAP.3501
+	title = cjc_mod_JAP.3501.t
+	desc = cjc_mod_JAP.3501.d
+	picture = GFX_report_event_physics_lab_02
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.3501.a
+		every_state = {
+			limit = {
+				or = {
+					is_core_of = JAP
+					is_controlled_by = JAP
+				}
+			}
+			add_dynamic_modifier = {
+				modifier = cjc_jap_perfectly_use_industrial_space
+			}
+		}
+		custom_effect_tooltip = cjc_tip_for_industrial_space_modifier_tt
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.3501.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.3501.c
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #社会化抚养，家长闹事
+	id = cjc_mod_JAP.36
+	title = cjc_mod_JAP.36.t
+	desc = cjc_mod_JAP.36.d
+	picture = GFX_report_event_physics_lab_02
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.36.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.36.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #建造核反应堆
+	id = cjc_mod_JAP.37
+	title = cjc_mod_JAP.37.t
+	desc = cjc_mod_JAP.37.d
+	picture = GFX_report_event_physics_lab_02
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.37.a
+		random_owned_controlled_state = {
+			limit = {
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+				OR = {
+					is_in_home_area = yes
+					NOT = {
+						owner = {
+							any_owned_state = {
+								free_building_slots = {
+									building = industrial_complex
+									size > 0
+									include_locked = yes
+								}
+								is_in_home_area = yes
+							}
+						}
+					}
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = nuclear_reactor
+				level = 1
+				instant_build = yes
+			}
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.37.b
+		add_timed_idea = {
+			idea = JAP_idea_build_nuclear_reactor
+			days = 365
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { # 结束内战
+	id = cjc_mod_JAP.38
+	title = cjc_mod_JAP.38.t
+	desc = cjc_mod_JAP.38.d
+	picture = GFX_report_event_japanese_chinese_surrender
+	
+	#trigger = {
+	#	tag = JAP
+	#	has_government = communism
+	#	has_global_flag = cjc_jap_civilwar_started_flag
+	#	or = {
+	#		and = {
+	#			not = { has_war_with = EZO }
+	#			has_full_control_of_state = 262
+	#		}
+	#		EZO = {
+	#			or = {
+	#				has_capitulated = yes
+	#				exists = no
+	#				is_subject_of = ROOT
+	#				is_in_faction_with = ROOT
+	#			}
+	#		}
+	#	}
+	#}
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = cjc_mod_JAP.38.a
+		if = {
+			limit = {
+				has_global_flag = cjc_jap_civilwar_ended_flag
+			}
+			effect_tooltip = {
+				add_political_power = 50
+				add_timed_idea = { idea = JAP_chaos_country_2 days = 120 }
+				add_ideas = JAP_idea_government_chaos
+				add_power_balance_value = {
+					id = JAP_power_balance
+					value = 0.05
+				}
+				unlock_decision_tooltip = JAP_bop_reconstruction_peace_proj
+				delete_unit_template_and_units = { division_template = "Internationale Volunteer Dvision" }
+				delete_unit_template_and_units = { division_template = "Internationale Volunteer Bridge" }
+				hidden_effect = {
+					JAP = { country_event = { id = JAP_revo.13 days = 3 } }
+					SOV  = { country_event = { id = SOV_mod.14 days = 2 } }
+				}
+				
+				EZO = {
+					transfer_units_fraction= { #转移部队与装备
+						target = JAP
+						target_organization = 1
+						source_organization = 1
+						size = 0
+						stockpile_ratio = 1
+						army_ratio = 0
+						navy_ratio = 0.5
+						air_ratio = 0.5
+						keep_unit_leaders_trigger = { #什么样的将领保留在原来势力
+							always = yes 
+						}
+					}
+				}
+				
+				annex_country = {
+					target = EZO
+					transfer_troops = no
+				}
+				KOR = {
+					transfer_state = 1028
+					transfer_state = 525
+					transfer_state = 1029
+					transfer_state = 1030
+					transfer_state = 1031
+				}
+			}
+		}
+		else = {
+			add_political_power = 50
+			add_timed_idea = { idea = JAP_chaos_country_2 days = 120 }
+			add_ideas = JAP_idea_government_chaos
+			add_power_balance_value = {
+				id = JAP_power_balance
+				value = 0.05
+			}
+			unlock_decision_tooltip = JAP_bop_reconstruction_peace_proj
+			delete_unit_template_and_units = { division_template = "Internationale Volunteer Dvision" }
+			delete_unit_template_and_units = { division_template = "Internationale Volunteer Bridge" }
+			hidden_effect = {
+				JAP = { country_event = { id = JAP_revo.13 days = 3 } }
+				SOV  = { country_event = { id = SOV_mod.14 days = 2 } }
+			}
+			
+			EZO = {
+				transfer_units_fraction= { #转移部队与装备
+					target = JAP
+					target_organization = 1
+					source_organization = 1
+					size = 0
+					stockpile_ratio = 1
+					army_ratio = 0
+					navy_ratio = 0.5
+					air_ratio = 0.5
+					keep_unit_leaders_trigger = { #什么样的将领保留在原来势力
+						always = yes 
+					}
+				}
+			}
+			
+			annex_country = {
+				target = EZO
+				transfer_troops = no
+			}
+			KOR = {
+				transfer_state = 1028
+				transfer_state = 525
+				transfer_state = 1029
+				transfer_state = 1030
+				transfer_state = 1031
+			}
+			
+			set_country_flag = JAP_finish_revo
+			set_global_flag = cjc_jap_civilwar_ended_flag
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { # 无产阶级文艺
+	id = cjc_mod_JAP.39
+	title = cjc_mod_JAP.39.t
+	desc = cjc_mod_JAP.39.d
+	picture = GFX_report_cjc_red_jap_2
+	
+	is_triggered_only = yes
+	
+	option = { # 我们需要引导
+		name = cjc_mod_JAP.39.a
+		add_stability = 0.05
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = { # 相信民众，顺其自然
+		name = cjc_mod_JAP.39.b
+		add_political_power = 90
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { # 
+	id = cjc_mod_JAP.41
+	title = cjc_mod_JAP.41.t
+	desc = cjc_mod_JAP.41.d
+	picture = GFX_report_cjc_generic_3
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.41.a
+		custom_effect_tooltip = unlock_normal_industrilization_focus_tt
+		set_country_flag = unlock_normal_industrilization_focus_flag
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = { 
+		name = cjc_mod_JAP.41.b
+		custom_effect_tooltip = unlock_unltimate_industrilization_focus_tt
+		set_country_flag = unlock_unltimate_industrilization_focus_flag
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { # 
+	id = cjc_mod_JAP.42
+	title = cjc_mod_JAP.42.t
+	desc = cjc_mod_JAP.42.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.42.a
+		add_offsite_building = { type = industrial_complex level = 4 }
+		remove_ideas = CAN_cjc_idea_trade_over_pacific
+		add_ideas = CAN_cjc_idea_trade_over_pacific_2
+		JAP = {
+			country_event = cjc_mod_JAP.4201
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = { 
+		name = cjc_mod_JAP.42.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { # 
+	id = cjc_mod_JAP.4201
+	title = cjc_mod_JAP.4201.t
+	desc = cjc_mod_JAP.4201.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.4201.a
+		add_offsite_building = { type = industrial_complex level = 1 }
+		custom_effect_tooltip = cjc_reduce_our_cost_to_purchase_canadian_resources_tt
+		effect_tooltip = {
+			CAN = {
+				add_offsite_building = { type = industrial_complex level = 4 }
+				remove_ideas = CAN_cjc_idea_trade_over_pacific
+				add_ideas = CAN_cjc_idea_trade_over_pacific_2
+			}
+		}
+		custom_effect_tooltip = cjc_effect_will_be_ehanced_if_can_unite_america_tt
+		set_country_flag = cjc_jap_can_pacific_trade_1_flag
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+country_event = { # 
+	id = cjc_mod_JAP.43
+	title = cjc_mod_JAP.43.t
+	desc = cjc_mod_JAP.43.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.43.a
+		remove_ideas = CAN_cjc_idea_trade_over_pacific_2
+		add_ideas = CAN_cjc_idea_trade_over_pacific_3
+		JAP = {
+			country_event = cjc_mod_JAP.4301
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	option = { 
+		name = cjc_mod_JAP.43.b
+		
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { # 
+	id = cjc_mod_JAP.4301
+	title = cjc_mod_JAP.4301.t
+	desc = cjc_mod_JAP.4301.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.4301.a
+		effect_tooltip = {
+			CAN = {
+				remove_ideas = CAN_cjc_idea_trade_over_pacific_2
+				add_ideas = CAN_cjc_idea_trade_over_pacific_3
+			}
+		}
+		set_country_flag = cjc_jap_can_pacific_trade_2_flag
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+country_event = {
+	id = cjc_mod_JAP.44
+	title = cjc_mod_JAP.44.t
+	desc = cjc_mod_JAP.44.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.44.a
+		add_offsite_building = { type = industrial_complex level = 1 }
+		add_political_power = 15
+		add_ideas = JAP_cjc_idea_trade_treaty_to_target_1
+		JAP = {
+			random_owned_controlled_state = {
+				limit = {
+					is_controlled_by = JAP
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			add_equipment_to_stockpile = { type = convoy amount = 10 }
+		}
+		custom_effect_tooltip = cjc_jap_can_buy_our_resources_cheaper_tt
+		JAP = {
+			country_event = cjc_mod_JAP.4401
+		}
+		
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				is_in_faction_with = JAP
+			}
+		}
+	}
+	
+	option = { 
+		name = cjc_mod_JAP.44.b
+		set_country_flag = cjc_reject_japan_trade_treaty_flag
+		JAP = {
+			country_event = cjc_mod_JAP.4402
+		}
+		
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+	}
+}
+
+country_event = {
+	id = cjc_mod_JAP.4401
+	title = cjc_mod_JAP.4401.t
+	desc = cjc_mod_JAP.4401.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.4401.a
+		custom_effect_tooltip = cjc_reduce_our_cost_to_purchase_target_resources_tt
+		effect_tooltip = {
+			random_owned_controlled_state = {
+				limit = {
+					is_controlled_by = JAP
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			add_equipment_to_stockpile = { type = convoy amount = 10 }
+			FROM = {
+				add_political_power = 15
+				add_offsite_building = { type = industrial_complex level = 1 }
+				add_ideas = JAP_cjc_idea_trade_treaty_to_target_1
+			}
+		}
+		custom_effect_tooltip = cjc_trade_treaty_effect_can_be_ehanced_tt
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+country_event = {
+	id = cjc_mod_JAP.4402
+	title = cjc_mod_JAP.4402.t
+	desc = cjc_mod_JAP.4402.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.4402.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+country_event = {
+	id = cjc_mod_JAP.45
+	title = cjc_mod_JAP.45.t
+	desc = cjc_mod_JAP.45.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.45.a
+		add_offsite_building = { type = industrial_complex level = 1 }
+		add_political_power = 20
+		remove_ideas = JAP_cjc_idea_trade_treaty_to_target_1
+		add_ideas = JAP_cjc_idea_trade_treaty_to_target_2
+		JAP = {
+			random_owned_controlled_state = {
+				limit = {
+					is_controlled_by = JAP
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			add_equipment_to_stockpile = { type = convoy amount = 20 }
+		}
+		custom_effect_tooltip = cjc_jap_can_buy_our_resources_cheaper_tt
+		JAP = {
+			country_event = cjc_mod_JAP.4501
+		}
+		
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				is_in_faction_with = JAP
+			}
+		}
+	}
+	
+	option = { 
+		name = cjc_mod_JAP.45.b
+		set_country_flag = cjc_reject_japan_trade_treaty_flag
+		JAP = {
+			country_event = cjc_mod_JAP.4502
+		}
+		
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 0
+				has_government = communism
+			}
+		}
+	}
+}
+
+country_event = {
+	id = cjc_mod_JAP.4501
+	title = cjc_mod_JAP.4501.t
+	desc = cjc_mod_JAP.4501.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.4501.a
+		custom_effect_tooltip = cjc_reduce_our_cost_to_purchase_target_resources_tt
+		effect_tooltip = {
+			random_owned_controlled_state = {
+				limit = {
+					is_controlled_by = JAP
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			add_equipment_to_stockpile = { type = convoy amount = 20 }
+			FROM = {
+				add_political_power = 20
+				remove_ideas = JAP_cjc_idea_trade_treaty_to_target_1
+				add_ideas = JAP_cjc_idea_trade_treaty_to_target_2
+			}
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+country_event = {
+	id = cjc_mod_JAP.4502
+	title = cjc_mod_JAP.4502.t
+	desc = cjc_mod_JAP.4502.d
+	picture = GFX_report_event_usa_british_sailors_destroyers
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.4502.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+}
+
+country_event = {
+	id = cjc_mod_JAP.46
+	title = cjc_mod_JAP.46.t
+	desc = cjc_mod_JAP.46.d
+	picture = GFX_report_event_generic_bombers
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.46.a
+		add_tech_bonus = {
+			name = JAP_fighter_range
+			bonus = 2.0
+			uses = 1
+			technology = engines_2
+			technology = engines_3
+			technology = engines_4
+		}
+		ai_chance = {
+			factor = 5
+		}
+	}
+	
+	option = { 
+		name = cjc_mod_JAP.46.b
+		add_tech_bonus = {
+			name = JAP_fighter_range
+			bonus = 2.0
+			uses = 1
+			technology = jet_engines
+		}
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+country_event = {
+	id = cjc_mod_JAP.48
+	title = cjc_mod_JAP.48.t
+	desc = cjc_mod_JAP.48.d
+	picture = GFX_report_cjc_poster_2
+	
+	is_triggered_only = yes
+	
+	option = { 
+		name = cjc_mod_JAP.48.a
+		add_ideas = jap_idea_planned_economy
+		custom_effect_tooltip = cjc_economy_law_cannot_be_changed_tt
+		custom_effect_tooltip = cjc_unlock_export_Law_change_decision_tt
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+	
+	option = { 
+		name = cjc_mod_JAP.48.b
+		add_ideas = jap_idea_commune_economy
+		custom_effect_tooltip = cjc_economy_law_cannot_be_changed_tt
+		custom_effect_tooltip = cjc_unlock_export_Law_change_decision_tt
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+	
+	option = { 
+		name = cjc_mod_JAP.48.c
+		add_stability = 0.05
+		add_political_power = 90
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+country_event = {
+	id = cjc_mod_JAP.49
+	title = cjc_mod_JAP.49.t
+	desc = cjc_mod_JAP.49.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.49.a
+		add_stability = -0.1
+		add_war_support = -0.1
+		add_timed_idea = {
+			idea = cjc_idea_war_payment
+			days = 365
+		}
+		
+		every_other_country = {
+			limit = {
+				tag = PHI
+				or = {
+					is_subject_of = ROOT
+					is_in_faction_with = ROOT
+				}
+			}
+			JAP = {
+				set_autonomy = { target = PREV autonomy_state = autonomy_satellite }
+			}
+		}
+		if = {
+			limit = {
+				GUA = {
+					has_war_with = USA
+				}
+			}
+			GUA = {
+				transfer_state = 304
+				transfer_state = 685
+			}
+		}
+		leave_faction = yes
+		custom_effect_tooltip = usa_peace_treat_written_tt
+		every_other_country = {
+			limit = {
+				has_war_with = ROOT
+				or = {
+					tag = JAP
+					is_in_faction_with = JAP
+				}
+			}
+			white_peace = ROOT
+		}
+		random_owned_controlled_state = {
+			limit = {
+				arms_factory > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = arms_factory
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				arms_factory > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = arms_factory
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				arms_factory > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = arms_factory
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				arms_factory > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = arms_factory
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				industrial_complex > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = industrial_complex
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				industrial_complex > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = industrial_complex
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				industrial_complex > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = industrial_complex
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				industrial_complex > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = industrial_complex
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				dockyard > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = dockyard
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				dockyard > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = dockyard
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				dockyard > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = dockyard
+				level = 5
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				dockyard > 4
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = dockyard
+				level = 5
+			}
+		}
+		give_resource_rights = {
+			receiver = JAP
+			state = 378
+		}
+		give_resource_rights = {
+			receiver = JAP
+			state = 379
+		}
+		give_resource_rights = {
+			receiver = JAP
+			state = 387
+		}
+		give_resource_rights = {
+			receiver = JAP
+			state = 380
+		}
+		give_resource_rights = {
+			receiver = JAP
+			state = 377
+		}
+		386 = {
+			set_demilitarized_zone = yes
+		}
+		375 = {
+			set_demilitarized_zone = yes
+		}
+		378 = {
+			set_demilitarized_zone = yes
+		}
+		377 = {
+			set_demilitarized_zone = yes
+		}
+		376 = {
+			set_demilitarized_zone = yes
+		}
+		375 = {
+			set_demilitarized_zone = yes
+		}
+		JAP = {
+			add_timed_idea = {
+				idea = cjc_idea_pacific_victory
+				days = 365
+			}
+			add_offsite_building = { type = industrial_complex level = 20 }
+			add_offsite_building = { type = arms_factory level = 20 }
+			add_offsite_building = { type = dockyard level = 20 }
+			add_stability = 0.1
+			add_war_support = 0.1
+			add_political_power = 300
+			transfer_state = 629
+			transfer_state = 638
+			transfer_state = 632
+			transfer_state = 631
+			transfer_state = 727
+			transfer_state = 642
+			transfer_state = 639
+			transfer_state = 725
+			transfer_state = 643
+			transfer_state = 650
+			transfer_state = 630
+			country_event = cjc_mod_JAP.4901
+		}
+		
+		
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				has_navy_size = {
+					size < 51
+				}
+			}
+			modifier = {
+				factor = 2
+				surrender_progress > 0.15
+			}
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.49.b
+		JAP = {
+			country_event = cjc_mod_JAP.4902
+		}
+		
+		ai_chance = {
+			factor = 40
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.4901
+	title = cjc_mod_JAP.4901.t
+	desc = cjc_mod_JAP.4901.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.4901.a
+		effect_tooltip = {
+			add_stability = 0.1
+			add_war_support = 0.1
+			add_political_power = 300
+			add_offsite_building = { type = industrial_complex level = 20 }
+			add_offsite_building = { type = arms_factory level = 20 }
+			add_offsite_building = { type = dockyard level = 20 }
+			every_other_country = {
+				limit = {
+					tag = PHI
+					or = {
+						is_subject_of = USA
+						is_in_faction_with = USA
+					}
+				}
+				JAP = {
+					set_autonomy = { target = PREV autonomy_state = autonomy_satellite }
+				}
+			}
+			if = {
+				limit = {
+					GUA = {
+						has_war_with = USA
+					}
+				}
+				GUA = {
+					transfer_state = 304
+					transfer_state = 685
+				}
+			}
+			add_timed_idea = {
+				idea = cjc_idea_pacific_victory
+				days = 365
+			}
+			transfer_state = 629
+			transfer_state = 638
+			transfer_state = 632
+			transfer_state = 631
+			transfer_state = 727
+			transfer_state = 642
+			transfer_state = 639
+			transfer_state = 725
+			transfer_state = 643
+			transfer_state = 650
+			transfer_state = 630
+			every_country = {
+				limit = {
+					has_war_with = USA
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+				white_peace = USA
+			}
+			USA = {
+				add_stability = -0.1
+				add_war_support = -0.1
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = arms_factory
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = arms_factory
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = arms_factory
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = arms_factory
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						industrial_complex > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						industrial_complex > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						industrial_complex > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						industrial_complex > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						dockyard > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = dockyard
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						dockyard > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = dockyard
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						dockyard > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = dockyard
+						level = 5
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						dockyard > 4
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = dockyard
+						level = 5
+					}
+				}
+				give_resource_rights = {
+					receiver = JAP
+					state = 378
+				}
+				give_resource_rights = {
+					receiver = JAP
+					state = 379
+				}
+				give_resource_rights = {
+					receiver = JAP
+					state = 387
+				}
+				give_resource_rights = {
+					receiver = JAP
+					state = 380
+				}
+				give_resource_rights = {
+					receiver = JAP
+					state = 377
+				}
+				386 = {
+					set_demilitarized_zone = yes
+				}
+				375 = {
+					set_demilitarized_zone = yes
+				}
+				378 = {
+					set_demilitarized_zone = yes
+				}
+				377 = {
+					set_demilitarized_zone = yes
+				}
+				376 = {
+					set_demilitarized_zone = yes
+				}
+				375 = {
+					set_demilitarized_zone = yes
+				}
+				add_timed_idea = {
+					idea = cjc_idea_war_payment
+					days = 365
+				}
+				leave_faction = yes
+			}
+		}
+		
+		
+		ai_chance = {
+			factor = 60
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.4902
+	title = cjc_mod_JAP.4902.t
+	desc = cjc_mod_JAP.4902.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.4902.a
+		add_political_power = 30
+		
+		
+		ai_chance = {
+			factor = 60
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.51
+	title = cjc_mod_JAP.51.t
+	desc = cjc_mod_JAP.51.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.51.a
+		add_stability = 0.1
+		add_war_support = 0.1
+		add_political_power = 300
+		add_timed_idea = {
+			idea = cjc_idea_pacific_victory
+			days = 365
+		}
+		
+		transfer_state = 645
+		transfer_state = 646
+		transfer_state = 648
+		transfer_state = 647
+		transfer_state = 684
+		transfer_state = 633
+		
+		if = {
+			limit = {
+				GUA = {
+					has_war_with = USA
+					is_ai = yes
+				}
+			}
+			USA = {
+				set_autonomy = { target = GUA autonomy_state = autonomy_satellite }
+			}
+		}
+		
+		every_other_country = {
+			limit = {
+				has_war_with = ROOT
+				or = {
+					tag = JAP
+					is_in_faction_with = JAP
+				}
+			}
+			white_peace = ROOT
+		}
+		
+		every_other_country = {
+			limit = {
+				is_in_faction_with = USA
+			}
+			every_other_country = {
+				limit = {
+					has_war_with = PREV
+					or = {
+						tag = JAP
+						is_in_faction_with = JAP
+					}
+				}
+				white_peace = PREV
+			}
+		}
+		
+		JAP = {
+			add_timed_idea = {
+				idea = cjc_idea_war_payment
+				days = 365
+			}
+			add_stability = -0.1
+			add_war_support = -0.1
+			
+			# country_event = cjc_mod_JAP.5101
+		}
+		
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.51.b
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { # 远州滩地震（东南海地震），531关西，532东海道
+	id = cjc_mod_JAP.52
+	title = cjc_mod_JAP.52.t
+	desc = cjc_mod_JAP.52.d
+	picture = GFX_report_event_SWE_pajala_bombed_building
+	
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		date > 1944.12.1
+		not = {
+			has_country_flag = jap_earthquake_1_happened_flag
+			has_completed_focus = JAP_social_collective_care
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.52.a
+		set_country_flag = jap_earthquake_1_happened_flag
+		add_manpower = -1223
+		532 = {
+			damage_building = {
+				type = infrastructure
+				damage = 2
+			}
+			damage_building = {
+				type = industrial_complex
+				damage = 2
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 2
+			}
+			damage_building = {
+				type = dockyard
+				damage = 3
+			}
+		}
+		531 = {
+			damage_building = {
+				type = infrastructure
+				damage = 1
+			}
+			damage_building = {
+				type = industrial_complex
+				damage = 1
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 1
+			}
+			damage_building = {
+				type = dockyard
+				damage = 1
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 远州滩地震（东南海地震），531关西，532东海道
+	id = cjc_mod_JAP.5201
+	title = cjc_mod_JAP.5201.t
+	desc = cjc_mod_JAP.5201.d
+	picture = GFX_report_event_SWE_pajala_bombed_building
+	
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		date > 1944.12.1
+		has_completed_focus = JAP_social_collective_care
+		not = {
+			has_country_flag = jap_earthquake_1_happened_flag
+			
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.5201.a
+		set_country_flag = jap_earthquake_1_happened_flag
+		add_manpower = -102
+		532 = {
+			damage_building = {
+				type = infrastructure
+				damage = 1
+			}
+			damage_building = {
+				type = industrial_complex
+				damage = 1
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 1
+			}
+			damage_building = {
+				type = dockyard
+				damage = 2
+			}
+		}
+		531 = {
+			damage_building = {
+				type = infrastructure
+				damage = 1
+			}
+			damage_building = {
+				type = dockyard
+				damage = 1
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 南海地震，531关西
+	id = cjc_mod_JAP.53
+	title = cjc_mod_JAP.53.t
+	desc = cjc_mod_JAP.53.d
+	picture = GFX_report_event_spr_plane_crash
+	
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		date > 1944.12.15
+		not = {
+			has_country_flag = jap_earthquake_2_happened_flag
+			has_completed_focus = JAP_social_collective_care
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.53.a
+		set_country_flag = jap_earthquake_2_happened_flag
+		add_manpower = -1330
+		531 = {
+			damage_building = {
+				type = infrastructure
+				damage = 2
+			}
+			damage_building = {
+				type = industrial_complex
+				damage = 2
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 1
+			}
+			damage_building = {
+				type = dockyard
+				damage = 2
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 南海地震，531关西
+	id = cjc_mod_JAP.5301
+	title = cjc_mod_JAP.5301.t
+	desc = cjc_mod_JAP.5301.d
+	picture = GFX_report_event_spr_plane_crash
+	
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		date > 1944.12.15
+		has_completed_focus = JAP_social_collective_care
+		not = {
+			has_country_flag = jap_earthquake_2_happened_flag
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.5301.a
+		set_country_flag = jap_earthquake_2_happened_flag
+		add_manpower = -93
+		531 = {
+			damage_building = {
+				type = infrastructure
+				damage = 1
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 1
+			}
+			damage_building = {
+				type = dockyard
+				damage = 1
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 鸟取地震，529中国
+	id = cjc_mod_JAP.54
+	title = cjc_mod_JAP.54.t
+	desc = cjc_mod_JAP.54.d
+	picture = GFX_report_event_spr_civil_war_faction_defeated
+	
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		date > 1943.9.1
+		not = {
+			has_country_flag = jap_earthquake_3_happened_flag
+			has_completed_focus = JAP_social_collective_care
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.54.a
+		set_country_flag = jap_earthquake_3_happened_flag
+		add_manpower = -1083
+		529 = {
+			damage_building = {
+				type = infrastructure
+				damage = 2
+			}
+			damage_building = {
+				type = industrial_complex
+				damage = 2
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 1
+			}
+			damage_building = {
+				type = dockyard
+				damage = 1
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 鸟取地震，529中国
+	id = cjc_mod_JAP.5401
+	title = cjc_mod_JAP.5401.t
+	desc = cjc_mod_JAP.5401.d
+	picture = GFX_report_event_spr_civil_war_faction_defeated
+	
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		date > 1943.9.1
+		has_completed_focus = JAP_social_collective_care
+		not = {
+			has_country_flag = jap_earthquake_3_happened_flag
+			
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.5401.a
+		set_country_flag = jap_earthquake_3_happened_flag
+		add_manpower = -98
+		529 = {
+			damage_building = {
+				type = infrastructure
+				damage = 1
+			}
+			damage_building = {
+				type = industrial_complex
+				damage = 1
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 1
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 三河地震，532东海道
+	id = cjc_mod_JAP.55
+	title = cjc_mod_JAP.55.t
+	desc = cjc_mod_JAP.55.d
+	picture = GFX_report_event_gre_city_devastated
+	
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		date > 1945.1.5
+		not = {
+			has_country_flag = jap_earthquake_4_happened_flag
+			has_completed_focus = JAP_social_collective_care
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.55.a
+		set_country_flag = jap_earthquake_4_happened_flag
+		add_manpower = -3105
+		532 = {
+			damage_building = {
+				type = infrastructure
+				damage = 2
+			}
+			damage_building = {
+				type = industrial_complex
+				damage = 2
+			}
+			damage_building = {
+				type = arms_factory
+				damage = 1
+			}
+			damage_building = {
+				type = dockyard
+				damage = 1
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 三河地震，532东海道
+	id = cjc_mod_JAP.5501
+	title = cjc_mod_JAP.5501.t
+	desc = cjc_mod_JAP.5501.d
+	picture = GFX_report_event_gre_city_devastated
+	
+	fire_only_once = yes
+	trigger = {
+		tag = JAP
+		date > 1945.1.5
+		has_completed_focus = JAP_social_collective_care
+		not = {
+			has_country_flag = jap_earthquake_4_happened_flag
+			
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.5501.a
+		set_country_flag = jap_earthquake_4_happened_flag
+		add_manpower = -211
+		532 = {
+			damage_building = {
+				type = infrastructure
+				damage = 1
+			}
+			damage_building = {
+				type = industrial_complex
+				damage = 1
+			}
+			damage_building = {
+				type = dockyard
+				damage = 1
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { # 风纪委员
+	id = cjc_mod_JAP.56
+	title = cjc_mod_JAP.56.t
+	desc = cjc_mod_JAP.56.d
+	# picture = GFX_report_event_gre_city_devastated
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = { # 这是好事，鼓励
+		name = cjc_mod_JAP.56.a
+		add_political_power = 50
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = { # 不鼓励其权威的成分
+		name = cjc_mod_JAP.56.b
+		add_stability = 0.03
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = { # 警惕其造成的不稳定因素
+		name = cjc_mod_JAP.56.c
+		add_political_power = 100
+		add_stability = -0.02
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { # 原材料进口协议
+	id = cjc_mod_JAP.57
+	title = cjc_mod_JAP.57.t
+	desc = cjc_mod_JAP.57.d
+	picture = GFX_report_event_generic_factory
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.57.a
+		add_tech_bonus = {
+			name = JAP_coal_liquification
+			bonus = 1.0
+			uses = 2
+			category = synth_resources
+			category = excavation_tech
+		}
+		add_ideas = JAP_cjc_idea_trade_with_prc
+		620 = {
+			add_resource = {
+				type = steel
+				amount = 30
+			}
+		}
+		set_country_flag = PRC_can_mine_all_resources_flag
+		set_country_flag = cjc_prc_export_focus_flag
+		custom_effect_tooltip = cjc_PRC_will_unlock_mine_resources_decision_early_tt
+		unlock_decision_tooltip = PRC_mine_south_resources
+		unlock_decision_tooltip = PRC_mine_west_resources
+		unlock_decision_tooltip = PRC_mine_east_resources
+		unlock_decision_tooltip = PRC_mine_north_resources
+		custom_effect_tooltip = cjc_PRC_no_more_close_economy_tt
+		if = {
+			limit = {
+				or = {
+					has_idea = closed_economy
+					has_idea = limited_exports
+				}
+			}
+			add_ideas = export_focus
+		}
+		JAP = {
+			country_event = cjc_mod_JAP.5701
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+	option = {
+		name = cjc_mod_JAP.57.b
+		
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { # 原材料进口协议
+	id = cjc_mod_JAP.5701
+	title = cjc_mod_JAP.5701.t
+	desc = cjc_mod_JAP.5701.d
+	picture = GFX_report_event_generic_factory
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.5701.a
+		add_political_power = 25
+		effect_tooltip = {
+			PRC = {
+				add_tech_bonus = {
+					name = JAP_coal_liquification
+					bonus = 1.0
+					uses = 2
+					category = synth_resources
+					category = excavation_tech
+				}
+				add_ideas = JAP_cjc_idea_trade_with_prc
+				custom_effect_tooltip = cjc_PRC_will_unlock_mine_resources_decision_early_tt
+				unlock_decision_tooltip = PRC_mine_south_resources
+				unlock_decision_tooltip = PRC_mine_west_resources
+				unlock_decision_tooltip = PRC_mine_east_resources
+				unlock_decision_tooltip = PRC_mine_north_resources
+				custom_effect_tooltip = cjc_PRC_no_more_close_economy_tt
+				if = {
+					limit = {
+						or = {
+							has_idea = closed_economy
+							has_idea = limited_exports
+						}
+					}
+					add_ideas = export_focus
+				}
+			}
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.58
+	title = cjc_mod_JAP.58.t
+	desc = cjc_mod_JAP.58.d
+	picture = GFX_report_event_generic_factory
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.58.a
+		custom_effect_tooltip = JAP_asian_communist_solidarity_2_together_against_emperial_tt
+		JAP = { country_event = cjc_mod_JAP.5801 }
+		set_global_flag = cjc_asian_communist_solidarity_ready_flag
+		
+		if = {
+			limit = {
+				is_faction_leader = yes
+			}
+			add_to_faction = JAP
+			add_to_faction = KOR
+		}
+		else_if = {
+			limit = {
+				JAP = {
+					is_faction_leader = yes
+				}
+			}
+			JAP = { add_to_faction = PRC }
+		}
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = { #拒绝
+		name = cjc_mod_JAP.58.b
+		
+		add_war_support = -0.05
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { # 同意
+	id = cjc_mod_JAP.5801
+	title = cjc_mod_JAP.5801.t
+	desc = cjc_mod_JAP.5801.d
+	picture = GFX_report_event_generic_factory
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.5801.a
+		custom_effect_tooltip = JAP_asian_communist_solidarity_2_together_against_emperial_yes_tt
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = cjc_mod_JAP.59
+	title = cjc_mod_JAP.59.t
+	desc = cjc_mod_JAP.59.d
+	picture = GFX_report_event_generic_factory
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.59.a
+		custom_effect_tooltip = JAP_asian_communist_solidarity_2_together_against_emperial_tt
+		
+		unlock_decision_tooltip = PRC_dominate_the_east_asia_revolution_decision
+		JAP = { country_event = cjc_mod_JAP.5901 }
+		set_global_flag = cjc_asian_communist_solidarity_ready_flag
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = { #拒绝
+		name = cjc_mod_JAP.59.b
+		
+		add_war_support = -0.05
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+	
+}
+
+country_event = { # 同意
+	id = cjc_mod_JAP.5901
+	title = cjc_mod_JAP.5901.t
+	desc = cjc_mod_JAP.5901.d
+	picture = GFX_report_event_generic_factory
+	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.5901.a
+		custom_effect_tooltip = JAP_asian_communist_solidarity_2_together_against_emperial_yes_tt
+		
+		ai_chance = {
+			factor = 50
+		}
+	}
+	
+}
+
+country_event = { #日本内战
+	id = cjc_mod_JAP.61
+	title = cjc_mod_JAP.61.t
+	desc = cjc_mod_JAP.61.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.61.a
+		cjc_jap_civilwar_split_of_jap = yes
+		trigger = {
+			tag = JAP
+		}
+		
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+country_event = { #海军回归
+	id = cjc_mod_JAP.62
+	title = cjc_mod_JAP.62.t
+	desc = cjc_mod_JAP.62.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.62.a
+		custom_effect_tooltip = cjc_jap_civilwar_air_navy_back_tt
+		if = {
+			limit = { is_ai = yes }
+			EZO = {
+				transfer_units_fraction= {
+					target = JAP
+					target_organization = 1
+					source_organization = 1
+					size = 0
+					stockpile_ratio = 0
+					army_ratio = 0
+					navy_ratio = 1
+					air_ratio = 1
+					keep_unit_leaders_trigger = {
+						always = yes 
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_country_flag = jap_cjc_get_more_airforce_in_civilwar_flag
+				has_country_flag = jap_cjc_get_more_navy_in_civilwar_flag
+			}
+			EZO = {
+				transfer_units_fraction= {
+					target = JAP
+					target_organization = 1
+					source_organization = 1
+					size = 0
+					stockpile_ratio = 0
+					army_ratio = 0
+					navy_ratio = 1
+					air_ratio = 1
+					keep_unit_leaders_trigger = {
+						always = yes 
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = jap_cjc_get_more_airforce_in_civilwar_flag }
+			EZO = {
+				transfer_units_fraction= {
+					target = JAP
+					target_organization = 1
+					source_organization = 1
+					size = 0
+					stockpile_ratio = 0
+					army_ratio = 0
+					navy_ratio = 0.6
+					air_ratio = 1
+					keep_unit_leaders_trigger = {
+						always = yes 
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { has_country_flag = jap_cjc_get_more_navy_in_civilwar_flag }
+			EZO = {
+				transfer_units_fraction= {
+					target = JAP
+					target_organization = 1
+					source_organization = 1
+					size = 0
+					stockpile_ratio = 0
+					army_ratio = 0
+					navy_ratio = 1
+					air_ratio = 0.6
+					keep_unit_leaders_trigger = {
+						always = yes 
+					}
+				}
+			}
+		}
+		else = {
+			EZO = {
+				transfer_units_fraction= {
+					target = JAP
+					target_organization = 1
+					source_organization = 1
+					size = 0
+					stockpile_ratio = 0
+					army_ratio = 0
+					navy_ratio = 0.6
+					air_ratio = 0.6
+					keep_unit_leaders_trigger = {
+						always = yes 
+					}
+				}
+			}
+		}
+		
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+country_event = { #关东军独走
+	id = cjc_mod_JAP.63
+	title = cjc_mod_JAP.63.t
+	desc = cjc_mod_JAP.63.d
+	picture = GFX_report_event_chinese_soldiers_fighting
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.63.a
+		custom_effect_tooltip = JAP_attack_of_the_kwantung_army_effect_tt
+		
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+country_event = { #夜班之后
+	id = cjc_mod_JAP.64
+	title = cjc_mod_JAP.64.t
+	desc = cjc_mod_JAP.64.d
+	picture = GFX_report_cjc_jap_before_the_dawn
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.64.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #陕北来信
+	id = cjc_mod_JAP.65
+	title = cjc_mod_JAP.65.t
+	desc = cjc_mod_JAP.65.d
+	picture = GFX_report_cjc_jap_shaanxi_letter
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.65.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #新住宅区的灯
+	id = cjc_mod_JAP.66
+	title = cjc_mod_JAP.66.t
+	desc = cjc_mod_JAP.66.d
+	#picture = GFX_report_cjc_jap_shaanxi_letter
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = cjc_mod_JAP.66.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+############################################
+#对平民宣传
+country_event = {
+	id = JAP_revo.1
+	title = JAP_revo.1.t
+	desc = JAP_revo.1.d
+	picture = GFX_report_event_japanese_parade
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.1.a
+		if = {
+			limit = {
+				is_ai = no
+			}
+			add_political_power = -60
+		}
+		add_popularity = {
+			ideology = communism
+			popularity = 0.05
+		}
+		custom_effect_tooltip = cjc_old_jap_get_low_people_support_tt
+		set_country_flag = cjc_old_jap_get_low_people_support_flag
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+	
+	option = {
+		name = JAP_revo.1.b
+		add_political_power = 25
+		
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+#对士兵宣传
+country_event = {
+	id = JAP_revo.2
+	title = JAP_revo.2.t
+	desc = JAP_revo.2.d
+	picture = GFX_report_event_japanese_army_parade
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.2.a
+		add_political_power = -60
+		add_timed_idea = {
+			idea = JAP_soldiers_rebel
+			days = 420
+		}
+		add_popularity = {
+			ideology = communism
+			popularity = 0.05
+		}
+	}
+}
+
+#发动工厂工人罢工
+country_event = {
+	id = JAP_revo.3
+	title = JAP_revo.3.t
+	desc = JAP_revo.3.d
+	picture = GFX_report_event_soviet_soldiers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.3.a
+		add_timed_idea = {
+			idea = JAP_workers_rebel
+			days = 240
+		}
+	}
+}
+
+#拉拢军官
+country_event = {
+	id = JAP_revo.4
+	title = JAP_revo.4.t
+	desc = JAP_revo.4.d
+	picture = GFX_report_event_japanese_officers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.4.a
+		if = {
+			limit = { 
+				is_ai = no
+			}
+			add_political_power = -60
+			add_stability = -0.05
+		}
+		if = {
+			limit = { 
+				is_ai = yes
+			}
+			add_to_variable = { cjc_jap_var_army_leader_cost_factor = -0.25 }
+			add_to_variable = { cjc_jap_var_unit_leader_as_advisor_cp_cost_factor = -0.25 }
+		}
+		custom_effect_tooltip = JAP_revo_save_officers_tt
+		set_country_flag = cjc_save_more_empire_generals_flag
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = { #接纳好的
+		name = JAP_revo.4.e
+		if = {
+			limit = { 
+				is_ai = no
+			}
+			add_political_power = -20
+		}
+		custom_effect_tooltip = JAP_revo_more_enemey_troop_2_tt
+		custom_effect_tooltip = cjc_jap_dmi_red_army_change_new_officers_tt
+		add_to_variable = { cjc_jap_var_army_leader_cost_factor = -0.25 }
+		add_to_variable = { cjc_jap_var_unit_leader_as_advisor_cp_cost_factor = -0.25 }
+		custom_effect_tooltip = JAP_revo_save_few_tt
+		
+		set_country_flag = JAP_save_few_empire_generals_flag
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = JAP_revo.4.b
+		custom_effect_tooltip = JAP_revo_more_enemey_troop_tt
+		custom_effect_tooltip = cjc_jap_dmi_red_army_change_new_officers_tt
+		add_to_variable = { cjc_jap_var_army_leader_cost_factor = -0.25 }
+		add_to_variable = { cjc_jap_var_unit_leader_as_advisor_cp_cost_factor = -0.25 }
+		set_country_flag = JAP_revo_more_enemey_troop
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+#掌控特高科
+country_event = {
+	id = JAP_revo.5
+	title = JAP_revo.5.t
+	desc = JAP_revo.5.d
+	picture = GFX_report_event_japan_europe_pact
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.5.a
+		add_timed_idea = {
+			idea = JAP_clean_government
+			days = 180
+		}
+	}
+}
+
+#突袭储备站
+country_event = {
+	id = JAP_revo.6
+	title = JAP_revo.6.t
+	desc = JAP_revo.6.d
+	picture = GFX_report_event_japanese_army_parade
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.6.a
+		hidden_effect = {
+			JAP = { country_event = { id = JAP_revo.601 days = 15 } }
+		}
+		custom_effect_tooltip = JAP_revo_a_tt
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_revo.6.b
+		hidden_effect = {
+			JAP = { country_event = { id = JAP_revo.602 days = 15 } }
+		}
+		custom_effect_tooltip = JAP_revo_b_tt
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_revo.6.c
+		hidden_effect = {
+			JAP = { country_event = { id = JAP_revo.603 days = 15 } }
+		}
+		custom_effect_tooltip = JAP_revo_c_tt
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+country_event = {
+	id = JAP_revo.601
+	title = JAP_revo.601.t
+	desc = JAP_revo.601.d
+	picture = GFX_report_event_japan_europe_pact
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.601.a
+		if = {
+			limit = {
+				NOT = { has_dlc = "By Blood Alone" }
+			}
+			if = {
+				limit = {
+					has_tech = fighter2
+				}
+				add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 100 }
+			}
+			else_if = {
+				limit = {
+					has_tech = fighter1
+				}
+				add_equipment_to_stockpile = { type = fighter_equipment_1 amount = 100 }
+			}
+			else = {
+				add_equipment_to_stockpile = { type = fighter_equipment_0 amount = 100 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_dlc = "By Blood Alone"
+			}
+			add_equipment_to_stockpile = { type = small_plane_airframe_0 amount = 100 variant_name = "Ki-10" }
+		}
+	}
+}
+
+country_event = {
+	id = JAP_revo.602
+	title = JAP_revo.602.t
+	desc = JAP_revo.602.d
+	picture = GFX_report_event_japan_europe_pact
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.602.a
+		add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 100 }
+	}
+}
+
+country_event = {
+	id = JAP_revo.603
+	title = JAP_revo.603.t
+	desc = JAP_revo.603.d
+	picture = GFX_report_event_japan_europe_pact
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.603.a
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 500 }
+	}
+}
+
+country_event = {
+	id = JAP_revo.7
+	title = JAP_revo.7.t
+	desc = JAP_revo.7.d
+	picture = GFX_report_event_japanese_army_parade
+
+	#trigger = {
+	#	tag = MAN
+	#	JAP = { has_civil_war = no }
+	#	JAP = { has_government = communism }
+	#}
+	is_triggered_only = yes #废弃事件
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_revo.7.a
+		set_cosmetic_tag = MAN_old_JAP_replace
+		kill_country_leader = yes
+		add_offsite_building = { type = industrial_complex level = 1 }
+		add_offsite_building = { type = arms_factory level = 1 }
+		create_country_leader = {
+			name = "Shunroku Hata"
+			picture = "gfx/leaders/JAP/Portrait_Japan_Shunroku_Hata.dds"
+			expire = "1950.1.1"
+			ideology = rexism
+			traits = {
+				AI_correction_no_need_help_traits
+			}
+		}
+		#load_focus_tree = old_jap_focus
+		if = {
+			limit = { NOT = { has_tech = tech_support } }
+			set_technology = {
+				tech_support = 1
+			}
+		}
+		if = {
+			limit = {
+				not = {
+					JAP = { has_country_flag = cjc_jap_stand_with_korean_revolution_flag }
+				}
+				JAP = {
+					has_full_control_of_state = 527
+					has_full_control_of_state = 525
+				}
+			}
+			transfer_state = 527
+			transfer_state = 525
+		}
+		if = {
+			limit = {
+				JAP = { has_country_flag = cjc_jap_stand_with_korean_revolution_flag }
+				has_full_control_of_state = 527
+				has_full_control_of_state = 525
+			}
+			JAP = {
+				transfer_state = 527
+				transfer_state = 525
+			}
+		}
+		hidden_effect = {
+			news_event = { id = cjc_news.5 days = 1 random_days = 1 }
+			division_template = {
+				name = "royal"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					infantry = { x = 3 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 714 }
+				create_unit = {
+					division = "name = \"royal1\" division_template = \"royal\" start_experience_factor = 0" 
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"royal2\" division_template = \"royal\" start_experience_factor = 0" 
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"royal3\" division_template = \"royal\" start_experience_factor = 0" 
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"royal4\" division_template = \"royal\" start_experience_factor = 0" 
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"royal5\" division_template = \"royal\" start_experience_factor = 0" 
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"royal6\" division_template = \"royal\" start_experience_factor = 0" 
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"royal7\" division_template = \"royal\" start_experience_factor = 0" 
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"royal8\" division_template = \"royal\" start_experience_factor = 0" 
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"royal9\" division_template = \"royal\" start_experience_factor = 0" 
+					owner = MAN
+				}
+				if = {
+					limit = {
+						MAN = {
+							not = { has_country_flag = flag_MAN_got_weaker }
+						}
+					}
+					create_unit = {
+						division = "name = \"royal\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+						count = 6
+					}
+				}
+				if = {
+					limit = {
+						or = {
+							JAP = {
+								and = {
+									is_ai = no
+									has_completed_focus = JAP_before_the_dawn
+								}
+							}
+							PRC = { is_ai = no }
+						}
+						not = {
+							has_global_flag = cjc_im_freshman_flag
+						}
+					}
+					create_unit = {
+						division = "name = \"royal14\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+					}
+					create_unit = {
+						division = "name = \"royal15\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+					}
+					create_unit = {
+						division = "name = \"royal16\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+					}
+					create_unit = {
+						division = "name = \"royal17\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+					}
+					create_unit = {
+						division = "name = \"royal27\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+					}
+					create_unit = {
+						division = "name = \"royal28\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+					}
+					create_unit = {
+						division = "name = \"royal29\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+					}
+					create_unit = {
+						division = "name = \"royal31\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+					}
+					create_unit = {
+						division = "name = \"royal32\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+					}
+					create_unit = {
+						division = "name = \"royal33\" division_template = \"royal\" start_experience_factor = 0" 
+						owner = MAN
+					}
+				}
+			}
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_revo.701
+	title = JAP_revo.701.t
+	desc = JAP_revo.701.d
+	picture = GFX_report_event_japanese_army_parade
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes #废弃事件
+	
+	option = {
+		name = JAP_revo.701.a
+		hidden_effect = {
+			division_template = {
+				name = "empire_royal"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					infantry = { x = 3 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 714 }
+				create_unit = {
+					division = "name = \"empire_royal\" division_template = \"empire_royal\" start_experience_factor = 0.1" 
+					owner = MAN
+				}
+				create_unit = {
+					division = "name = \"empire_royal\" division_template = \"empire_royal\" start_experience_factor = 0.1" 
+					owner = MAN
+				}
+			}
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_revo.8
+	title = JAP_revo.8.t
+	desc = JAP_revo.8.d
+	picture = GFX_report_event_japanese_army_parade
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.8.a
+		MAN = {
+			give_guarantee = CHI
+		}
+		CHI = {
+			give_guarantee = MAN
+		}
+		JAP = { country_event = JAP_revo.801 }
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_revo.8.b
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_revo.801
+	title = JAP_revo.801.t
+	desc = JAP_revo.801.d
+	picture = GFX_report_event_generic_sign_treaty3
+
+	is_triggered_only = yes
+	
+	
+	
+	option = {
+		name = JAP_revo.801.a
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_revo.9
+	title = JAP_revo.9.t
+	desc = JAP_revo.9.d
+	picture = GFX_report_event_japanese_army_parade
+
+	is_triggered_only = yes
+	
+	
+	
+	option = {
+		name = JAP_revo.9.a
+		add_timed_idea = {
+			idea = JAP_ojp_influence
+			days = 90
+		}
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_revo.11
+	title = JAP_revo.11.t
+	desc = JAP_revo.11.d
+	picture = GFX_report_event_japanese_army_parade
+
+	is_triggered_only = yes
+	
+	
+	
+	option = {
+		name = JAP_revo.11.a
+		declare_war_on = {
+			type = annex_everything
+			target = JAP
+		}
+		declare_war_on = {
+			type = annex_everything
+			target = PRC
+		}
+		if = {
+			limit = {
+				PRC = {
+					is_ai = yes
+				}
+			}
+			PRC = { country_event = JAP_revo.12 }
+		}
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+
+country_event = {
+	id = JAP_revo.12
+	title = JAP_revo.12.t
+	desc = JAP_revo.12.d
+	picture = GFX_report_event_japanese_army_parade
+	
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	
+	
+	option = {
+		name = JAP_revo.12.a
+		if = {
+			limit = { NOT = { has_tech = tech_engineers } }
+			set_technology = {
+				tech_engineers = 1
+			}
+		}
+		if = {
+			limit = { NOT = { has_tech = tech_recon } }
+			set_technology = {
+				tech_recon = 1
+			}
+		}
+		if = {
+			limit = { NOT = { has_tech = motorised_infantry } }
+			set_technology = {
+				motorised_infantry = 1
+			}
+		}
+		if = {
+			limit = {
+				not = { has_tech = tech_logistics_company }
+			}
+			set_technology = { tech_logistics_company = 1 }
+		}
+		add_equipment_to_stockpile = { type = support_equipment amount = 1000 }
+		hidden_effect = {
+			division_template = {
+				name = "tmp_red_army"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 0 y = 3 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					artillery_brigade = { x = 3 y = 0 }
+					artillery_brigade = { x = 3 y = 1 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					recon = { x = 0 y = 1 }
+					logistics_company = { x = 0 y = 2 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 622 }
+				create_unit = {
+					division = "name = \"红军1\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军2\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军3\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军4\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军5\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军6\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军7\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军8\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军9\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军10\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军11\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军12\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军13\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军14\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军15\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军16\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军17\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军18\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军19\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				create_unit = {
+					division = "name = \"红军20\" division_template = \"tmp_red_army\" start_experience_factor = 0.2" 
+					owner = PRC
+				}
+				
+			}
+		}
+		
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_revo.13
+	title = JAP_revo.13.t
+	desc = JAP_revo.13.d
+	picture = GFX_report_event_albanian_partisans
+
+	is_triggered_only = yes
+	
+	
+	
+	option = {
+		name = JAP_revo.13.a
+		add_manpower = 3000
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 300 }
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = { #学生运动
+	id = JAP_revo.14
+	title = JAP_revo.14.t
+	desc = JAP_revo.14.d
+	picture = GFX_report_cjc_anti_war
+
+	is_triggered_only = yes
+	
+	
+	option = {
+		name = JAP_revo.14.a
+		add_manpower = 2000
+		add_popularity = {
+			ideology = communism
+			popularity = 0.05
+		}
+		add_stability = -0.03
+		set_power_balance = {
+			id = JAP_power_balance
+			set_default = yes
+		}
+		add_power_balance_modifier = {
+			id = JAP_power_balance
+			modifier = JAP_bop_zaibatsu_modiffier
+		}
+		set_country_flag = cjc_jap_bop_decisions_unlock_flag
+		ai_chance = {
+		factor = 5
+		}
+	}
+	option = {
+		name = JAP_revo.14.b
+		#if = {
+		#	limit = {
+		#		has_dlc = "By Blood Alone"
+		#	}
+		#	set_power_balance = {
+		#		id = JAP_power_balance
+		#		set_default = yes
+		#	}
+		#	add_power_balance_modifier = {
+		#		id = JAP_power_balance
+		#		modifier = JAP_bop_zaibatsu_modiffier
+		#	}
+		#}
+		set_power_balance = {
+			id = JAP_power_balance
+			set_default = yes
+		}
+		add_power_balance_modifier = {
+			id = JAP_power_balance
+			modifier = JAP_bop_zaibatsu_modiffier
+		}
+		set_country_flag = cjc_jap_bop_decisions_unlock_flag
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+}
+
+country_event = { #226兵变
+	id = JAP_revo.15
+	title = JAP_revo.15.t
+	desc = JAP_revo.15.d
+	picture = GFX_report_event_japanese_army_parade
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.15.a
+		hidden_effect = {
+			JAP = { country_event = { id = JAP_revo.1501 days = 3 } }
+		}
+		
+		ai_chance = {
+		factor = 5
+		}
+	}
+	option = {
+		name = JAP_revo.15.b
+		hidden_effect = {
+			JAP = { country_event = { id = JAP_revo.1501 days = 3 } }
+		}
+		add_popularity = {
+			ideology = neutrality
+			popularity = 0.02
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #226兵变2
+	id = JAP_revo.1501
+	title = JAP_revo.1501.t
+	desc = JAP_revo.1501.d
+	picture = GFX_report_event_japanese_parade
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_revo.1501.a
+		add_popularity = {
+			ideology = communism
+			popularity = 0.02
+		}
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = JAP_revo.1501.b
+		if = {
+			limit = {
+				is_ai = no
+			}
+			add_political_power = -25
+		}
+		custom_effect_tooltip = cjc_jap_got_226_soldiers_in_civilwar_tt
+		set_country_flag = cjc_jap_got_226_soldiers_in_civilwar_flag
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+
+############################################
+country_event = {
+	id = JAP_mod.1
+	title = JAP_mod.1.t
+	desc = JAP_mod.1.d
+	picture = GFX_report_event_generic_read_write
+	
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_mod.1.a
+		
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+
+country_event = {
+	id = JAP_mod.2
+	title = JAP_mod.2.t
+	desc = JAP_mod.2.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_mod.2.a
+		add_manpower = 2000
+		custom_effect_tooltip = cjc_support_from_prc_tt
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_mod.21
+	title = JAP_mod.21.t
+	desc = JAP_mod.21.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_mod.21.a
+		add_manpower = 20000
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 1000 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 8000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 500 }
+		set_country_flag = JAP_stop_support
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = { #这里主要是得确保ai中共会造出足够的兵力去填解放战争的线
+	id = JAP_mod.12
+	title = JAP_mod.12.t
+	desc = JAP_mod.12.d
+	picture = GFX_report_event_generic_read_write
+	
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = PRC
+		is_ai = yes
+		JAP = {
+			has_government = communism
+			has_war_with = EZO
+		}
+	}
+	
+	option = {
+		name = JAP_mod.12.a
+		add_manpower = 200000
+		army_experience = 30
+		air_experience = 30
+		navy_experience = 30
+		add_political_power = 50
+		if = {
+			limit = { NOT = { has_tech = gw_artillery } }
+			set_technology = {
+				gw_artillery = 1
+			}
+		}
+		if = {
+			limit = { NOT = { has_tech = tech_support } }
+			set_technology = {
+				tech_support = 1
+			}
+		}
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 500 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 500 }
+		add_equipment_to_stockpile = { type = convoy amount = 100 }
+		add_offsite_building = { type = industrial_complex level = 1 }
+		add_tech_bonus = {
+			name = touhou_secret_weapons
+			bonus = 2.0
+			uses = 2
+			category = electronics
+		}
+		add_tech_bonus = {
+			name = touhou_shenlingmiao_fu
+			bonus = 2
+			uses = 2
+			category = artillery
+		}
+		add_tech_bonus = {
+			name = touhou_shousi_wunv
+			bonus = 2
+			uses = 2
+			category = infantry_weapons
+		}
+		add_tech_bonus = {
+			name = touhou_RAB_with_kap
+			bonus = 2.0
+			uses = 2
+			category = industry
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+
+
+
+country_event = {
+	id = JAP_mod.13
+	title = JAP_mod.13.t
+	desc = JAP_mod.13.d
+	picture = GFX_report_event_generic_read_write
+	
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes #废弃事件
+	
+	option = {
+		name = JAP_mod.13.a
+		add_manpower = 900000
+		army_experience = 100
+		air_experience = 100
+		navy_experience = 100
+		add_political_power = 150
+		add_stability = 0.1
+		add_equipment_to_stockpile = { type = light_tank_chassis amount = 300 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 600 }
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 1800 }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 10000 }
+		add_equipment_to_stockpile = { type = support_equipment amount = 1000 }
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+
+
+country_event = {
+	id = JAP_mod.14
+	title = JAP_mod.14.t
+	desc = JAP_mod.14.d
+	picture = GFX_report_event_generic_read_write
+	
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = JAP
+		is_ai = yes
+		JAP = { has_civil_war = yes }
+		JAP = { has_government = communism }
+	
+	
+	}
+	
+	option = {
+		name = JAP_mod.14.a
+		diplomatic_relation = {
+			country = SOV
+			relation = military_access
+			active = yes
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+
+country_event = {
+	id = JAP_mod.15
+	title = JAP_mod.15.t
+	desc = JAP_mod.15.d
+	picture = GFX_report_event_generic_read_write
+	
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = PRC
+		is_ai = yes
+		OR = {
+			has_war_with = XSM
+			has_war_with = SHX
+		}
+	}
+	
+	option = {
+		name = JAP_mod.15.a
+		add_tech_bonus = {
+			name = touhou_shousi_wunv
+			bonus = 2
+			uses = 1
+			category = infantry_weapons
+		}
+		add_tech_bonus = {
+			name = touhou_doll_factory
+			bonus = 2
+			uses = 1
+			category = armor
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+
+country_event = {
+	id = JAP_mod.16
+	title = JAP_mod.16.t
+	desc = JAP_mod.16.d
+	picture = GFX_report_event_generic_read_write
+	
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = PRC
+		is_ai = yes
+		OR = {
+			has_war_with = GER
+			has_war_with = USA
+		}
+	}
+	
+	option = {
+		name = JAP_mod.16.a
+		add_equipment_to_stockpile = { type = anti_tank_equipment amount = 5000 }
+		add_equipment_to_stockpile = { type = anti_air_equipment amount = 5000 }
+		add_equipment_to_stockpile = { type = motorized_equipment amount = 5000 }
+		add_equipment_to_stockpile = { type = medium_tank_chassis amount = 5000 }
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+
+country_event = {
+	id = JAP_mod.3
+	title = JAP_mod.3.t
+	desc = JAP_mod.3.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_mod.3.a
+		add_political_power = 50
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_mod.4
+	title = JAP_mod.4.t
+	desc = JAP_mod.4.d
+	picture = GFX_report_event_chinese_officers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_mod.4.a
+		add_political_power = 50
+		add_stability = 0.05
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_mod.5
+	title = JAP_mod.5.t
+	desc = JAP_mod.5.d
+	picture = GFX_report_event_japanese_soldiers_03
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_mod.5.a
+		add_tech_bonus = {
+			name = touhou_ghost_extradite
+			bonus = 2
+			uses = 1
+			category = support_tech
+		}
+		add_tech_bonus = {
+			name = touhou_shenlingmiao_fu
+			bonus = 2
+			uses = 1
+			category = artillery
+		}
+		add_tech_bonus = {
+			name = touhou_shousi_wunv
+			bonus = 2
+			uses = 1
+			category = infantry_weapons
+		}
+		add_tech_bonus = {
+			name = JAP_cruiser_modernization
+			bonus = 2.0
+			uses = 1
+			category = ca_tech	
+		}
+		add_tech_bonus = {
+			name = JAP_modern_escorts
+			bonus = 1.0
+			uses = 1
+			category = dd_tech	
+		}
+		add_tech_bonus = {
+			name = JAP_jet_prototypes
+			bonus = 1.0
+			uses = 2
+			category = jet_technology
+		}
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_mod.6
+	title = JAP_mod.6.t
+	desc = JAP_mod.6.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+
+	
+	option = {
+		name = JAP_mod.6.a
+		create_faction = PRC_maoism_faction
+		
+
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_mod.7
+	title = JAP_mod.7.t
+	desc = JAP_mod.7.d
+	picture = GFX_report_event_japanese_officers
+	
+	
+	fire_only_once = yes
+	
+	trigger = {
+		tag = JAP
+		has_government = communism
+		date > 1939.1.1
+		#has_completed_focus = JAP_rebuild_navy
+	}
+	
+	option = {
+		name = JAP_mod.7.a
+		add_stability = -0.01
+		add_political_power = 15
+
+		ai_chance = {
+		factor = 2
+		}
+	}
+	
+	
+	option = {
+		name = JAP_mod.7.b
+		add_stability = 0.01
+		add_political_power = -15
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_mod.8
+	title = JAP_mod.8.t
+	desc = JAP_mod.8.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.8.a
+		set_country_flag = JAP_choose_navy
+		add_timed_idea = {
+				idea = JAP_army_unhappy
+				days = 60
+			}
+		ai_chance = {
+		factor = 5
+		}
+	}
+	
+	
+	option = {
+		name = JAP_mod.8.b
+		set_country_flag = JAP_choose_army
+		add_timed_idea = {
+				idea = JAP_navy_unhappy
+				days = 60
+			}
+		ai_chance = {
+		factor = 3
+		}
+	}
+	
+	
+}
+
+country_event = {
+	id = JAP_mod.9
+	title = JAP_mod.9.t
+	desc = JAP_mod.9.d
+	picture = GFX_report_event_chinese_soldiers
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.9.a
+		add_political_power = 30
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+
+}
+
+country_event = {
+	id = JAP_mod.10
+	title = JAP_mod.10.t
+	desc = JAP_mod.10.d
+	picture = GFX_report_event_japanese_parade
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.10.a
+		add_popularity = {
+			ideology = communism
+			popularity = 0.05
+		}
+		if = {
+			limit = {
+				not = { has_country_flag = cjc_tokuda_has_been_release_flag }
+			}
+			set_country_flag = cjc_tokuda_has_been_release_flag
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+
+}
+
+country_event = {
+	id = JAP_mod.11
+	title = JAP_mod.11.t
+	desc = JAP_mod.11.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.11.a
+		JAP = { country_event = JAP_mod.111 }
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 2
+				JAP = { num_of_factories > 119 }
+			}
+			modifier = {
+				factor = 1.5
+				JAP = { num_of_factories > 159 }
+			}
+			modifier = {
+				factor = 1.5
+				JAP = { num_of_factories > 199 }
+			}
+		}
+	}
+	
+	option = {
+		name = JAP_mod.11.b
+		JAP = { country_event = JAP_mod.112 }
+		ai_chance = {
+			factor = 90
+		}
+	}
+	
+
+}
+
+country_event = {
+	id = JAP_mod.111
+	title = JAP_mod.111.t
+	desc = JAP_mod.111.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.111.a
+		every_state = {
+			limit = {
+				is_core_of = KOR
+			}
+			add_core_of = JAP
+		}
+		if = {
+			limit = {
+				country_exists = KOR
+			}
+			JAP = {
+			annex_country = {
+					target = KOR
+					transfer_troops = yes
+				}
+			}
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+
+}
+
+country_event = {
+	id = JAP_mod.112
+	title = JAP_mod.112.t
+	desc = JAP_mod.112.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.112.a
+		add_stability = 0.1
+		add_political_power = 150
+		add_manpower = 200000
+		if = {
+			limit = { not = { country_exists = KOR } }
+			release_autonomy = {
+				target = KOR
+				autonomy_state = autonomy_puppet
+				freedom_level=0.8
+			}
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+	option = {
+		name = JAP_mod.112.b
+		trigger = {
+			not = { country_exists = KOR }
+		}
+		every_state = {
+			limit = {
+				is_core_of = KOR
+			}
+			add_compliance = -5
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+
+}
+
+country_event = {
+	id = JAP_mod.102
+	title = JAP_mod.102.t
+	desc = JAP_mod.102.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.102.a
+		JAP = { country_event = JAP_mod.121 }
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+	option = {
+		name = JAP_mod.102.b
+		JAP = { country_event = JAP_mod.122 }
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+
+}
+
+country_event = {
+	id = JAP_mod.121
+	title = JAP_mod.121.t
+	desc = JAP_mod.121.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.121.a
+		every_state = {
+			limit = {
+				is_core_of = GUM
+			}
+			add_core_of = JAP
+		}
+		if = {
+			limit = {
+				country_exists = GUM
+			}
+			JAP = {
+			annex_country = {
+					target = GUM
+					transfer_troops = yes
+				}
+			}
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+
+}
+
+country_event = {
+	id = JAP_mod.122
+	title = JAP_mod.122.t
+	desc = JAP_mod.122.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.122.a
+		add_stability = 0.05
+		add_political_power = 100
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+	option = {
+		name = JAP_mod.122.b
+		trigger = {
+			not = { country_exists = GUM }
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+
+}
+
+country_event = {
+	id = JAP_mod.103
+	title = JAP_mod.103.t
+	desc = JAP_mod.103.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.103.a
+		JAP = { country_event = JAP_mod.131 }
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 1.5
+				JAP = { num_of_factories > 109 }
+			}
+			modifier = {
+				factor = 2
+				JAP = { num_of_factories > 159 }
+			}
+			modifier = {
+				factor = 1.5
+				JAP = { num_of_factories > 199 }
+			}
+		}
+	}
+	
+	option = {
+		name = JAP_mod.103.b
+		JAP = { country_event = JAP_mod.132 }
+		ai_chance = {
+			factor = 20
+		}
+	}
+	
+
+}
+
+country_event = {
+	id = JAP_mod.131
+	title = JAP_mod.131.t
+	desc = JAP_mod.131.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.131.a
+		every_state = {
+			limit = {
+				is_core_of = FSM
+			}
+			add_core_of = JAP
+		}
+		if = {
+			limit = {
+				country_exists = FSM
+			}
+			JAP = {
+			annex_country = {
+					target = FSM
+					transfer_troops = yes
+				}
+			}
+		}
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+}
+
+country_event = {
+	id = JAP_mod.132
+	title = JAP_mod.132.t
+	desc = JAP_mod.132.d
+	picture = GFX_report_event_generic_read_write
+	
+	is_triggered_only = yes
+	fire_only_once = yes
+	
+	option = {
+		name = JAP_mod.132.a
+		add_stability = 0.05
+		add_political_power = 100
+		add_manpower = 20000
+		if = {
+			limit = { not = { country_exists = FSM } }
+			release_autonomy = {
+				target = FSM
+				autonomy_state = autonomy_puppet
+				freedom_level=0.8
+			}
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+	option = {
+		name = JAP_mod.132.b
+		trigger = {
+			not = { country_exists = FSM }
+		}
+		
+		ai_chance = {
+		factor = 50
+		}
+	}
+	
+
+}
+
+############################################
+country_event = { #工业结构分歧
+	id = JAP_kourou.1
+	title = JAP_kourou.1.t
+	desc = JAP_kourou.1.d
+	picture = GFX_report_cjc_poster_2
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.1.a
+		set_country_flag = JAP_rounouha_industry_flag
+		custom_effect_tooltip = rounouha_industry_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.1.b
+		set_country_flag = JAP_kouzaha_industry_flag
+		custom_effect_tooltip = kouzaha_industry_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.1.c
+		set_country_flag = JAP_fukumotoha_industry_flag
+		custom_effect_tooltip = fukumotoha_industry_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+country_event = { #土地改革分歧
+	id = JAP_kourou.2
+	title = JAP_kourou.2.t
+	desc = JAP_kourou.2.d
+	picture = GFX_report_cjc_break_chains_1
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.2.a
+		set_country_flag = JAP_rounouha_soil_flag
+		custom_effect_tooltip = rounouha_soil_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.2.b
+		set_country_flag = JAP_kouzaha_soil_flag
+		custom_effect_tooltip = kouzaha_soil_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.2.c
+		set_country_flag = JAP_fukumotoha_soil_flag
+		custom_effect_tooltip = fukumotoha_soil_tt
+		
+		ai_chance = {
+		factor = 15
+		}
+	}
+}
+
+country_event = { #政治架构分歧
+	id = JAP_kourou.3
+	title = JAP_kourou.3.t
+	desc = JAP_kourou.3.d
+	picture = GFX_report_cjc_poster_0 #GFX_report_event_bul_boris_tour
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.3.a
+		add_country_leader_role = {
+			character = "JAP_leader_yamakawa_hitoshi"
+			country_leader = {
+				ideology = marxism
+				traits = { Japan_organizer_of_commune }
+				expire = "1965.3.1.1"
+			}
+			promote_leader = yes 
+		}
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = cjc_moe_compatibility_rule
+					option = cjc_moe_compatibility_rule_on
+				}
+			}
+			set_portraits = {
+				character = JAP_leader_yamakawa_hitoshi
+				army = { large = "gfx/leaders/PRJ/portrait_prj_moe_leader_common.png" }
+			}
+		}
+		set_country_flag = JAP_rounouha_politics_flag
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.3.b
+		promote_character = JAP_kyuichi_tokuda
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = cjc_moe_compatibility_rule
+					option = cjc_moe_compatibility_rule_on
+				}
+			}
+			set_portraits = {
+				character = JAP_kyuichi_tokuda
+				civilian = { large = "gfx/leaders/PRJ/portrait_prj_moe_leader_common.png" }
+			}
+		}
+		set_country_flag = JAP_kouzaha_politics_flag
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.3.e
+		add_country_leader_role = {
+			character = JAP_sanzo_nosaka_cjc
+			promote_leader = yes
+			country_leader = {
+				ideology = marxism
+				expire = "1993.1.1.1"
+				traits = { cjc_communist_revolutionary } 
+			}
+		}
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = cjc_moe_compatibility_rule
+					option = cjc_moe_compatibility_rule_on
+				}
+			}
+			set_portraits = {
+				character = JAP_sanzo_nosaka_cjc
+				civilian = { large = "gfx/leaders/PRJ/portrait_prj_moe_leader_common.png" }
+			}
+		}
+		set_country_flag = JAP_kouzaha_politics_flag
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.3.c
+		add_country_leader_role = {
+			character = "JAP_fukumoto_hefu"
+			country_leader = {
+				ideology = marxism
+				traits = { JAP_marxist_theoretician }
+				expire = "1965.3.1.1"
+			}
+			promote_leader = yes 
+		}
+		if = {
+			limit = {
+				has_game_rule = {
+					rule = cjc_moe_compatibility_rule
+					option = cjc_moe_compatibility_rule_on
+				}
+			}
+			set_portraits = {
+				character = JAP_fukumoto_hefu
+				army = { large = "gfx/leaders/PRJ/portrait_prj_moe_leader_common.png" }
+			}
+		}
+		set_country_flag = JAP_fukumotoha_politics_flag
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+country_event = { #更换国旗
+	id = JAP_kourou.301
+	title = JAP_kourou.301.t
+	desc = JAP_kourou.301.d
+	# picture = GFX_report_cjc_marx_1
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.301.a
+		custom_effect_tooltip = change_national_name_fukumoto_tt
+		hidden_effect = {
+			set_cosmetic_tag = prj_fukumoto
+		}
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+	option = { # 什么都不换
+		name = JAP_kourou.301.b
+		
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+country_event = { #更换国旗
+	id = JAP_kourou.302
+	title = JAP_kourou.302.t
+	desc = JAP_kourou.302.d
+	# picture = GFX_report_cjc_marx_1
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.302.a
+		custom_effect_tooltip = change_national_name_kouza_tt
+		hidden_effect = {
+			set_cosmetic_tag = prj_kouza
+		}
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+	option = { # 什么都不换
+		name = JAP_kourou.302.b
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+country_event = { #更换国旗
+	id = JAP_kourou.303
+	title = JAP_kourou.303.t
+	desc = JAP_kourou.303.d
+	# picture = GFX_report_cjc_marx_1
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.303.a
+		custom_effect_tooltip = change_national_name_rounou_tt
+		hidden_effect = {
+			set_cosmetic_tag = prj_rounou
+		}
+		
+		ai_chance = {
+			factor = 10
+		}
+	}
+	
+	option = { # 什么都不换
+		name = JAP_kourou.303.b
+		
+		
+		ai_chance = {
+			factor = 5
+		}
+	}
+}
+
+country_event = { #军事建设分歧
+	id = JAP_kourou.4
+	title = JAP_kourou.4.t
+	desc = JAP_kourou.4.d
+	picture = GFX_report_cjc_soviet_1 #GFX_report_event_japanese_parade
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.4.a
+		set_country_flag = JAP_rounouha_army_flag
+		custom_effect_tooltip = rounouha_army_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.4.b
+		set_country_flag = JAP_kouzaha_army_flag
+		custom_effect_tooltip = kouzaha_army_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.4.c
+		set_country_flag = JAP_fukumotoha_army_flag
+		custom_effect_tooltip = fukumotoha_army_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+country_event = { #国旗提案
+	id = JAP_kourou.401
+	title = JAP_kourou.401.t
+	desc = JAP_kourou.401.d
+	picture = GFX_report_cjc_soviet_1 #GFX_report_event_japanese_parade
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.401.a
+		set_country_flag = JAP_rounouha_nationalflag_flag
+		
+		country_event = JAP_kourou.303
+		custom_effect_tooltip = we_will_change_flag_rounou_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.401.b
+		set_country_flag = JAP_kouzaha_nationalflag_flag
+		
+		country_event = JAP_kourou.302
+		custom_effect_tooltip = we_will_change_flag_kouza_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.401.c
+		set_country_flag = JAP_fukumotoha_nationalflag_flag
+		
+		country_event = JAP_kourou.301
+		custom_effect_tooltip = we_will_change_flag_fukumoto_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+country_event = { #外交政策分歧
+	id = JAP_kourou.5
+	title = JAP_kourou.5.t
+	desc = JAP_kourou.5.d
+	picture = GFX_report_cjc_marx_1
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.5.a
+		set_country_flag = JAP_rounouha_foreign_flag
+		add_stability = 0.03
+		
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				not = { has_country_flag = JAP_rounouha_politics_flag }
+			}
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.5.b
+		set_country_flag = JAP_kouzaha_foreign_flag
+		add_political_power = 15
+		
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				not = { has_country_flag = JAP_kouzaha_politics_flag }
+			}
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.5.c
+		set_country_flag = JAP_fukumotoha_foreign_flag
+		add_war_support = 0.03
+		
+		ai_chance = {
+			factor = 5
+			modifier = {
+				factor = 0
+				not = { has_country_flag = JAP_fukumotoha_politics_flag }
+			}
+		}
+	}
+}
+
+country_event = { #革命方针分歧
+	id = JAP_kourou.6
+	title = JAP_kourou.6.t
+	desc = JAP_kourou.6.d
+	picture = GFX_report_cjc_redflag_paper
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.6.a
+		set_country_flag = JAP_rounouha_revo_flag
+		custom_effect_tooltip = rounouha_revo_tt
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.6.b
+		set_country_flag = JAP_kouzaha_revo_flag
+		custom_effect_tooltip = kouzaha_revo_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.6.c
+		set_country_flag = JAP_fukumotoha_revo_flag
+		custom_effect_tooltip = fukumotoha_revo_tt
+		
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = { #开局两派介绍
+	id = JAP_kourou.7
+	title = JAP_kourou.7.t
+	desc = JAP_kourou.7.d
+	picture = GFX_report_cjc_red_jap_1
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.7.a
+		custom_effect_tooltip = JAP_introduce_the_difference_in_our_party_tt
+		unlock_decision_tooltip = JAP_release_tokuda_decision
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #解决反动集团
+	id = JAP_kourou.8
+	title = JAP_kourou.8.t
+	desc = JAP_kourou.8.d
+	picture = GFX_report_cjc_generic_4 #GFX_report_event_soviet_purge_speech
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.8.a
+		#set_country_flag = flag_start_to_solve_reactionary
+		activate_mission = JAP_eliminate_enemies_in_government
+		custom_effect_tooltip = start_to_solve_reactionary_tt
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #解决反动集团
+	id = JAP_kourou.801
+	title = JAP_kourou.801.t
+	desc = JAP_kourou.801.d
+	picture = GFX_report_event_soviet_purge_speech
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.801.a
+		unlock_decision_tooltip = JAP_arrest_reactionary
+		retire_character = JAP_iwane_matsui
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+country_event = { #解决反动集团
+	id = JAP_kourou.802
+	title = JAP_kourou.802.t
+	desc = JAP_kourou.802.d
+	picture = GFX_report_event_soviet_purge_speech
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_kourou.802.a
+		add_political_power = 15
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.802.b
+		add_manpower = -15
+		add_stability = 0.02
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+	option = {
+		name = JAP_kourou.802.c
+		add_manpower = -200
+		add_stability = 0.05
+		
+		ai_chance = {
+		factor = 10
+		}
+	}
+	
+}
+
+############################
+country_event = {
+	id = JAP_union.1
+	title = JAP_union.1.t
+	desc = JAP_union.1.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.1.a
+		add_manpower = -500000
+		JAP = {
+			add_manpower = 500000
+		}
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.103 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_union.1.b
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = JAP_union.101
+	title = JAP_union.101.t
+	desc = JAP_union.101.d
+	picture = GFX_report_event_SOV_mongolia_fortify_border
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.101.a
+		add_manpower = -500000
+		add_offsite_building = { type = industrial_complex level = 2 }
+		add_offsite_building = { type = arms_factory level = 1 }
+		custom_effect_tooltip = cjc_jap_will_loss_1_arms_2_comp_factories_tt
+		effect_tooltip = {
+			JAP = {
+				add_manpower = 500000
+				random_owned_controlled_state = {
+					limit = {
+						arms_factory > 1
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = arms_factory
+						level = 1
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						industrial_complex > 1
+						is_core_of = ROOT
+					}
+					remove_building = {
+						type = industrial_complex
+						level = 2
+					}
+				}
+			}
+		}
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.104 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_union.101.b
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = JAP_union.2
+	title = JAP_union.2.t
+	desc = JAP_union.2.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.2.a
+		random_owned_controlled_state = {
+			limit = {
+				arms_factory > 1
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = arms_factory
+				level = 2
+			}
+		}
+		random_owned_controlled_state = {
+			limit = {
+				arms_factory > 1
+				is_core_of = ROOT
+			}
+			remove_building = {
+				type = arms_factory
+				level = 2
+			}
+		}
+		JAP = {
+			#add_offsite_building = { type = arms_factory level = 5 }
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 1
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.105 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_union.2.b
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = JAP_union.3
+	title = JAP_union.3.t
+	desc = JAP_union.3.d
+	picture = GFX_report_event_chinese_soldiers_01
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.3.a
+		army_experience = 25
+		air_experience = 25
+		navy_experience = 25
+		if = {
+			limit = { is_ai = yes }
+			add_political_power = 20
+		}
+		add_political_power = -30
+		JAP = {
+			army_experience = 25
+			air_experience = 25
+			navy_experience = 25
+			add_political_power = -30
+		}
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.106 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_union.3.b
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = JAP_union.4
+	title = JAP_union.4.t
+	desc = JAP_union.4.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.4.a
+		#custom_effect_tooltip = union_army_special_tt
+		
+		PRC = { country_event = { id = JAP_union.401 days = 1 } }
+		custom_effect_tooltip = cjc_if_prc_agree_we_will_have_econ_united_1_tt
+		effect_tooltip = {
+			add_ideas = union_army_specialized
+			PRC = {
+				add_ideas = union_navy_specialized
+			}
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+	option = {
+		name = JAP_union.4.b
+		#custom_effect_tooltip = union_navy_special_tt
+		
+		PRC = { country_event = { id = JAP_union.402 days = 1 } }
+		custom_effect_tooltip = cjc_if_prc_agree_we_will_have_econ_united_1_tt
+		effect_tooltip = {
+			add_ideas = union_navy_specialized
+			PRC = {
+				add_ideas = union_army_specialized
+			}
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+}
+
+country_event = {
+	id = JAP_union.401
+	title = JAP_union.401.t
+	desc = JAP_union.401.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.401.a
+		add_ideas = union_navy_specialized
+		JAP = {
+			add_ideas = union_army_specialized
+		}
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.108 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_union.401.b
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = JAP_union.402
+	title = JAP_union.402.t
+	desc = JAP_union.402.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.402.a
+		add_ideas = union_army_specialized
+		JAP = {
+			add_ideas = union_navy_specialized
+		}
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.109 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_union.402.b
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = JAP_union.5
+	title = JAP_union.5.t
+	desc = JAP_union.5.d
+	picture = GFX_report_event_generic_bombers
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.5.a
+		add_ideas = united_jet_production
+		JAP = {
+			add_ideas = united_jet_production
+		}
+		custom_effect_tooltip = cjc_effect_will_be_reinforced_when_comintern_merge_tt
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.107 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_union.5.b
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = JAP_union.6
+	title = JAP_union.6.t
+	desc = JAP_union.6.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.6.a
+		add_ideas = united_economy_system
+		JAP = {
+			add_ideas = united_economy_system
+		}
+		unlock_decision_tooltip = PRC_coop_mission_7
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.101 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_union.6.b
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+country_event = {
+	id = JAP_union.7
+	title = JAP_union.7.t
+	desc = JAP_union.7.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.7.a
+		swap_ideas = {
+			remove_idea = united_economy_system
+			add_idea = united_economy_system2
+		}
+		JAP = {
+			swap_ideas = {
+				remove_idea = united_economy_system
+				add_idea = united_economy_system2
+			}
+		}
+		custom_effect_tooltip = cjc_effect_will_be_reinforced_when_comintern_merge_tt
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.102 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_union.7.b
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.2 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}
+
+
+country_event = { #阵营合并
+	id = JAP_union.8
+	title = JAP_union.8.t
+	desc = JAP_union.8.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	option = {
+		name = JAP_union.8.a
+		SOV = { country_event = { id = cjc_common.3 days = 1 } }
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.301 days = 1 } }
+		}
+		ai_chance = {
+		factor = 10
+		}
+	}
+	option = {
+		name = JAP_union.8.b
+		
+		hidden_effect = {
+			JAP = { country_event = { id = cjc_common.302 days = 1 } }
+		}
+		ai_chance = {
+		factor = 0
+		}
+	}
+}

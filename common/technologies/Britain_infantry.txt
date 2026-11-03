@@ -1,0 +1,52 @@
+technologies = {
+	
+	Special_air_corps_tech = {
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			Special_air_corps
+		}
+	}
+
+	Special_boat_group_tech = {
+		
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			Special_boat_group
+		}
+	}
+
+	motorized_rocket_brigade_tech_left = { #
+
+		army_fuel_consumption_factor = -0.10 #陆军燃油消耗-10%
+	
+		category_all_infantry = { #所有步兵与机动步兵
+	    	max_organisation = 2
+		}
+
+		motorized_rocket_brigade = {
+			supply_consumption_factor = -0.08 #补给消耗
+			default_morale = 0.4
+			max_organisation = 25
+		}
+	
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+	}
+}

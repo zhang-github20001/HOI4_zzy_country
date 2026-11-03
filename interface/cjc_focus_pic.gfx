@@ -1,0 +1,628 @@
+spriteTypes = {	
+
+	spriteType = {
+			name = "GFX_hyaku_gun"
+			texturefile = "gfx/interface/goals/hyaku_gun.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_com_road"
+			texturefile = "gfx/interface/goals/jap_com_road.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_follow_moscow"
+			texturefile = "gfx/interface/goals/jap_follow_moscow.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_red_army"
+			texturefile = "gfx/interface/goals/jap_red_army.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_red_navy"
+			texturefile = "gfx/interface/goals/jap_red_navy.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_soil_revolution"
+			texturefile = "gfx/interface/goals/jap_soil_revolution.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_support_prc"
+			texturefile = "gfx/interface/goals/jap_support_prc.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_no_emperor"
+			texturefile = "gfx/interface/goals/jap_no_emperor.png"
+	}
+	
+	spriteType = {
+			name = "GFX_red_zero"
+			texturefile = "gfx/interface/goals/red_zero.png"
+	}
+	
+	spriteType = {
+			name = "GFX_tokuda"
+			texturefile = "gfx/interface/goals/tokuda.png"
+	}
+	
+	spriteType = {
+			name = "GFX_tokyo_uni"
+			texturefile = "gfx/interface/goals/tokyo_uni.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_united_mine_icon"
+			texturefile = "gfx/interface/goals/jap_united_mine_icon.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_great_warship"
+			texturefile = "gfx/interface/goals/cjc_great_warship.png"
+	}
+	
+	spriteType = {
+			name = "GFX_international_bridge_icon"
+			texturefile = "gfx/interface/goals/international_bridge_icon.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_amry_battle"
+			texturefile = "gfx/interface/goals/jap_amry_battle.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_focus_re_education"
+			texturefile = "gfx/interface/goals/jap_focus_re_education.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_free_south_east"
+			texturefile = "gfx/interface/goals/jap_free_south_east.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_railway"
+			texturefile = "gfx/interface/goals/jap_railway.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_supreme_torpedo"
+			texturefile = "gfx/interface/goals/jap_supreme_torpedo.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_tech_exchange_help"
+			texturefile = "gfx/interface/goals/jap_tech_exchange_help.png"
+	}
+	
+	spriteType = {
+			name = "GFX_special_warfare_icon"
+			texturefile = "gfx/interface/goals/special_warfare_icon.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_air_carrier_focus"
+			texturefile = "gfx/interface/goals/cjc_new/jap_air_carrier_focus.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_industrilize_japan"
+			texturefile = "gfx/interface/goals/cjc_new/jap_industrilize_japan.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_invest_basic_infrastructure"
+			texturefile = "gfx/interface/goals/cjc_new/jap_invest_basic_infrastructure.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_metal_factory"
+			texturefile = "gfx/interface/goals/cjc_new/jap_metal_factory.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_nationalize_zabatsus_1"
+			texturefile = "gfx/interface/goals/cjc_new/jap_nationalize_zabatsus_1.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_nationalize_zabatsus_2"
+			texturefile = "gfx/interface/goals/cjc_new/jap_nationalize_zabatsus_2.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_nationalize_zabatsus_3"
+			texturefile = "gfx/interface/goals/cjc_new/jap_nationalize_zabatsus_3.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_nationalize_zabatsus_4"
+			texturefile = "gfx/interface/goals/cjc_new/jap_nationalize_zabatsus_4.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_new_japan_railway"
+			texturefile = "gfx/interface/goals/cjc_new/jap_new_japan_railway.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_purge_facists"
+			texturefile = "gfx/interface/goals/cjc_new/jap_purge_facists.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_reconstruction_after_war"
+			texturefile = "gfx/interface/goals/cjc_new/jap_reconstruction_after_war.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_socialist_construction"
+			texturefile = "gfx/interface/goals/cjc_new/jap_socialist_construction.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_socialist_new_japan"
+			texturefile = "gfx/interface/goals/cjc_new/jap_socialist_new_japan.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_support_agriculture_focus"
+			texturefile = "gfx/interface/goals/cjc_new/jap_support_agriculture_focus.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_torpedo_crusier_focus"
+			texturefile = "gfx/interface/goals/cjc_new/jap_torpedo_crusier_focus.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_ultimate_battle_ship"
+			texturefile = "gfx/interface/goals/cjc_new/jap_ultimate_battle_ship.png"
+	}
+	
+	spriteType = {
+			name = "GFX_prc_give_capitals_to_trade_union"
+			texturefile = "gfx/interface/goals/cjc_new/prc_give_capitals_to_trade_union.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_final_decisive_weapon"
+			texturefile = "gfx/interface/goals/cjc_new/jap_final_decisive_weapon.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_amphibious_landing"
+			texturefile = "gfx/interface/goals/cjc_new/cjc_amphibious_landing.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_attack_from_north"
+			texturefile = "gfx/interface/goals/cjc_new/cjc_attack_from_north.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_double_side_attack"
+			texturefile = "gfx/interface/goals/cjc_new/cjc_double_side_attack.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_jap_sov_attack_man"
+			texturefile = "gfx/interface/goals/cjc_new/cjc_jap_sov_attack_man.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_new_naval_school"
+			texturefile = "gfx/interface/goals/cjc_new/cjc_new_naval_school.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_planning_attack"
+			texturefile = "gfx/interface/goals/cjc_new/cjc_planning_attack.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_tank_invade"
+			texturefile = "gfx/interface/goals/cjc_new/cjc_tank_invade.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_torpedo_kyusan"
+			texturefile = "gfx/interface/goals/cjc_new/jap_torpedo_kyusan.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_agility_first"
+			texturefile = "gfx/interface/goals/cjc_new/jap_agility_first.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_air_1"
+			texturefile = "gfx/interface/goals/cjc_new/jap_air_1.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_air_engine"
+			texturefile = "gfx/interface/goals/cjc_new/jap_air_engine.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_design_bureau"
+			texturefile = "gfx/interface/goals/cjc_new/jap_design_bureau.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_focus_on_air_range"
+			texturefile = "gfx/interface/goals/cjc_new/jap_focus_on_air_range.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_kikka_fighter"
+			texturefile = "gfx/interface/goals/cjc_new/jap_kikka_fighter.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_rocket"
+			texturefile = "gfx/interface/goals/cjc_new/jap_rocket.png"
+	}
+	
+	spriteType = {
+			name = "GFX_jap_shinden_fighter"
+			texturefile = "gfx/interface/goals/cjc_new/jap_shinden_fighter.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_energy_commitee"
+			texturefile = "gfx/interface/goals/cjc_energy_commitee.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_nuclear_station"
+			texturefile = "gfx/interface/goals/cjc_nuclear_station.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_air_research"
+			texturefile = "gfx/interface/goals/cjc_air_research.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_army_1"
+			texturefile = "gfx/interface/goals/cjc_army_1.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_army_2"
+			texturefile = "gfx/interface/goals/cjc_army_2.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_army_3"
+			texturefile = "gfx/interface/goals/cjc_army_3.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_army_4"
+			texturefile = "gfx/interface/goals/cjc_army_4.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_army_in_bush"
+			texturefile = "gfx/interface/goals/cjc_army_in_bush.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_bridge_of_america"
+			texturefile = "gfx/interface/goals/cjc_bridge_of_america.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_bridge_of_world"
+			texturefile = "gfx/interface/goals/cjc_bridge_of_world.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_communication_call"
+			texturefile = "gfx/interface/goals/cjc_communication_call.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_communist_army"
+			texturefile = "gfx/interface/goals/cjc_communist_army.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_communist_soldier"
+			texturefile = "gfx/interface/goals/cjc_communist_soldier.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_cross_symbol"
+			texturefile = "gfx/interface/goals/cjc_cross_symbol.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_fight_1"
+			texturefile = "gfx/interface/goals/cjc_fight_1.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_fortess"
+			texturefile = "gfx/interface/goals/cjc_fortess.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_industry_1"
+			texturefile = "gfx/interface/goals/cjc_industry_1.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_navy_research"
+			texturefile = "gfx/interface/goals/cjc_navy_research.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_people_united"
+			texturefile = "gfx/interface/goals/cjc_people_united.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_plan_war"
+			texturefile = "gfx/interface/goals/cjc_plan_war.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_political_guide"
+			texturefile = "gfx/interface/goals/cjc_political_guide.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_red_star_army"
+			texturefile = "gfx/interface/goals/cjc_red_star_army.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_spy_1"
+			texturefile = "gfx/interface/goals/cjc_spy_1.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_tank_research"
+			texturefile = "gfx/interface/goals/cjc_tank_research.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_wemen_study"
+			texturefile = "gfx/interface/goals/cjc_wemen_study.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_air_industry"
+			texturefile = "gfx/interface/goals/cjc_air_industry.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_cooperation"
+			texturefile = "gfx/interface/goals/cjc_cooperation.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_health_organization"
+			texturefile = "gfx/interface/goals/cjc_health_organization.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_heavy_fire"
+			texturefile = "gfx/interface/goals/cjc_heavy_fire.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_heroism"
+			texturefile = "gfx/interface/goals/cjc_heroism.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_industialization"
+			texturefile = "gfx/interface/goals/cjc_industialization.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_lenin_propoganda"
+			texturefile = "gfx/interface/goals/cjc_lenin_propoganda.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_socialist_education"
+			texturefile = "gfx/interface/goals/cjc_socialist_education.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_t_34_production"
+			texturefile = "gfx/interface/goals/cjc_t_34_production.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_trucker_production"
+			texturefile = "gfx/interface/goals/cjc_trucker_production.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_rocket_involution"
+			texturefile = "gfx/interface/goals/火箭革新.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_air_power_resarch_facility"
+			texturefile = "gfx/interface/goals/空气动力研究所.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_defend_our_fatherland"
+			texturefile = "gfx/interface/goals/保卫父国.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_nuclear_resarch"
+			texturefile = "gfx/interface/goals/核试验.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_mission_style_commanding"
+			texturefile = "gfx/interface/goals/任务式指挥.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_artillery_fire_coverage"
+			texturefile = "gfx/interface/goals/炮火覆盖.png"
+	}
+	
+	spriteType = {
+			name = "GFX_cjc_improve_mechanized_army"
+			texturefile = "gfx/interface/goals/改进机械化部队.png"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_ammo"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_ammo.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_book_hammer"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_book_hammer.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_china_unify"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_china_unify.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_chinese_army"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_chinese_army.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_comintern"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_comintern.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_communist_construction"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_communist_construction.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_communist_industry"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_communist_industry.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_communist_science"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_communist_science.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_communist_science_2"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_communist_science_2.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_communist_sign"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_communist_sign.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_communist_sign_2"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_communist_sign_2.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_communist_weapon"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_communist_weapon.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_investy_railway"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_investy_railway.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_lenin"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_lenin.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_light_weapons"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_light_weapons.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_new_china_education"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_new_china_education.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_peoples_volunteer"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_peoples_volunteer.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_prc_constitution"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_prc_constitution.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_prc_flag"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_prc_flag.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_prc_popular"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_prc_popular.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_prc_red_army"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_prc_red_army.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_tzxx_prc_sandajilvbaxiangzhuyi"
+			texturefile = "gfx/interface/goals/tzxx_goals/tzxx_prc_sandajilvbaxiangzhuyi.dds"
+	}
+	
+	spriteType = {
+			name = "GFX_kr_air_red"
+			texturefile = "gfx/interface/goals/kr_air_red.png"
+	}
+	
+	spriteType = {
+			name = "GFX_kr_construction"
+			texturefile = "gfx/interface/goals/kr_construction.png"
+	}
+	
+	spriteType = {
+			name = "GFX_kr_generic_market_socialism"
+			texturefile = "gfx/interface/goals/kr_generic_market_socialism.png"
+	}
+	
+	spriteType = {
+			name = "GFX_kr_generic_railway_construction"
+			texturefile = "gfx/interface/goals/kr_generic_railway_construction.png"
+	}
+	
+	spriteType = {
+			name = "GFX_kr_generic_socialist_army"
+			texturefile = "gfx/interface/goals/kr_generic_socialist_army.png"
+	}
+	
+	spriteType = {
+			name = "GFX_kr_generic_workers_democracy"
+			texturefile = "gfx/interface/goals/kr_generic_workers_democracy.png"
+	}
+
+}

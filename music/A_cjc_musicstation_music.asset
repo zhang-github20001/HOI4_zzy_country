@@ -1,0 +1,218 @@
+
+music = {
+	name = "call_of_comintern"
+	file = "call_of_comintern.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "caoyuanacaoyuan"
+	file = "cjc_pooryushuka.ogg"
+	volume = 0.90
+}
+
+music = {
+	name = "partisans_song"
+	file = "partisans_song.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "pooryushuka_gakusei"
+	file = "pooryushuka_gakusei.ogg"
+	volume = 0.75
+}
+
+music = {
+	name = "banner_of_marx_lenin"
+	file = "banner_of_marx_lenin.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "Oktobersong"
+	file = "Oktobersong.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "canada_death_to_the_traitors"
+	file = "canada_death_to_the_traitors.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "the_party_is_most_precious_thing"
+	file = "the_party_is_most_precious_thing.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "canada_Salute_to_CYUC_ML"
+	file = "canada_Salute_to_CYUC_ML.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "canada_Inevitable_Struggle_Has_Broken_Out"
+	file = "canada_Inevitable_Struggle_Has_Broken_Out.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "norman_bethune"
+	file = "norman_bethune.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "soviet_submarine"
+	file = "soviet_submarine.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "cjc_battleisgoing"
+	file = "cjc_battleisgoing.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "internationale_japanese"
+	file = "internationale_japanese.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "pooryushuka_japanese"
+	file = "pooryushuka_japanese.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "katyusha_japanese"
+	file = "katyusha_japanese.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "red_army_strongest_japanese"
+	file = "red_army_strongest_japanese.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "song_of_hope"
+	file = "song_of_hope.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "Komsomol_Song_PRC"
+	file = "Komsomol_Song_PRC.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "liberating_war_destroy_enemies"
+	file = "liberating_war_destroy_enemies.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "The_East_is_Red"
+	file = "The_East_is_Red.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "singing_for_youngs_chinese"
+	file = "singing_for_youngs_chinese.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "tokyo_beijing_1965"
+	file = "tokyo_beijing_1965.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "warsaw_song_japanese"
+	file = "warsaw_song_japanese.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "unitedfront"
+	file = "unitedfront.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "cjc_unstablespring"
+	file = "cjc_unstablespring.ogg"
+	volume = 0.85
+}
+
+music = {
+	name = "jap_singthespring"
+	file = "jap_singthespring.ogg"
+	volume = 0.80
+}
+
+music = {
+	name = "sing_for_spring_ddr"
+	file = "sing_for_spring_ddr.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "There_far_beyond_the_river"
+	file = "There_far_beyond_the_river.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "A_new_day"
+	file = "A_new_day.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "cjc_defenders_of_moscow"
+	file = "cjc_defenders_of_moscow.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "stalin_artillerist_song"
+	file = "stalin_artillerist_song.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "moscowbeijing"
+	file = "moscowbeijing.ogg"
+	volume = 0.65
+}
+
+music = {
+	name = "Workers_of_all_countries"
+	file = "Workers_of_all_countries.ogg"
+	volume = 1.95
+}
+
+music = {
+	name = "reburn_pacific"
+	file = "reburn_pacific.ogg"
+	volume = 0.70
+}
+
+music = {
+	name = "kominternlied_orchestral_vorbis"
+	file = "kominternlied_orchestral_vorbis.ogg"
+	volume = 0.65
+}
+
+

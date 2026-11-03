@@ -1,0 +1,973 @@
+cjc_ai_1937_unlock_techs_effect = {
+	if = {
+		limit = {
+			not = { has_tech = tech_engineers }
+		}
+		set_technology = { tech_engineers = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = tech_recon }
+		}
+		set_technology = { tech_recon = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = tech_maintenance_company }
+		}
+		set_technology = { tech_maintenance_company = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = tech_logistics_company }
+		}
+		set_technology = { tech_logistics_company = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = tech_field_hospital }
+		}
+		set_technology = { tech_field_hospital = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = infantry_weapons }
+		}
+		set_technology = { infantry_weapons = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = infantry_weapons1 }
+		}
+		set_technology = { infantry_weapons1 = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = infantry_weapons2 }
+		}
+		set_technology = { infantry_weapons2 = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = gw_artillery }
+		}
+		set_technology = { gw_artillery = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = interwar_artillery }
+		}
+		set_technology = { interwar_artillery = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = interwar_antitank }
+		}
+		set_technology = { interwar_antitank = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = interwar_antiair }
+		}
+		set_technology = { interwar_antiair = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = electronic_mechanical_engineering }
+		}
+		set_technology = { electronic_mechanical_engineering = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = radio }
+		}
+		set_technology = { radio = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = basic_machine_tools }
+		}
+		set_technology = { basic_machine_tools = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = improved_machine_tools }
+		}
+		set_technology = { improved_machine_tools = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = dispersed_industry }
+		}
+		set_technology = { dispersed_industry = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = construction1 }
+		}
+		set_technology = { construction1 = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = excavation1 }
+		}
+		set_technology = { excavation1 = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = construction2 }
+		}
+		set_technology = { construction2 = 1 }
+	}
+	if = {
+		limit = {
+			not = { has_tech = excavation2 }
+		}
+		set_technology = { excavation2 = 1 }
+	}
+}
+
+cjc_ai_support_tech_1 = {
+	if = {
+		limit = {
+			not = { has_tech = tech_engineers }
+		}
+		set_technology = { tech_engineers = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_recon }
+		}
+		set_technology = { tech_recon = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_maintenance_company }
+		}
+		set_technology = { tech_maintenance_company = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_logistics_company }
+		}
+		set_technology = { tech_logistics_company = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_field_hospital }
+		}
+		set_technology = { tech_field_hospital = 1 }
+	}
+}
+
+cjc_ai_support_tech_2 = {
+	if = {
+		limit = {
+			not = { has_tech = tech_engineers2 }
+		}
+		set_technology = { tech_engineers2 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_recon2 }
+		}
+		set_technology = { tech_recon2 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_maintenance_company2 }
+		}
+		set_technology = { tech_maintenance_company2 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_logistics_company2 }
+		}
+		set_technology = { tech_logistics_company2 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_field_hospital2 }
+		}
+		set_technology = { tech_field_hospital2 = 1 }
+	}
+}
+
+cjc_ai_support_tech_3 = {
+	if = {
+		limit = {
+			not = { has_tech = tech_engineers3 }
+		}
+		set_technology = { tech_engineers3 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_recon3 }
+		}
+		set_technology = { tech_recon3 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_maintenance_company3 }
+		}
+		set_technology = { tech_maintenance_company3 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_logistics_company3 }
+		}
+		set_technology = { tech_logistics_company3 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_field_hospital3 }
+		}
+		set_technology = { tech_field_hospital3 = 1 }
+	}
+}
+
+cjc_ai_support_tech_4_a = {
+	if = {
+		limit = {
+			not = { has_tech = tech_engineers4 }
+		}
+		set_technology = { tech_engineers4 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_maintenance_company4 }
+		}
+		set_technology = { tech_maintenance_company4 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_logistics_company4 }
+		}
+		set_technology = { tech_logistics_company4 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = tech_field_hospital4 }
+		}
+		set_technology = { tech_field_hospital4 = 1 }
+	}
+}
+
+cjc_ai_get_standard_air_tech_1936 = {
+	if = {
+		limit = {
+			not = { has_tech = range_improvements }
+		}
+		set_technology = { range_improvements = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = basic_small_airframe }
+		}
+		set_technology = { basic_small_airframe = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = early_bombs }
+		}
+		set_technology = { early_bombs = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = engines_2 }
+		}
+		set_technology = { engines_2 = 1 }
+	}
+}
+
+cjc_ai_get_standard_air_tech_1940 = {
+	if = {
+		limit = {
+			not = { has_tech = improved_small_airframe }
+		}
+		set_technology = { improved_small_airframe = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = survivability_studies }
+		}
+		set_technology = { survivability_studies = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = aa_hmg }
+		}
+		set_technology = { aa_hmg = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = aa_cannon_1 }
+		}
+		set_technology = { aa_cannon_1 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = engines_3 }
+		}
+		set_technology = { engines_3 = 1 }
+	}
+}
+
+cjc_ai_get_standard_air_tech_1944 = {
+	if = {
+		limit = {
+			not = { has_tech = advanced_small_airframe }
+		}
+		set_technology = { advanced_small_airframe = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = engines_4 }
+		}
+		set_technology = { engines_4 = 1 }
+	}
+}
+
+cjc_ai_get_standard_air_tech_1945 = {
+	if = {
+		limit = {
+			not = { has_tech = modern_small_airframe }
+		}
+		set_technology = { modern_small_airframe = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = aa_cannon_3 }
+		}
+		set_technology = { aa_cannon_3 = 1 }
+	}
+	
+	if = {
+		limit = {
+			not = { has_tech = jet_engines }
+		}
+		set_technology = { jet_engines = 1 }
+	}
+}
+
+cjc_ai_produce_lesser_submarines = {
+	add_ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = -200
+	}
+	add_ai_strategy = {
+		type = role_ratio
+		id = submarine
+		value = -200
+	}
+	add_ai_strategy = {
+		type = unit_ratio
+		id = submarine
+		value = -20
+	}
+}
+
+cjc_ai_produce_lesser_submarines_2 = {
+	add_ai_strategy = {
+		type = role_ratio
+		id = naval_submarine
+		value = -200
+	}
+	add_ai_strategy = {
+		type = role_ratio
+		id = submarine
+		value = -200
+	}
+}
+
+cjc_ai_produce_lesser_submarines_3 = {
+	add_ai_strategy = {
+		type = unit_ratio
+		id = submarine
+		value = -20
+	}
+}
+
+cjc_get_special_doctrine_tech_mountaineers = {
+	#旧版本科技废弃，山地步兵特种学说
+	army_experience = 80
+	air_experience = 50
+	navy_experience = 50
+}
+
+cjc_get_special_doctrine_tech_amphibious = {
+	add_mastery = {
+		amount = 100
+		folder = special_forces
+	}
+}
+
+cjc_move_industry_complex_to_mars_3_effect = {
+	if = {
+		limit = { industrial_complex > 2 }
+		remove_building = {
+			type = industrial_complex
+			level = 3
+		}
+		ROOT = {
+			add_offsite_building = { type = industrial_complex level = 3 }
+		}
+	}
+	else_if = {
+		limit = { industrial_complex > 1 }
+		remove_building = {
+			type = industrial_complex
+			level = 2
+		}
+		ROOT = {
+			add_offsite_building = { type = industrial_complex level = 2 }
+		}
+	}
+	else_if = {
+		limit = { industrial_complex > 0 }
+		remove_building = {
+			type = industrial_complex
+			level = 1
+		}
+		ROOT = {
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+}
+
+cjc_move_arms_factory_to_mars_3_effect = {
+	if = {
+		limit = { arms_factory > 2 }
+		remove_building = {
+			type = arms_factory
+			level = 3
+		}
+		ROOT = {
+			add_offsite_building = { type = arms_factory level = 3 }
+		}
+	}
+	else_if = {
+		limit = { arms_factory > 1 }
+		remove_building = {
+			type = arms_factory
+			level = 2
+		}
+		ROOT = {
+			add_offsite_building = { type = arms_factory level = 2 }
+		}
+	}
+	else_if = {
+		limit = { arms_factory > 0 }
+		remove_building = {
+			type = arms_factory
+			level = 1
+		}
+		ROOT = {
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+}
+
+cjc_move_dockyard_to_mars_3_effect = {
+	if = {
+		limit = { dockyard > 2 }
+		remove_building = {
+			type = dockyard
+			level = 3
+		}
+		ROOT = {
+			add_offsite_building = { type = dockyard level = 3 }
+		}
+	}
+	else_if = {
+		limit = { dockyard > 1 }
+		remove_building = {
+			type = dockyard
+			level = 2
+		}
+		ROOT = {
+			add_offsite_building = { type = dockyard level = 2 }
+		}
+	}
+	else_if = {
+		limit = { dockyard > 0 }
+		remove_building = {
+			type = dockyard
+			level = 1
+		}
+		ROOT = {
+			add_offsite_building = { type = dockyard level = 1 }
+		}
+	}
+}
+
+cjc_free_indochina_peninsula_effect = {
+	set_global_flag = cjc_south_east_union_has_been_established_flag
+	if = {
+		limit = { 
+			SIA = { is_in_faction_with = ROOT }
+			#always = yes
+		}
+		custom_effect_tooltip = cjc_free_indochina_peninsula_effect_2_tt
+	}
+	else = {
+		custom_effect_tooltip = cjc_free_indochina_peninsula_effect_tt
+	}
+	
+	hidden_effect = {
+		
+		VIN = {
+			add_stability = 0.3
+			add_war_support = 0.3
+			transfer_state = 670
+			transfer_state = 671
+			transfer_state = 1017
+			transfer_state = 1068
+			transfer_state = 1069
+			670 = { add_core_of = VIN }
+			741 = { add_core_of = VIN }
+			1066 = { add_core_of = VIN }
+			1067 = { add_core_of = VIN }
+			1068 = { add_core_of = VIN }
+			1069 = { add_core_of = VIN }
+			if = {
+				limit = { 
+					SIA = { is_in_faction_with = ROOT }
+					#always = yes
+				}
+				transfer_state = 741
+				transfer_state = 286
+				transfer_state = 1066
+				transfer_state = 1067
+				#country_event = cjc_common.6307
+				news_event = { id = cjc_news.43 }
+			}
+			else = {
+				random_list = {
+					50 = {
+						transfer_state = 741
+						transfer_state = 286
+						transfer_state = 1066
+						transfer_state = 1067
+						#country_event = cjc_common.6307
+						news_event = { id = cjc_news.43 }
+					}
+					50 = {
+						#country_event = cjc_common.6308
+						news_event = { id = cjc_news.44 }
+					}
+				}
+			}
+			set_politics = { ruling_party = communism elections_allowed = yes }
+			set_cosmetic_tag = VIN_south_east_peoples_union
+			add_ideas = CJC_common_spirit_of_revolution_idea
+			army_experience = 500
+			add_offsite_building = { type = industrial_complex level = 1 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			cjc_ai_1937_unlock_techs_effect = yes
+			division_template = {
+				name = "National Millitia"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				regimental_support = {
+					fire_support = { x = 0 y = 0 }
+					fire_support = { x = 1 y = 0 }
+					fire_support = { x = 2 y = 0 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+					artillery = { x = 0 y = 1 }
+				}
+			}
+			random_owned_controlled_state = {
+				prioritize = { 671 }
+				create_unit = {
+					division = "name = \"Millitia\" division_template = \"National Millitia\" start_experience_factor = 0.2" 
+					owner = VIN
+					count = 6
+				}
+				
+			}
+		}
+		every_country = {
+			limit = {
+				is_faction_leader = yes
+				or = {
+					is_in_faction_with = ROOT
+					tag = ROOT
+				}
+			}
+			add_to_faction = VIN
+		}
+		FRA = {
+			country_event = cjc_common.63
+		}
+	
+	}
+	
+}
+
+east_asian_socialist_alliance_effect = { #东亚社会主义者结盟
+    if = {
+	    limit = {
+		    PRC = {
+			    is_faction_leader = yes
+				has_war_with = EZO
+			}
+			JAP = {
+			    is_faction_leader = no
+				has_war_with = EZO
+			}
+			KOR = {
+			    is_faction_leader = no
+				has_war_with = EZO
+			}
+		}
+		JAP = {
+		    country_event = cjc_common.6501
+		}
+		KOR = {
+		    country_event = cjc_common.6501
+		}
+	}
+	else_if = {
+	    limit = {
+		    JAP = {
+			    is_faction_leader = yes
+				has_war_with = EZO
+			}
+			PRC = {
+			    is_faction_leader = no
+				has_war_with = EZO
+			}
+			KOR = {
+			    is_faction_leader = no
+				has_war_with = EZO
+			}
+		}
+		PRC = {
+		    country_event = cjc_common.6502
+		}
+		KOR = {
+		    country_event = cjc_common.6502
+		}
+	}
+}
+
+MAN_start_border_war = { #关东军突袭东北军
+    MAN = {
+	    set_variable = {
+		    var = MAN_outcome_of_border_war
+	        value = 0
+	    }
+		set_variable = {
+		    var = MAN_border_war
+	        value = 0
+	    }
+	}
+    
+    start_border_war = {
+		change_state_after_war = no #建议写为胜利/失败后触发事件决定地区归属变化
+		combat_width = 105 #战斗的战宽
+		attacker = {
+		    state = 716 #辽宁
+			num_provinces = 2
+		    on_win = cjc_common.6603
+			on_lose = cjc_common.6604
+
+			dig_in_factor = 0
+			terrain_factor = 0
+		}	
+		defender = {
+			state = 610 #热河
+			num_provinces = 4
+			# on_cancel = 
+		}
+	}
+	start_border_war = {
+		change_state_after_war = no #建议写为胜利/失败后触发事件决定地区归属变化
+		combat_width = 105 #战斗的战宽
+		attacker = {
+		    state = 328 #吉林
+			num_provinces = 4
+		    on_win = cjc_common.6603
+			on_lose = cjc_common.6604
+
+			dig_in_factor = 0
+			terrain_factor = 0
+		}	
+		defender = {
+			state = 715 #辽宁
+			num_provinces = 4
+			# on_cancel = 
+		}
+	}
+	start_border_war = {
+		change_state_after_war = no #建议写为胜利/失败后触发事件决定地区归属变化
+		combat_width = 105 #战斗的战宽
+		attacker = {
+		    state = 717 #松江
+			num_provinces = 4
+		    on_win = cjc_common.6603
+			on_lose = cjc_common.6604
+
+			dig_in_factor = 0
+			terrain_factor = 0
+		}	
+		defender = {
+			state = 714 #黑龙江
+			num_provinces = 4
+			# on_cancel = 
+		}
+	}
+}
+
+cjc_axis_divide_europe_effect = { #小协约国投降后，轴心国划分欧洲
+    hidden_effect = {
+	
+        #南斯拉夫
+        ITA ={
+			transfer_state = 970
+			transfer_state = 103
+			transfer_state = 163
+			transfer_state = 853
+		}
+		GER = {
+			set_autonomy = {
+				target = YUG
+				autonomy_state = autonomy_puppet
+				freedom_level= 0.5
+			}
+			transfer_state = 102
+		}
+		if = {
+			limit = {
+				BUL ={
+					NOT = {
+						is_in_faction_with = GER
+					}
+				}
+			}
+			GER = {
+				add_to_faction = BUL
+			}
+		}
+		BUL = {
+			transfer_state = 803
+			transfer_state = 106
+			transfer_state = 77
+		}
+		803 = {
+			add_core_of = BUL
+		}
+		106 = {
+			add_core_of = BUL
+		}
+		77 = {
+			add_core_of = BUL
+		}
+		HUN = {
+			transfer_state = 45
+			transfer_state = 764
+		}
+		45 = {
+			add_core_of = HUN
+		}
+		764 = {
+			add_core_of = HUN
+		}
+		every_other_country = {
+			limit = {
+				has_war_with = YUG
+			}
+			white_peace = YUG
+		}
+		YUG = {
+			annex_country = {
+				target = CRO
+			}
+			complete_national_focus = YUG_join_axis
+			complete_national_focus = YUG_surrender_italian_claims
+			complete_national_focus = YUG_invite_german_military_mission
+			transfer_state = 104
+			transfer_state = 105
+			transfer_state = 109
+			transfer_state = 804
+			transfer_state = 107
+			transfer_state = 108
+			transfer_state = 802
+		}
+		
+		#罗马尼亚
+		every_other_country = {
+			limit = {
+				has_war_with = ROM
+			}
+			white_peace = ROM
+		}
+		GER = {
+		    set_autonomy = {
+			    target = ROM
+			    autonomy_state = autonomy_puppet
+			    freedom_level= 0.5
+		    }
+		}
+		
+		ROM = {
+			transfer_state = 80
+			transfer_state = 79
+			transfer_state = 78
+			transfer_state = 766
+			transfer_state = 971
+			#transfer_state = 77
+			transfer_state = 46
+			transfer_state = 81
+			give_resource_rights = {
+				receiver = GER
+				state = 46
+			}
+		}
+		HUN = {
+			transfer_state = 76
+			transfer_state = 83
+			transfer_state = 84
+			transfer_state = 82
+		}
+		76 = {
+			add_core_of = HUN
+		}
+		83 = {
+			add_core_of = HUN
+		}
+		84 = {
+			add_core_of = HUN
+		}
+		82 = {
+			add_core_of = HUN
+		}
+		
+		#捷克斯洛伐克
+		every_other_country = {
+			limit = {
+				has_war_with = CZE
+			}
+			white_peace = CZE
+		}
+		HUN = {
+			transfer_state = 664
+			transfer_state = 73
+		}
+		664 = {
+			add_core_of = HUN
+		}
+		73 = {
+			add_core_of = HUN
+		}
+		GER = {
+			annex_country = {
+				target = CZE
+			}
+		}
+		SLO = {
+			transfer_state = 70
+			transfer_state = 71
+		}
+		70 = {
+			add_core_of = SLO
+		}
+		71 = {
+			add_core_of = SLO
+		}
+		GER = {
+		    set_autonomy = {
+			    target = SLO
+			    autonomy_state = autonomy_puppet
+			    freedom_level= 0.5
+		    }
+		}
+		
+		
+		
+		#爱尔兰
+		#if = {
+		#	limit = { 
+		#		ENG = {
+		#			is_in_faction_with = GER
+		#		}
+		#	}
+		#	ENG = {
+		#		annex_country = {
+		#			target = IRE
+		#		}
+		#	}
+		#}
+		#else = {
+		#    annex_country = {
+		#		target = IRE
+		#	}
+		#}
+
+		#hidden_effect = {
+		#	113 = { add_dynamic_modifier = { modifier = ENG_home_land_label } }
+		#	134 = { add_dynamic_modifier = { modifier = ENG_home_land_label } }
+		#	135 = { add_dynamic_modifier = { modifier = ENG_home_land_label } }
+		#}
+		
+		#希腊
+		#GRE = {
+		#	white_peace = ITA
+		#}
+		#ITA = {
+		#	transfer_state = 182
+		#}
+		#GRE = {
+		#	transfer_state = 731
+		#	transfer_state = 184
+		#	transfer_state = 185
+		#	transfer_state = 186
+		#	transfer_state = 187
+		#	transfer_state = 47
+		#}
+		#ITA = {
+		#	set_autonomy = {
+		#		target = GRE
+		#		autonomy_state = autonomy_puppet
+		#		freedom_level= 0.5
+		#	}
+		#}
+	}
+}
