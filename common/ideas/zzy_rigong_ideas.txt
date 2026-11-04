@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		zzy_canada_navy = {
-			name = GER_navy_fascist_modifier
+			#name = GER_navy_fascist_modifier
 			picture = GER_navy 
 		
 			allowed = {
@@ -11,7 +11,31 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
-				screening_without_screens = 0.6
+				screening_without_screens = 0.4
+				naval_defense_factor = 0.2
+				#navy_visibility = -0.20
+			}
+			equipment_bonus = {
+				screen_ship = {
+					naval_speed = 0.1 naval_range = 0.25
+					surface_visibility = -0.2
+					reliability = 0.10
+				}
+				carrier = {
+					naval_speed = 0.1 naval_range = 0.25
+					surface_visibility = -0.2
+					reliability = 0.10
+				}
+				capital_ship = {
+					naval_speed = 0.1 naval_range = 0.25
+					surface_visibility = -0.2
+					reliability = 0.10
+				}
+				submarine = {
+					naval_speed = 0.1 naval_range = 0.25
+					sub_visibility = -0.2
+					reliability = 0.10
+				}
 			}
 		}
 	}

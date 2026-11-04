@@ -70,7 +70,7 @@
 		x = 0
 		y = 0
 
-		cost = 6
+		cost = 1
 
 		ai_will_do = {
 			factor = 24
@@ -105,7 +105,7 @@
 		y = 0
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 5
+		cost = 1
 
 		ai_will_do = {
 			factor = 25
@@ -147,7 +147,7 @@
 		y = 1
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 6
+		cost = 1
 
 		ai_will_do = {
 			factor = 75
@@ -237,7 +237,7 @@
 		y = 2
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 6
+		cost = 1
 
 		ai_will_do = {
 			factor = 75
@@ -1178,9 +1178,9 @@
 
 		available = {
 			has_war = yes
-			not = {
-				has_completed_focus = CAN_no_more_tragedies
-			}
+#			not = {
+#				has_completed_focus = CAN_no_more_tragedies
+#			}
 		}
 		
 		bypass = {
@@ -6771,7 +6771,7 @@
 		available_if_capitulated = yes
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
-		complete_tooltip = {
+		completion_reward = {
 			air_experience = 25
 			random_state = {				
 				limit = {
@@ -7108,6 +7108,7 @@
 			}
 			unlock_decision_category_tooltip = can_train_allies_airforce_cat
 			custom_effect_tooltip = can_train_allies_airforce_tt
+			add_ideas = CAN_the_plan
 		}
 	}
 	
@@ -7524,6 +7525,7 @@
 				}
 				set_state_flag = CAN_halifax_shipyards_DY
 			}
+			add_ideas = zzy_canada_navy
 		}
 	}
 

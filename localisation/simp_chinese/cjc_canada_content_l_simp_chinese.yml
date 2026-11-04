@@ -421,6 +421,8 @@
  CAN_coop_with_companies_desc:0 "军火商集团曾经是美国战争工业的重要引擎，如今也可以为我们所用。我们可以用法律约束他们，并在建立强大的国防工业这一共同利益上达成一致。"
  can_idea_na_ship_construction:0 "重启造船工业"
  can_idea_na_ship_construction_desc:0 ""
+ zzy_canada_navy:0 "北美两洋海军"
+ zzy_canada_navy_desc:0 "针对大西洋高海况，和太平洋的广袤，我们发展出了一套独特的海军战略战术"
  can_idea_nationalize_weapon_industry:0 "国有化武器制造商"
  can_idea_nationalize_weapon_industry_desc:0 ""
  can_idea_coop_with_companies:0 "与军工企业合作"
