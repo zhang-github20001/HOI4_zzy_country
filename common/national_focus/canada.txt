@@ -70,7 +70,7 @@
 		x = 0
 		y = 0
 
-		cost = 1
+		cost = 5
 
 		ai_will_do = {
 			factor = 24
@@ -105,7 +105,7 @@
 		y = 0
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 1
+		cost = 5
 
 		ai_will_do = {
 			factor = 25
@@ -147,7 +147,7 @@
 		y = 1
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 1
+		cost = 5
 
 		ai_will_do = {
 			factor = 75
@@ -237,7 +237,7 @@
 		y = 2
 		relative_position_id = CAN_rowell_sirois_commission
 
-		cost = 1
+		cost = 5
 
 		ai_will_do = {
 			factor = 75
@@ -6752,7 +6752,7 @@
 		x = 49
 		y = 0
 
-		cost = 6
+		cost = 1
 
 		ai_will_do = {
 			factor = 3

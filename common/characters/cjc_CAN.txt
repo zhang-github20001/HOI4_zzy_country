@@ -100,4 +100,53 @@ characters={
 			has_government  = communism 
 		}
 	}
+
+	### THEORISTS ###
+	CAN_robert_leckie={
+		name=CAN_robert_leckie
+		portraits={
+			army={
+				small="GFX_idea_CAN_robert_leckie" #small="GFX_idea_generic_air_europe_2"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = theorist
+			idea_token = CAN_robert_leckie
+			ledger = air
+			allowed = {
+				original_tag = CAN
+			}
+			traits = {
+				#air_warfare_theorist
+				air_air_superiority_2
+			}
+		}
+	}
+
+	### AIR CHIEFS ###
+	CAN_raymond_collishaw = {
+		name = CAN_raymond_collishaw
+		portraits = {
+			army = {
+				small="GFX_idea_CAN_raymond_collishaw" #small="GFX_idea_generic_air_europe_3"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = CAN_raymond_collishaw
+			allowed = {
+				original_tag = CAN
+				has_dlc = "Together for Victory"
+			}
+			traits = {
+				air_chief_ground_support_2
+				air_air_superiority_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
 }

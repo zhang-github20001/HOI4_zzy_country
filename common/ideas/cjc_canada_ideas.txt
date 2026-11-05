@@ -1143,4 +1143,25 @@ ideas = {
 	
 	}
 
+	industrial_concern = {
+
+		montreal_lab = {
+
+			picture = generic_industrial_concern_1
+
+			allowed = {
+				original_TAG = CAN
+				has_dlc = "Together for Victory"
+			}
+
+			research_bonus = {
+				electronics = 0.15
+				industry = 0.05
+			}
+
+			traits = { electricity_focused_state_bank mining_company }
+
+			modifier = {
+			}
+		}
 }

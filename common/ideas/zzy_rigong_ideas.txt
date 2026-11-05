@@ -13,28 +13,22 @@ ideas = {
 			modifier = {
 				screening_without_screens = 0.4
 				naval_defense_factor = 0.2
-				#navy_visibility = -0.20
+				navy_visibility = -0.10
+				naval_coordination = 0.25
+				naval_invasion_planning_bonus_speed = 0.25
 			}
 			equipment_bonus = {
 				screen_ship = {
 					naval_speed = 0.1 naval_range = 0.25
-					surface_visibility = -0.2
-					reliability = 0.10
 				}
 				carrier = {
 					naval_speed = 0.1 naval_range = 0.25
-					surface_visibility = -0.2
-					reliability = 0.10
 				}
 				capital_ship = {
 					naval_speed = 0.1 naval_range = 0.25
-					surface_visibility = -0.2
-					reliability = 0.10
 				}
 				submarine = {
 					naval_speed = 0.1 naval_range = 0.25
-					sub_visibility = -0.2
-					reliability = 0.10
 				}
 			}
 		}
