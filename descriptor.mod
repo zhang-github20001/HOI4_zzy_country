@@ -2,5 +2,6 @@ version="1.0"
 tags={
 	"Balance"
 }
-name="zzy_rigong"
-supported_version="1.19.4.1.99a5(f584)"
+name="自用联机修改"
+supported_version="1.19"
+remote_file_id="3840081087"
