@@ -836,7 +836,7 @@
 		completion_reward = {
 			if = {
 				limit = {
-					amount_research_slots < 5
+					amount_research_slots < 10
 				}
 				add_research_slot = 1
 			}
@@ -1657,7 +1657,7 @@
 		completion_reward = {
 			if = {
 				limit = {
-					amount_research_slots < 5
+					amount_research_slots < 10
 				}
 				add_research_slot = 1
 			}

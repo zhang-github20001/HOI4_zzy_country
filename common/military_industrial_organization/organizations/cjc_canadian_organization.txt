@@ -1366,7 +1366,7 @@ CAN_Stelco_generic_infantry_tank_organization = { #加拿大钢铁公司
 		
 		any_parent = { generic_mio_trait_modular_construction }
 		
-		mutually_exclusive= { generic_mio_trait_medium_tank_specialization generic_mio_trait_heavy_tank_specialization }
+#		mutually_exclusive= { generic_mio_trait_medium_tank_specialization generic_mio_trait_heavy_tank_specialization }
 
 		limit_to_equipment_type = { mio_cat_eq_all_light_tank }
 
@@ -1388,7 +1388,7 @@ CAN_Stelco_generic_infantry_tank_organization = { #加拿大钢铁公司
 
 		any_parent = { generic_mio_trait_modular_construction }
 		
-		mutually_exclusive= { generic_mio_trait_light_tank_specialization generic_mio_trait_heavy_tank_specialization }
+#		mutually_exclusive= { generic_mio_trait_light_tank_specialization generic_mio_trait_heavy_tank_specialization }
 		
 		limit_to_equipment_type = { mio_cat_eq_all_medium_tank }
 
@@ -1411,7 +1411,7 @@ CAN_Stelco_generic_infantry_tank_organization = { #加拿大钢铁公司
 
 		any_parent = { generic_mio_trait_modular_construction }
 		
-		mutually_exclusive= { generic_mio_trait_light_tank_specialization generic_mio_trait_medium_tank_specialization }
+#		mutually_exclusive= { generic_mio_trait_light_tank_specialization generic_mio_trait_medium_tank_specialization }
 		
 		limit_to_equipment_type = { mio_cat_eq_all_heavy_tank }
 

@@ -406,7 +406,7 @@ can_cjc_common_decisions_cat = {
 		complete_effect = {
 			if = {
 				limit = {
-					amount_research_slots < 5
+					amount_research_slots < 10
 				}
 				add_research_slot = 1
 			}
