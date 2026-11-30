@@ -4695,6 +4695,12 @@
 				target = USA
 				expire = 0
 			}
+			CAN = {
+				add_collaboration = {
+					target = USA
+					value = 0.45
+				}
+			}
 		}
 	}
 	
@@ -5213,7 +5219,7 @@
 		y = 2
 		relative_position_id = CAN_revolution_committee
 
-		cost = 3
+		cost = 1
 
 		ai_will_do = {
 			factor = 1
@@ -6311,8 +6317,10 @@
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		completion_reward = {
 			custom_effect_tooltip = CAN_Industrialization_Construction_tt
-		    add_to_variable = {CAN_production_speed_industrial_complex_factor = 0.1 tooltip =production_speed_industrial_complex_factor_tt }
+			add_to_variable = {CAN_production_speed_industrial_complex_factor = 0.1 tooltip =production_speed_industrial_complex_factor_tt }
+			add_to_variable = {CAN_production_speed_arms_factory_factor = 0.1 tooltip =production_speed_arms_factory_factor_tt }
 			add_offsite_building = { type = industrial_complex level = 6 }
+			add_offsite_building = { type = arms_factory level = 6 }
 		}
 	}
 	

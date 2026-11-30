@@ -343,7 +343,7 @@ can_cjc_common_decisions_cat = {
 			factor = 2
 		}
 		modifier = {
-			operative_slot = 1
+			operative_slot = 2
 			intelligence_agency_defense = 2.0
 			enemy_operative_detection_chance = 5
 			enemy_operative_capture_chance_factor = 0.15
@@ -1315,7 +1315,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 			army_leader_cost_factor = -0.2
 			experience_gain_army_unit_factor = 0.1
 			command_power_gain = 0.3 #每日指挥点数增长
-			political_power_cost =0.1 #每日消耗的政治点数
+			political_power_cost =0.05 #每日消耗的政治点数
 		}
 	
 		complete_effect = {#完成（点选）决议时触发的效果
@@ -1350,9 +1350,19 @@ CAN_Canada_is_authorized_to_interfere_category = {
 				regiments = {
 					infantry = { x = 0 y = 0 }
 					infantry = { x = 0 y = 1 }
-			
-					light_armor = { x = 1 y = 0 }
-			
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+					light_armor = { x = 3 y = 0 }
+					light_armor = { x = 3 y = 1 }
+					light_armor = { x = 3 y = 2 }
+					light_armor = { x = 4 y = 0 }
+					light_armor = { x = 4 y = 1 }
+					light_armor = { x = 4 y = 2 }
 				}
 				support = {
 					engineer = { x = 0 y = 0 }
@@ -1363,19 +1373,19 @@ CAN_Canada_is_authorized_to_interfere_category = {
 			}
 			random_core_state = {
 				create_unit = { 
-					division = "name = \"实验性装甲部队\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
+					division = "name = \"实验性装甲部队1\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
 					owner = CAN
 				}  #1
 				create_unit = { 
-					division = "name = \"实验性装甲部队\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
+					division = "name = \"实验性装甲部队2\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
 					owner = CAN
 				}  #2
 				create_unit = { 
-					division = "name = \"实验性装甲部队\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
+					division = "name = \"实验性装甲部队3\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
 					owner = CAN
 				}  #3
 				create_unit = { 
-					division = "name = \"实验性装甲部队\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
+					division = "name = \"实验性装甲部队4\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
 					owner = CAN
 				}  #4
 			}

@@ -81,10 +81,11 @@ characters={
 			}
 		}
 		corps_commander={
+			traits={ inflexible_strategist jaeger ambusher }
 			skill=4
 			attack_skill=2
-			defense_skill=3
-			planning_skill=3
+			defense_skill=5
+			planning_skill=1
 			logistics_skill=5
 			legacy_id=-1
 		}
@@ -99,11 +100,12 @@ characters={
 			}
 		}
 		field_marshal={
+			traits={ brilliant_strategist inflexible_strategist jaeger }
 			skill=4
-			attack_skill=4
-			defense_skill=2
-			planning_skill=4
-			logistics_skill=3
+			attack_skill=5
+			defense_skill=3
+			planning_skill=5
+			logistics_skill=4
 			legacy_id=-1
 		}
 	}
@@ -117,6 +119,7 @@ characters={
 			}
 		}
 		corps_commander={
+			traits={ brilliant_strategist inflexible_strategist }
 			skill=3
 			attack_skill=1
 			defense_skill=1
@@ -135,12 +138,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ hill_fighter }
+			traits={ brilliant_strategist inflexible_strategist jaeger hill_fighter }
 			skill=4
-			attack_skill=4
-			defense_skill=3
-			planning_skill=3
-			logistics_skill=3
+			attack_skill=5
+			defense_skill=4
+			planning_skill=4
+			logistics_skill=5
 			legacy_id=-1
 		}
 	}
@@ -154,11 +157,12 @@ characters={
 			}
 		}
 		navy_leader={
+			traits={ bold navy_media_personality superior_tactician }
 			skill=4
-			attack_skill=4
-			defense_skill=3
-			maneuvering_skill=3
-			coordination_skill=3
+			attack_skill=5
+			defense_skill=4
+			maneuvering_skill=4
+			coordination_skill=4
 			legacy_id=-1
 		}
 	}
@@ -172,7 +176,7 @@ characters={
 			}
 		}
 		navy_leader={
-			traits={ spotter }
+			traits={ bold spotter }
 			skill=4
 			attack_skill=3
 			defense_skill=3
@@ -191,9 +195,9 @@ characters={
 			}
 		}
 		navy_leader={
-			traits={ spotter }
+			traits={ bold spotter }
 			skill=3
-			attack_skill=3
+			attack_skill=4
 			defense_skill=2
 			maneuvering_skill=3
 			coordination_skill=2
@@ -212,7 +216,7 @@ characters={
 		navy_leader={
 			traits={ bold superior_tactician }
 			skill=4
-			attack_skill=3
+			attack_skill=4
 			defense_skill=2
 			maneuvering_skill=3
 			coordination_skill=5
