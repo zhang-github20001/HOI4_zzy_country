@@ -1248,7 +1248,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		}
 	
 		available = {
-			SPR_scw_in_progress = yes
+			has_government = communism
 		}
 	
 		visible = {
@@ -1324,9 +1324,9 @@ CAN_Canada_is_authorized_to_interfere_category = {
 			}
 			add_ideas = CAN_Commitment_to_the_Spanish_Civil_War
 			create_equipment_variant = { #Note: There is a copy of this variant in Finnish National Focus file (FIN_bring_foreign_armor_experts). Any changes here should also be applied there
-				name = "实验型轻坦"
+				name = "支援型轻坦"
 				type = light_tank_chassis_1
-				design_team = mio:ENG_vickers_armstrong_eng_organization
+				design_team = mio:CAN_Stelco_generic_infantry_tank_organization
 				parent_version = 0
 				show_position = no
 				modules = {
@@ -1371,7 +1371,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 				}
 				priority = 10
 			}
-			random_core_state = {
+			capital_scope = {
 				create_unit = { 
 					division = "name = \"实验性装甲部队1\" division_template = \"实验性装甲部队\" start_experience_factor = 0.2" 
 					owner = CAN
@@ -1545,7 +1545,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		}
 	
 		cost = 50 #决议需要的花费
-		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+		days_remove = 10 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
 
 		fire_only_once = yes
 		
@@ -1591,11 +1591,50 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		}
 	
 		remove_effect = { #决议移除（读条完毕）时触发的效果
-		  	
+			create_wargoal = {
+				type = topple_government
+				target = BRA
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = GUA
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = CUB
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = MEX
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = PAN
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = VEN
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = CHL
+				expire = 0
+			}
+			create_wargoal = {
+				type = topple_government
+				target = ARG
+				expire = 0
+			}
 		}
 		
 		ai_will_do = {
-			factor = 100 #ai点选这个决议的意愿
+			factor = 0 #ai点选这个决议的意愿
 		}
 	}
 

@@ -176,6 +176,7 @@
 
 		complete_tooltip = {
 			random_state = {
+				prioritize = { 867 865 }
 				limit = {
 					has_state_flag = CAN_national_housing_act_IC
 				}
@@ -196,6 +197,7 @@
 
 		completion_reward = {
 			random_owned_controlled_state = {
+				prioritize = { 867 865 }
 				limit = {
 					free_building_slots = {
 						building = industrial_complex
@@ -453,7 +455,7 @@
 
 		completion_reward = {
 			random_owned_controlled_state = {
-				prioritize = { 285 517 }
+				prioritize = { 867 865 }
 				limit = {
 					free_building_slots = {
 						building = arms_factory
@@ -461,7 +463,7 @@
 						include_locked = yes
 					}
 				}
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 3
 				add_building_construction = {
 					type = arms_factory
 					level = 2
@@ -676,6 +678,7 @@
 
 		completion_reward = {
 			random_owned_controlled_state = {
+				prioritize = { 867 865 }
 				limit = {
 					free_building_slots = {
 						building = arms_factory
@@ -692,6 +695,7 @@
 				set_state_flag = CAN_department_of_munitions_and_supply_AF1
 			}
 			random_owned_controlled_state = {
+				prioritize = { 867 865 }
 				limit = {
 					free_building_slots = {
 						building = arms_factory
@@ -1043,7 +1047,7 @@
 
 		completion_reward = {
 			random_owned_controlled_state = {
-				prioritize = { 276 682 }
+				prioritize = { 867 865 }
 				limit = {
 					free_building_slots = {
 						building = arms_factory
@@ -1060,7 +1064,7 @@
 				set_state_flag = CAN_victory_aircraft_limited_AF1
 			}
 			random_owned_controlled_state = {
-				prioritize = { 276 682 }
+				prioritize = { 867 865 }
 				limit = {
 					free_building_slots = {
 						building = arms_factory
@@ -4002,6 +4006,7 @@
 
 		completion_reward = {
 			random_owned_controlled_state = {
+				prioritize = { 867 865 }
 				limit = {
 					free_building_slots = {
 						building = industrial_complex
@@ -6184,12 +6189,27 @@
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
-			random_owned_controlled_state = {
+			if = {
 				limit = {
-					can_construct_building = land_facility
+					276 = {
+						is_fully_controlled_by = ROOT
+						can_construct_building = land_facility
+					}
 				}
-				construct_building_in_random_province = {
-					land_facility = 1
+				276 = {
+					construct_building_in_random_province = {
+						land_facility = 1
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = {
+						can_construct_building = land_facility
+					}
+					construct_building_in_random_province = {
+						land_facility = 1
+					}
 				}
 			}
 			add_tech_bonus = {
@@ -6797,6 +6817,29 @@
 				uses = 1
 				category = air_doctrine
 			}
+			if = {
+				limit = {
+					862 = {
+						is_fully_controlled_by = ROOT
+						can_construct_building = air_facility
+					}
+				}
+				862 = {
+					construct_building_in_random_province = {
+						air_facility = 1
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = {
+						can_construct_building = air_facility
+					}
+					construct_building_in_random_province = {
+						air_facility = 1
+					}
+				}
+			}
 		}
 
 	}
@@ -7068,12 +7111,27 @@
 		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			random_owned_controlled_state = {
+			if = {
 				limit = {
-					can_construct_building = air_facility
+					682 = { #北安大略
+						is_fully_controlled_by = ROOT
+						can_construct_building = air_facility
+					}
 				}
-				construct_building_in_random_province = {
-					air_facility = 1
+				682 = {
+					construct_building_in_random_province = {
+						air_facility = 1
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = {
+						can_construct_building = air_facility
+					}
+					construct_building_in_random_province = {
+						air_facility = 1
+					}
 				}
 			}
 			add_ideas = can_cjc_idea_peoples_airforce_0
@@ -7532,6 +7590,29 @@
 					instant_build = yes
 				}
 				set_state_flag = CAN_halifax_shipyards_DY
+			}
+			if = {
+				limit = {
+					468 = {
+						is_fully_controlled_by = ROOT
+						can_construct_building = naval_facility
+					}
+				}
+				468 = {
+					construct_building_in_random_province = {
+						naval_facility = 1
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = {
+						can_construct_building = naval_facility
+					}
+					construct_building_in_random_province = {
+						naval_facility = 1
+					}
+				}
 			}
 			add_ideas = zzy_canada_navy
 		}

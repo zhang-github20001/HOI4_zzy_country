@@ -860,6 +860,7 @@ characters={
 			}
 			traits = {
 				silent_workhorse 
+				la_pasionaria
 			}
 		}
 	}
@@ -919,7 +920,7 @@ characters={
 				has_dlc = "Together for Victory"
 			}
 			traits = {
-				war_industrialist 
+				JAP_modernist_architect 
 			}
 		}
 	}

@@ -14,22 +14,86 @@ can_civilwar_more_states_little_size = {
 			states = { 276 }
 			keep_all_characters = yes
 		}
-		division_template = { name = "Canadian People's Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		create_equipment_variant = { #Note: There is a copy of this variant in Finnish National Focus file (FIN_bring_foreign_armor_experts). Any changes here should also be applied there
+			name = "实验型轻坦"
+			type = light_tank_chassis_1
+			design_team = mio:CAN_Stelco_generic_infantry_tank_organization
+			parent_version = 0
+			show_position = no
+			modules = {
+				main_armament_slot = tank_auto_cannon #主要武器
+				turret_type_slot = tank_light_three_man_tank_turret #炮塔类型
+				special_type_slot_1 = tank_radio_1 #无线电
+	
+				suspension_type_slot = tank_bogie_suspension #悬挂
+				armor_type_slot = tank_riveted_armor #装甲
+				engine_type_slot = tank_diesel_engine #发动机
+			}
+			upgrades = {
+				tank_nsb_armor_upgrade = 4 #装甲
+				tank_nsb_engine_upgrade = 1 #引擎
+			}
+		}
+		division_template = {
+			name = "加拿大国防军"
+			division_names_group = CAN_INF_01
+		
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				infantry = { x = 2 y = 3 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+				artillery_brigade = { x = 3 y = 3 }
+				light_armor = { x = 4 y = 0 }
+				light_armor = { x = 4 y = 1 }
+			}
+			regimental_support = {
+				field_guns = { x = 0 y = 0 }
+				field_guns = { x = 1 y = 0 }
+				field_guns = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				light_tank_recon = { x = 0	y = 2 }
+			}
+			priority = 10
+		}
+		division_template = { name = "人民民兵" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
 		468 = {
 			create_unit = { 
-				division = "name = \"1. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵1旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"2. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵2旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"3. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵3旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"4. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵4旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"国防1师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"国防2师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 		}
@@ -96,7 +160,7 @@ can_civilwar_more_states_little_size = {
 				has_dlc = "By Blood Alone"
 			}
 			create_equipment_variant = {
-				name = "Hurricane Mk1"
+				name = "F-1936"
 				type = small_plane_airframe_1
 				allow_without_tech = yes
 				modules = {
@@ -108,7 +172,21 @@ can_civilwar_more_states_little_size = {
 				}
 				icon = "GFX_JAP_cv_fighter2_medium"
 			}
-			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 40 variant_name = "Hurricane Mk1" }
+			set_technology = { early_bombs = 1 }
+			create_equipment_variant = {
+				name = "A-1936"
+				type = small_plane_airframe_1
+				allow_without_tech = yes
+				modules = {
+					fixed_main_weapon_slot = bomb_locks
+					engine_type_slot = engine_1_1x
+					special_type_slot_1 = empty
+					special_type_slot_2 = empty
+				}
+				icon = "GFX_JAP_cv_CAS2_medium"
+			}
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "F-1936" }
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "A-1936" }
 		}
 	}
 	if = {
@@ -144,22 +222,86 @@ can_civilwar_more_states_large_size = {
 			states = { 276 }
 			keep_all_characters = yes
 		}
-		division_template = { name = "Canadian People's Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		create_equipment_variant = { #Note: There is a copy of this variant in Finnish National Focus file (FIN_bring_foreign_armor_experts). Any changes here should also be applied there
+			name = "实验型轻坦"
+			type = light_tank_chassis_1
+			design_team = mio:CAN_Stelco_generic_infantry_tank_organization
+			parent_version = 0
+			show_position = no
+			modules = {
+				main_armament_slot = tank_auto_cannon #主要武器
+				turret_type_slot = tank_light_three_man_tank_turret #炮塔类型
+				special_type_slot_1 = tank_radio_1 #无线电
+	
+				suspension_type_slot = tank_bogie_suspension #悬挂
+				armor_type_slot = tank_riveted_armor #装甲
+				engine_type_slot = tank_diesel_engine #发动机
+			}
+			upgrades = {
+				tank_nsb_armor_upgrade = 4 #装甲
+				tank_nsb_engine_upgrade = 1 #引擎
+			}
+		}
+		division_template = {
+			name = "加拿大国防军"
+			division_names_group = CAN_INF_01
+		
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				infantry = { x = 2 y = 3 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+				artillery_brigade = { x = 3 y = 3 }
+				light_armor = { x = 4 y = 0 }
+				light_armor = { x = 4 y = 1 }
+			}
+			regimental_support = {
+				field_guns = { x = 0 y = 0 }
+				field_guns = { x = 1 y = 0 }
+				field_guns = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				light_tank_recon = { x = 0	y = 2 }
+			}
+			priority = 10
+		}
+		division_template = { name = "人民民兵" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
 		468 = {
 			create_unit = { 
-				division = "name = \"1. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵1旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"2. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵2旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"3. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵3旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"4. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵4旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"国防1师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"国防2师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 		}
@@ -226,7 +368,7 @@ can_civilwar_more_states_large_size = {
 				has_dlc = "By Blood Alone"
 			}
 			create_equipment_variant = {
-				name = "Hurricane Mk1"
+				name = "F-1936"
 				type = small_plane_airframe_1
 				allow_without_tech = yes
 				modules = {
@@ -238,7 +380,21 @@ can_civilwar_more_states_large_size = {
 				}
 				icon = "GFX_JAP_cv_fighter2_medium"
 			}
-			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 40 variant_name = "Hurricane Mk1" }
+			set_technology = { early_bombs = 1 }
+			create_equipment_variant = {
+				name = "A-1936"
+				type = small_plane_airframe_1
+				allow_without_tech = yes
+				modules = {
+					fixed_main_weapon_slot = bomb_locks
+					engine_type_slot = engine_1_1x
+					special_type_slot_1 = empty
+					special_type_slot_2 = empty
+				}
+				icon = "GFX_JAP_cv_CAS2_medium"
+			}
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "F-1936" }
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "A-1936" }
 		}
 	}
 	if = {
@@ -274,22 +430,86 @@ can_civilwar_less_states_little_size = {
 			states = { 276 682 473 }
 			keep_all_characters = yes
 		}
-		division_template = { name = "Canadian People's Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		create_equipment_variant = { #Note: There is a copy of this variant in Finnish National Focus file (FIN_bring_foreign_armor_experts). Any changes here should also be applied there
+			name = "实验型轻坦"
+			type = light_tank_chassis_1
+			design_team = mio:CAN_Stelco_generic_infantry_tank_organization
+			parent_version = 0
+			show_position = no
+			modules = {
+				main_armament_slot = tank_auto_cannon #主要武器
+				turret_type_slot = tank_light_three_man_tank_turret #炮塔类型
+				special_type_slot_1 = tank_radio_1 #无线电
+	
+				suspension_type_slot = tank_bogie_suspension #悬挂
+				armor_type_slot = tank_riveted_armor #装甲
+				engine_type_slot = tank_diesel_engine #发动机
+			}
+			upgrades = {
+				tank_nsb_armor_upgrade = 4 #装甲
+				tank_nsb_engine_upgrade = 1 #引擎
+			}
+		}
+		division_template = {
+			name = "加拿大国防军"
+			division_names_group = CAN_INF_01
+		
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				infantry = { x = 2 y = 3 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+				artillery_brigade = { x = 3 y = 3 }
+				light_armor = { x = 4 y = 0 }
+				light_armor = { x = 4 y = 1 }
+			}
+			regimental_support = {
+				field_guns = { x = 0 y = 0 }
+				field_guns = { x = 1 y = 0 }
+				field_guns = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				light_tank_recon = { x = 0	y = 2 }
+			}
+			priority = 10
+		}
+		division_template = { name = "人民民兵" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
 		468 = {
 			create_unit = { 
-				division = "name = \"1. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵1旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"2. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵2旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"3. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵3旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"4. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵4旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"国防1师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"国防2师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 		}
@@ -358,7 +578,7 @@ can_civilwar_less_states_little_size = {
 				has_dlc = "By Blood Alone"
 			}
 			create_equipment_variant = {
-				name = "Hurricane Mk1"
+				name = "F-1936"
 				type = small_plane_airframe_1
 				allow_without_tech = yes
 				modules = {
@@ -370,7 +590,21 @@ can_civilwar_less_states_little_size = {
 				}
 				icon = "GFX_JAP_cv_fighter2_medium"
 			}
-			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 40 variant_name = "Hurricane Mk1" }
+			set_technology = { early_bombs = 1 }
+			create_equipment_variant = {
+				name = "A-1936"
+				type = small_plane_airframe_1
+				allow_without_tech = yes
+				modules = {
+					fixed_main_weapon_slot = bomb_locks
+					engine_type_slot = engine_1_1x
+					special_type_slot_1 = empty
+					special_type_slot_2 = empty
+				}
+				icon = "GFX_JAP_cv_CAS2_medium"
+			}
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "F-1936" }
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "A-1936" }
 		}
 	}
 	if = {
@@ -406,22 +640,86 @@ can_civilwar_less_states_large_size = {
 			states = { 276 682 473 }
 			keep_all_characters = yes
 		}
-		division_template = { name = "Canadian People's Regiment" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		create_equipment_variant = { #Note: There is a copy of this variant in Finnish National Focus file (FIN_bring_foreign_armor_experts). Any changes here should also be applied there
+			name = "实验型轻坦"
+			type = light_tank_chassis_1
+			design_team = mio:CAN_Stelco_generic_infantry_tank_organization
+			parent_version = 0
+			show_position = no
+			modules = {
+				main_armament_slot = tank_auto_cannon #主要武器
+				turret_type_slot = tank_light_three_man_tank_turret #炮塔类型
+				special_type_slot_1 = tank_radio_1 #无线电
+	
+				suspension_type_slot = tank_bogie_suspension #悬挂
+				armor_type_slot = tank_riveted_armor #装甲
+				engine_type_slot = tank_diesel_engine #发动机
+			}
+			upgrades = {
+				tank_nsb_armor_upgrade = 4 #装甲
+				tank_nsb_engine_upgrade = 1 #引擎
+			}
+		}
+		division_template = {
+			name = "加拿大国防军"
+			division_names_group = CAN_INF_01
+		
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				infantry = { x = 2 y = 3 }
+				artillery_brigade = { x = 3 y = 0 }
+				artillery_brigade = { x = 3 y = 1 }
+				artillery_brigade = { x = 3 y = 2 }
+				artillery_brigade = { x = 3 y = 3 }
+				light_armor = { x = 4 y = 0 }
+				light_armor = { x = 4 y = 1 }
+			}
+			regimental_support = {
+				field_guns = { x = 0 y = 0 }
+				field_guns = { x = 1 y = 0 }
+				field_guns = { x = 2 y = 0 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				light_tank_recon = { x = 0	y = 2 }
+			}
+			priority = 10
+		}
+		division_template = { name = "人民民兵" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
 		468 = {
 			create_unit = { 
-				division = "name = \"1. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵1旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"2. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵2旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"3. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵3旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"4. Canadian People's Regiment\" division_template = \"Canadian People's Regiment\" start_experience_factor = 0" 
+				division = "name = \"人民民兵4旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"国防1师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
+				owner = ROOT
+			}
+			create_unit = { 
+				division = "name = \"国防2师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 		}
@@ -490,7 +788,7 @@ can_civilwar_less_states_large_size = {
 				has_dlc = "By Blood Alone"
 			}
 			create_equipment_variant = {
-				name = "Hurricane Mk1"
+				name = "F-1936"
 				type = small_plane_airframe_1
 				allow_without_tech = yes
 				modules = {
@@ -502,7 +800,21 @@ can_civilwar_less_states_large_size = {
 				}
 				icon = "GFX_JAP_cv_fighter2_medium"
 			}
-			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 40 variant_name = "Hurricane Mk1" }
+			set_technology = { early_bombs = 1 }
+			create_equipment_variant = {
+				name = "A-1936"
+				type = small_plane_airframe_1
+				allow_without_tech = yes
+				modules = {
+					fixed_main_weapon_slot = bomb_locks
+					engine_type_slot = engine_1_1x
+					special_type_slot_1 = empty
+					special_type_slot_2 = empty
+				}
+				icon = "GFX_JAP_cv_CAS2_medium"
+			}
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "F-1936" }
+			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "A-1936" }
 		}
 	}
 	if = {
