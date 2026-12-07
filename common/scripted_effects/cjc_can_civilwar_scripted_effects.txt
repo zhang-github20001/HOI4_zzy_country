@@ -175,7 +175,7 @@ can_civilwar_more_states_little_size = {
 			set_technology = { early_bombs = 1 }
 			create_equipment_variant = {
 				name = "A-1936"
-				type = small_plane_airframe_1
+				type = small_plane_cas_airframe_1
 				allow_without_tech = yes
 				modules = {
 					fixed_main_weapon_slot = bomb_locks
@@ -186,7 +186,7 @@ can_civilwar_more_states_little_size = {
 				icon = "GFX_JAP_cv_CAS2_medium"
 			}
 			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "F-1936" }
-			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "A-1936" }
+			add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 200 variant_name = "A-1936" }
 		}
 	}
 	if = {
@@ -383,7 +383,7 @@ can_civilwar_more_states_large_size = {
 			set_technology = { early_bombs = 1 }
 			create_equipment_variant = {
 				name = "A-1936"
-				type = small_plane_airframe_1
+				type = small_plane_cas_airframe_1
 				allow_without_tech = yes
 				modules = {
 					fixed_main_weapon_slot = bomb_locks
@@ -394,7 +394,7 @@ can_civilwar_more_states_large_size = {
 				icon = "GFX_JAP_cv_CAS2_medium"
 			}
 			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "F-1936" }
-			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "A-1936" }
+			add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 200 variant_name = "A-1936" }
 		}
 	}
 	if = {
@@ -593,7 +593,7 @@ can_civilwar_less_states_little_size = {
 			set_technology = { early_bombs = 1 }
 			create_equipment_variant = {
 				name = "A-1936"
-				type = small_plane_airframe_1
+				type = small_plane_cas_airframe_1
 				allow_without_tech = yes
 				modules = {
 					fixed_main_weapon_slot = bomb_locks
@@ -604,7 +604,7 @@ can_civilwar_less_states_little_size = {
 				icon = "GFX_JAP_cv_CAS2_medium"
 			}
 			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "F-1936" }
-			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "A-1936" }
+			add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 200 variant_name = "A-1936" }
 		}
 	}
 	if = {
@@ -803,7 +803,7 @@ can_civilwar_less_states_large_size = {
 			set_technology = { early_bombs = 1 }
 			create_equipment_variant = {
 				name = "A-1936"
-				type = small_plane_airframe_1
+				type = small_plane_cas_airframe_1
 				allow_without_tech = yes
 				modules = {
 					fixed_main_weapon_slot = bomb_locks
@@ -814,7 +814,7 @@ can_civilwar_less_states_large_size = {
 				icon = "GFX_JAP_cv_CAS2_medium"
 			}
 			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "F-1936" }
-			add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 200 variant_name = "A-1936" }
+			add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 200 variant_name = "A-1936" }
 		}
 	}
 	if = {
