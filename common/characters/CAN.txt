@@ -298,8 +298,7 @@ characters={
 				original_tag = CAN
 			}
 			traits = {
-				air_warfare_theorist
-				air_air_superiority_2
+				zzy_mod_trait_Modern_Air_Combat_Theorist
 			}
 		}
 	}
@@ -465,7 +464,7 @@ characters={
 				original_tag = CAN
 			}
 			traits = {
-				air_air_superiority_2
+				zzy_mod_trait_Energy_Air_Combat_Expert
 			}
 			cost = 100
 			ai_will_do = {
@@ -536,8 +535,8 @@ characters={
 				has_dlc = "Together for Victory"
 			}
 			traits = {
-				air_chief_ground_support_2
-				air_air_superiority_2
+				air_chief_ground_support_3
+				air_close_air_support_3
 			}
 			cost = 100
 			ai_will_do = {
@@ -859,7 +858,7 @@ characters={
 				original_tag = CAN
 			}
 			traits = {
-				silent_workhorse 
+				silent_workhorse
 				la_pasionaria
 			}
 		}

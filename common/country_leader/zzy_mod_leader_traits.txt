@@ -1,0 +1,28 @@
+leader_traits = {
+	zzy_mod_trait_Modern_Air_Combat_Theorist = { #现代空战理论家
+		random = no
+		sprite = 14
+		air_doctrine_cost_factor = -0.1 #空军学说花费
+		air_mission_xp_gain_factor = 0.2 #空军联队经验获取
+		air_wing_xp_loss_when_killed_factor = -0.2 #受损时经验减少
+		ace_effectiveness_factor = 0.2 #王牌效率
+		air_ace_generation_chance_factor = 0.1 #王牌概率
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	zzy_mod_trait_Energy_Air_Combat_Expert = { #能量空战技专家
+		random = no
+		sprite = 1
+		air_superiority_efficiency = 0.2  #夺取制空任务效率
+		air_escort_efficiency = 0.3  #护航效率
+		air_superiority_detect_factor = 0.15 #夺取制空权任务探测
+		air_mission_xp_gain_factor = 0.2  #空军联队经验获取
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
