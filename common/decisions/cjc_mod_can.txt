@@ -1336,11 +1336,11 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		
 					suspension_type_slot = tank_bogie_suspension #悬挂
 					armor_type_slot = tank_riveted_armor #装甲
-					engine_type_slot = tank_gasoline_engine #发动机
+					engine_type_slot = tank_diesel_engine #发动机
 				}
 				upgrades = {
 					tank_nsb_armor_upgrade = 4 #装甲
-					tank_nsb_engine_upgrade = 0 #引擎
+					tank_nsb_engine_upgrade = 1 #引擎
 				}
 			}
 			division_template = {

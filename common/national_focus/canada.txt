@@ -3515,7 +3515,7 @@
 			custom_effect_tooltip = cjc_unlocking_canada_civilwar_system_tt
 			set_variable = {
 				var = cjc_can_moving_points
-				value = 1
+				value = 2
 			}
 			if = {
 				limit = {
