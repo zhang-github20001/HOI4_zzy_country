@@ -36,7 +36,7 @@ can_civilwar_more_states_little_size = {
 		}
 		division_template = {
 			name = "加拿大国防军"
-			division_names_group = CAN_INF_01
+			division_names_group = MISKRA10086_GUOFANG_01
 		
 			regiments = {
 				infantry = { x = 0 y = 0 }
@@ -70,30 +70,23 @@ can_civilwar_more_states_little_size = {
 			}
 			priority = 10
 		}
-		division_template = { name = "人民民兵" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		division_template = { name = "人民民兵" division_names_group = GENERAL_MINB_01 regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
 		468 = {
 			create_unit = { 
-				division = "name = \"人民民兵1旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				division = "division_template = \"人民民兵\" start_experience_factor = 0" 
+				owner = ROOT
+				count = 12
+			}
+			create_unit = { 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"人民民兵2旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"人民民兵3旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"人民民兵4旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"国防1师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"国防2师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 		}
@@ -244,7 +237,7 @@ can_civilwar_more_states_large_size = {
 		}
 		division_template = {
 			name = "加拿大国防军"
-			division_names_group = CAN_INF_01
+			division_names_group = MISKRA10086_GUOFANG_01
 		
 			regiments = {
 				infantry = { x = 0 y = 0 }
@@ -278,30 +271,23 @@ can_civilwar_more_states_large_size = {
 			}
 			priority = 10
 		}
-		division_template = { name = "人民民兵" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		division_template = { name = "人民民兵" division_names_group = GENERAL_MINB_01 regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
 		468 = {
 			create_unit = { 
-				division = "name = \"人民民兵1旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				division = "division_template = \"人民民兵\" start_experience_factor = 0" 
+				owner = ROOT
+				count = 12
+			}
+			create_unit = { 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"人民民兵2旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"人民民兵3旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"人民民兵4旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"国防1师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"国防2师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 		}
@@ -452,7 +438,7 @@ can_civilwar_less_states_little_size = {
 		}
 		division_template = {
 			name = "加拿大国防军"
-			division_names_group = CAN_INF_01
+			division_names_group = MISKRA10086_GUOFANG_01
 		
 			regiments = {
 				infantry = { x = 0 y = 0 }
@@ -486,30 +472,23 @@ can_civilwar_less_states_little_size = {
 			}
 			priority = 10
 		}
-		division_template = { name = "人民民兵" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		division_template = { name = "人民民兵" division_names_group = GENERAL_MINB_01 regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
 		468 = {
 			create_unit = { 
-				division = "name = \"人民民兵1旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				division = "division_template = \"人民民兵\" start_experience_factor = 0" 
+				owner = ROOT
+				count = 12
+			}
+			create_unit = { 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"人民民兵2旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"人民民兵3旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"人民民兵4旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"国防1师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"国防2师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 		}
@@ -662,7 +641,7 @@ can_civilwar_less_states_large_size = {
 		}
 		division_template = {
 			name = "加拿大国防军"
-			division_names_group = CAN_INF_01
+			division_names_group = MISKRA10086_GUOFANG_01
 		
 			regiments = {
 				infantry = { x = 0 y = 0 }
@@ -696,30 +675,23 @@ can_civilwar_less_states_large_size = {
 			}
 			priority = 10
 		}
-		division_template = { name = "人民民兵" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
+		division_template = { name = "人民民兵" division_names_group = GENERAL_MINB_01 regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } } }
 		468 = {
 			create_unit = { 
-				division = "name = \"人民民兵1旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				division = "division_template = \"人民民兵\" start_experience_factor = 0" 
+				owner = ROOT
+				count = 12
+			}
+			create_unit = { 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"人民民兵2旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 			create_unit = { 
-				division = "name = \"人民民兵3旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"人民民兵4旅\" division_template = \"人民民兵\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"国防1师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
-				owner = ROOT
-			}
-			create_unit = { 
-				division = "name = \"国防2师\" division_template = \"加拿大国防军\" start_experience_factor = 0" 
+				division = "division_template = \"加拿大国防军\" start_experience_factor = 0" 
 				owner = ROOT
 			}
 		}

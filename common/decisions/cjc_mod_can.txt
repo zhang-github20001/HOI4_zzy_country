@@ -701,7 +701,7 @@ can_cjc_common_decisions_cat = {
 				}
 				else = {
 					division_template = {
-						name = "Militia Guards"
+						name = "新编民兵师"
 						regiments = {
 							infantry = { x = 0 y = 0 }
 							infantry = { x = 0 y = 1 }
@@ -726,90 +726,18 @@ can_cjc_common_decisions_cat = {
 						}
 					}
 				}
-				random_owned_controlled_state = {
-					limit = { ROOT = { has_full_control_of_state = PREV } }
-					prioritize = { 276 }
+				capital_scope = {
 					create_unit = {
-						division = "name = \"Militia Guards 1\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
+						division = "division_template = \"新编民兵师\" start_experience_factor = 0.2" 
 						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 2\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 3\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 4\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 5\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 6\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 7\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 8\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 9\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 10\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 11\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
-					}
-					create_unit = {
-						division = "name = \"Militia Guards 12\" division_template = \"Militia Guards\" start_experience_factor = 0.2" 
-						owner = CAN
+						count = 18
 					}
 					if = {
 						limit = { CAN = { is_ai = yes } }
 						create_unit = {
-							division = "name = \"Militia Guards 13\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
+							division = "division_template = \"新编民兵师\" start_experience_factor = 0.5" 
 							owner = CAN
-						}
-						create_unit = {
-							division = "name = \"Militia Guards 14\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
-							owner = CAN
-						}
-						create_unit = {
-							division = "name = \"Militia Guards 15\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
-							owner = CAN
-						}
-						create_unit = {
-							division = "name = \"Militia Guards 16\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
-							owner = CAN
-						}
-						create_unit = {
-							division = "name = \"Militia Guards 17\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
-							owner = CAN
-						}
-						create_unit = {
-							division = "name = \"Militia Guards 18\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
-							owner = CAN
-						}
-						create_unit = {
-							division = "name = \"Militia Guards 19\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
-							owner = CAN
-						}
-						create_unit = {
-							division = "name = \"Militia Guards 20\" division_template = \"Militia Guards\" start_experience_factor = 0.5" 
-							owner = CAN
+							count = 6
 						}
 					}
 				}
@@ -1256,7 +1184,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		}
 	
 		cost = 50 #决议需要的花费
-		days_remove = 120 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+		days_remove = 180 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
 
 		fire_only_once = yes
 		
