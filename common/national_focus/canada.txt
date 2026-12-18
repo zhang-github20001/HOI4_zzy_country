@@ -5965,6 +5965,7 @@
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
+			add_research_slot = 1
 			add_breakthrough_progress = {
 				specialization = specialization_land
 				value = 0.5
@@ -5977,11 +5978,45 @@
 				specialization = specialization_naval
 				value = 0.5
 			}
-			add_breakthrough_progress = {
-				specialization = specialization_nuclear
-				value = 0.5
+
+			IF = {
+				limit = {
+					NOT = {
+						has_tech = atomic_research
+					}
+				}
+				add_tech_bonus = {
+					name = USA_manhattan_project
+					bonus = 0.5
+					uses = 1
+					category = nuclear
+				}
+				add_breakthrough_progress = {
+					specialization = specialization_nuclear
+					value = 0.5
+				}
+				add_ideas = USA_manhattan_project_ns
 			}
-			add_research_slot = 1
+			ELSE = {
+				add_breakthrough_progress = {
+					specialization = specialization_nuclear
+					value = 1
+				}
+				add_ideas = USA_manhattan_project_ns
+			}
+
+			add_tech_bonus = {
+				name = CAN_merge_science_research
+				ahead_reduction = 2
+				bonus = 3.0
+				uses = 3
+				category = armor
+				category = motorized_equipment
+				category = air_equipment
+				category = industry
+				category = artillery
+				category = electronics
+			}
 			unlock_decision_tooltip = { decision = CAN_Integrated_Scientific_Research_Air show_effect_tooltip = yes show_modifiers = yes }
 		}
 	}
@@ -6020,7 +6055,7 @@
 				value = 1.0
 			}
 			add_tech_bonus = {
-				name = JAP_rocket_prototypes
+				name = CAN_future_weapon_development
 				bonus = 2.0
 				uses = 2
 				category = rocketry
@@ -6062,7 +6097,7 @@
 				value = 1.0
 			}
 			add_tech_bonus = {
-				name = JAP_jet_prototypes
+				name = CAN_jet_development
 				bonus = 2.0
 				uses = 2
 				category = jet_technology
@@ -6098,6 +6133,13 @@
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
+			add_tech_bonus = {
+				name = CAN_reset_shipyard_construction
+				ahead_reduction = 2
+				bonus = 2.0
+				uses = 3
+				category = naval_equipment
+			}
 			add_ideas = can_idea_na_ship_construction
 			unlock_decision_tooltip = { decision = CAN_Integrated_Scientific_Research_Navy show_effect_tooltip = yes show_modifiers = yes }
 		}
