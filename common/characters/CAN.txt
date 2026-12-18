@@ -91,6 +91,7 @@ characters={
 		}
 	}
 
+	# 陆军元帅 天才战略家 顽固战略家 猎兵 组织者
 	CAN_charles_foulkes={
 		name=CAN_charles_foulkes
 		portraits={
@@ -100,7 +101,7 @@ characters={
 			}
 		}
 		field_marshal={
-			traits={ brilliant_strategist inflexible_strategist jaeger }
+			traits={ brilliant_strategist inflexible_strategist jaeger organizer }
 			skill=4
 			attack_skill=5
 			defense_skill=3
@@ -121,9 +122,9 @@ characters={
 		corps_commander={
 			traits={ brilliant_strategist inflexible_strategist }
 			skill=3
-			attack_skill=1
-			defense_skill=1
-			planning_skill=3
+			attack_skill=2
+			defense_skill=2
+			planning_skill=1
 			logistics_skill=5
 			legacy_id=-1
 		}
