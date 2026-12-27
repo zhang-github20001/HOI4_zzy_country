@@ -1,0 +1,5 @@
+#scripted triggers for Division Medals feature
+
+should_have_canada_medals_trigger = {
+	original_tag = CAN
+}
