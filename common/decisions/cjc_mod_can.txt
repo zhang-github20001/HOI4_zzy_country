@@ -502,7 +502,58 @@ can_cjc_common_decisions_cat = {
 			}
 		}
 	}
-	
+
+	CAN_florida_rubber_plantations_decision = { #366
+		icon = rubber
+
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			controls_state = 366
+		}
+
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 366
+			}
+		}
+
+		visible = {
+			owns_state = 366
+			controls_state = 366
+			366 = {
+				NOT = {
+					has_state_flag = florida_rubber_developed
+				}
+			}
+		}
+		fire_only_once = yes
+
+		cost = 15
+		days_remove = 60
+		ai_will_do = {
+			factor = 50
+		}
+		modifier = {
+			civilian_factory_use = 3
+		}
+		
+		remove_effect = {
+			366 = {
+				set_state_flag = florida_rubber_developed
+			}
+			366 = {
+				add_resource = {
+					type = rubber
+					amount = 100
+				}
+			}
+		}
+	}
+
 	CAN_start_usa_civilwar_decision = {
 		icon = generic_independence
 		#highlight_state_targets = {
@@ -1009,7 +1060,6 @@ can_form_north_america_socialist_union_decisions = {
 			factor = 100
 		}
 	}
-
 }
 
 can_supply_our_allies_decisions = {
@@ -1457,6 +1507,334 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		}
 	}
 
+	Can_new_monroe_doctrine_liberate_ARG = { #加拿大新门罗主义-解放阿根廷
+		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			ARG = { 
+				NOT = { has_war_with = ROOT }
+				exists = yes
+				is_subject = no
+			}
+		}
+
+		visible = {
+			ARG = {
+				exists = yes
+			}
+		}
+
+		cost = 5
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）
+			declare_war_on = {
+				target = ARG
+				type = liberate_wargoal
+			}
+			add_named_threat = {
+				threat = -15
+				name = Can_new_monroe_doctrine_liberate_ARG
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Can_new_monroe_doctrine_liberate_CHL = { #加拿大新门罗主义-解放智利
+		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			CHL = { 
+				NOT = { has_war_with = ROOT }
+				exists = yes
+				is_subject = no
+			}
+		}
+
+		visible = {
+			CHL = {
+				exists = yes
+			}
+		}
+
+		cost = 5
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）
+			declare_war_on = {
+				target = CHL
+				type = liberate_wargoal
+			}
+			add_named_threat = {
+				threat = -15
+				name = Can_new_monroe_doctrine_liberate_CHL
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Can_new_monroe_doctrine_liberate_VEN = { #加拿大新门罗主义-解放委内瑞拉
+		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			VEN = { 
+				NOT = { has_war_with = ROOT }
+				exists = yes
+				is_subject = no
+			}
+		}
+
+		visible = {
+			VEN = {
+				exists = yes
+			}
+		}
+
+		cost = 5
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）
+			declare_war_on = {
+				target = VEN
+				type = liberate_wargoal
+			}
+			add_named_threat = {
+				threat = -15
+				name = Can_new_monroe_doctrine_liberate_VEN
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Can_new_monroe_doctrine_liberate_PAN = { #加拿大新门罗主义-解放巴拿马
+		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			PAN = { 
+				NOT = { has_war_with = ROOT }
+				exists = yes
+				is_subject = no
+			}
+		}
+
+		visible = {
+			PAN = {
+				exists = yes
+			}
+		}
+
+		cost = 5
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）
+			declare_war_on = {
+				target = PAN
+				type = liberate_wargoal
+			}
+			add_named_threat = {
+				threat = -15
+				name = Can_new_monroe_doctrine_liberate_PAN
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Can_new_monroe_doctrine_liberate_MEX = { #加拿大新门罗主义-解放墨西哥
+		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			MEX = { 
+				NOT = { has_war_with = ROOT }
+				exists = yes
+				is_subject = no
+			}
+		}
+
+		visible = {
+			MEX = {
+				exists = yes
+			}
+		}
+
+		cost = 5
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）
+			declare_war_on = {
+				target = MEX
+				type = liberate_wargoal
+			}
+			add_named_threat = {
+				threat = -15
+				name = Can_new_monroe_doctrine_liberate_MEX
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Can_new_monroe_doctrine_liberate_CUB = { #加拿大新门罗主义-解放古巴
+		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			CUB = { 
+				NOT = { has_war_with = ROOT }
+				exists = yes
+				is_subject = no
+			}
+		}
+
+		visible = {
+			CUB = {
+				exists = yes
+			}
+		}
+
+		cost = 5
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）
+			declare_war_on = {
+				target = CUB
+				type = liberate_wargoal
+			}
+			add_named_threat = {
+				threat = -15
+				name = Can_new_monroe_doctrine_liberate_CUB
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Can_new_monroe_doctrine_liberate_BRA = { #加拿大新门罗主义-解放巴西
+		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			BRA = { 
+				NOT = { has_war_with = ROOT }
+				exists = yes
+				is_subject = no
+			}
+		}
+
+		visible = {
+			BRA = {
+				exists = yes
+			}
+		}
+
+		cost = 5
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）
+			declare_war_on = {
+				target = BRA
+				type = liberate_wargoal
+			}
+			add_named_threat = {
+				threat = -15
+				name = Can_new_monroe_doctrine_liberate_BRA
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Can_new_monroe_doctrine_liberate_GUA = { #加拿大新门罗主义-解放中美洲
+		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		
+		allowed = {
+			original_tag = CAN
+		}
+
+		available = {
+			GUA = { 
+				NOT = { has_war_with = ROOT }
+				exists = yes
+				is_subject = no
+			}
+		}
+
+		visible = {
+			GUA = {
+				exists = yes
+			}
+		}
+
+		cost = 5
+
+		fire_only_once = yes
+
+		complete_effect = {#完成（点选）
+			declare_war_on = {
+				target = GUA
+				type = liberate_wargoal
+			}
+			add_named_threat = {
+				threat = -15
+				name = Can_new_monroe_doctrine_liberate_GUA
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
 	CAN_Communism_in_the_Americas = { #美洲共产主义
 		icon = GFX_decision_category_SOV_civil_puppet_interaction
 		
@@ -1473,7 +1851,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		}
 	
 		cost = 50 #决议需要的花费
-		days_remove = 10 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
+		days_remove = 0 #决议点击后直到移除所需的时间（立刻完成的决议不需要写这条）
 
 		fire_only_once = yes
 		
@@ -1519,50 +1897,11 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		}
 	
 		remove_effect = { #决议移除（读条完毕）时触发的效果
-			create_wargoal = {
-				type = topple_government
-				target = BRA
-				expire = 0
-			}
-			create_wargoal = {
-				type = topple_government
-				target = GUA
-				expire = 0
-			}
-			create_wargoal = {
-				type = topple_government
-				target = CUB
-				expire = 0
-			}
-			create_wargoal = {
-				type = topple_government
-				target = MEX
-				expire = 0
-			}
-			create_wargoal = {
-				type = topple_government
-				target = PAN
-				expire = 0
-			}
-			create_wargoal = {
-				type = topple_government
-				target = VEN
-				expire = 0
-			}
-			create_wargoal = {
-				type = topple_government
-				target = CHL
-				expire = 0
-			}
-			create_wargoal = {
-				type = topple_government
-				target = ARG
-				expire = 0
-			}
+
 		}
 		
 		ai_will_do = {
-			factor = 0 #ai点选这个决议的意愿
+			factor = 100 #ai点选这个决议的意愿
 		}
 	}
 
