@@ -1545,7 +1545,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 	}
 
 	Can_new_monroe_doctrine_liberate_ARG = { #加拿大新门罗主义-解放阿根廷
-		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		icon = GFX_decision_category_generic_communist_revolution
 		
 		allowed = {
 			original_tag = CAN
@@ -1566,17 +1566,17 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		}
 
 		cost = 5
-
 		fire_only_once = yes
 
 		complete_effect = {#完成（点选）
-			declare_war_on = {
-				target = ARG
-				type = liberate_wargoal
-			}
 			add_named_threat = {
-				threat = -15
+				threat = -20
 				name = Can_new_monroe_doctrine_liberate_ARG
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = ARG
+				expire = 0
 			}
 		}
 
@@ -1586,7 +1586,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 	}
 
 	Can_new_monroe_doctrine_liberate_CHL = { #加拿大新门罗主义-解放智利
-		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		icon = GFX_decision_category_generic_communist_revolution
 		
 		allowed = {
 			original_tag = CAN
@@ -1611,13 +1611,14 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		fire_only_once = yes
 
 		complete_effect = {#完成（点选）
-			declare_war_on = {
-				target = CHL
-				type = liberate_wargoal
-			}
 			add_named_threat = {
-				threat = -15
+				threat = -20
 				name = Can_new_monroe_doctrine_liberate_CHL
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = CHL
+				expire = 0
 			}
 		}
 
@@ -1627,7 +1628,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 	}
 
 	Can_new_monroe_doctrine_liberate_VEN = { #加拿大新门罗主义-解放委内瑞拉
-		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		icon = GFX_decision_category_generic_communist_revolution
 		
 		allowed = {
 			original_tag = CAN
@@ -1652,13 +1653,14 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		fire_only_once = yes
 
 		complete_effect = {#完成（点选）
-			declare_war_on = {
-				target = VEN
-				type = liberate_wargoal
-			}
 			add_named_threat = {
-				threat = -15
+				threat = -20
 				name = Can_new_monroe_doctrine_liberate_VEN
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = VEN
+				expire = 0
 			}
 		}
 
@@ -1668,7 +1670,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 	}
 
 	Can_new_monroe_doctrine_liberate_PAN = { #加拿大新门罗主义-解放巴拿马
-		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		icon = GFX_decision_category_generic_communist_revolution
 		
 		allowed = {
 			original_tag = CAN
@@ -1693,13 +1695,14 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		fire_only_once = yes
 
 		complete_effect = {#完成（点选）
-			declare_war_on = {
-				target = PAN
-				type = liberate_wargoal
-			}
 			add_named_threat = {
-				threat = -15
+				threat = -20
 				name = Can_new_monroe_doctrine_liberate_PAN
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = PAN
+				expire = 0
 			}
 		}
 
@@ -1709,7 +1712,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 	}
 
 	Can_new_monroe_doctrine_liberate_MEX = { #加拿大新门罗主义-解放墨西哥
-		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		icon = GFX_decision_category_generic_communist_revolution
 		
 		allowed = {
 			original_tag = CAN
@@ -1734,13 +1737,14 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		fire_only_once = yes
 
 		complete_effect = {#完成（点选）
-			declare_war_on = {
-				target = MEX
-				type = liberate_wargoal
-			}
 			add_named_threat = {
-				threat = -15
+				threat = -20
 				name = Can_new_monroe_doctrine_liberate_MEX
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = MEX
+				expire = 0
 			}
 		}
 
@@ -1750,7 +1754,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 	}
 
 	Can_new_monroe_doctrine_liberate_CUB = { #加拿大新门罗主义-解放古巴
-		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		icon = GFX_decision_category_generic_communist_revolution
 		
 		allowed = {
 			original_tag = CAN
@@ -1775,13 +1779,14 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		fire_only_once = yes
 
 		complete_effect = {#完成（点选）
-			declare_war_on = {
-				target = CUB
-				type = liberate_wargoal
-			}
 			add_named_threat = {
-				threat = -15
+				threat = -20
 				name = Can_new_monroe_doctrine_liberate_CUB
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = CUB
+				expire = 0
 			}
 		}
 
@@ -1791,7 +1796,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 	}
 
 	Can_new_monroe_doctrine_liberate_BRA = { #加拿大新门罗主义-解放巴西
-		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		icon = GFX_decision_category_generic_communist_revolution
 		
 		allowed = {
 			original_tag = CAN
@@ -1816,13 +1821,14 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		fire_only_once = yes
 
 		complete_effect = {#完成（点选）
-			declare_war_on = {
-				target = BRA
-				type = liberate_wargoal
-			}
 			add_named_threat = {
-				threat = -15
+				threat = -20
 				name = Can_new_monroe_doctrine_liberate_BRA
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = BRA
+				expire = 0
 			}
 		}
 
@@ -1832,7 +1838,7 @@ CAN_Canada_is_authorized_to_interfere_category = {
 	}
 
 	Can_new_monroe_doctrine_liberate_GUA = { #加拿大新门罗主义-解放中美洲
-		icon = GFX_decision_category_SOV_civil_puppet_interaction
+		icon = GFX_decision_category_generic_communist_revolution
 		
 		allowed = {
 			original_tag = CAN
@@ -1857,13 +1863,14 @@ CAN_Canada_is_authorized_to_interfere_category = {
 		fire_only_once = yes
 
 		complete_effect = {#完成（点选）
-			declare_war_on = {
-				target = GUA
-				type = liberate_wargoal
-			}
 			add_named_threat = {
-				threat = -15
+				threat = -20
 				name = Can_new_monroe_doctrine_liberate_GUA
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = GUA
+				expire = 0
 			}
 		}
 
